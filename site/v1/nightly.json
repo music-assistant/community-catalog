@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-11-28T05:23:46Z",
+  "generated": "2026-11-29T05:23:52Z",
   "providers": {
     "audd_local_recognizer": {
       "added": "2026-11-17T18:53:40Z",
@@ -394,7 +394,7 @@
       "added": "2026-11-23T17:27:08Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <rect x=\"1.5\" y=\"7\" width=\"21\" height=\"10\" rx=\"5\" fill=\"#37474f\"/>\n  <rect x=\"1.5\" y=\"7\" width=\"2.5\" height=\"10\" rx=\"1.25\" fill=\"#1c262b\"/>\n  <rect x=\"20\" y=\"7\" width=\"2.5\" height=\"10\" rx=\"1.25\" fill=\"#1c262b\"/>\n  <rect x=\"5\" y=\"9\" width=\"14\" height=\"6\" rx=\"1.5\" fill=\"#0d171a\"/>\n  <rect x=\"6.5\" y=\"10.6\" width=\"8.5\" height=\"1.2\" rx=\"0.6\" fill=\"#26e6d0\"/>\n  <rect x=\"6.5\" y=\"12.6\" width=\"5.5\" height=\"1\" rx=\"0.5\" fill=\"#26e6d0\" opacity=\"0.75\"/>\n  <circle cx=\"17.2\" cy=\"12\" r=\"0.9\" fill=\"#26e6d0\"/>\n</svg>\n",
-      "latest": null,
+      "latest": "0.2.0",
       "maintainers": [
         "pgenera"
       ],
@@ -419,7 +419,15 @@
       "reason_url": null,
       "repository": "pgenera/ma-roku-soundbridge",
       "status": "listed",
-      "versions": {}
+      "versions": {
+        "0.2.0": {
+          "commit": "0640cd3023150d928c76e5e79f0f760dbdc89acc",
+          "content_hash": "cd8852f2a86200366069bc673a22364b4d1ff7f73d19d9fc3c85115d7115befb",
+          "folder": "roku_soundbridge",
+          "released": "2026-11-28T16:38:40Z",
+          "requirements": []
+        }
+      }
     },
     "test_tones": {
       "added": "2026-11-15T11:21:01Z",
