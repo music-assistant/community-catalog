@@ -119,6 +119,9 @@ def _describe(err: BaseException) -> str:
         leaf = current
         if isinstance(current, InvalidFieldValue | MissingField):
             path.append(current.field_name)
+        # a missing field is the leaf, whatever error mashumaro raised it from
+        if isinstance(current, MissingField):
+            break
         current = current.__cause__ or current.__context__
     if isinstance(leaf, MissingField):
         text = "is missing"
