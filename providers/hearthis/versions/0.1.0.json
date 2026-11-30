@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-11-30T05:24:48Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-11-30T05:25:00Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-11-30T05:24:56Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "3af2983c2274fbfc4386a3a72ac654897c7690c1",
+  "content_hash": "dfeaf3024be911f70c22e969ebba0d872973fd0ebd59d6df6f7149c2d26062e4",
+  "folder": "hearthis",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 91.32 91.32\"><path fill=\"#1a171b\" fill-rule=\"evenodd\" d=\"M13.37,13.37c-17.83,17.83-17.83,46.74,0,64.57,17.83,17.83,46.74,17.83,64.57,0s17.83-46.74,0-64.57c-17.83-17.83-46.74-17.83-64.57,0ZM55.84,68.28c-.96.96-4.76,2.14-4.76-.05s-.6-11.75-7.71-18.86-17.31-8.34-19.24-8.34-1.26-3.8-.3-4.76c.94-.94,2.08-.59,3.93-.57.08,0,.16,0,.24.02,1.31.19,13.39,2.14,20.15,8.91,6.79,6.79,8.15,18.51,8.26,19.53v.15c0,1.72.37,3.03-.57,3.98h0ZM71.14,66.35c-1.37,1.37-6.8,3.05-6.8-.06s-.85-16.78-11.01-26.93c-10.21-10.21-24.71-11.9-27.46-11.9s-1.8-5.43-.43-6.8c1.35-1.35,2.99-.83,5.66-.81.08,0,.16,0,.24.02,1.59.23,19.07,2.98,28.81,12.72,9.77,9.77,11.66,26.68,11.79,27.91v.15c.01,2.47.54,4.35-.82,5.7h.02Z\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@HearthisAt"
+    ],
+    "description": "Search, browse and play the public DJ mixes, tracks and sets of hearthis.at, without an account.",
+    "documentation": "https://github.com/HearthisAt/hearthis-musicassistant#readme",
+    "domain": "hearthis",
+    "multi_instance": false,
+    "name": "hearthis.at",
+    "provides": [
+      "artist",
+      "track",
+      "playlist"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "support_url": "https://github.com/HearthisAt/hearthis-musicassistant/issues",
+    "type": "music"
+  },
+  "reading": {
+    "base": null,
+    "read": "2026-11-30T05:26:39Z",
+    "verdict": "pass"
+  },
+  "released": "2026-11-29T12:22:41Z",
+  "requirements": [],
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}

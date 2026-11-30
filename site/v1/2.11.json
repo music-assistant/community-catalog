@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-11-29T05:23:52Z",
+  "generated": "2026-11-30T05:26:40Z",
   "providers": {
     "audd_local_recognizer": {
       "added": "2026-11-17T18:53:40Z",
@@ -150,6 +150,47 @@
           "content_hash": "e0868cd6f713f118ff756ed12d79024e7aa18a4359d2f5c195cdf2756ca73e61",
           "folder": "fabel",
           "released": "2026-11-25T08:06:35Z",
+          "requirements": []
+        }
+      }
+    },
+    "hearthis": {
+      "added": "2026-11-29T12:30:17Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 91.32 91.32\"><path fill=\"#1a171b\" fill-rule=\"evenodd\" d=\"M13.37,13.37c-17.83,17.83-17.83,46.74,0,64.57,17.83,17.83,46.74,17.83,64.57,0s17.83-46.74,0-64.57c-17.83-17.83-46.74-17.83-64.57,0ZM55.84,68.28c-.96.96-4.76,2.14-4.76-.05s-.6-11.75-7.71-18.86-17.31-8.34-19.24-8.34-1.26-3.8-.3-4.76c.94-.94,2.08-.59,3.93-.57.08,0,.16,0,.24.02,1.31.19,13.39,2.14,20.15,8.91,6.79,6.79,8.15,18.51,8.26,19.53v.15c0,1.72.37,3.03-.57,3.98h0ZM71.14,66.35c-1.37,1.37-6.8,3.05-6.8-.06s-.85-16.78-11.01-26.93c-10.21-10.21-24.71-11.9-27.46-11.9s-1.8-5.43-.43-6.8c1.35-1.35,2.99-.83,5.66-.81.08,0,.16,0,.24.02,1.59.23,19.07,2.98,28.81,12.72,9.77,9.77,11.66,26.68,11.79,27.91v.15c.01,2.47.54,4.35-.82,5.7h.02Z\"/></svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "HearthisAt"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@HearthisAt"
+        ],
+        "description": "Search, browse and play the public DJ mixes, tracks and sets of hearthis.at, without an account.",
+        "documentation": "https://github.com/HearthisAt/hearthis-musicassistant#readme",
+        "domain": "hearthis",
+        "multi_instance": false,
+        "name": "hearthis.at",
+        "provides": [
+          "artist",
+          "track",
+          "playlist"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "support_url": "https://github.com/HearthisAt/hearthis-musicassistant/issues",
+        "type": "music"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "HearthisAt/hearthis-musicassistant",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "3af2983c2274fbfc4386a3a72ac654897c7690c1",
+          "content_hash": "dfeaf3024be911f70c22e969ebba0d872973fd0ebd59d6df6f7149c2d26062e4",
+          "folder": "hearthis",
+          "released": "2026-11-29T12:22:41Z",
           "requirements": []
         }
       }
