@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-01T05:31:21Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-01T05:31:04Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-01T05:31:10Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "db850f4b8cb418c3c06b0957207f732446b9d8ce",
+  "content_hash": "53f0a958e1b418dc3526d2f1a4911c33d110640af10e241c44cd08ce368794a9",
+  "folder": "song_recognition",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#4c3a8f\"/><circle cx=\"220\" cy=\"292\" r=\"150\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#3b2f63\" stroke-width=\"5\"><circle cx=\"220\" cy=\"292\" r=\"128\"/><circle cx=\"220\" cy=\"292\" r=\"108\"/><circle cx=\"220\" cy=\"292\" r=\"88\"/></g><circle cx=\"220\" cy=\"292\" r=\"58\" fill=\"#f4f1ff\"/><circle cx=\"220\" cy=\"292\" r=\"10\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#f4f1ff\" stroke-linecap=\"round\" stroke-width=\"22\"><path d=\"M340 150a96 96 0 0 1 52 52\"/><path d=\"M356 92a156 156 0 0 1 92 92\"/></g></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@raine-works"
+    ],
+    "description": "Names the song playing on a live input without metadata, such as a turntable: every so often it sends a 10-second audio sample of the input to Shazam or your own ACRCloud project and shows the title, artist and album it names, with cover art from Shazam or, for ACRCloud, from a search of your own music providers.",
+    "documentation": "https://github.com/raine-works/ma-song-recognition/blob/master/docs/README.md",
+    "domain": "song_recognition",
+    "icon": "music-note-search",
+    "multi_instance": false,
+    "name": "Song Recognition",
+    "provides": [],
+    "requirements": [
+      "shazamio-core==2.0.0"
+    ],
+    "stage": "beta",
+    "type": "audio_analysis",
+    "version": "0.1.0"
+  },
+  "reading": {
+    "base": null,
+    "read": "2026-12-01T05:32:27Z",
+    "verdict": "pass"
+  },
+  "released": "2026-11-30T08:14:13Z",
+  "requirements": [
+    "shazamio-core==2.0.0"
+  ],
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}

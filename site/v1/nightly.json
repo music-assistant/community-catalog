@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-11-30T05:26:40Z",
+  "generated": "2026-12-01T05:32:27Z",
   "providers": {
     "audd_local_recognizer": {
       "added": "2026-11-17T18:53:40Z",
@@ -467,6 +467,83 @@
           "folder": "roku_soundbridge",
           "released": "2026-11-28T16:38:40Z",
           "requirements": []
+        }
+      }
+    },
+    "shazam_nowplaying": {
+      "added": "2026-11-28T22:21:02Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\">\n  <title>Shazam Now Playing</title>\n  <path fill=\"#3b82f6\" d=\"M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z\"/>\n  <path fill=\"#1e3a8a\" d=\"M6 10a1 1 0 0 1 2 0 4 4 0 0 0 8 0 1 1 0 0 1 2 0 6 6 0 0 1-5 5.9V19h2.5a1 1 0 0 1 0 2h-7a1 1 0 0 1 0-2H11v-3.1A6 6 0 0 1 6 10z\"/>\n  <circle cx=\"18.5\" cy=\"6.5\" r=\"1.5\" fill=\"#f59e0b\"/>\n</svg>\n",
+      "latest": null,
+      "maintainers": [
+        "mikekacz"
+      ],
+      "manifest": {
+        "allow_disable": true,
+        "builtin": false,
+        "codeowners": [
+          "@mikekacz"
+        ],
+        "description": "Identifies what a live input such as a turntable, or a radio station that sends no titles, plays, using Shazam's unofficial API (at your own risk). Speech detection is memory heavy: about 1 GB of RAM.",
+        "documentation": "https://github.com/mikekacz/music-assistant-shazam#readme",
+        "domain": "shazam_nowplaying",
+        "icon": "music-note",
+        "multi_instance": false,
+        "name": "Shazam Now Playing",
+        "provides": [
+          "audio_source"
+        ],
+        "requirements": [
+          "shazamio==0.9.0"
+        ],
+        "stage": "beta",
+        "type": "audio_analysis"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "mikekacz/music-assistant-shazam",
+      "status": "listed",
+      "versions": {}
+    },
+    "song_recognition": {
+      "added": "2026-11-30T08:20:21Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#4c3a8f\"/><circle cx=\"220\" cy=\"292\" r=\"150\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#3b2f63\" stroke-width=\"5\"><circle cx=\"220\" cy=\"292\" r=\"128\"/><circle cx=\"220\" cy=\"292\" r=\"108\"/><circle cx=\"220\" cy=\"292\" r=\"88\"/></g><circle cx=\"220\" cy=\"292\" r=\"58\" fill=\"#f4f1ff\"/><circle cx=\"220\" cy=\"292\" r=\"10\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#f4f1ff\" stroke-linecap=\"round\" stroke-width=\"22\"><path d=\"M340 150a96 96 0 0 1 52 52\"/><path d=\"M356 92a156 156 0 0 1 92 92\"/></g></svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "raine-works"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@raine-works"
+        ],
+        "description": "Names the song playing on a live input without metadata, such as a turntable: every so often it sends a 10-second audio sample of the input to Shazam or your own ACRCloud project and shows the title, artist and album it names, with cover art from Shazam or, for ACRCloud, from a search of your own music providers.",
+        "documentation": "https://github.com/raine-works/ma-song-recognition/blob/master/docs/README.md",
+        "domain": "song_recognition",
+        "icon": "music-note-search",
+        "multi_instance": false,
+        "name": "Song Recognition",
+        "provides": [],
+        "requirements": [
+          "shazamio-core==2.0.0"
+        ],
+        "stage": "beta",
+        "type": "audio_analysis",
+        "version": "0.1.0"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "raine-works/ma-song-recognition",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "db850f4b8cb418c3c06b0957207f732446b9d8ce",
+          "content_hash": "53f0a958e1b418dc3526d2f1a4911c33d110640af10e241c44cd08ce368794a9",
+          "folder": "song_recognition",
+          "released": "2026-11-30T08:14:13Z",
+          "requirements": [
+            "shazamio-core==2.0.0"
+          ]
         }
       }
     },
