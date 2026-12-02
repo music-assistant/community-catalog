@@ -76,18 +76,18 @@ The result of the checks appears as a comment on your issue. When a check fails,
 edit the issue, or close and reopen it after a new release. When every check passes, Claude, an
 AI model, reads your release against the rules and describes what it does, and a registry
 maintainer reviews the provider with that reading and decides once about what it does. Once
-merged, that release reaches the servers within minutes. Closing the issue withdraws the
-submission.
+merged, the catalog offers that release within minutes, and servers pick it up when they next read
+the catalog, once a day. Closing the issue withdraws the submission.
 
 ## Releasing updates
 
 After admission, you release whenever you want: publish a GitHub release, and nothing else is
-needed. The registry looks for new releases once a night and checks the newest one on each
-channel (nightly, beta, and one per stable version such as stable 2.11). A release that passes
-the checks and the reading below reaches the servers on that channel without waiting for anyone.
-A release that is refused or fails gets an issue on this repository that mentions you, with the
-reason; it closes by itself when a later release passes. A refused release is not tried again;
-publish a new version.
+needed. The registry looks for new releases once a night, and after each admission or other change
+to a listing, and checks the newest one on each channel (nightly, beta, and one per stable version
+such as stable 2.11). A release that passes the checks and the reading below reaches the servers
+on that channel without waiting for anyone. A release that is refused or fails gets an issue on
+this repository that mentions you, with the reason; it closes by itself when a later release
+passes. A refused release is not tried again; publish a new version.
 
 Each new release is also read by Claude, an AI model, against the
 [rules of the community catalog](https://github.com/music-assistant/.github/blob/main/COMMUNITY_CATALOG_RULES.md):

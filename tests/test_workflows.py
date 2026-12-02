@@ -15,6 +15,7 @@ import yaml
 from tests.conftest import DOMAIN, ROOT
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from pathlib import Path
 
 WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
@@ -273,11 +274,18 @@ def test_the_apply_job_reads_before_it_makes_the_token_of_the_app() -> None:
         _step(steps, run="registry apply-results"),
         read := _step(steps, run="registry read"),
         build := _step(steps, run="registry build"),
-        _step(steps, run="registry validate"),
+        # the step that pushes validates and fails as well, after its rebase onto main
+        next(
+            step
+            for step in steps
+            if step.get("run") == "uv run --no-dev python -m registry validate"
+        ),
         token := _step(steps, uses=APP_TOKEN),
         push := _step(steps, run="git push"),
         _step(steps, uses="actions/upload-artifact@"),
-        fail := _step(steps, run="exit 1"),
+        fail := next(
+            step for step in steps if step.get("name") == "Fail when the reading did not finish"
+        ),
     ]
 
     assert [steps.index(step) for step in order] == sorted(steps.index(step) for step in order)
@@ -304,42 +312,155 @@ def test_releases_run_when_a_provider_changes_on_main() -> None:
 
 
 @pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
-def test_the_pipeline_commits_no_provider_json(tmp_path: Path) -> None:
-    """What the apply job adds leaves every provider.json out, so its push starts no run."""
-    push = _step(_steps(RELEASES["jobs"]["apply"]), run="git push")
-    lines = push["run"].splitlines()
-    start = next(index for index, line in enumerate(lines) if line.startswith("for path in"))
-    end = lines.index("done", start)
+@pytest.mark.parametrize(
+    ("written", "fails"),
+    [
+        ({}, False),
+        ({f"providers/{DOMAIN}/provider.json": '{"changed": true}'}, True),
+        ({"providers/other_music/provider.json": "{}"}, True),
+    ],
+    ids=["no provider.json", "a changed provider.json", "a new provider.json"],
+)
+def test_the_pipeline_fails_when_it_changed_a_provider_json(
+    tmp_path: Path, written: dict[str, str], fails: bool
+) -> None:
+    """The pipeline never writes a provider.json, so its push never starts another run."""
+    run = _git(tmp_path)
+    run("init", "--quiet")
+    _write(tmp_path, {f"providers/{DOMAIN}/provider.json": "{}"})
+    run("add", "-A")
+    run("commit", "--quiet", "-m", "main")
+    _write(
+        tmp_path,
+        {
+            f"providers/{DOMAIN}/versions/1.0.0.json": "{}",
+            "site/v1/nightly.json": "{}",
+            **written,
+        },
+    )
+
+    done = _push_script(tmp_path, "for path in", "if git diff --cached --quiet; then")
+
+    assert (done.returncode != 0) == fails
+    assert ("::error::The pipeline changed a provider.json" in done.stdout) == fails
+    if not fails:
+        assert run("diff", "--cached", "--name-only").split() == [
+            f"providers/{DOMAIN}/versions/1.0.0.json",
+            "site/v1/nightly.json",
+        ]
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
+@pytest.mark.parametrize(
+    ("merged", "valid", "pushed"),
+    [
+        ({"providers/other_music/provider.json": "{}"}, True, True),
+        ({"site/v1/nightly.json": '{"merged": true}'}, True, False),
+        ({"providers/other_music/provider.json": "{}"}, False, False),
+    ],
+    ids=["moved main", "conflict", "not valid after the rebase"],
+)
+def test_the_pipeline_pushes_on_top_of_a_moved_main(
+    tmp_path: Path, merged: dict[str, str], valid: bool, pushed: bool
+) -> None:
+    """A merge during the run is fetched, the commit rebased onto it and validated, then pushed."""
+    origin, seed, checkout = tmp_path / "origin.git", tmp_path / "seed", tmp_path / "checkout"
+    _git(tmp_path)("init", "--quiet", "--bare", "--initial-branch=main", str(origin))
+    _git(tmp_path)("clone", "--quiet", str(origin), str(seed))
+    _write(seed, {f"providers/{DOMAIN}/provider.json": "{}", "site/v1/nightly.json": "{}"})
+    _git(seed)("add", "-A")
+    _git(seed)("commit", "--quiet", "-m", "main")
+    _git(seed)("push", "--quiet", "origin", "HEAD:main")
+    # the checkout of the run is shallow, as actions/checkout makes it
+    _git(tmp_path)("clone", "--quiet", "--depth", "1", origin.as_uri(), str(checkout))
+    _write(seed, merged)
+    _git(seed)("add", "-A")
+    _git(seed)("commit", "--quiet", "-m", "merged")
+    _git(seed)("push", "--quiet", "origin", "HEAD:main")
+    _write(
+        checkout,
+        {f"providers/{DOMAIN}/versions/1.0.0.json": "{}", "site/v1/nightly.json": '{"run": 1}'},
+    )
+    run = _git(checkout)
+    run("add", "-A")
+    remote = "https://x-access-token:a-token@github.com/music-assistant/community-catalog.git"
+    run("config", f"url.{origin.as_uri()}.insteadOf", remote)
+    run("config", "user.name", "x")
+    run("config", "user.email", "x@x")
+    # validate, which runs on the rebased commit: its parent is what main was then
+    log = tmp_path / "validated"
+    uv = tmp_path / "bin" / "uv"
+    uv.parent.mkdir()
+    uv.write_text(
+        f'#!/bin/sh\necho "$* on $(git log --format=%s -1 HEAD~1)" >> {log}\n'
+        f"exit {0 if valid else 1}\n"
+    )
+    uv.chmod(0o755)
+
+    done = _push_script(checkout, "git commit", "fi", path=uv.parent)
+
+    assert (done.returncode == 0) == pushed
+    assert _git(origin)("log", "--format=%s", "main").split("\n")[:-1] == (
+        ["Record new releases and check results", "merged", "main"]
+        if pushed
+        else ["merged", "main"]
+    )
+    conflict = "site/v1/nightly.json" in merged
+    assert log.exists() != conflict
+    if not conflict:
+        assert log.read_text() == "run --no-dev python -m registry validate on merged\n"
+
+
+def _git(folder: Path) -> Callable[..., str]:
+    """Return what runs git in a folder and returns its output, failing when git fails."""
     git = shutil.which("git")
-    bash = shutil.which("bash")
     assert git is not None
-    assert bash is not None
 
     def run(*args: str) -> str:
         return subprocess.run(
             [git, "-c", "user.name=x", "-c", "user.email=x@x", *args],
-            cwd=tmp_path, check=True, capture_output=True, text=True,
+            cwd=folder, check=True, capture_output=True, text=True,
         ).stdout  # fmt: skip
 
-    run("init", "--quiet")
-    (tmp_path / "providers" / DOMAIN).mkdir(parents=True)
-    (tmp_path / "providers" / DOMAIN / "provider.json").write_text("{}")
-    run("add", "-A")
-    run("commit", "--quiet", "-m", "main")
-    (tmp_path / "providers" / DOMAIN / "provider.json").write_text('{"changed": true}')
-    (tmp_path / "providers" / DOMAIN / "versions").mkdir()
-    (tmp_path / "providers" / DOMAIN / "versions" / "1.0.0.json").write_text("{}")
-    (tmp_path / "providers" / "other_music").mkdir()
-    (tmp_path / "providers" / "other_music" / "provider.json").write_text("{}")
-    (tmp_path / "site" / "v1").mkdir(parents=True)
-    (tmp_path / "site" / "v1" / "nightly.json").write_text("{}")
+    return run
 
-    subprocess.run([bash, "-e", "-c", "\n".join(lines[start : end + 1])], cwd=tmp_path, check=True)
 
-    assert run("diff", "--cached", "--name-only").split() == [
-        f"providers/{DOMAIN}/versions/1.0.0.json",
-        "site/v1/nightly.json",
-    ]
+def _write(folder: Path, files: dict[str, str]) -> None:
+    """Write files below a folder."""
+    for name, content in files.items():
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_text(content)
+
+
+def _push_script(
+    folder: Path, first: str, stop: str, path: Path | None = None
+) -> subprocess.CompletedProcess[str]:
+    """
+    Run lines of the script of the step of the apply job that pushes, as GitHub runs a step.
+
+    :param folder: Where the lines run.
+    :param first: What the first line starts with.
+    :param stop: What the line after the last starts with.
+    :param path: A folder of commands that go before the others.
+    """
+    push = _step(_steps(RELEASES["jobs"]["apply"]), run="git push")
+    lines = [line.strip() for line in push["run"].splitlines()]
+    start = next(index for index, line in enumerate(lines) if line.startswith(first))
+    end = next(index for index, line in enumerate(lines) if index > start and line.startswith(stop))
+    bash = shutil.which("bash")
+    assert bash is not None
+    environment = {
+        **os.environ,
+        "GH_TOKEN": "a-token",
+        "REPOSITORY": "music-assistant/community-catalog",
+    }
+    if path is not None:
+        environment["PATH"] = f"{path}{os.pathsep}{environment['PATH']}"
+    script = "\n".join(lines[start:end])
+    return subprocess.run(
+        [bash, "-e", "-o", "pipefail", "-c", script],
+        cwd=folder, env=environment, capture_output=True, text=True, check=False,
+    )  # fmt: skip
 
 
 def test_the_report_runs_once_the_results_are_on_main() -> None:

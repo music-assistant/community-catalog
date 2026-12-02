@@ -313,8 +313,9 @@ branch of the server; a domain leaves the list by hand, once no supported channe
 
 The workflow `releases.yml` runs every night, after the nightly of the server, on request, and on
 a push to `main` that changes a `provider.json`, so an admission, a clearance or a block takes
-effect within minutes. Only a run on `main` records or reports anything. Its own push leaves every
-`provider.json` out, so it does not start the workflow again. Its jobs share only files:
+effect within minutes. Only a run on `main` records or reports anything. The pipeline never writes
+a `provider.json`: apply fails when it finds a change to one, so its own push cannot start the
+workflow again. Its jobs share only files:
 
 1. **Fetch** reads the releases of every provider that is not blocked, many repositories per
    GraphQL request, with the ids of each repository and its owner. A provider whose repository
@@ -363,7 +364,10 @@ effect within minutes. Only a run on `main` records or reports anything. Its own
    the new versions against the rules (see [In the release pipeline](#in-the-release-pipeline)),
    writes the index files again (also when the read step was stopped before it did), validates
    and pushes to `main` with the token of the Music Assistant Bot app, which it makes once the
-   reading is done: the token lives an hour. A version that stops passing on a channel
+   reading is done: the token lives an hour. When a merge moved `main` during the run, the commit
+   is rebased onto it and validated again before the push; a conflict, or a registry that is no
+   longer valid, fails the run, and the run that merge started records it all again. A version
+   that stops passing on a channel
    leaves that channel's index: the newest version that still passes there becomes `latest`. A
    check that could not run removes a failed result of its version on that channel and keeps a
    passed one, so the version is not offered there until it passes. The push starts the Publish
