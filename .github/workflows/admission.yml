@@ -121,7 +121,7 @@ jobs:
     environment: releases
     permissions:
       contents: read
-      # to see whether the pull request of the submission holds its reading already
+      # to see whether a pull request of the bot shows a reading of the release already
       pull-requests: read
       # the identity token of the job, which the reading exchanges for a token of the Claude API
       id-token: write
@@ -157,11 +157,8 @@ jobs:
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           GITHUB_TOKEN: ${{ github.token }}
-          ISSUE: ${{ github.event.issue.number || inputs.issue }}
           REPOSITORY: ${{ github.repository }}
-        run: >-
-          uv run --no-dev python -m registry read-admission results --repository "$REPOSITORY"
-          --issue "$ISSUE"
+        run: uv run --no-dev python -m registry read-admission results --repository "$REPOSITORY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reading

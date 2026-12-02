@@ -528,6 +528,7 @@ def _admission(files: Files, *, passed: bool = True) -> AdmissionReport:
         commit=COMMIT,
         version="1.0.0",
         name="Sample music",
+        content_hash=load_registry(files.root).providers[DOMAIN].versions["1.0.0"].content_hash,
         provider=ProviderFile.from_dict(provider_file()),
     )
     files.write("work/admission.json", report.to_dict())
@@ -553,7 +554,7 @@ def _read_admission(
     monkeypatch.setattr(reading_module, "federated_client", lambda *_, **__: client)
     monkeypatch.setattr("registry.cli.GitHub", lambda token: GitHub(token, github))
     return main(["--root", str(files.root), "read-admission", str(files.root / "results"),
-                 "--repository", REGISTRY, "--issue", str(ISSUE)])  # fmt: skip
+                 "--repository", REGISTRY])  # fmt: skip
 
 
 def test_read_admission_reads_the_release_in_full_and_describes_it(
@@ -599,26 +600,43 @@ def test_read_admission_reads_nothing_when_the_checks_did_not_pass(
     assert "nothing to read: the admission checks did not pass" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("read", [True, False], ids=["with its reading", "without one"])
-def test_read_admission_skips_a_release_its_pull_request_holds_read(
-    files: Files, monkeypatch: pytest.MonkeyPatch, read: bool
+@pytest.mark.parametrize(
+    ("issue", "state", "release", "read"),
+    [
+        (ISSUE, "open", None, False),
+        (ISSUE + 2, "closed", None, False),
+        (ISSUE, "closed", "1.0.0 " + "5" * 64, True),
+        (ISSUE, "open", "", True),
+    ],
+    ids=["its open pull request", "a closed one of another issue", "other content", "unread"],
+)
+def test_read_admission_reads_a_release_once(
+    files: Files,
+    monkeypatch: pytest.MonkeyPatch,
+    issue: int,
+    state: str,
+    release: str | None,
+    read: bool,
 ) -> None:
-    """The open pull request of the same proposal stands with its reading: nothing is read."""
+    """A release a pull request of the bot shows a reading of, of any issue, is not read again."""
     report = _admission(files)
     assert report.provider is not None
     github = FakeGitHub()
-    verdict = "<!-- admission-reading: hold -->\n" if read else ""
+    if release is None:
+        release = f"{report.version} {report.content_hash}"
+    line = f"<!-- admission-reading: hold {DOMAIN} {release} -->\n" if release else ""
     github.pull(
         REGISTRY,
-        f"admit/{DOMAIN}-{ISSUE}",
-        f"{proposal_marker(report.provider, report)}\n{verdict}Closes #{ISSUE}\n",
+        f"admit/{DOMAIN}-{issue}",
+        f"{proposal_marker(report.provider, report)}\n{line}Closes #{issue}\n",
+        state=state,
     )
     client = FakeClient(_message({**PASS, "profile": PROFILE}))
 
     assert _read_admission(files, monkeypatch, client, github) == 0
 
-    assert len(client.requests) == (0 if read else 1)
-    assert (files.root / "work" / ADMISSION_READING).exists() == (not read)
+    assert len(client.requests) == read
+    assert (files.root / "work" / ADMISSION_READING).exists() == read
 
 
 def test_read_admission_fails_when_the_reading_cannot_run(

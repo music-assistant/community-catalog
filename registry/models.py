@@ -401,10 +401,12 @@ class AdmissionReport(StrictModel):
     domain: str | None = None
     tag: str | None = None
     commit: str | None = None
-    # the version of the latest release, when it became a version file, its name and requirements
+    # the version of the latest release, when it became a version file, its name, requirements
+    # and content hash
     version: str | None = None
     name: str | None = None
     requirements: list[str] = field(default_factory=list)
+    content_hash: str | None = None
     # the provider.json to add when every check passes
     provider: ProviderFile | None = None
     # whether the submission moves a provider the server ships, so its pull request also adds

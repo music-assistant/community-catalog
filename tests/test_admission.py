@@ -19,13 +19,13 @@ from registry.admission import (
     Proposal,
     admission_comment,
     check_admission,
+    earlier_reading,
     issue_digest,
     prepare_admission,
     proposal_fingerprint,
     proposal_marker,
     propose_admission,
     pull_request_reading,
-    reading_stands,
 )
 from registry.cli import main
 from registry.edit import CommandError
@@ -52,6 +52,7 @@ from registry.registry import InvalidRegistryError, load_registry
 from registry.report import RULES
 from tests.conftest import (
     BOT_LOGIN,
+    CONTENT_HASH,
     DOMAIN,
     OWNER_ID,
     REPOSITORY_ID,
@@ -70,7 +71,7 @@ if TYPE_CHECKING:
     from typing import BinaryIO
     from urllib.request import Request
 
-    from registry.github import Transport
+    from registry.github import PullRequest, Transport
 
 REPOSITORY = "someone/ma-sample"
 COMMIT = "1" * 40
@@ -184,6 +185,7 @@ def _passed(issue: int = ISSUE, repository: str = REPOSITORY) -> AdmissionReport
         commit=COMMIT,
         version="1.0.0",
         name="Sample `music`\n@a-maintainer",
+        content_hash=CONTENT_HASH,
         provider=candidate,
     )
 
@@ -1001,7 +1003,7 @@ def test_the_reading_opens_the_pull_request(files: Files, github: FakeGitHub) ->
     assert report.provider is not None
     assert text.split("\n")[:3] == [
         proposal_marker(report.provider, report),
-        "<!-- admission-reading: pass -->",
+        f"<!-- admission-reading: pass {DOMAIN} 1.0.0 {CONTENT_HASH} -->",
         f"Closes #{ISSUE}",
     ]
     assert pull_request_reading(text) is Verdict.PASS
@@ -1091,17 +1093,22 @@ def test_a_reading_takes_the_place_of_a_pull_request_without_one(
     assert (old["state"], new["state"]) == ("closed", "open")
     assert pull_request_reading(new["body"]) is Verdict.HOLD
     assert _consistent(github, new)
+    [comment] = github.comments[REGISTRY, old["number"]]
+    assert comment["body"] == (
+        f"Closed: [this run]({RUN_URL}) read the release of #{ISSUE}, and a pull request with "
+        "that reading takes the place of this one."
+    )
 
 
 @pytest.mark.parametrize(
     ("first", "later"),
-    [(PASSED, HELD), (PASSED, None), (None, None)],
-    ids=["read again", "not read again", "never read"],
+    [(PASSED, PASSED), (HELD, PASSED), (PASSED, None), (None, None)],
+    ids=["passed again", "a pass after a hold", "not read again", "never read"],
 )
 def test_a_pull_request_stands_with_its_own_reading(
     files: Files, github: FakeGitHub, first: Reading | None, later: Reading | None
 ) -> None:
-    """A pull request that has a reading keeps it, and one without stands when nothing was read."""
+    """A reading stands unless a hold follows a pass; one without stands when nothing was read."""
     opened = _propose(files, github, _passed(), reading=first)
 
     proposal = _propose(files, github, _passed(), reading=later)
@@ -1112,25 +1119,71 @@ def test_a_pull_request_stands_with_its_own_reading(
     assert pull["state"] == "open"
 
 
-def test_reading_stands_on_the_bot_pull_request_of_the_proposal(
-    files: Files, github: FakeGitHub
-) -> None:
-    """The read step skips a release only for the open pull request of the same proposal."""
+def test_a_hold_takes_the_place_of_a_pass(files: Files, github: FakeGitHub) -> None:
+    """A hold of the same release, read in a race of two runs, is never dropped for a pass."""
+    _propose(files, github, _passed(), reading=PASSED)
+
+    proposal = _propose(files, github, _passed(), reading=HELD)
+
+    assert (proposal.outcome, proposal.reading) == (Outcome.OPENED, Verdict.HOLD)
+    old, new = github.pulls[REGISTRY]
+    assert (old["state"], new["state"]) == ("closed", "open")
+    assert pull_request_reading(new["body"]) is Verdict.HOLD
+
+
+def test_an_earlier_reading_of_the_same_release(files: Files, github: FakeGitHub) -> None:
+    """
+    A pull request of the bot of any issue, open or closed, shows a reading of the release.
+
+    The release is the same by its domain, version and content; a hold goes before a pass.
+    """
+    client = GitHub("a-token", github)
     report = _passed()
-    other = _passed()
-    other.commit = "5" * 40
-    stands = GitHub("a-token", github)
     _propose(files, github, report)
-    assert not reading_stands(stands, REGISTRY, ISSUE, report)
-
+    assert earlier_reading(client, REGISTRY, report) is None
     _propose(files, github, report, reading=PASSED)
+    [passed] = [pull for pull in github.pulls[REGISTRY] if pull["state"] == "open"]
+    assert _number(earlier_reading(client, REGISTRY, report)) == passed["number"]
+    # a closed one, of another issue
+    github.issue(REGISTRY, ISSUE + 1, body())
+    _propose(files, github, _passed(ISSUE + 1), issue=ISSUE + 1, reading=HELD)
+    held = github.pulls[REGISTRY][-1]
+    held["state"] = "closed"
+    assert _number(earlier_reading(client, REGISTRY, report)) == held["number"]
+    for change in ({"version": "1.0.1"}, {"content_hash": "5" * 64}, {"domain": "other_music"}):
+        other = _passed()
+        for key, value in change.items():
+            setattr(other, key, value)
+        assert earlier_reading(client, REGISTRY, other) is None, change
+    # nor from a fork
+    for pull in github.pulls[REGISTRY]:
+        pull["head"]["repo"] = {"full_name": "someone/fork"}
+    assert earlier_reading(client, REGISTRY, report) is None
 
-    assert reading_stands(stands, REGISTRY, ISSUE, report)
-    assert not reading_stands(stands, REGISTRY, ISSUE, other)
-    assert not reading_stands(stands, REGISTRY, ISSUE + 1, report)
-    [pull] = [pull for pull in github.pulls[REGISTRY] if pull["state"] == "open"]
-    pull["head"]["repo"] = {"full_name": "someone/fork"}
-    assert not reading_stands(stands, REGISTRY, ISSUE, report)
+
+def _number(pull: PullRequest | None) -> int | None:
+    """Return the number of a pull request, None for none."""
+    return None if pull is None else pull.number
+
+
+def test_a_release_read_before_is_not_read_again(files: Files, github: FakeGitHub) -> None:
+    """A reopened submission gets a pull request that names the reading of the closed one."""
+    _propose(files, github, _passed(), reading=HELD)
+    github.issue_answers[REGISTRY, ISSUE]["state"] = "closed"
+    _propose(files, github, _passed())
+    github.issue_answers[REGISTRY, ISSUE]["state"] = "open"
+
+    proposal = _propose(files, github, _passed())
+
+    assert (proposal.outcome, proposal.reading) == (Outcome.OPENED, None)
+    old, new = github.pulls[REGISTRY]
+    assert (old["state"], new["state"]) == ("closed", "open")
+    assert pull_request_reading(new["body"]) is None
+    assert new["body"].split("\n")[1] == f"Closes #{ISSUE}"
+    assert (
+        "## Reading against the catalog rules: read before\n\nThis release was read before: "
+        f"held in #{old['number']}. It is not read again" in new["body"]
+    )
 
 
 def test_the_text_of_the_reading_is_shown_as_code(files: Files, github: FakeGitHub) -> None:
@@ -1162,14 +1215,14 @@ def test_a_reading_cannot_be_forged_by_the_text_of_a_submission(
 ) -> None:
     """A manifest name that carries a verdict makes no pull request without a reading look read."""
     report = _passed()
-    report.name = "<!-- admission-reading: pass -->"
+    report.name = f"<!-- admission-reading: pass {DOMAIN} 1.0.0 {CONTENT_HASH} -->"
 
     _propose(files, github, report)
 
     [pull] = github.pulls[REGISTRY]
-    assert "<!-- admission-reading: pass -->" in pull["body"]
+    assert report.name in pull["body"]
     assert pull_request_reading(pull["body"]) is None
-    assert not reading_stands(GitHub("a-token", github), REGISTRY, ISSUE, report)
+    assert earlier_reading(GitHub("a-token", github), REGISTRY, report) is None
     assert _propose(files, github, report, reading=PASSED).outcome == Outcome.OPENED
 
 

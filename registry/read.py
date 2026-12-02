@@ -9,7 +9,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from registry.admission import check_admission, reading_stands
+from registry.admission import check_admission, earlier_reading
 from registry.content import content_hash, unpack
 from registry.edit import get_provider, now, write_indexes, write_version
 from registry.files import dumps
@@ -131,7 +131,6 @@ def read_admission(
     results: list[ChannelResults],
     *,
     repository: str,
-    issue: int,
     github: GitHub,
     client: anthropic.Anthropic,
     work: Path,
@@ -140,15 +139,14 @@ def read_admission(
     Read the latest release of a submission whose admission checks passed, and describe it.
 
     The release is read in full from its archive in the work folder, and the reading written
-    there for the propose step. Nothing is read when the checks did not pass, or when an open
-    pull request of the submission holds the same proposal with a reading already. Returns the
-    reading, None when nothing was read.
+    there for the propose step. Nothing is read when the checks did not pass, or when a pull
+    request of the bot, open or closed and of any issue, shows a reading of the same release.
+    Returns the reading, None when nothing was read.
 
     :param registry: The registry, with the provider and the version file of the prepare step.
     :param report: The admission checks of the prepare step, None when they could not run.
     :param results: The results of the check step, as read_results returns them.
     :param repository: The repository of the registry, as owner/name.
-    :param issue: The number of the issue of the submission.
     :param github: A client that may read the pull requests of the registry.
     :param client: The client of the Claude API.
     :param work: The work folder, with the archive of the release.
@@ -164,8 +162,8 @@ def read_admission(
     if report is None or not check_admission(registry, report, results)[0]:
         print("nothing to read: the admission checks did not pass")
         return None
-    if reading_stands(github, repository, issue, report):
-        print("nothing to read: the pull request of the submission holds its reading already")
+    if (earlier := earlier_reading(github, repository, report)) is not None:
+        print(f"nothing to read: the release was read before, in {earlier.url}")
         return None
     assert report.domain is not None
     assert report.version is not None

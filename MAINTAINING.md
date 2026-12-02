@@ -539,9 +539,11 @@ Its jobs:
    profile of an admission: only when every requirement passed and the release passed on a
    channel. It holds the identity token of the reading and may read pull requests, but holds no
    token of the app. It takes only the files of the providers and the work folder of the prepare
-   job (the checks, the plan and the archive), as data, and runs only its checked out code. It
-   reads nothing when the open pull request of the issue holds the same proposal with a reading
-   already. A reading that cannot run fails this job but not the run;
+   job (the checks, the plan and the archive), as data, and runs only its checked out code. A
+   release is read once: nothing is read when a pull request of the bot, open or closed and of
+   any issue, shows a reading of the same domain, version and content hash, so closing and
+   reopening the issue or submitting it again buys no new reading. A reading that cannot run
+   fails this job but not the run;
 4. **propose** runs only on `main`, in the environment `releases`, with a token of the Music
    Assistant Bot app limited to the contents and pull requests of this repository, and to
    reading its issues. It runs only its checked out code, and reads the report, the plan, the
@@ -564,10 +566,14 @@ Its jobs:
      the profile (the service, how the audio reaches the server, the account, the requirements
      of the manifest and what the provider uses beyond them, and the hosts it contacts); every
      text of the model is shown as code. The second line of the pull request,
-     `<!-- admission-reading: pass -->` or `hold`, gives the verdict. Without a reading the
-     section says so and how to have the release read: run the workflow again for the issue. A
-     pull request without a reading does not stand for a run that read the release: the one with
-     the reading takes its place. One with a reading stands for a run that read nothing.
+     `<!-- admission-reading: pass <domain> <version> <content hash> -->` or `hold`, gives the
+     verdict and the release it is about. Without a reading the section says so and how to have
+     the release read: run the workflow again for the issue; for a release that was read before,
+     it names the pull request with that reading instead, and the release is read again only
+     after the merge. A pull request without a reading does not stand for a run that read the
+     release: the one with the reading takes its place, with a line that says so on the one it
+     closes. So does a hold for a pass, never a pass for a hold. One with a reading stands for a
+     run that read nothing.
    * Nothing is written to the branch while another pull request (of a person, say) uses it:
      the outcome is a conflict, which the result names.
    * Otherwise, and when the issue is closed, the open pull request of the issue is closed with

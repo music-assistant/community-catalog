@@ -102,8 +102,13 @@ SERVER_PROVIDERS = "music_assistant/providers"
 _BRANCH = re.compile(rf"{BRANCH_PREFIX}([a-z][a-z0-9_]*)-([1-9][0-9]*)")
 _TITLE = "## Admission checks"
 _READING_TITLE = "## Reading against the catalog rules"
-# the second line of a pull request whose release was read: the verdict
-_READING_MARKER = re.compile(r"<!-- admission-reading: (pass|hold) -->")
+# the second line of a pull request whose release was read: the verdict, and the domain, version
+# and content hash of the release
+_READING_MARKER = re.compile(
+    r"<!-- admission-reading: (pass|hold) ([a-z][a-z0-9_]*) ([0-9]+\.[0-9]+\.[0-9]+) "
+    r"([0-9a-f]{64}) -->"
+)
+_READ_AFTER_MERGE = "Merged without a reading, the release is read the night after the merge."
 # what happens next for a submission whose checks passed and that gets no pull request
 _NOT_PROPOSED = {
     Outcome.CLOSED: (
@@ -327,8 +332,7 @@ def propose_admission(
     standing = _standing(ours, branch, marker, reading)
     for pull in ours:
         if pull is not standing:
-            why = f"Closed: [this run]({run_url}) checked #{issue} again, with another result."
-            _close(github, repository, pull, why)
+            _close(github, repository, pull, _replaced(pull, marker, issue=issue, run_url=run_url))
     if standing is not None:
         return Proposal(Outcome.STANDS, standing.url, others, pull_request_reading(standing.body))
     if (base := github.branch_commit(repository, BASE_BRANCH)) is None:
@@ -351,10 +355,12 @@ def propose_admission(
         registry, report, results, run_url=run_url, proposal=Proposal(Outcome.OPENED)
     )[1]
     what = _proposed(report, provider, _lists_added(reserved, moved, provider.domain))
-    read = "" if reading is None else f"<!-- admission-reading: {reading.verdict} -->\n"
+    read = "" if reading is None else f"{_reading_marker(report, reading)}\n"
+    earlier = None if reading is not None else earlier_reading(github, repository, report)
+    section = _reading_section(report, reading, issue, earlier)
     body = (
-        f"{marker}\n{read}Closes #{issue}\n\n{what}\n\n{_reading_section(report, reading, issue)}"
-        f"\n\n{admission_comment(result, run_url)}"
+        f"{marker}\n{read}Closes #{issue}\n\n{what}\n\n{section}\n\n"
+        f"{admission_comment(result, run_url)}"
     )
     url = github.create_pull_request(
         repository, title=title, branch=branch, base=BASE_BRANCH, body=body
@@ -404,33 +410,36 @@ def pull_request_reading(body: str) -> Verdict | None:
 
     :param body: The text of the pull request; its first lines are the bot's own.
     """
-    lines = body.split("\n", 2)
-    found = _READING_MARKER.fullmatch(lines[1]) if len(lines) > 1 else None
+    found = _reading_line(body)
     return Verdict(found[1]) if found else None
 
 
-def reading_stands(github: GitHub, repository: str, issue: int, report: AdmissionReport) -> bool:
+def earlier_reading(github: GitHub, repository: str, report: AdmissionReport) -> PullRequest | None:
     """
-    Return whether an open pull request of a submission holds its proposal and a reading.
+    Return a pull request of a submission that shows a reading of the release of a report.
 
-    Such a pull request stands, so its release needs no reading in this run.
+    That is a pull request of the bot, open or closed and of any issue, of the same domain,
+    version and content. A hold goes before a pass, and else the newest goes first; None when
+    the release was never read.
 
     :param github: A client that may read the pull requests of the registry.
     :param repository: The repository of the registry, as owner/name.
-    :param issue: The number of the issue of the submission.
-    :param report: The report of the run, with the provider.json and release it proposes.
+    :param report: The report of the run, with the release it checked.
     :raises GitHubError: GitHub refused a request.
     """
-    if report.provider is None:
-        return False
-    branch = f"{BRANCH_PREFIX}{report.provider.domain}-{issue}"
-    marker = proposal_marker(report.provider, report)
-    return any(
-        pull.head_repository == repository
-        and pull.branch == branch
-        and pull.body.split("\n", 1)[0] == marker
-        and pull_request_reading(pull.body) is not None
-        for pull in github.pull_requests(repository)
+    release = (report.domain, report.version, report.content_hash)
+    found = [
+        pull
+        for pull in github.pull_requests(repository, closed=True)
+        if pull.head_repository == repository
+        and _BRANCH.fullmatch(pull.branch)
+        and (line := _reading_line(pull.body)) is not None
+        and line.groups()[1:] == release
+    ]
+    return max(
+        found,
+        key=lambda pull: (pull_request_reading(pull.body) is Verdict.HOLD, pull.number),
+        default=None,
     )
 
 
@@ -513,6 +522,7 @@ def _prepare(
         manifest = provider.versions[version].manifest
         report.version, report.name = version, manifest["name"]
         report.requirements = provider.versions[version].requirements
+        report.content_hash = provider.versions[version].content_hash
         codeowners = manifest.get("codeowners", [])
     owners = {state.owner.lower(), *(owner.removeprefix("@").lower() for owner in codeowners)}
     findings.append(
@@ -734,7 +744,8 @@ def _standing(
     """
     Return the pull request of the bot that holds what a run proposes, None when there is none.
 
-    A pull request without a reading does not hold a proposal the run read.
+    The reading of the run takes the place of a pull request without one, and a hold that of a
+    pass; a pass never that of a hold.
 
     :param pulls: The open pull requests of the bot for the issue.
     :param branch: The branch of the proposal.
@@ -745,9 +756,29 @@ def _standing(
     standing = next(
         (p for p in pulls if p.branch == branch and p.body.split("\n", 1)[0] == marker), None
     )
-    if standing is not None and reading is not None and pull_request_reading(standing.body) is None:
+    if standing is None or reading is None:
+        return standing
+    shown = pull_request_reading(standing.body)
+    if shown is None or (shown is Verdict.PASS and reading.verdict is Verdict.HOLD):
         return None
     return standing
+
+
+def _replaced(pull: PullRequest, marker: str, *, issue: int, run_url: str) -> str:
+    """
+    Return why a pull request of the bot for an issue is closed before a new one is made.
+
+    :param pull: The pull request.
+    :param marker: The first line of the proposal of the run, as proposal_marker gives it.
+    :param issue: The number of the issue.
+    :param run_url: The address of the workflow run.
+    """
+    if pull.body.split("\n", 1)[0] == marker:
+        return (
+            f"Closed: [this run]({run_url}) read the release of #{issue}, and a pull request with "
+            "that reading takes the place of this one."
+        )
+    return f"Closed: [this run]({run_url}) checked #{issue} again, with another result."
 
 
 def _delete_unused_branches(
@@ -860,7 +891,9 @@ def _proposed(report: AdmissionReport, provider: ProviderFile, lists: list[str])
     return f"{move}.\n\n{adds}"
 
 
-def _reading_section(report: AdmissionReport, reading: Reading | None, issue: int) -> str:
+def _reading_section(
+    report: AdmissionReport, reading: Reading | None, issue: int, earlier: PullRequest | None
+) -> str:
     """
     Return what the reading of the release found, as a section of its pull request.
 
@@ -869,14 +902,22 @@ def _reading_section(report: AdmissionReport, reading: Reading | None, issue: in
     :param report: The report of the run, with the release.
     :param reading: The reading of the release in this run; None when it did not run.
     :param issue: The number of the issue of the submission.
+    :param earlier: The pull request with an earlier reading of the release, which is not read
+        again; None when there is none.
     """
+    if reading is None and earlier is not None:
+        verdict = "held" if pull_request_reading(earlier.body) is Verdict.HOLD else "passed"
+        return (
+            f"{_READING_TITLE}: read before\n\nThis release was read before: {verdict} in "
+            f"#{earlier.number}. It is not read again, so this pull request has no reading of its "
+            f"own. {_READ_AFTER_MERGE}"
+        )
     if reading is None:
         return (
             f"{_READING_TITLE}: not read\n\nThe reading could not run, so this pull request holds "
             "the checks only. To have the release read, a registry maintainer runs the workflow "
             f"Admission for #{issue} again (Actions → Admission → Run workflow): a pull request "
-            "with the reading then takes the place of this one. Merged without it, the release "
-            "is read the night after the merge."
+            f"with the reading then takes the place of this one. {_READ_AFTER_MERGE}"
         )
     intro = (
         f"Claude, an AI model, read release {code_span(report.tag or '')} in full against the "
@@ -893,6 +934,20 @@ def _reading_section(report: AdmissionReport, reading: Reading | None, issue: in
         parts.append(_profile(reading.profile, report.requirements))
     parts.append("After the merge, the release is read again at night before servers get it.")
     return "\n\n".join(parts)
+
+
+def _reading_marker(report: AdmissionReport, reading: Reading) -> str:
+    """Return the second line of a pull request whose release was read: the verdict and release."""
+    return (
+        f"<!-- admission-reading: {reading.verdict} {report.domain} {report.version} "
+        f"{report.content_hash} -->"
+    )
+
+
+def _reading_line(body: str) -> re.Match[str] | None:
+    """Return the reading line of the text of a pull request of a submission, None for none."""
+    lines = body.split("\n", 2)
+    return _READING_MARKER.fullmatch(lines[1]) if len(lines) > 1 else None
 
 
 def _profile(profile: ReleaseProfile, requirements: list[str]) -> str:

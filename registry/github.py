@@ -324,15 +324,16 @@ class GitHub:
             issue for issue in self._pages(url, ISSUES_PER_PAGE, _issue) if not issue.pull_request
         ]
 
-    def pull_requests(self, repository: str) -> list[PullRequest]:
+    def pull_requests(self, repository: str, *, closed: bool = False) -> list[PullRequest]:
         """
         Return the open pull requests of a repository.
 
         :param repository: The repository, as owner/name.
+        :param closed: Return the closed and merged ones as well.
         :raises GitHubError: GitHub refused a request, or answered a pull request that cannot be
             read.
         """
-        url = f"{API_URL}/repos/{repository}/pulls?state=open"
+        url = f"{API_URL}/repos/{repository}/pulls?state={'all' if closed else 'open'}"
         return self._pages(url, PULL_REQUESTS_PER_PAGE, _pull_request)
 
     def create_pull_request(

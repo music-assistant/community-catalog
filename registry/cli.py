@@ -295,7 +295,6 @@ def _read_admission(args: argparse.Namespace) -> None:
             report,
             results,
             repository=args.repository,
-            issue=args.issue,
             github=GitHub(_token()),
             client=_reading_client(),
             work=args.work,
@@ -802,10 +801,11 @@ def _parser() -> argparse.ArgumentParser:  # noqa: PLR0915 - a statement per arg
     )
     command.set_defaults(run=_check_admission)
 
-    command = commands.add_parser(
-        "read-admission", help=_read_admission.__doc__, parents=[work, issue]
-    )
+    command = commands.add_parser("read-admission", help=_read_admission.__doc__, parents=[work])
     command.add_argument("results", type=Path, help="the folder with the results files")
+    command.add_argument(
+        "--repository", required=True, help="the repository of the registry, as owner/name"
+    )
     command.set_defaults(run=_read_admission)
 
     command = commands.add_parser(
