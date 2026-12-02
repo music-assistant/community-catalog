@@ -20,9 +20,11 @@ on:
 
 permissions: {}
 
+# one run per issue at a time, never cancelled for a newer one, so a reading that started ends and
+# counts. An event while a run is in progress waits; a later one takes its place.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.issue.number || inputs.issue }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   prepare:
@@ -170,7 +172,8 @@ jobs:
     name: Open or close the pull request
     needs: [prepare, check, read]
     # also when the checks failed or could not run, and for every event of a closed submission
-    # (an edit of it cancels the run of its closing), to close the pull request of an earlier run
+    # (a later event of it takes the place of a run of its closing that waits), to close the pull
+    # request of an earlier run
     if: >-
       ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.prepare.result != 'skipped'
       || (github.event.issue.state == 'closed'

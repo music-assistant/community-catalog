@@ -511,7 +511,9 @@ The workflow `admission.yml` runs when such an issue is opened, edited, reopened
 hand for an issue number (Actions → Admission → Run workflow), for example after a new release. It
 runs the workflow file and the code of the commit it runs at: `main` for an issue, the chosen branch
 by hand. Nothing of the event reaches a script but through its environment; the registry reads the
-issue (author, text) through the API, as data, and accepts only the fields of the form.
+issue (author, text) through the API, as data, and accepts only the fields of the form. One run per
+issue runs at a time and none is cancelled for a newer one, so a reading that started ends and
+counts: an event while a run is in progress waits, and a later one takes its place.
 
 It checks:
 

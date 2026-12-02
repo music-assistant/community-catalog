@@ -339,8 +339,8 @@ def test_admission_runs_on_submissions() -> None:
     prepare = ADMISSION["jobs"]["prepare"]["if"]
     assert "github.event.issue.state == 'open'" in prepare
     assert "contains(github.event.issue.labels.*.name, 'submission')" in prepare
-    # every event of a closed submission closes its pull request: an edit of it cancels the run
-    # of its closing
+    # every event of a closed submission closes its pull request: a later event of it takes the
+    # place of a run of its closing that waits
     propose = ADMISSION["jobs"]["propose"]["if"]
     assert "github.event.issue.state == 'closed'" in propose
     assert "github.event.action" not in propose
@@ -424,6 +424,14 @@ def test_the_admission_reads_without_the_token_of_the_app() -> None:
     result = _step(_steps(jobs["result"]), run="registry check-admission")
     assert result["env"]["READING"] == "${{ needs.propose.outputs.reading }}"
     assert '--reading "$READING"' in result["run"]
+
+
+def test_no_admission_run_is_cancelled_for_a_newer_one() -> None:
+    """A reading that started ends and counts, so an edit waits for the run before it."""
+    assert ADMISSION["concurrency"] == {
+        "group": "${{ github.workflow }}-${{ github.event.issue.number || inputs.issue }}",
+        "cancel-in-progress": False,
+    }
 
 
 def test_one_propose_job_runs_per_issue() -> None:
