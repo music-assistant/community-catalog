@@ -355,17 +355,18 @@ def propose_admission(
         registry, report, results, run_url=run_url, proposal=Proposal(Outcome.OPENED)
     )[1]
     what = _proposed(report, provider, _lists_added(reserved, moved, provider.domain))
-    read = "" if reading is None else f"{_reading_marker(report, reading)}\n"
     earlier = None if reading is not None else earlier_reading(github, repository, report)
-    section = _reading_section(report, reading, issue, earlier)
+    shown = _shown(reading, earlier)
+    read = "" if shown is None else f"{_reading_marker(report, shown)}\n"
     body = (
-        f"{marker}\n{read}Closes #{issue}\n\n{what}\n\n{section}\n\n"
+        f"{marker}\n{read}Closes #{issue}\n\n{what}\n\n"
+        f"{_reading_section(report, reading, issue, earlier)}\n\n"
         f"{admission_comment(result, run_url)}"
     )
     url = github.create_pull_request(
         repository, title=title, branch=branch, base=BASE_BRANCH, body=body
     )
-    return Proposal(Outcome.OPENED, url, others, None if reading is None else reading.verdict)
+    return Proposal(Outcome.OPENED, url, others, shown)
 
 
 def proposal_fingerprint(provider: ProviderFile, report: AdmissionReport) -> str:
@@ -908,9 +909,10 @@ def _reading_section(
     if reading is None and earlier is not None:
         verdict = "held" if pull_request_reading(earlier.body) is Verdict.HOLD else "passed"
         return (
-            f"{_READING_TITLE}: read before\n\nThis release was read before: {verdict} in "
-            f"#{earlier.number}. It is not read again, so this pull request has no reading of its "
-            f"own. {_READ_AFTER_MERGE}"
+            f"{_READING_TITLE}: {verdict} before\n\nThis release was read before and {verdict} "
+            f"in #{earlier.number}, which shows what the reading found. It is not read again: "
+            "this pull request carries that verdict. After the merge, the release is read again "
+            "at night before servers get it."
         )
     if reading is None:
         return (
@@ -936,10 +938,17 @@ def _reading_section(
     return "\n\n".join(parts)
 
 
-def _reading_marker(report: AdmissionReport, reading: Reading) -> str:
+def _shown(reading: Reading | None, earlier: PullRequest | None) -> Verdict | None:
+    """Return the verdict a pull request shows: of the reading of its run, or of one before it."""
+    if reading is not None:
+        return reading.verdict
+    return None if earlier is None else pull_request_reading(earlier.body)
+
+
+def _reading_marker(report: AdmissionReport, verdict: Verdict) -> str:
     """Return the second line of a pull request whose release was read: the verdict and release."""
     return (
-        f"<!-- admission-reading: {reading.verdict} {report.domain} {report.version} "
+        f"<!-- admission-reading: {verdict} {report.domain} {report.version} "
         f"{report.content_hash} -->"
     )
 

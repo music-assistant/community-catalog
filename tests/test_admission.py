@@ -1167,7 +1167,7 @@ def _number(pull: PullRequest | None) -> int | None:
 
 
 def test_a_release_read_before_is_not_read_again(files: Files, github: FakeGitHub) -> None:
-    """A reopened submission gets a pull request that names the reading of the closed one."""
+    """A reopened submission gets a pull request that carries the reading of the closed one."""
     _propose(files, github, _passed(), reading=HELD)
     github.issue_answers[REGISTRY, ISSUE]["state"] = "closed"
     _propose(files, github, _passed())
@@ -1175,15 +1175,19 @@ def test_a_release_read_before_is_not_read_again(files: Files, github: FakeGitHu
 
     proposal = _propose(files, github, _passed())
 
-    assert (proposal.outcome, proposal.reading) == (Outcome.OPENED, None)
+    assert (proposal.outcome, proposal.reading) == (Outcome.OPENED, Verdict.HOLD)
     old, new = github.pulls[REGISTRY]
     assert (old["state"], new["state"]) == ("closed", "open")
-    assert pull_request_reading(new["body"]) is None
-    assert new["body"].split("\n")[1] == f"Closes #{ISSUE}"
+    assert new["body"].split("\n")[1] == old["body"].split("\n")[1]
+    assert pull_request_reading(new["body"]) is Verdict.HOLD
     assert (
-        "## Reading against the catalog rules: read before\n\nThis release was read before: "
-        f"held in #{old['number']}. It is not read again" in new["body"]
+        "## Reading against the catalog rules: held before\n\nThis release was read before and "
+        f"held in #{old['number']}, which shows what the reading found. It is not read again"
+        in new["body"]
     )
+    # the pull request it carries the reading of stands for the next run
+    proposal = _propose(files, github, _passed())
+    assert (proposal.outcome, proposal.url) == (Outcome.STANDS, new["html_url"])
 
 
 def test_the_text_of_the_reading_is_shown_as_code(files: Files, github: FakeGitHub) -> None:
