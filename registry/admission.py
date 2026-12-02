@@ -321,10 +321,7 @@ def propose_admission(
             _close(github, repository, pull, why)
         return Proposal(outcome)
     provider = report.provider
-    proposed = _with_reading(
-        provider, report, reading, f"{_GITHUB_URL}/{repository}/issues/{issue}"
-    )
-    _check_proposal(registry, proposed, registry.reserved, moving=report.moving)
+    _check_proposal(registry, provider, registry.reserved, moving=report.moving)
     branch = f"{BRANCH_PREFIX}{provider.domain}-{issue}"
     others = [
         pull.url
@@ -349,6 +346,8 @@ def propose_admission(
     # main may have changed since the checkout: what is written is checked against the commit
     # the branch is made from
     reserved, blob = _reserved_at(github, repository, base)
+    earlier, shown = _reading_shown(github, repository, report, reading)
+    proposed = _with_reading(provider, report, shown, f"{_GITHUB_URL}/{repository}/issues/{issue}")
     _check_proposal(registry, proposed, reserved, moving=report.moving)
     moved = add_moving(reserved, provider.domain) if report.moving else reserved
     # the domain is validated; nothing a submission writes reaches a title or a commit message
@@ -363,8 +362,6 @@ def propose_admission(
         registry, report, results, run_url=run_url, proposal=Proposal(Outcome.OPENED)
     )[1]
     what = _proposed(report, provider, _lists_added(reserved, moved, provider.domain))
-    earlier = None if reading is not None else earlier_reading(github, repository, report)
-    shown = _shown(reading, earlier)
     read = "" if shown is None else f"{_reading_marker(report, shown)}\n"
     body = (
         f"{marker}\n{read}Closes #{issue}\n\n{what}\n\n"
@@ -748,7 +745,7 @@ def _lists_added(before: ReservedDomains, after: ReservedDomains, domain: str) -
 
 
 def _with_reading(
-    provider: ProviderFile, report: AdmissionReport, reading: Reading | None, issue_url: str
+    provider: ProviderFile, report: AdmissionReport, verdict: Verdict | None, issue_url: str
 ) -> ProviderFile:
     """
     Return the provider.json a pull request adds: with the reading of its release, if any.
@@ -757,20 +754,21 @@ def _with_reading(
 
     :param provider: The provider.json the checks lead to.
     :param report: The report of the run, with the release it checked.
-    :param reading: The reading of the release in this run; None when it did not run.
+    :param verdict: The verdict the pull request shows, of this run or of a reading before it;
+        None when it shows none.
     :param issue_url: The address of the issue of the submission, the reason of a clearance.
     """
-    if reading is None:
+    if verdict is None:
         return provider
     assert report.version is not None
     assert report.content_hash is not None
     admission = AdmissionReading(
         version=report.version,
         content_hash=report.content_hash,
-        verdict=reading.verdict,
+        verdict=verdict,
         read=format_date(now()),
     )
-    cleared = {report.version: issue_url} if reading.verdict is Verdict.HOLD else {}
+    cleared = {report.version: issue_url} if verdict is Verdict.HOLD else {}
     return replace(provider, admission_reading=admission, cleared_versions=cleared)
 
 
@@ -942,12 +940,12 @@ def _reading_section(
         again; None when there is none.
     """
     if reading is None and earlier is not None:
-        verdict = "held" if pull_request_reading(earlier.body) is Verdict.HOLD else "passed"
+        shown = pull_request_reading(earlier.body)
+        verdict = "held" if shown is Verdict.HOLD else "passed"
         return (
             f"{_READING_TITLE}: {verdict} before\n\nThis release was read before and {verdict} "
             f"in #{earlier.number}, which shows what the reading found. It is not read again: "
-            "this pull request carries that verdict. After the merge, the release is read again "
-            "at night before servers get it."
+            f"this pull request carries that verdict.\n\n{_after_merge(shown, issue)}"
         )
     if reading is None:
         return (
@@ -969,24 +967,31 @@ def _reading_section(
         parts.append(f"What the provider does, in the words of the reading:\n\n{summary}")
     if reading.profile is not None:
         parts.append(_profile(reading.profile, report.requirements))
-    if reading.verdict is Verdict.PASS:
-        parts.append(
-            "Merging accepts this version: the release pipeline takes it minutes after the merge, "
-            "with this reading as its first, and does not read it again."
-        )
-    else:
-        parts.append(
-            "**Merging also accepts this version**: this pull request lists it in "
-            f"`cleared_versions`, with #{issue} as the reason."
-        )
+    parts.append(_after_merge(reading.verdict, issue))
     return "\n\n".join(parts)
 
 
-def _shown(reading: Reading | None, earlier: PullRequest | None) -> Verdict | None:
-    """Return the verdict a pull request shows: of the reading of its run, or of one before it."""
+def _after_merge(verdict: Verdict | None, issue: int) -> str:
+    """Return what merging the pull request of a release with a reading of that verdict does."""
+    if verdict is Verdict.HOLD:
+        return (
+            "**Merging also accepts this version**: this pull request lists it in "
+            f"`cleared_versions`, with #{issue} as the reason."
+        )
+    return (
+        "Merging accepts this version: the release pipeline takes it minutes after the merge, "
+        "with this reading as its first, and does not read it again."
+    )
+
+
+def _reading_shown(
+    github: GitHub, repository: str, report: AdmissionReport, reading: Reading | None
+) -> tuple[PullRequest | None, Verdict | None]:
+    """Return the pull request read before when this run read nothing, and the verdict to show."""
     if reading is not None:
-        return reading.verdict
-    return None if earlier is None else pull_request_reading(earlier.body)
+        return None, reading.verdict
+    earlier = earlier_reading(github, repository, report)
+    return earlier, None if earlier is None else pull_request_reading(earlier.body)
 
 
 def _reading_marker(report: AdmissionReport, verdict: Verdict) -> str:

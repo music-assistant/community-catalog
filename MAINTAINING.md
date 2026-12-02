@@ -576,10 +576,11 @@ Its jobs:
      the one of a move is still a provider the server ships. A run cut off at any of these steps
      leaves no open pull request whose file and text disagree, and the next run finishes the
      work.
-   * With a reading, the `provider.json` also holds it as `admission_reading`, and a hold clears
-     the version in `cleared_versions` with the issue as the reason; the pull request says in
-     bold that merging also accepts that version. Without a reading it holds neither, and the
-     release pipeline reads the release after the merge.
+   * With a reading, its own or the one it carries from a pull request before it, the
+     `provider.json` also holds it as `admission_reading`, and a hold clears the version in
+     `cleared_versions` with the issue as the reason; the pull request says in bold that merging
+     also accepts that version. Without a reading it holds neither, and the release pipeline
+     reads the release after the merge.
    * The reading is a section above the result: the verdict, the findings and the summary, and
      the profile (the service, how the audio reaches the server, the account, the requirements
      of the manifest and what the provider uses beyond them, and the hosts it contacts); every

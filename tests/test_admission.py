@@ -1227,10 +1227,12 @@ def test_a_release_read_before_is_not_read_again(files: Files, github: FakeGitHu
         f"held in #{old['number']}, which shows what the reading found. It is not read again"
         in new["body"]
     )
-    # without a reading of its own it records none and clears nothing: it is read after the merge
+    # the hold it carries is recorded and cleared, so it is not read again after the merge
     content = github.files[REGISTRY, f"admit/{DOMAIN}-{ISSUE}", f"providers/{DOMAIN}/provider.json"]
     proposed = ProviderFile.from_dict(json.loads(content))
-    assert (proposed.admission_reading, proposed.cleared_versions) == (None, {})
+    assert proposed.admission_reading is not None
+    assert proposed.admission_reading.verdict is Verdict.HOLD
+    assert "**Merging also accepts this version**" in new["body"]
     assert _consistent(github, new)
     # the pull request it carries the reading of stands for the next run
     proposal = _propose(files, github, _passed())
