@@ -49,8 +49,8 @@ Registry maintainers are the Music Assistant core team.
 
    When something does not pass, the checks say exactly what is wrong. The exact limits are in
    [What a provider needs](MAINTAINING.md#what-a-provider-needs); the
-   [developer documentation](https://developers.music-assistant.io/building-a-provider/) explains
-   how to build a provider.
+   [contributors site](https://contributors.music-assistant.io/providers/building-a-provider/)
+   explains how to build a provider.
 3. **Publish a GitHub release** whose tag is the version, such as `v1.2.0`. A repository with
    several providers puts a tag prefix in front, such as `sample_music-v1.2.0`.
 4. **Run the checks in your CI** with the reusable workflow (the template does this):
