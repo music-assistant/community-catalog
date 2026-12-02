@@ -20,6 +20,7 @@ from registry.formats import format_date, is_commit, release_version
 from registry.github import ArchiveTooLargeError, GitHubError
 from registry.markdown import code_block, code_span, github_link
 from registry.models import (
+    AdmissionReading,
     AdmissionReport,
     CheckPlan,
     Finding,
@@ -101,6 +102,7 @@ SERVER_BRANCHES = ("dev", "stable")
 SERVER_PROVIDERS = "music_assistant/providers"
 _BRANCH = re.compile(rf"{BRANCH_PREFIX}([a-z][a-z0-9_]*)-([1-9][0-9]*)")
 _TITLE = "## Admission checks"
+_GITHUB_URL = "https://github.com"
 _READING_TITLE = "## Reading against the catalog rules"
 # the second line of a pull request whose release was read: the verdict, and the domain, version
 # and content hash of the release
@@ -108,7 +110,10 @@ _READING_MARKER = re.compile(
     r"<!-- admission-reading: (pass|hold) ([a-z][a-z0-9_]*) ([0-9]+\.[0-9]+\.[0-9]+) "
     r"([0-9a-f]{64}) -->"
 )
-_READ_AFTER_MERGE = "Merged without a reading, the release is read the night after the merge."
+_READ_AFTER_MERGE = (
+    "Merged without a reading, the release pipeline reads the release once it takes it, after the "
+    "merge."
+)
 # what happens next for a submission whose checks passed and that gets no pull request
 _NOT_PROPOSED = {
     Outcome.CLOSED: (
@@ -316,7 +321,10 @@ def propose_admission(
             _close(github, repository, pull, why)
         return Proposal(outcome)
     provider = report.provider
-    _check_proposal(registry, provider, registry.reserved, moving=report.moving)
+    proposed = _with_reading(
+        provider, report, reading, f"{_GITHUB_URL}/{repository}/issues/{issue}"
+    )
+    _check_proposal(registry, proposed, registry.reserved, moving=report.moving)
     branch = f"{BRANCH_PREFIX}{provider.domain}-{issue}"
     others = [
         pull.url
@@ -341,13 +349,13 @@ def propose_admission(
     # main may have changed since the checkout: what is written is checked against the commit
     # the branch is made from
     reserved, blob = _reserved_at(github, repository, base)
-    _check_proposal(registry, provider, reserved, moving=report.moving)
+    _check_proposal(registry, proposed, reserved, moving=report.moving)
     moved = add_moving(reserved, provider.domain) if report.moving else reserved
     # the domain is validated; nothing a submission writes reaches a title or a commit message
     title = f"Admit {provider.domain}" + (", moved from the server" if report.moving else "")
     path = f"{PROVIDERS_FOLDER}/{provider.domain}/{PROVIDER_FILE}"
     github.set_branch(repository, branch, base)
-    github.put_file(repository, branch, path, dumps(provider.to_dict()), title)
+    github.put_file(repository, branch, path, dumps(proposed.to_dict()), title)
     if moved != reserved:
         content = dumps(moved.to_dict())
         github.put_file(repository, branch, RESERVED_DOMAINS_FILE, content, title, replaces=blob)
@@ -739,6 +747,33 @@ def _lists_added(before: ReservedDomains, after: ReservedDomains, domain: str) -
     ]
 
 
+def _with_reading(
+    provider: ProviderFile, report: AdmissionReport, reading: Reading | None, issue_url: str
+) -> ProviderFile:
+    """
+    Return the provider.json a pull request adds: with the reading of its release, if any.
+
+    The reading counts as the first of that release; merging a hold also clears it.
+
+    :param provider: The provider.json the checks lead to.
+    :param report: The report of the run, with the release it checked.
+    :param reading: The reading of the release in this run; None when it did not run.
+    :param issue_url: The address of the issue of the submission, the reason of a clearance.
+    """
+    if reading is None:
+        return provider
+    assert report.version is not None
+    assert report.content_hash is not None
+    admission = AdmissionReading(
+        version=report.version,
+        content_hash=report.content_hash,
+        verdict=reading.verdict,
+        read=format_date(now()),
+    )
+    cleared = {report.version: issue_url} if reading.verdict is Verdict.HOLD else {}
+    return replace(provider, admission_reading=admission, cleared_versions=cleared)
+
+
 def _standing(
     pulls: list[PullRequest], branch: str, marker: str, reading: Reading | None
 ) -> PullRequest | None:
@@ -934,7 +969,16 @@ def _reading_section(
         parts.append(f"What the provider does, in the words of the reading:\n\n{summary}")
     if reading.profile is not None:
         parts.append(_profile(reading.profile, report.requirements))
-    parts.append("After the merge, the release is read again at night before servers get it.")
+    if reading.verdict is Verdict.PASS:
+        parts.append(
+            "Merging accepts this version: the release pipeline takes it minutes after the merge, "
+            "with this reading as its first, and does not read it again."
+        )
+    else:
+        parts.append(
+            "**Merging also accepts this version**: this pull request lists it in "
+            f"`cleared_versions`, with #{issue} as the reason."
+        )
     return "\n\n".join(parts)
 
 

@@ -13,13 +13,19 @@ from registry.files import dumps
 from registry.formats import format_date
 from registry.icon import check_icon
 from registry.index import render_indexes
-from registry.models import CheckResult, ProviderStatus, RefusedRelease, VersionFile
+from registry.models import (
+    CheckResult,
+    ProviderStatus,
+    RefusedRelease,
+    VersionFile,
+    VersionReading,
+)
 from registry.registry import PROVIDER_FILE, PROVIDERS_FOLDER, InvalidRegistryError, load_registry
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from registry.models import ProviderFile
+    from registry.models import AdmissionReading, ProviderFile
     from registry.registry import Provider, Registry
 
 
@@ -36,6 +42,7 @@ def add_version(
     tag: str,
     commit: str,
     released: str | None = None,
+    reading: AdmissionReading | None = None,
 ) -> VersionFile:
     """
     Write the version file of a release, from its provider folder or its GitHub archive.
@@ -47,8 +54,10 @@ def add_version(
     :param tag: The tag of the release.
     :param commit: The full SHA of the tagged commit.
     :param released: When it was released; now when omitted.
-    :raises CommandError: There is no such provider, the version exists already, or the source
-        holds what a server would not install.
+    :param reading: A reading of this content in full, which the version file records as its
+        reading; None for a version that is not read yet.
+    :raises CommandError: There is no such provider, the version exists already, the source
+        holds what a server would not install, or other content than the reading read.
     :raises InvalidRegistryError: The version file would not be valid.
     """
     provider = get_provider(registry, domain)
@@ -56,6 +65,12 @@ def add_version(
         msg = f"{domain} {version} exists already"
         raise CommandError(msg)
     content = read_source(source, provider.file.folder)
+    if reading is not None and content.content_hash != reading.content_hash:
+        msg = (
+            f"its content is not the content that was read at its admission: content hash "
+            f"{content.content_hash}, not {reading.content_hash}"
+        )
+        raise CommandError(msg)
     icon_svg = content.icon_svg
     if icon_svg is not None:
         try:
@@ -74,6 +89,9 @@ def add_version(
         requirements=requirements if isinstance(requirements, list) else [],
         released=released or format_date(now()),
         icon_svg=icon_svg,
+        reading=None
+        if reading is None
+        else VersionReading(verdict=reading.verdict, read=reading.read),
     )
     write_version(registry, domain, file)
     return file

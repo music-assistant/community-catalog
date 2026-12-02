@@ -75,8 +75,9 @@ your version and keep their settings.
 The result of the checks appears as a comment on your issue. When a check fails, fix it, then
 edit the issue, or close and reopen it after a new release. When every check passes, Claude, an
 AI model, reads your release against the rules and describes what it does, and a registry
-maintainer reviews the provider with that reading and decides once about what it does. Closing
-the issue withdraws the submission.
+maintainer reviews the provider with that reading and decides once about what it does. Once
+merged, that release reaches the servers within minutes. Closing the issue withdraws the
+submission.
 
 ## Releasing updates
 
@@ -90,11 +91,11 @@ publish a new version.
 
 Each new release is also read by Claude, an AI model, against the
 [rules of the community catalog](https://github.com/music-assistant/.github/blob/main/COMMUNITY_CATALOG_RULES.md):
-your first release in full, and each later one as its change since the last accepted release. It
-reads your provider folder, not the packages in its requirements. When it finds something, the
-release is held: the issue tells you what and where, and the release waits until a person of the
-Music Assistant team has read it. Until then, servers keep the release they have. If a finding is
-wrong, say so in the issue.
+your first release in full when you submit it, and each later one as its change since the last
+accepted release. It reads your provider folder, not the packages in its requirements. When it
+finds something, the release is held: the issue tells you what and where, and the release waits
+until a person of the Music Assistant team has read it. Until then, servers keep the release they
+have. If a finding is wrong, say so in the issue.
 
 ## Changing or leaving
 

@@ -11,6 +11,11 @@ on:
     # after the nightly of the server, so the nightly channel is checked on tonight's image
     - cron: "17 6 * * *"
       timezone: "Europe/Amsterdam"
+  # an admission, a clearance or a block takes effect within minutes; the pushes of this workflow
+  # leave every provider.json alone, so they do not start it again
+  push:
+    branches: [main]
+    paths: ["providers/*/provider.json"]
   workflow_dispatch:
 
 permissions: {}
@@ -173,7 +178,7 @@ jobs:
           # a folder that does not exist yet (no provider admitted) is not a pathspec git accepts
           for path in providers site; do
             if [ -e "$path" ] || [ -n "$(git ls-files -- "$path")" ]; then
-              git add "$path"
+              git add -- "$path" ":(exclude)providers/*/provider.json"
             fi
           done
           if git diff --cached --quiet; then

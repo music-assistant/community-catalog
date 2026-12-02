@@ -117,8 +117,9 @@ def take_release(
     """
     Write the version file of a release, or record why it is refused.
 
-    A release whose version has a version file or a refusal already is left alone. Returns
-    the refusal, when the release was refused now.
+    A release whose version has a version file or a refusal already is left alone. The release
+    of the admission reading gets that reading, and is refused when its content is not the
+    content that was read. Returns the refusal, when the release was refused now.
 
     :param registry: The registry.
     :param github: The GitHub client.
@@ -134,6 +135,7 @@ def take_release(
         return None
     released = release.published if is_date(release.published) else format_date(now())
     archive = archive_path(work, domain, version)
+    admission = provider.file.admission_reading
     try:
         github.download_archive(provider.file.repository, release.commit, archive)
         add_version(
@@ -144,6 +146,7 @@ def take_release(
             tag=release.tag,
             commit=release.commit,
             released=released,
+            reading=admission if admission is not None and admission.version == version else None,
         )
     except (ArchiveTooLargeError, CommandError, InvalidRegistryError) as err:
         problems = err.problems if isinstance(err, InvalidRegistryError) else [str(err)]

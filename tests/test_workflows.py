@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any
 import pytest
 import yaml
 
-from tests.conftest import ROOT
+from tests.conftest import DOMAIN, ROOT
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -293,6 +293,53 @@ def test_the_apply_job_reads_before_it_makes_the_token_of_the_app() -> None:
     assert fail["if"] == "steps.read.outcome != 'success'"
     # the index follows the verdicts, also when the read step was stopped before it wrote them
     assert "if" not in build
+
+
+def test_releases_run_when_a_provider_changes_on_main() -> None:
+    """A merged admission, clearance or block starts the pipeline, as the night does."""
+    triggers = _on(RELEASES)
+
+    assert set(triggers) == {"schedule", "push", "workflow_dispatch"}
+    assert triggers["push"] == {"branches": ["main"], "paths": ["providers/*/provider.json"]}
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
+def test_the_pipeline_commits_no_provider_json(tmp_path: Path) -> None:
+    """What the apply job adds leaves every provider.json out, so its push starts no run."""
+    push = _step(_steps(RELEASES["jobs"]["apply"]), run="git push")
+    lines = push["run"].splitlines()
+    start = next(index for index, line in enumerate(lines) if line.startswith("for path in"))
+    end = lines.index("done", start)
+    git = shutil.which("git")
+    bash = shutil.which("bash")
+    assert git is not None
+    assert bash is not None
+
+    def run(*args: str) -> str:
+        return subprocess.run(
+            [git, "-c", "user.name=x", "-c", "user.email=x@x", *args],
+            cwd=tmp_path, check=True, capture_output=True, text=True,
+        ).stdout  # fmt: skip
+
+    run("init", "--quiet")
+    (tmp_path / "providers" / DOMAIN).mkdir(parents=True)
+    (tmp_path / "providers" / DOMAIN / "provider.json").write_text("{}")
+    run("add", "-A")
+    run("commit", "--quiet", "-m", "main")
+    (tmp_path / "providers" / DOMAIN / "provider.json").write_text('{"changed": true}')
+    (tmp_path / "providers" / DOMAIN / "versions").mkdir()
+    (tmp_path / "providers" / DOMAIN / "versions" / "1.0.0.json").write_text("{}")
+    (tmp_path / "providers" / "other_music").mkdir()
+    (tmp_path / "providers" / "other_music" / "provider.json").write_text("{}")
+    (tmp_path / "site" / "v1").mkdir(parents=True)
+    (tmp_path / "site" / "v1" / "nightly.json").write_text("{}")
+
+    subprocess.run([bash, "-e", "-c", "\n".join(lines[start : end + 1])], cwd=tmp_path, check=True)
+
+    assert run("diff", "--cached", "--name-only").split() == [
+        f"providers/{DOMAIN}/versions/1.0.0.json",
+        "site/v1/nightly.json",
+    ]
 
 
 def test_the_report_runs_once_the_results_are_on_main() -> None:

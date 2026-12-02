@@ -10,11 +10,12 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from registry.cli import main
+from registry.content import read_archive
 from registry.fetch import fetch
 from registry.files import load_model
 from registry.github import GitHub, GitHubError
-from registry.models import CheckPlan, FetchReport
-from registry.pipeline import FETCH_REPORT, PLAN_FILE, archive_path
+from registry.models import CheckPlan, FetchReport, Verdict, VersionReading
+from registry.pipeline import FETCH_REPORT, PLAN_FILE, archive_path, versions_to_read
 from registry.registry import load_registry
 from tests.conftest import (
     DOMAIN,
@@ -461,3 +462,77 @@ def _other_archive() -> bytes:
             "other_music/__init__.py": b"",
         }
     )
+
+
+ISSUE = "https://github.com/music-assistant/community-catalog/issues/7"
+READ = "2026-11-02T12:00:00Z"
+
+
+def _admitted(files: Files, github: FakeGitHub, verdict: str, archive: bytes) -> None:
+    """Admit the sample provider with a reading of an archive of its release v1.0.0."""
+    path = files.root / "read.tar.gz"
+    path.write_bytes(archive)
+    content_hash = read_archive(path, f"providers/{DOMAIN}").content_hash
+    path.unlink()
+    admission = {"version": "1.0.0", "content_hash": content_hash, "verdict": verdict, "read": READ}
+    cleared = {"1.0.0": ISSUE} if verdict == "hold" else {}
+    files.provider(admission_reading=admission, cleared_versions=cleared)
+    github.repository(REPOSITORY, [release("v1.0.0", COMMIT_1, "2026-11-01T00:00:00Z")])
+
+
+def _to_read(files: Files) -> list[str]:
+    """Return the versions of the sample provider the read step reads."""
+    return [
+        planned.version
+        for planned in versions_to_read(load_registry(files.root))
+        if planned.domain == DOMAIN
+    ]
+
+
+@pytest.mark.parametrize("verdict", ["pass", "hold"])
+def test_the_release_read_at_admission_keeps_that_reading(
+    files: Files, github: FakeGitHub, verdict: str
+) -> None:
+    """The version file of the admitted release records the reading, which counts in full."""
+    archive = provider_archive()
+    _admitted(files, github, verdict, archive)
+    github.archives[REPOSITORY, COMMIT_1] = archive
+
+    _fetch(files, github)
+
+    provider = load_registry(files.root).providers[DOMAIN]
+    assert provider.versions["1.0.0"].reading == VersionReading(Verdict(verdict), READ)
+    # a pass counts as a pass of the night, a hold through the clearance of the merge
+    assert provider.accepted() == {"1.0.0"}
+    assert "1.0.0" not in _to_read(files)
+
+
+def test_a_release_with_other_content_than_was_read_is_refused(
+    files: Files, github: FakeGitHub
+) -> None:
+    """A tag moved to other content after the admission gets no reading and no clearance."""
+    _admitted(files, github, "hold", provider_archive())
+    github.archives[REPOSITORY, COMMIT_1] = provider_archive(code=b"VALUE = 2\n")
+
+    report = _fetch(files, github)
+
+    provider = load_registry(files.root).providers[DOMAIN]
+    assert provider.versions == {}
+    assert "its content is not the content that was read at its admission" in (
+        provider.refused["1.0.0"].reason
+    )
+    assert [refused.version for refused in report.refused] == ["1.0.0"]
+    assert provider.accepted() == set()
+
+
+def test_a_newer_release_than_was_read_is_read_as_any(files: Files, github: FakeGitHub) -> None:
+    """Only the version that was read gets the reading; a newer one waits for the read step."""
+    _admitted(files, github, "pass", provider_archive())
+    github.repository(REPOSITORY, [release("v1.1.0", COMMIT_2, "2026-11-03T00:00:00Z")])
+    github.archives[REPOSITORY, COMMIT_2] = provider_archive()
+
+    _fetch(files, github)
+
+    provider = load_registry(files.root).providers[DOMAIN]
+    assert provider.versions["1.1.0"].reading is None
+    assert "1.1.0" in _to_read(files)
