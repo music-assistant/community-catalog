@@ -365,9 +365,11 @@ workflow again. Its jobs share only files:
    writes the index files again (also when the read step was stopped before it did), validates
    and pushes to `main` with the token of the Music Assistant Bot app, which it makes once the
    reading is done: the token lives an hour. When a merge moved `main` during the run, the commit
-   is rebased onto it and validated again before the push; a conflict, or a registry that is no
-   longer valid, fails the run, and the run that merge started records it all again. A version
-   that stops passing on a channel
+   is rebased onto it, the index files are written again and the registry validated again before
+   the push. Index files the merge changed as well (a clearance, say) are taken from `main` before
+   they are written again, so the readings of the run are kept; any other conflict, or a registry
+   that is no longer valid, fails the run, and the run that merge started records it all again.
+   A version that stops passing on a channel
    leaves that channel's index: the newest version that still passes there becomes `latest`. A
    check that could not run removes a failed result of its version on that channel and keeps a
    passed one, so the version is not offered there until it passes. The push starts the Publish

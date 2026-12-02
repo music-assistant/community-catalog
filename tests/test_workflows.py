@@ -273,8 +273,10 @@ def test_the_apply_job_reads_before_it_makes_the_token_of_the_app() -> None:
     order = [
         _step(steps, run="registry apply-results"),
         read := _step(steps, run="registry read"),
-        build := _step(steps, run="registry build"),
-        # the step that pushes validates and fails as well, after its rebase onto main
+        # the step that pushes builds and validates again, after its rebase onto main
+        build := next(
+            step for step in steps if step.get("run") == "uv run --no-dev python -m registry build"
+        ),
         next(
             step
             for step in steps
@@ -355,15 +357,21 @@ def test_the_pipeline_fails_when_it_changed_a_provider_json(
     ("merged", "valid", "pushed"),
     [
         ({"providers/other_music/provider.json": "{}"}, True, True),
-        ({"site/v1/nightly.json": '{"merged": true}'}, True, False),
+        ({"site/v1/nightly.json": '{"merged": true}'}, True, True),
+        ({f"providers/{DOMAIN}/versions/1.0.0.json": '{"merged": true}'}, True, False),
         ({"providers/other_music/provider.json": "{}"}, False, False),
     ],
-    ids=["moved main", "conflict", "not valid after the rebase"],
+    ids=["moved main", "index files changed", "conflict", "not valid after the rebase"],
 )
 def test_the_pipeline_pushes_on_top_of_a_moved_main(
     tmp_path: Path, merged: dict[str, str], valid: bool, pushed: bool
 ) -> None:
-    """A merge during the run is fetched, the commit rebased onto it and validated, then pushed."""
+    """
+    A merge during the run is fetched, the commit rebased onto it and validated, then pushed.
+
+    Index files a merge changed as well are taken from main and made again; any other conflict
+    fails the run.
+    """
     origin, seed, checkout = tmp_path / "origin.git", tmp_path / "seed", tmp_path / "checkout"
     _git(tmp_path)("init", "--quiet", "--bare", "--initial-branch=main", str(origin))
     _git(tmp_path)("clone", "--quiet", str(origin), str(seed))
@@ -387,13 +395,13 @@ def test_the_pipeline_pushes_on_top_of_a_moved_main(
     run("config", f"url.{origin.as_uri()}.insteadOf", remote)
     run("config", "user.name", "x")
     run("config", "user.email", "x@x")
-    # validate, which runs on the rebased commit: its parent is what main was then
-    log = tmp_path / "validated"
+    # build and validate, which run on the rebased commit: its parent is what main was then
+    log = tmp_path / "ran"
     uv = tmp_path / "bin" / "uv"
     uv.parent.mkdir()
     uv.write_text(
         f'#!/bin/sh\necho "$* on $(git log --format=%s -1 HEAD~1)" >> {log}\n'
-        f"exit {0 if valid else 1}\n"
+        f'case "$*" in *validate) exit {0 if valid else 1};; esac\n'
     )
     uv.chmod(0o755)
 
@@ -405,10 +413,16 @@ def test_the_pipeline_pushes_on_top_of_a_moved_main(
         if pushed
         else ["merged", "main"]
     )
-    conflict = "site/v1/nightly.json" in merged
+    conflict = f"providers/{DOMAIN}/versions/1.0.0.json" in merged
     assert log.exists() != conflict
     if not conflict:
-        assert log.read_text() == "run --no-dev python -m registry validate on merged\n"
+        assert log.read_text() == (
+            "run --no-dev python -m registry build on merged\n"
+            "run --no-dev python -m registry validate on merged\n"
+        )
+    if pushed:
+        index = _git(origin)("show", "main:site/v1/nightly.json")
+        assert index == merged.get("site/v1/nightly.json", '{"run": 1}')
 
 
 def _git(folder: Path) -> Callable[..., str]:
