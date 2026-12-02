@@ -536,3 +536,25 @@ def test_a_newer_release_than_was_read_is_read_as_any(files: Files, github: Fake
     provider = load_registry(files.root).providers[DOMAIN]
     assert provider.versions["1.1.0"].reading is None
     assert "1.1.0" in _to_read(files)
+
+
+def test_a_reading_named_after_the_first_version_counts_for_nothing(
+    files: Files, github: FakeGitHub
+) -> None:
+    """A provider.json changed to name a reading of a later release does not make it read."""
+    archive = provider_archive()
+    path = files.root / "read.tar.gz"
+    path.write_bytes(archive)
+    content_hash = read_archive(path, f"providers/{DOMAIN}").content_hash
+    path.unlink()
+    admission = {"version": "1.1.0", "content_hash": content_hash, "verdict": "pass", "read": READ}
+    files.provider(admission_reading=admission)
+    files.version("1.0.0")
+    github.repository(REPOSITORY, [release("v1.1.0", COMMIT_2, "2026-11-03T00:00:00Z")])
+    github.archives[REPOSITORY, COMMIT_2] = archive
+
+    _fetch(files, github)
+
+    provider = load_registry(files.root).providers[DOMAIN]
+    assert provider.versions["1.1.0"].reading is None
+    assert "1.1.0" in _to_read(files)
