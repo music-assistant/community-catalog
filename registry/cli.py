@@ -243,7 +243,7 @@ def _read_archive(args: argparse.Namespace) -> int:
             unpack(args.archive, args.folder, release.folder)
             if base is not None:
                 unpack(args.base, args.folder, base.folder)
-            reading = read_release(anthropic.Anthropic(), release, base)
+            reading = read_release(anthropic.Anthropic(), release, base, admission=args.admission)
         except (ReadingUnavailableError, ReadingRejectedError) as err:
             print(f"pending: {err}", file=sys.stderr)
             return 1
@@ -672,6 +672,9 @@ def _parser() -> argparse.ArgumentParser:  # noqa: PLR0915 - a statement per arg
         "--base",
         type=Path,
         help="the GitHub archive of the version to read the change against (default: read all)",
+    )
+    command.add_argument(
+        "--admission", action="store_true", help="also describe the release, as at its admission"
     )
     command.set_defaults(run=_read_archive)
 

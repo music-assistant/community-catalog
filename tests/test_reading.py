@@ -18,15 +18,25 @@ from registry import reading as reading_module
 from registry.cli import main
 from registry.content import unpack
 from registry.github import GitHub
-from registry.models import Reading, ReadingFinding, Rule, Verdict
+from registry.models import (
+    Reading,
+    ReadingFinding,
+    ReleaseHost,
+    ReleaseProfile,
+    Rule,
+    Verdict,
+)
 from registry.reading import (
+    ADMISSION_SCHEMA,
     ANSWER_SCHEMA,
     AUDIENCE,
     CUT_OFF,
     EFFORT,
     INSTRUCTIONS_FOLDER,
     MAX_EXPLANATION,
+    MAX_HOSTS,
     MAX_INPUT_TOKENS,
+    MAX_PROFILE_TEXT,
     MAX_REQUEST,
     MAX_SUMMARY,
     MAX_TOKENS,
@@ -149,6 +159,14 @@ HOLD: dict[str, Any] = {
     "verdict": "hold",
     "findings": [FINDING],
     "summary": "Adds an API module that sends the library elsewhere.",
+}
+HOST: dict[str, Any] = {"host": "api.example.com", "file": "api.py", "line": 5}
+PROFILE: dict[str, Any] = {
+    "service": "The Sample music service, through its public API.",
+    "audio": "Streams from the address the API of the service gives.",
+    "account": "A free account, signed in with a token the user enters.",
+    "hosts": [HOST],
+    "dependencies": "None beyond the requirements.",
 }
 
 
@@ -347,6 +365,8 @@ def _read(
     release: dict[str, bytes] = RELEASE,
     base: dict[str, bytes] | None = BASE,
     usage: TokenUsage | None = None,
+    *,
+    admission: bool = False,
 ) -> Reading:
     """Read a release against a base with a client, the fake one or one with a fake API."""
     return read_release(
@@ -356,7 +376,13 @@ def _read(
         if base is not None
         else None,
         usage,
+        admission=admission,
     )
+
+
+def _admit(tmp_path: Path, answer: dict[str, Any]) -> Reading:
+    """Read a release in full at admission, with this answer."""
+    return _read(tmp_path, FakeClient(_message(answer)), base=None, admission=True)
 
 
 def _status_error(kind: type[anthropic.APIStatusError], status: int) -> anthropic.APIStatusError:
@@ -1177,6 +1203,151 @@ def test_a_removed_file_that_declares_another_encoding_is_no_hold(tmp_path: Path
     assert not any(change.unreadable for change in changes)
 
 
+def test_the_request_of_the_night_does_not_change(tmp_path: Path) -> None:
+    """Without the flag, the reading asks exactly what it asked before there was an admission."""
+    client = FakeClient(_message(PASS))
+
+    reading = _read(tmp_path, client)
+
+    [request] = client.requests
+    instructions = (INSTRUCTIONS_FOLDER / "instructions.md").read_text(encoding="utf-8")
+    rules = (INSTRUCTIONS_FOLDER / "rules.md").read_text(encoding="utf-8")
+    assert request["system"] == f"{instructions}\n# The rules of the community catalog\n\n{rules}"
+    schema = request["output_config"]["format"]["schema"]
+    assert schema is ANSWER_SCHEMA
+    assert list(schema["properties"]) == ["verdict", "findings", "summary"]
+    assert schema["required"] == ["verdict", "findings", "summary"]
+    assert reading.profile is None
+
+
+def test_an_admission_reading_also_describes_the_release(tmp_path: Path) -> None:
+    """At admission the request adds the instructions and the format of the profile, no more."""
+    night, admission = (
+        FakeClient(_message(PASS)),
+        FakeClient(_message({**PASS, "profile": PROFILE})),
+    )
+    (tmp_path / "night").mkdir()
+
+    _read(tmp_path / "night", night, base=None)
+    reading = _read(tmp_path, admission, base=None, admission=True)
+
+    assert reading == Reading(
+        Verdict.PASS,
+        summary=PASS["summary"],
+        profile=ReleaseProfile(
+            service=PROFILE["service"],
+            audio=PROFILE["audio"],
+            account=PROFILE["account"],
+            hosts=[ReleaseHost("api.example.com", "api.py", 5)],
+            dependencies=PROFILE["dependencies"],
+        ),
+    )
+    [asked], [asked_at_night] = admission.requests, night.requests
+    profile = (INSTRUCTIONS_FOLDER / "admission.md").read_text(encoding="utf-8")
+    assert asked["system"] == f"{asked_at_night['system']}\n{profile}"
+    assert asked["output_config"] == {
+        "effort": EFFORT,
+        "format": {"type": "json_schema", "schema": ADMISSION_SCHEMA},
+    }
+    without_profile = {
+        **ADMISSION_SCHEMA,
+        "properties": {
+            key: value for key, value in ADMISSION_SCHEMA["properties"].items() if key != "profile"
+        },
+        "required": [key for key in ADMISSION_SCHEMA["required"] if key != "profile"],
+    }
+    assert without_profile == ANSWER_SCHEMA
+    same = ("model", "max_tokens", "thinking")
+    assert {key: asked[key] for key in same} == {key: asked_at_night[key] for key in same}
+    # the release is the same, between other boundaries
+    boundary = re.compile(r"<<<[0-9a-f]{32}")
+    assert boundary.sub("", asked["messages"][0]["content"]) == boundary.sub(
+        "", asked_at_night["messages"][0]["content"]
+    )
+
+
+def test_a_hold_at_admission_keeps_its_profile(tmp_path: Path) -> None:
+    """The person who decides sees what the release does next to the findings."""
+    reading = _admit(tmp_path, {**HOLD, "profile": PROFILE})
+
+    assert reading.verdict is Verdict.HOLD
+    assert [finding.file for finding in reading.findings] == ["api.py"]
+    assert reading.profile is not None
+    assert reading.profile.service == PROFILE["service"]
+
+
+@pytest.mark.parametrize(
+    ("answer", "admission"),
+    [({**PASS, "profile": PROFILE}, False), (PASS, True)],
+    ids=["profile-at-night", "no-profile-at-admission"],
+)
+def test_a_profile_only_at_admission(
+    tmp_path: Path, answer: dict[str, Any], admission: bool
+) -> None:
+    """An answer is in the format the request asked for, with a profile or without one."""
+    with pytest.raises(ReadingUnavailableError) as raised:
+        _read(tmp_path, FakeClient(_message(answer)), base=None, admission=admission)
+
+    assert str(raised.value).endswith("it is not in the answer format")
+
+
+def test_a_release_the_code_holds_has_no_profile(tmp_path: Path) -> None:
+    """A release the reading cannot read is held without asking, so nothing describes it."""
+    release = {**RELEASE, "native.so": b"\x7fELF\x02\x01\x01\x00"}
+
+    reading = _read(tmp_path, FakeClient(), release=release, base=None, admission=True)
+
+    assert (reading.reason, reading.profile) == (UNREADABLE, None)
+
+
+@pytest.mark.parametrize(
+    ("host", "file", "line"),
+    [
+        (HOST, "api.py", 5),
+        ({**HOST, "line": None}, "api.py", None),
+        ({**HOST, "line": 6}, "api.py", None),
+        ({**HOST, "file": "elsewhere.py"}, "", None),
+        ({**HOST, "file": "logo.png", "line": 1}, "logo.png", None),
+    ],
+    ids=["shown", "whole-file", "line-past-the-end", "file-not-in-the-table", "file-not-shown"],
+)
+def test_a_host_is_cited_as_a_finding(
+    tmp_path: Path, host: dict[str, Any], file: str, line: int | None
+) -> None:
+    """A host keeps no file or line the model was not shown."""
+    reading = _admit(tmp_path, {**PASS, "profile": {**PROFILE, "hosts": [host]}})
+
+    assert reading.profile is not None
+    assert reading.profile.hosts == [ReleaseHost("api.example.com", file, line)]
+
+
+def test_the_texts_of_a_profile_are_shortened(tmp_path: Path) -> None:
+    """Each text is cut at its length, and hosts beyond MAX_HOSTS are left out."""
+    long = "t" * (MAX_PROFILE_TEXT + 1)
+    cut = "t" * (MAX_PROFILE_TEXT - 1) + "…"
+    hosts = [{**HOST, "host": f"{number}.{long}"} for number in range(MAX_HOSTS + 1)]
+    profile = {
+        "service": long,
+        "audio": long,
+        "account": long,
+        "hosts": hosts,
+        "dependencies": long,
+    }
+
+    reading = _admit(tmp_path, {**PASS, "profile": profile})
+
+    assert reading.profile == ReleaseProfile(
+        service=cut,
+        audio=cut,
+        account=cut,
+        hosts=[
+            ReleaseHost(f"{number}.{long}"[: MAX_PROFILE_TEXT - 1] + "…", "api.py", 5)
+            for number in range(MAX_HOSTS)
+        ],
+        dependencies=cut,
+    )
+
+
 def test_rules_are_the_two_sections_of_the_rules_page() -> None:
     """
     The rules the reading follows are the sections of the rules page that say what is accepted.
@@ -1273,3 +1444,22 @@ def test_read_archive_of_another_folder(
 
     assert f"the repository has no folder {FOLDER}" in capsys.readouterr().err
     assert client.requests == []
+
+
+def test_read_archive_at_admission_prints_the_profile(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The local command reads a release as its admission does, with the profile."""
+    client = FakeClient(_message({**PASS, "profile": PROFILE}))
+    monkeypatch.setattr(anthropic, "Anthropic", lambda: client)
+    (tmp_path / "release.tar.gz").write_bytes(
+        build_archive({f"{FOLDER}/{path}": data for path, data in RELEASE.items()})
+    )
+
+    code = main(
+        ["read-archive", str(tmp_path / "release.tar.gz"), "--folder", FOLDER, "--admission"]
+    )
+
+    assert code == 0
+    assert json.loads(capsys.readouterr().out) == {**PASS, "reason": None, "profile": PROFILE}
+    assert client.requests[0]["output_config"]["format"]["schema"] is ADMISSION_SCHEMA
