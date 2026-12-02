@@ -9,11 +9,14 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from registry.admission import check_admission, reading_stands
 from registry.content import content_hash, unpack
-from registry.edit import now, write_indexes, write_version
+from registry.edit import get_provider, now, write_indexes, write_version
+from registry.files import dumps
 from registry.formats import MAX_REASON, format_date
 from registry.models import ReadingResult, UnreadVersion, Verdict, VersionReading
 from registry.pipeline import (
+    ADMISSION_READING,
     archive_path,
     reading_base,
     versions_to_read,
@@ -32,7 +35,8 @@ from registry.reading import (
 if TYPE_CHECKING:
     import anthropic
 
-    from registry.models import Reading
+    from registry.github import GitHub
+    from registry.models import AdmissionReport, ChannelResults, Reading
     from registry.pipeline import PlannedReading
     from registry.registry import Provider, Registry
 
@@ -121,6 +125,57 @@ def read_versions(registry: Registry, client: anthropic.Anthropic, work: Path) -
     return counts
 
 
+def read_admission(
+    registry: Registry,
+    report: AdmissionReport | None,
+    results: list[ChannelResults],
+    *,
+    repository: str,
+    issue: int,
+    github: GitHub,
+    client: anthropic.Anthropic,
+    work: Path,
+) -> Reading | None:
+    """
+    Read the latest release of a submission whose admission checks passed, and describe it.
+
+    The release is read in full from its archive in the work folder, and the reading written
+    there for the propose step. Nothing is read when the checks did not pass, or when an open
+    pull request of the submission holds the same proposal with a reading already. Returns the
+    reading, None when nothing was read.
+
+    :param registry: The registry, with the provider and the version file of the prepare step.
+    :param report: The admission checks of the prepare step, None when they could not run.
+    :param results: The results of the check step, as read_results returns them.
+    :param repository: The repository of the registry, as owner/name.
+    :param issue: The number of the issue of the submission.
+    :param github: A client that may read the pull requests of the registry.
+    :param client: The client of the Claude API.
+    :param work: The work folder, with the archive of the release.
+    :raises ReadingUnavailableError: The API could not read it for now.
+    :raises ReadingRejectedError: The API refused the request as not valid.
+    :raises ReadingConfigurationError: The credentials or the configuration of the reading are
+        wrong.
+    :raises CommandError: The registry has no version file of the release.
+    :raises ValueError: The archive does not hold the content of its version file.
+    :raises OSError: The archive is not in the work folder or cannot be read, or GitHub refused
+        a request.
+    """
+    if report is None or not check_admission(registry, report, results)[0]:
+        print("nothing to read: the admission checks did not pass")
+        return None
+    if reading_stands(github, repository, issue, report):
+        print("nothing to read: the pull request of the submission holds its reading already")
+        return None
+    assert report.domain is not None
+    assert report.version is not None
+    provider = get_provider(registry, report.domain)
+    reading = _read(provider, report.version, None, client, work, TokenUsage(), admission=True)
+    print(f"{report.domain} {report.version}: {reading.verdict}")
+    (work / ADMISSION_READING).write_bytes(dumps(reading.to_dict()))
+    return reading
+
+
 def _read(
     provider: Provider,
     version: str,
@@ -128,6 +183,8 @@ def _read(
     client: anthropic.Anthropic,
     work: Path,
     usage: TokenUsage,
+    *,
+    admission: bool = False,
 ) -> Reading:
     """
     Return the reading of a version.
@@ -140,6 +197,7 @@ def _read(
     :param client: The client of the Claude API.
     :param work: The work folder, with the archives.
     :param usage: Where the tokens of the requests of the run are added up.
+    :param admission: Read it as at its admission, with a profile.
     :raises ReadingUnavailableError: The API could not read it for now.
     :raises ReadingRejectedError: The API refused the request as not valid.
     :raises ReadingConfigurationError: The credentials or the configuration of the reading are
@@ -154,7 +212,7 @@ def _read(
             base_side = None
             if base is not None:
                 base_side = _side(provider, base, work, Path(folder, "base"))
-            return read_release(client, release, base_side, used)
+            return read_release(client, release, base_side, used, admission=admission)
     finally:
         if used.input_tokens or used.output_tokens:
             print(

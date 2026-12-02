@@ -30,6 +30,8 @@ if TYPE_CHECKING:
 # the files in the work folder
 FETCH_REPORT = "fetch.json"
 ADMISSION_REPORT = "admission.json"
+# the reading of the release of a submission, when it was read
+ADMISSION_READING = "reading.json"
 PLAN_FILE = "plan.json"
 READINGS_FILE = "readings.json"
 ISSUES_FOLDER = "issues"

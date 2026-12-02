@@ -19,7 +19,14 @@ from registry.files import dumps, loads, parse_model
 from registry.formats import format_date, is_commit, release_version
 from registry.github import ArchiveTooLargeError, GitHubError
 from registry.markdown import code_block, code_span, github_link
-from registry.models import AdmissionReport, CheckPlan, Finding, ProviderFile, ReservedDomains
+from registry.models import (
+    AdmissionReport,
+    CheckPlan,
+    Finding,
+    ProviderFile,
+    ReservedDomains,
+    Verdict,
+)
 from registry.pipeline import make_plan, write_plan
 from registry.registry import (
     PROVIDER_FILE,
@@ -28,6 +35,7 @@ from registry.registry import (
     InvalidRegistryError,
     load_registry,
 )
+from registry.report import describe_hold
 from registry.reserved import add_moving
 from registry.submission import (
     MOVE_FIELD,
@@ -40,16 +48,16 @@ from registry.submission import (
 
 if TYPE_CHECKING:
     from registry.github import GitHub, IssueInfo, PullRequest, Release, RepositoryInfo
-    from registry.models import ChannelResults
+    from registry.models import ChannelResults, Reading, ReleaseProfile
     from registry.registry import Registry
 
 
 class Outcome(StrEnum):
     """What became of the pull request of a submission in a run."""
 
-    # a new pull request holds what this run checked
+    # a new pull request holds what this run checked, and read
     OPENED = "opened"
-    # the open pull request holds what this run checked already
+    # the open pull request holds what this run checked already, and its reading if any
     STANDS = "stands"
     # the checks did not pass, so nothing is proposed
     NOT_PASSED = "not-passed"
@@ -69,6 +77,8 @@ class Proposal:
     url: str | None = None
     # the open pull requests of other submissions of the same domain
     others: list[str] = field(default_factory=list)
+    # the verdict of the reading the pull request shows; None when it shows none
+    reading: Verdict | None = None
 
 
 # what the comment with the result on the issue starts with, to find it again
@@ -91,6 +101,9 @@ SERVER_BRANCHES = ("dev", "stable")
 SERVER_PROVIDERS = "music_assistant/providers"
 _BRANCH = re.compile(rf"{BRANCH_PREFIX}([a-z][a-z0-9_]*)-([1-9][0-9]*)")
 _TITLE = "## Admission checks"
+_READING_TITLE = "## Reading against the catalog rules"
+# the second line of a pull request whose release was read: the verdict
+_READING_MARKER = re.compile(r"<!-- admission-reading: (pass|hold) -->")
 # what happens next for a submission whose checks passed and that gets no pull request
 _NOT_PROPOSED = {
     Outcome.CLOSED: (
@@ -242,18 +255,20 @@ def propose_admission(
     author: str,
     run_url: str,
     github: GitHub,
+    reading: Reading | None = None,
 ) -> Proposal:
     """
     Open the pull request that adds a provider whose checks passed, or close it.
 
-    A pull request is never changed: it holds what one run checked. Its branch,
-    admit/<domain>-<issue>, is made from main with only the provider.json, and the pull request
-    is opened last, so an interrupted run leaves no pull request whose file and text disagree.
-    An open pull request of the issue that holds the same provider.json and release stands;
-    any other is closed with a line that says why and its branch deleted, before a new one is
-    made. A pull request is proposed only while the issue is open, labelled and holds the text
-    that was checked, and never on a branch another pull request uses. A branch of the issue
-    that no open pull request uses is deleted first.
+    A pull request is never changed: it holds what one run checked, and the reading of its
+    release when there is one, at the top. Its branch, admit/<domain>-<issue>, is made from main
+    with only the provider.json, and the pull request is opened last, so an interrupted run
+    leaves no pull request whose file and text disagree. An open pull request of the issue that
+    holds the same provider.json and release stands, unless it has no reading and this run
+    has one; any other is closed with a line that says why and its branch deleted, before a new
+    one is made. A pull request is proposed only while the issue is open, labelled and holds the
+    text that was checked, and never on a branch another pull request uses. A branch of the
+    issue that no open pull request uses is deleted first.
 
     :param registry: The registry of main.
     :param report: The admission checks of the prepare step, None when they did not run.
@@ -263,6 +278,7 @@ def propose_admission(
     :param author: The account of the token, which opens the pull requests.
     :param run_url: The address of the workflow run.
     :param github: A client whose token may push branches, write pull requests and read issues.
+    :param reading: The reading of the release in this run; None when it did not run.
     :raises CommandError: The provider cannot be added to main.
     :raises GitHubError: GitHub refused a request.
     """
@@ -307,17 +323,14 @@ def propose_admission(
     # nothing is written to a branch another pull request uses
     if taken := [pull for pull in pulls if pull.branch == branch and pull not in ours]:
         return Proposal(Outcome.CONFLICT, taken[0].url, others)
-    marker = f"<!-- proposal: {proposal_fingerprint(provider, report)} -->"
-    # the body quotes text of the submission, so only its first line tells what it holds
-    standing = next(
-        (p for p in ours if p.branch == branch and p.body.split("\n", 1)[0] == marker), None
-    )
+    marker = proposal_marker(provider, report)
+    standing = _standing(ours, branch, marker, reading)
     for pull in ours:
         if pull is not standing:
             why = f"Closed: [this run]({run_url}) checked #{issue} again, with another result."
             _close(github, repository, pull, why)
     if standing is not None:
-        return Proposal(Outcome.STANDS, standing.url, others)
+        return Proposal(Outcome.STANDS, standing.url, others, pull_request_reading(standing.body))
     if (base := github.branch_commit(repository, BASE_BRANCH)) is None:
         msg = f"{repository} has no branch {BASE_BRANCH}"
         raise GitHubError(msg)
@@ -338,11 +351,15 @@ def propose_admission(
         registry, report, results, run_url=run_url, proposal=Proposal(Outcome.OPENED)
     )[1]
     what = _proposed(report, provider, _lists_added(reserved, moved, provider.domain))
-    body = f"{marker}\nCloses #{issue}\n\n{what}\n\n{admission_comment(result, run_url)}"
+    read = "" if reading is None else f"<!-- admission-reading: {reading.verdict} -->\n"
+    body = (
+        f"{marker}\n{read}Closes #{issue}\n\n{what}\n\n{_reading_section(report, reading, issue)}"
+        f"\n\n{admission_comment(result, run_url)}"
+    )
     url = github.create_pull_request(
         repository, title=title, branch=branch, base=BASE_BRANCH, body=body
     )
-    return Proposal(Outcome.OPENED, url, others)
+    return Proposal(Outcome.OPENED, url, others, None if reading is None else reading.verdict)
 
 
 def proposal_fingerprint(provider: ProviderFile, report: AdmissionReport) -> str:
@@ -369,6 +386,52 @@ def issue_digest(body: str) -> str:
     :param body: The text of the issue.
     """
     return hashlib.sha256(body.encode()).hexdigest()
+
+
+def proposal_marker(provider: ProviderFile, report: AdmissionReport) -> str:
+    """
+    Return the first line of the pull request of a proposal, which names what it holds.
+
+    :param provider: The provider.json the pull request adds.
+    :param report: The report of the run, with the release it checked.
+    """
+    return f"<!-- proposal: {proposal_fingerprint(provider, report)} -->"
+
+
+def pull_request_reading(body: str) -> Verdict | None:
+    """
+    Return the verdict of the reading a pull request of a submission shows, None for none.
+
+    :param body: The text of the pull request; its first lines are the bot's own.
+    """
+    lines = body.split("\n", 2)
+    found = _READING_MARKER.fullmatch(lines[1]) if len(lines) > 1 else None
+    return Verdict(found[1]) if found else None
+
+
+def reading_stands(github: GitHub, repository: str, issue: int, report: AdmissionReport) -> bool:
+    """
+    Return whether an open pull request of a submission holds its proposal and a reading.
+
+    Such a pull request stands, so its release needs no reading in this run.
+
+    :param github: A client that may read the pull requests of the registry.
+    :param repository: The repository of the registry, as owner/name.
+    :param issue: The number of the issue of the submission.
+    :param report: The report of the run, with the provider.json and release it proposes.
+    :raises GitHubError: GitHub refused a request.
+    """
+    if report.provider is None:
+        return False
+    branch = f"{BRANCH_PREFIX}{report.provider.domain}-{issue}"
+    marker = proposal_marker(report.provider, report)
+    return any(
+        pull.head_repository == repository
+        and pull.branch == branch
+        and pull.body.split("\n", 1)[0] == marker
+        and pull_request_reading(pull.body) is not None
+        for pull in github.pull_requests(repository)
+    )
 
 
 def _prepare(
@@ -449,6 +512,7 @@ def _prepare(
         findings.append(Finding(passed=True, text=text, detail=release.tag))
         manifest = provider.versions[version].manifest
         report.version, report.name = version, manifest["name"]
+        report.requirements = provider.versions[version].requirements
         codeowners = manifest.get("codeowners", [])
     owners = {state.owner.lower(), *(owner.removeprefix("@").lower() for owner in codeowners)}
     findings.append(
@@ -664,6 +728,28 @@ def _lists_added(before: ReservedDomains, after: ReservedDomains, domain: str) -
     ]
 
 
+def _standing(
+    pulls: list[PullRequest], branch: str, marker: str, reading: Reading | None
+) -> PullRequest | None:
+    """
+    Return the pull request of the bot that holds what a run proposes, None when there is none.
+
+    A pull request without a reading does not hold a proposal the run read.
+
+    :param pulls: The open pull requests of the bot for the issue.
+    :param branch: The branch of the proposal.
+    :param marker: The first line of the proposal, as proposal_marker gives it.
+    :param reading: The reading of the release in the run; None when it did not run.
+    """
+    # the body quotes text of the submission, so only its first line tells what it holds
+    standing = next(
+        (p for p in pulls if p.branch == branch and p.body.split("\n", 1)[0] == marker), None
+    )
+    if standing is not None and reading is not None and pull_request_reading(standing.body) is None:
+        return None
+    return standing
+
+
 def _delete_unused_branches(
     github: GitHub, repository: str, issue: int, pulls: list[PullRequest]
 ) -> None:
@@ -731,6 +817,12 @@ def _proposal_verdict(
             f"[rules of the community catalog]({RULES_URL}) and decides by merging "
             f"{adds}; there is nothing more for you to do."
         )
+        if proposal.reading is not None and proposal.url:
+            verdict += (
+                f"\n\nClaude, an AI model, read the release against the rules and "
+                f"{'passed' if proposal.reading is Verdict.PASS else 'held'} it; "
+                f"[the pull request]({proposal.url}) shows what the reading found."
+            )
         if proposal.others:
             links = ", ".join(f"[#{url.rsplit('/', 1)[-1]}]({url})" for url in proposal.others)
             verdict += (
@@ -766,6 +858,66 @@ def _proposed(report: AdmissionReport, provider: ProviderFile, lists: list[str])
         names = " and ".join(code_span(key) for key in lists)
         move += f", and adds it to {names} in {code_span(RESERVED_DOMAINS_FILE)}"
     return f"{move}.\n\n{adds}"
+
+
+def _reading_section(report: AdmissionReport, reading: Reading | None, issue: int) -> str:
+    """
+    Return what the reading of the release found, as a section of its pull request.
+
+    Everything the model wrote is shown as code; the requirements come from the manifest.
+
+    :param report: The report of the run, with the release.
+    :param reading: The reading of the release in this run; None when it did not run.
+    :param issue: The number of the issue of the submission.
+    """
+    if reading is None:
+        return (
+            f"{_READING_TITLE}: not read\n\nThe reading could not run, so this pull request holds "
+            "the checks only. To have the release read, a registry maintainer runs the workflow "
+            f"Admission for #{issue} again (Actions → Admission → Run workflow): a pull request "
+            "with the reading then takes the place of this one. Merged without it, the release "
+            "is read the night after the merge."
+        )
+    intro = (
+        f"Claude, an AI model, read release {code_span(report.tag or '')} in full against the "
+        f"[rules of the community catalog]({RULES_URL}) and"
+    )
+    if reading.verdict is Verdict.PASS:
+        parts = [f"{_READING_TITLE}: passed", f"{intro} passed it."]
+    else:
+        parts = [f"{_READING_TITLE}: held", f"{intro} {describe_hold(reading)}"]
+    if reading.summary is not None:
+        summary = code_block(reading.summary).rstrip("\n")
+        parts.append(f"What the provider does, in the words of the reading:\n\n{summary}")
+    if reading.profile is not None:
+        parts.append(_profile(reading.profile, report.requirements))
+    parts.append("After the merge, the release is read again at night before servers get it.")
+    return "\n\n".join(parts)
+
+
+def _profile(profile: ReleaseProfile, requirements: list[str]) -> str:
+    """
+    Return the profile of a release as a Markdown list, the texts of the model as code.
+
+    :param profile: The profile, from the reading.
+    :param requirements: The requirements of the release, from its manifest.
+    """
+    hosts = "".join(
+        f"\n  - {code_span(host.host)}"
+        + (f", in {code_span(host.file)}" if host.file else "")
+        + (f", line {host.line}" if host.line is not None else "")
+        for host in profile.hosts
+    )
+    return "\n".join(
+        [
+            f"- Service: {code_span(profile.service)}",
+            f"- Audio: {code_span(profile.audio)}",
+            f"- Account: {code_span(profile.account)}",
+            f"- Requirements: {', '.join(map(code_span, requirements)) or 'none'}",
+            f"- Beyond the requirements: {code_span(profile.dependencies)}",
+            f"- Hosts it contacts:{hosts or ' none named'}",
+        ]
+    )
 
 
 def _move_note(domain: str) -> str:

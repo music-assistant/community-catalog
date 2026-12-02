@@ -1,11 +1,12 @@
 name: Admission
 
 # The admission checks of a provider submitted with the issue form "Submit a provider", reported
-# in one comment on the issue. When they pass, the bot opens the pull request that adds the
-# provider, and a registry maintainer decides by merging it; closing the issue closes that pull
-# request. The issue is read through the API as data, provider code runs in the server images
-# without any token, and only the job that opens or closes the pull request holds the key of the
-# app.
+# in one comment on the issue. When they pass, Claude reads the release against the catalog rules,
+# and the bot opens the pull request that adds the provider with that reading at the top; a
+# registry maintainer decides by merging it, and closing the issue closes that pull request. The
+# issue is read through the API as data, provider code runs in the server images without any
+# token, the reading runs without the key of the app, and only the job that opens or closes the
+# pull request holds that key.
 
 on:
   issues:
@@ -105,9 +106,72 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  read:
+    name: Read the release against the catalog rules
+    needs: [prepare, check]
+    # only for a release that passed the checks, which the command decides from the results
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.prepare.result == 'success'
+      && needs.prepare.outputs.channels != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # a reading that cannot run fails this job, not the run: the pull request then says so
+    continue-on-error: true
+    # holds the ids of the reading, which only a run on main gets
+    environment: releases
+    permissions:
+      contents: read
+      # to see whether the pull request of the submission holds its reading already
+      pull-requests: read
+      # the identity token of the job, which the reading exchanges for a token of the Claude API
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+      - run: uv sync --locked --no-dev
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: admission
+          path: ${{ runner.temp }}/admission
+      # only the files of the providers and the work folder (the admission checks, the plan and
+      # the archive), which are read as data only; the code that runs here is the checked out code
+      - name: Take the version file, checks, plan and archive of the prepare step
+        run: |
+          rm -rf providers
+          cp -R "$RUNNER_TEMP/admission/providers" providers
+          cp -R "$RUNNER_TEMP/admission/work" work
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: results-*
+          merge-multiple: true
+          path: results
+      # the results files are data from containers that ran provider code, read only as data
+      - name: Read the release against the catalog rules
+        env:
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number || inputs.issue }}
+          REPOSITORY: ${{ github.repository }}
+        run: >-
+          uv run --no-dev python -m registry read-admission results --repository "$REPOSITORY"
+          --issue "$ISSUE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reading
+          path: work/reading.json
+          if-no-files-found: ignore
+          retention-days: 7
+
   propose:
     name: Open or close the pull request
-    needs: [prepare, check]
+    needs: [prepare, check, read]
     # also when the checks failed or could not run, and for every event of a closed submission
     # (an edit of it cancels the run of its closing), to close the pull request of an earlier run
     if: >-
@@ -128,6 +192,7 @@ jobs:
       outcome: ${{ steps.propose.outputs.outcome }}
       url: ${{ steps.propose.outputs.url }}
       others: ${{ steps.propose.outputs.others }}
+      reading: ${{ steps.propose.outputs.reading }}
     steps:
       - id: token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -162,7 +227,14 @@ jobs:
           pattern: results-*
           merge-multiple: true
           path: results
-      # the results files are data from containers that ran provider code, read only as data
+      # the reading of the read job, when it read the release
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: reading
+          merge-multiple: true
+          path: work
+      # the results files are data from containers that ran provider code, and the reading the
+      # answer of a model to provider code, both read only as data
       - name: Open or close the pull request
         id: propose
         env:
@@ -218,12 +290,13 @@ jobs:
           OUTCOME: ${{ needs.propose.outputs.outcome }}
           PROPOSAL: ${{ needs.propose.result }}
           PULL_REQUEST: ${{ needs.propose.outputs.url }}
+          READING: ${{ needs.propose.outputs.reading }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: >-
           uv run --no-dev python -m registry check-admission results
           --comment "$RUNNER_TEMP/comment.md" --run-url "$RUN_URL"
           --proposal "$PROPOSAL" --outcome "$OUTCOME" --pull-request "$PULL_REQUEST"
-          --others "$OTHERS"
+          --others "$OTHERS" --reading "$READING"
           | tee -a "$GITHUB_STEP_SUMMARY"
       # also when not every check passed
       - name: Write the result as a comment on the issue

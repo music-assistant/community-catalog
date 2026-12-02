@@ -73,8 +73,9 @@ it from the server in the release whose catalog index offers it, and servers tha
 your version and keep their settings.
 
 The result of the checks appears as a comment on your issue. When a check fails, fix it, then
-edit the issue, or close and reopen it after a new release. When every check passes, a registry
-maintainer reviews the provider against the rules and decides once about what it does. Closing
+edit the issue, or close and reopen it after a new release. When every check passes, Claude, an
+AI model, reads your release against the rules and describes what it does, and a registry
+maintainer reviews the provider with that reading and decides once about what it does. Closing
 the issue withdraws the submission.
 
 ## Releasing updates
