@@ -38,6 +38,8 @@ RESERVED_DOMAINS_FILE = "reserved_domains.json"
 # the folder that is published; a server reads <published address>/v1/<channel>.json
 SITE_FOLDER = "site"
 INDEX_FOLDER = "site/v1"
+# the organisation of the project, which keeps providers without a maintainer of their own
+PROJECT_ORGANISATION = "music-assistant"
 
 
 class InvalidRegistryError(Exception):
@@ -91,7 +93,7 @@ class Provider:
 
         They are the owner of the repository and the code owners in the manifest of the highest
         version that is offered: accepted, and passed on a channel. Without such a version the
-        owner is the only one.
+        owner is the only one. The organisation of the project is never one.
         """
         accepted = self.accepted()
         offered = [
@@ -106,7 +108,11 @@ class Provider:
         result: list[str] = []
         seen: set[str] = set()
         for handle in handles:
-            if is_github_handle(handle) and handle.lower() not in seen:
+            if (
+                is_github_handle(handle)
+                and handle.lower() != PROJECT_ORGANISATION
+                and handle.lower() not in seen
+            ):
                 seen.add(handle.lower())
                 result.append(handle)
         return result
