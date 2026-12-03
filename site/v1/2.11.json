@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-03T05:32:28Z",
+  "generated": "2026-12-03T11:15:26Z",
   "providers": {
     "audd_local_recognizer": {
       "added": "2026-11-17T18:53:40Z",
@@ -300,9 +300,7 @@
       "blocked_versions": {},
       "icon_svg": null,
       "latest": "1.0.0",
-      "maintainers": [
-        "music-assistant"
-      ],
+      "maintainers": [],
       "manifest": {
         "codeowners": [
           "@music-assistant"
