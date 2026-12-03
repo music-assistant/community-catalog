@@ -67,7 +67,8 @@ domain from the manifest of the latest release. A key that has its default value
 Who decided on the admission, and when, is in the history of its pull request. The maintainers
 of a provider are the owner of its repository and the code owners in the manifest of its highest
 version that is offered (accepted, see [The index](#the-index), and passed on a channel); without
-such a version, the owner alone.
+such a version, the owner alone. The `music-assistant` organisation is never one: a provider it
+keeps for want of a maintainer names the people who made it.
 
 | Key | Rule |
 |---|---|

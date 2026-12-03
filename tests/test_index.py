@@ -102,6 +102,20 @@ def test_maintainers_are_the_owner_and_the_code_owners(files: Files) -> None:
     assert _index(files, "beta")["providers"][DOMAIN]["maintainers"] == expected
 
 
+def test_the_project_is_no_maintainer(files: Files) -> None:
+    """A provider in a repository of the project names only the people in its code owners."""
+    requirements = ["some-package==1.0"]
+    files.provider(repository="music-assistant/unmaintained-providers")
+    codeowners = ["@Music-Assistant", "@author"]
+    files.version(
+        "1.0.0",
+        manifest={**manifest(DOMAIN, requirements), "codeowners": codeowners},
+        reading=PASSED,
+    )
+
+    assert _index(files)["providers"][DOMAIN]["maintainers"] == ["author"]
+
+
 def test_code_owners_come_from_a_version_that_is_offered(files: Files) -> None:
     """A blocked, failed or unaccepted version names no maintainer; without others, the owner."""
     requirements = ["some-package==1.0"]
