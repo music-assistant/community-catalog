@@ -1,0 +1,58 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-03T13:15:08Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-03T13:15:03Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-03T13:15:04Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "7685ef913f667d1cfae4c25d12b2cd7b25b1ab35",
+  "content_hash": "905c56d6bf3a6c58bceb597fb6723355acbbff5b1a3a1786b772429700619d4a",
+  "folder": "providers/qqmusic",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@xiasi0"
+    ],
+    "credits": [
+      "[QQMusicApi](https://github.com/L-1124/QQMusicApi)"
+    ],
+    "description": "Stream QQ Music catalog, playlists, lyrics, and personalized recommendations.",
+    "documentation": "https://music-assistant.io/music-providers/qqmusic",
+    "domain": "qqmusic",
+    "multi_instance": true,
+    "name": "QQ Music",
+    "provides": [
+      "artist",
+      "album",
+      "track",
+      "playlist"
+    ],
+    "requirements": [
+      "qqmusic-api-python==0.8.2"
+    ],
+    "stage": "unmaintained",
+    "type": "music"
+  },
+  "reading": {
+    "base": "1.0.0",
+    "read": "2026-12-03T13:17:10Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-03T11:27:49Z",
+  "requirements": [
+    "qqmusic-api-python==0.8.2"
+  ],
+  "tag": "qqmusic-1.0.1",
+  "version": "1.0.1"
+}

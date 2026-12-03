@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-03T13:15:16Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-03T13:15:09Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-03T13:15:12Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "77f71750b96a9be5ece8e8191e1568a68b297b6e",
+  "content_hash": "b04e55dc21b88f49aa3803f6ee45f5622c39c7d84c89589e3eb7c08c8bfabcc6",
+  "folder": "radiboo",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><linearGradient id=\"rb-g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff5ea8\"/><stop offset=\".55\" stop-color=\"#7c5cff\"/><stop offset=\"1\" stop-color=\"#2de2e6\"/></linearGradient><linearGradient id=\"rb-l\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7c5cff\"/><stop offset=\"1\" stop-color=\"#2de2e6\"/></linearGradient></defs><g transform=\"translate(19.58 1.00) scale(0.9975)\"><g fill=\"none\" stroke=\"url(#rb-g)\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 38A16 16 0 0 1 7 70\"/><path d=\"M7 70L7 74L29.06 91.24\" stroke=\"url(#rb-l)\"/><path d=\"M7 22.5A31.5 31.5 0 0 1 31.13 74.25\"/><path d=\"M7 7A47 47 0 0 1 43 84.21\"/></g></g></svg>",
+  "manifest": {
+    "codeowners": [
+      "@bonq"
+    ],
+    "description": "Play radi.boo, the radio for AI-generated music: Style Stations, Mood Channels, your likes and playlists.",
+    "documentation": "https://github.com/bonq/radiboo-music-assistant#readme",
+    "domain": "radiboo",
+    "multi_instance": true,
+    "name": "radi.boo",
+    "provides": [
+      "artist",
+      "album",
+      "track",
+      "playlist"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "music"
+  },
+  "reading": {
+    "base": null,
+    "read": "2026-12-03T13:17:15Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-02T20:49:31Z",
+  "requirements": [],
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}

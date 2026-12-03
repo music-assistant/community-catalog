@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-03T11:15:26Z",
+  "generated": "2026-12-03T13:17:22Z",
   "providers": {
     "audd_local_recognizer": {
       "added": "2026-11-17T18:53:40Z",
@@ -195,6 +195,44 @@
         }
       }
     },
+    "israeli_radio": {
+      "added": "2026-12-02T19:12:31Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\" fill=\"#0038b8\"/><path d=\"M7 8 17 3\" stroke=\"#0038b8\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"8.5\" cy=\"14\" r=\"3\" fill=\"#fff\"/><path d=\"M14 12h5M14 14h5M14 16h5\" stroke=\"#fff\" stroke-width=\"1.2\" stroke-linecap=\"round\"/></svg>\n",
+      "latest": "0.1.1",
+      "maintainers": [
+        "giladtamam"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@giladtamam"
+        ],
+        "description": "Live Israeli radio stations such as KAN, Galgalatz, Galei Zahal and Eco99, with their logos. While a station plays, the current song or show is read from that station's own website feed.",
+        "documentation": "https://github.com/giladtamam/ma-israeli-radio#readme",
+        "domain": "israeli_radio",
+        "multi_instance": false,
+        "name": "Israeli Radio",
+        "provides": [
+          "radio"
+        ],
+        "requirements": [],
+        "stage": "alpha",
+        "type": "music"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "giladtamam/ma-israeli-radio",
+      "status": "listed",
+      "versions": {
+        "0.1.1": {
+          "commit": "72a2a9be6020d0a007e1c5bb28ee70ee39825c81",
+          "content_hash": "821e311cef6e25544f460608df3655c8f8596f22794f7cce06e6cdf0caabe6cd",
+          "folder": "israeli_radio",
+          "released": "2026-12-02T19:10:43Z",
+          "requirements": []
+        }
+      }
+    },
     "multichannel_audio": {
       "added": "2026-11-20T17:40:56Z",
       "blocked_versions": {},
@@ -299,11 +337,13 @@
       "added": "2026-11-27T18:47:29Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "1.0.0",
-      "maintainers": [],
+      "latest": "1.0.1",
+      "maintainers": [
+        "xiasi0"
+      ],
       "manifest": {
         "codeowners": [
-          "@music-assistant"
+          "@xiasi0"
         ],
         "credits": [
           "[QQMusicApi](https://github.com/L-1124/QQMusicApi)"
@@ -338,6 +378,56 @@
           "requirements": [
             "qqmusic-api-python==0.8.2"
           ]
+        },
+        "1.0.1": {
+          "commit": "7685ef913f667d1cfae4c25d12b2cd7b25b1ab35",
+          "content_hash": "905c56d6bf3a6c58bceb597fb6723355acbbff5b1a3a1786b772429700619d4a",
+          "folder": "providers/qqmusic",
+          "released": "2026-12-03T11:27:49Z",
+          "requirements": [
+            "qqmusic-api-python==0.8.2"
+          ]
+        }
+      }
+    },
+    "radiboo": {
+      "added": "2026-12-02T20:51:45Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><linearGradient id=\"rb-g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff5ea8\"/><stop offset=\".55\" stop-color=\"#7c5cff\"/><stop offset=\"1\" stop-color=\"#2de2e6\"/></linearGradient><linearGradient id=\"rb-l\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7c5cff\"/><stop offset=\"1\" stop-color=\"#2de2e6\"/></linearGradient></defs><g transform=\"translate(19.58 1.00) scale(0.9975)\"><g fill=\"none\" stroke=\"url(#rb-g)\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 38A16 16 0 0 1 7 70\"/><path d=\"M7 70L7 74L29.06 91.24\" stroke=\"url(#rb-l)\"/><path d=\"M7 22.5A31.5 31.5 0 0 1 31.13 74.25\"/><path d=\"M7 7A47 47 0 0 1 43 84.21\"/></g></g></svg>",
+      "latest": "0.1.0",
+      "maintainers": [
+        "bonq"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@bonq"
+        ],
+        "description": "Play radi.boo, the radio for AI-generated music: Style Stations, Mood Channels, your likes and playlists.",
+        "documentation": "https://github.com/bonq/radiboo-music-assistant#readme",
+        "domain": "radiboo",
+        "multi_instance": true,
+        "name": "radi.boo",
+        "provides": [
+          "artist",
+          "album",
+          "track",
+          "playlist"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "type": "music"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "bonq/radiboo-music-assistant",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "77f71750b96a9be5ece8e8191e1568a68b297b6e",
+          "content_hash": "b04e55dc21b88f49aa3803f6ee45f5622c39c7d84c89589e3eb7c08c8bfabcc6",
+          "folder": "radiboo",
+          "released": "2026-12-02T20:49:31Z",
+          "requirements": []
         }
       }
     },
