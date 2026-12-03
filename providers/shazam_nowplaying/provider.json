@@ -1,7 +1,8 @@
 {
   "added": "2026-11-28T22:21:02Z",
   "cleared_versions": {
-    "0.4.0": "https://github.com/music-assistant/community-catalog/issues/94#issuecomment-7320032612"
+    "0.4.0": "https://github.com/music-assistant/community-catalog/issues/94#issuecomment-7320032612",
+    "0.5.0": "https://github.com/music-assistant/community-catalog/issues/109#issuecomment-7379725480"
   },
   "domain": "shazam_nowplaying",
   "folder": "shazam_nowplaying",

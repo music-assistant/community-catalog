@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-03T13:17:22Z",
+  "generated": "2026-12-03T13:23:32Z",
   "providers": {
     "audd_local_recognizer": {
       "added": "2026-11-17T18:53:40Z",
@@ -571,7 +571,7 @@
       "added": "2026-11-28T22:21:02Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\">\n  <title>Shazam Now Playing</title>\n  <path fill=\"#3b82f6\" d=\"M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z\"/>\n  <path fill=\"#1e3a8a\" d=\"M6 10a1 1 0 0 1 2 0 4 4 0 0 0 8 0 1 1 0 0 1 2 0 6 6 0 0 1-5 5.9V19h2.5a1 1 0 0 1 0 2h-7a1 1 0 0 1 0-2H11v-3.1A6 6 0 0 1 6 10z\"/>\n  <circle cx=\"18.5\" cy=\"6.5\" r=\"1.5\" fill=\"#f59e0b\"/>\n</svg>\n",
-      "latest": "0.4.1",
+      "latest": "0.5.0",
       "maintainers": [
         "mikekacz"
       ],
@@ -581,7 +581,7 @@
         "codeowners": [
           "@mikekacz"
         ],
-        "description": "Identifies what a live input such as a turntable, or a radio station that sends no titles, plays, using Shazam's unofficial API (at your own risk). Speech detection downloads a CLAP model from Hugging Face (about 590 MB of weights, ~1 GB of RAM while loaded); a diagnostic option can save one window to disk.",
+        "description": "Identifies what a live input such as a turntable, or a radio station that sends no titles, plays, using Shazam's unofficial API (at your own risk). Speech detection downloads a CLAP model from Hugging Face (about 590 MB of weights, ~1 GB of RAM while loaded); a diagnostic option can save one window to disk. Optionally plays a chime or speaks a reminder when a record side ends, and fires a Home Assistant event (shazam_nowplaying_side_end) that an automation can act on.",
         "documentation": "https://github.com/mikekacz/music-assistant-shazam#readme",
         "domain": "shazam_nowplaying",
         "icon": "music-note",
@@ -615,6 +615,15 @@
           "content_hash": "dcc4da90b69381be6161bcb3096ff236e255f9234af31ffb027494f00062d831",
           "folder": "shazam_nowplaying",
           "released": "2026-12-02T07:27:27Z",
+          "requirements": [
+            "shazamio==0.9.0"
+          ]
+        },
+        "0.5.0": {
+          "commit": "1a083613277c582e4aac75b1a3806909b39eb004",
+          "content_hash": "0c67b7dfaf231e022bb7b526547a5c4aeb288ca00799259ee251f3dd832642dc",
+          "folder": "shazam_nowplaying",
+          "released": "2026-12-03T12:15:16Z",
           "requirements": [
             "shazamio==0.9.0"
           ]
