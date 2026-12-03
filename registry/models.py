@@ -298,6 +298,27 @@ class ReadingFinding(StrictModel):
 
 
 @dataclass
+class ReleaseHost(StrictModel):
+    """A host a release contacts, cited as a finding is."""
+
+    host: str
+    file: str
+    line: int | None
+
+
+@dataclass
+class ReleaseProfile(StrictModel):
+    """What a release does, in the words of the model, for the person who decides its admission."""
+
+    service: str
+    audio: str
+    account: str
+    hosts: list[ReleaseHost]
+    # beyond the requirements: vendored code, model files, what it downloads while it runs
+    dependencies: str
+
+
+@dataclass
 class Reading(StrictModel):
     """The outcome of the reading of a release."""
 
@@ -307,6 +328,14 @@ class Reading(StrictModel):
     findings: list[ReadingFinding] = field(default_factory=list)
     # what the change does, in the words of the model
     summary: str | None = None
+    # only a reading at admission describes the release
+    profile: ReleaseProfile | None = None
+
+    def __post_serialize__(self, d: dict[Any, Any]) -> dict[Any, Any]:
+        """Leave out a profile that is not there, so a reading of the night has none."""
+        if d.get("profile") is None:
+            d.pop("profile", None)
+        return d
 
 
 @dataclass

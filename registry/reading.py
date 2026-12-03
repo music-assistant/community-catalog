@@ -30,7 +30,15 @@ import httpx2
 
 from registry.content import read_folder
 from registry.files import parse_model
-from registry.models import Reading, ReadingFinding, Rule, StrictModel, Verdict
+from registry.models import (
+    Reading,
+    ReadingFinding,
+    ReleaseHost,
+    ReleaseProfile,
+    Rule,
+    StrictModel,
+    Verdict,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator
@@ -51,6 +59,9 @@ MAX_REQUEST = 1_500_000
 MAX_INPUT_TOKENS = 900_000
 MAX_EXPLANATION = 400
 MAX_SUMMARY = 600
+# each text of the profile of a release at admission, and how many hosts it names
+MAX_PROFILE_TEXT = 300
+MAX_HOSTS = 20
 # the instructions and the rules the reading follows, also for the summary of a submission
 INSTRUCTIONS_FOLDER = Path(__file__).parent / "reading"
 
@@ -97,6 +108,13 @@ class ReadingAnswer(StrictModel):
     verdict: Verdict
     findings: list[ReadingFinding]
     summary: str
+
+
+@dataclass
+class AdmissionAnswer(ReadingAnswer):
+    """The answer of the model at admission, in the shape of ADMISSION_SCHEMA."""
+
+    profile: ReleaseProfile
 
 
 @dataclass
@@ -178,10 +196,47 @@ ANSWER_SCHEMA: dict[str, Any] = {
     "required": ["verdict", "findings", "summary"],
     "additionalProperties": False,
 }
+# the answer format at admission: also the profile of the release
+ADMISSION_SCHEMA: dict[str, Any] = {
+    **ANSWER_SCHEMA,
+    "properties": {
+        **ANSWER_SCHEMA["properties"],
+        "profile": {
+            "type": "object",
+            "properties": {
+                "service": {"type": "string"},
+                "audio": {"type": "string"},
+                "account": {"type": "string"},
+                "hosts": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "host": {"type": "string"},
+                            "file": {"type": "string"},
+                            "line": {"anyOf": [{"type": "integer"}, {"type": "null"}]},
+                        },
+                        "required": ["host", "file", "line"],
+                        "additionalProperties": False,
+                    },
+                },
+                "dependencies": {"type": "string"},
+            },
+            "required": ["service", "audio", "account", "hosts", "dependencies"],
+            "additionalProperties": False,
+        },
+    },
+    "required": [*ANSWER_SCHEMA["required"], "profile"],
+}
 
 
 def read_release(
-    client: anthropic.Anthropic, release: Side, base: Side | None, usage: TokenUsage | None = None
+    client: anthropic.Anthropic,
+    release: Side,
+    base: Side | None,
+    usage: TokenUsage | None = None,
+    *,
+    admission: bool = False,
 ) -> Reading:
     """
     Read a release against the rules of the community catalog.
@@ -195,6 +250,8 @@ def read_release(
     :param release: The release.
     :param base: The accepted version it is read against; None for a full read.
     :param usage: Where the tokens of the requests are added up; None to not count them.
+    :param admission: Also describe the release in the profile of the reading, for the person
+        who decides its admission; a release the code holds has none.
     :raises ReadingUnavailableError: The API could not be used for now, or its answer is not in
         the answer format; the release is read again later.
     :raises ReadingRejectedError: The API refused the request as not valid; the release is read
@@ -221,9 +278,12 @@ def read_release(
         "thinking": {"type": "adaptive"},
         "output_config": {
             "effort": EFFORT,
-            "format": {"type": "json_schema", "schema": ANSWER_SCHEMA},
+            "format": {
+                "type": "json_schema",
+                "schema": ADMISSION_SCHEMA if admission else ANSWER_SCHEMA,
+            },
         },
-        "system": system_prompt(),
+        "system": system_prompt(admission=admission),
         "messages": [{"role": "user", "content": build_message(release, base, changes)}],
     }
     if len(_json(request).encode()) > MAX_REQUEST:
@@ -237,7 +297,7 @@ def read_release(
             response = _ask(client, request, usage)
     except _RequestTooLargeError:
         return Reading(Verdict.HOLD, reason=TOO_LARGE)
-    return _verdict(response, changes)
+    return _verdict(response, changes, admission=admission)
 
 
 def compare_folders(release: Path, base: Path | None) -> list[FileChange]:
@@ -333,11 +393,19 @@ def build_message(release: Side, base: Side | None, changes: list[FileChange]) -
 
 
 @functools.cache
-def system_prompt() -> str:
-    """Return the instructions of the reading, followed by the rules of the community catalog."""
+def system_prompt(*, admission: bool = False) -> str:
+    """
+    Return the instructions of the reading, followed by the rules of the community catalog.
+
+    :param admission: Follow them with the instructions for the profile of a release at
+        admission.
+    """
     instructions = (INSTRUCTIONS_FOLDER / "instructions.md").read_text(encoding="utf-8")
     rules = (INSTRUCTIONS_FOLDER / "rules.md").read_text(encoding="utf-8")
-    return f"{instructions}\n# The rules of the community catalog\n\n{rules}"
+    prompt = f"{instructions}\n# The rules of the community catalog\n\n{rules}"
+    if admission:
+        prompt += "\n" + (INSTRUCTIONS_FOLDER / "admission.md").read_text(encoding="utf-8")
+    return prompt
 
 
 def identity_token_provider(github: GitHub, request_url: str) -> Callable[[], str]:
@@ -473,16 +541,17 @@ def _api_errors() -> Iterator[None]:
         raise ReadingUnavailableError(msg) from err
 
 
-def _verdict(response: Message, changes: list[FileChange]) -> Reading:
+def _verdict(response: Message, changes: list[FileChange], *, admission: bool) -> Reading:
     """
     Return the reading the answer of the model gives.
 
     An answer in the answer format is taken as it is meant: a hold, or a pass with findings, is a
     hold. A citation of a file or line the model was not shown is left out, and a text that is
-    too long is shortened.
+    too long is shortened, as are the hosts of a profile beyond MAX_HOSTS.
 
     :param response: The answer of the API.
     :param changes: The files the model was shown.
+    :param admission: The answer is in the answer format at admission, with a profile.
     :raises ReadingUnavailableError: The answer is not in the answer format, which says nothing
         about the release.
     """
@@ -497,17 +566,18 @@ def _verdict(response: Message, changes: list[FileChange]) -> Reading:
     if len(texts) != 1 or others:
         raise _invalid("it is not one text")
     try:
-        answer = parse_model(texts[0].encode(), ReadingAnswer)
+        answer = parse_model(texts[0].encode(), AdmissionAnswer if admission else ReadingAnswer)
     except ValueError:
         raise _invalid("it is not in the answer format") from None
     shown = {change.path: change for change in changes}
     findings = [_shown_finding(finding, shown) for finding in answer.findings]
     summary = _shorten(answer.summary, MAX_SUMMARY)
+    profile = _shown_profile(answer.profile, shown) if isinstance(answer, AdmissionAnswer) else None
     if findings:
-        return Reading(Verdict.HOLD, findings=findings, summary=summary)
+        return Reading(Verdict.HOLD, findings=findings, summary=summary, profile=profile)
     if answer.verdict is Verdict.PASS:
-        return Reading(Verdict.PASS, summary=summary)
-    return Reading(Verdict.HOLD, reason=NO_FINDING, summary=summary)
+        return Reading(Verdict.PASS, summary=summary, profile=profile)
+    return Reading(Verdict.HOLD, reason=NO_FINDING, summary=summary, profile=profile)
 
 
 def _invalid(flaw: str) -> ReadingUnavailableError:
@@ -522,18 +592,50 @@ def _shown_finding(finding: ReadingFinding, changes: dict[str, FileChange]) -> R
     :param finding: The finding.
     :param changes: The files the model was shown, by path.
     """
-    change = changes.get(finding.file)
-    line = finding.line
+    file, line = _shown_citation(finding.file, finding.line, changes)
+    return ReadingFinding(finding.rule, file, line, _shorten(finding.explanation, MAX_EXPLANATION))
+
+
+def _shown_profile(profile: ReleaseProfile, changes: dict[str, FileChange]) -> ReleaseProfile:
+    """
+    Return a profile of the model with short texts, at most MAX_HOSTS hosts and only shown lines.
+
+    A host keeps no file or line the model was not shown, as a finding.
+
+    :param profile: The profile.
+    :param changes: The files the model was shown, by path.
+    """
+    hosts = [
+        ReleaseHost(
+            _shorten(host.host, MAX_PROFILE_TEXT), *_shown_citation(host.file, host.line, changes)
+        )
+        for host in profile.hosts[:MAX_HOSTS]
+    ]
+    return ReleaseProfile(
+        service=_shorten(profile.service, MAX_PROFILE_TEXT),
+        audio=_shorten(profile.audio, MAX_PROFILE_TEXT),
+        account=_shorten(profile.account, MAX_PROFILE_TEXT),
+        hosts=hosts,
+        dependencies=_shorten(profile.dependencies, MAX_PROFILE_TEXT),
+    )
+
+
+def _shown_citation(
+    file: str, line: int | None, changes: dict[str, FileChange]
+) -> tuple[str, int | None]:
+    """
+    Return a file and line the model cited, each left out when the model was not shown it.
+
+    :param file: The file, as in the file table.
+    :param line: The line in it; None for the file as a whole.
+    :param changes: The files the model was shown, by path.
+    """
+    change = changes.get(file)
     if change is None or (
         line is not None and not any(line in lines for lines in change.shown_lines)
     ):
         line = None
-    return ReadingFinding(
-        finding.rule,
-        finding.file if change is not None else "",
-        line,
-        _shorten(finding.explanation, MAX_EXPLANATION),
-    )
+    return (file if change is not None else ""), line
 
 
 def _shorten(text: str, limit: int) -> str:

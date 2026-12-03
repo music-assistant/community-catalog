@@ -417,6 +417,12 @@ version. The release pipeline reads every new version this way; `read-archive` r
   verdict says, a hold without a finding is held for that reason, a citation of a file or line
   the model was not shown is left out of its finding, and an explanation or summary that is too
   long is cut. The code is never led by the answer to run, open or fetch anything.
+- At admission (and with `read-archive --admission`), the model also gets
+  `registry/reading/admission.md` and answers with a profile of the release as well: the service
+  it uses, how the audio reaches the server, the account it needs, the hosts the code contacts
+  and the dependencies beyond its requirements. A host is cited as a finding is, at most 20 are
+  kept, and each text is cut at 300 characters. A release the code holds has no profile. The
+  request of the release pipeline does not change.
 - The code holds a release without asking the model when an added or changed file is binary code
   or data, or text that declares a text encoding other than UTF-8 the way Python reads such a
   declaration (in which a line shown as a comment can run); and when its request (instructions,
