@@ -12,12 +12,24 @@ import pytest
 from anthropic.types import MessageTokensCount
 
 from registry import reading as reading_module
+from registry.admission import proposal_marker
 from registry.cli import main
 from registry.content import read_archive
 from registry.files import load_model
 from registry.github import GitHub
-from registry.models import ReadingResults, Verdict, VersionReading
+from registry.models import (
+    AdmissionReport,
+    Finding,
+    ProviderFile,
+    Reading,
+    ReadingResults,
+    ReleaseHost,
+    ReleaseProfile,
+    Verdict,
+    VersionReading,
+)
 from registry.pipeline import (
+    ADMISSION_READING,
     MAX_READINGS_PER_RUN,
     READINGS_FILE,
     PlannedReading,
@@ -25,9 +37,18 @@ from registry.pipeline import (
     versions_to_read,
 )
 from registry.read import MAX_REJECTED
+from registry.reading import ADMISSION_SCHEMA
 from registry.registry import load_registry
-from tests.conftest import DOMAIN, provider_archive
-from tests.test_reading import PASS, REQUEST_URL, FakeStream, FakeTokenService, _message
+from tests.conftest import COMMIT, DOMAIN, FakeGitHub, provider_archive, provider_file
+from tests.test_reading import (
+    PASS,
+    PROFILE,
+    REQUEST_URL,
+    FakeClient,
+    FakeStream,
+    FakeTokenService,
+    _message,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -487,3 +508,145 @@ def test_read_authenticates_by_federation(files: Files, monkeypatch: pytest.Monk
     assert [provider(), provider()] == ["jwt-1", "jwt-2"]
     assert all(r.get_header("Authorization") == "Bearer request-token" for r in service.requests)
     assert re.fullmatch(rf"{re.escape(REQUEST_URL)}&audience=.+", service.requests[0].full_url)
+
+
+REGISTRY = "music-assistant/community-catalog"
+ISSUE = 7
+
+
+def _admission(files: Files, *, passed: bool = True) -> AdmissionReport:
+    """Write what the prepare and check steps of the admission leave for the read step."""
+    files.provider()
+    _version(files, "1.0.0")
+    report = AdmissionReport(
+        checked=READ,
+        findings=[Finding(passed=True, text="The domain is free", detail=DOMAIN)],
+        issue_digest="",
+        repository="someone/ma-sample",
+        domain=DOMAIN,
+        tag="v1.0.0",
+        commit=COMMIT,
+        version="1.0.0",
+        name="Sample music",
+        content_hash=load_registry(files.root).providers[DOMAIN].versions["1.0.0"].content_hash,
+        provider=ProviderFile.from_dict(provider_file()),
+    )
+    files.write("work/admission.json", report.to_dict())
+    files.write(
+        "work/plan.json", {"channels": {"nightly": [{"domain": DOMAIN, "version": "1.0.0"}]}}
+    )
+    result = {"domain": DOMAIN, "version": "1.0.0", "passed": passed}
+    if not passed:
+        result["reason"] = "it does not load"
+    files.write(
+        f"results/nightly/{DOMAIN}-1.0.0.json",
+        {"channel": "nightly", "checked": READ, "results": [result]},
+    )
+    return report
+
+
+def _read_admission(
+    files: Files, monkeypatch: pytest.MonkeyPatch, client: FakeClient, github: FakeGitHub
+) -> int:
+    """Run the read-admission command with a client of the API that answers as it is told."""
+    for name, value in {**ENVIRONMENT, "GITHUB_TOKEN": "a-token"}.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setattr(reading_module, "federated_client", lambda *_, **__: client)
+    monkeypatch.setattr("registry.cli.GitHub", lambda token: GitHub(token, github))
+    return main(["--root", str(files.root), "read-admission", str(files.root / "results"),
+                 "--repository", REGISTRY])  # fmt: skip
+
+
+def test_read_admission_reads_the_release_in_full_and_describes_it(
+    files: Files, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The release of a submission whose checks passed is read with its profile, for propose."""
+    _admission(files)
+    client = FakeClient(_message({**PASS, "profile": PROFILE}))
+
+    assert _read_admission(files, monkeypatch, client, FakeGitHub()) == 0
+
+    [request] = client.requests
+    assert request["output_config"]["format"]["schema"] is ADMISSION_SCHEMA
+    header = json.loads(request["messages"][0]["content"].split("\n")[2])
+    assert (header["version"], header["base_version"]) == ("1.0.0", None)
+    reading = load_model(files.root / "work" / ADMISSION_READING, Reading)
+    # the provider has no api.py, so the host keeps no file or line
+    assert reading == Reading(
+        Verdict.PASS,
+        summary=PASS["summary"],
+        profile=ReleaseProfile(
+            service=PROFILE["service"],
+            audio=PROFILE["audio"],
+            account=PROFILE["account"],
+            hosts=[ReleaseHost("api.example.com", "", None)],
+            dependencies=PROFILE["dependencies"],
+        ),
+    )
+    output = capsys.readouterr().out
+    assert f"{DOMAIN} 1.0.0: 1 input, 1 output tokens\n{DOMAIN} 1.0.0: pass\n" in output
+    assert PASS["summary"] not in output
+
+
+def test_read_admission_reads_nothing_when_the_checks_did_not_pass(
+    files: Files, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A release that failed its checks is not read, and the job succeeds."""
+    _admission(files, passed=False)
+
+    assert _read_admission(files, monkeypatch, FakeClient(), FakeGitHub()) == 0
+
+    assert not (files.root / "work" / ADMISSION_READING).exists()
+    assert "nothing to read: the admission checks did not pass" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    ("issue", "state", "release", "read"),
+    [
+        (ISSUE, "open", None, False),
+        (ISSUE + 2, "closed", None, False),
+        (ISSUE, "closed", "1.0.0 " + "5" * 64, True),
+        (ISSUE, "open", "", True),
+    ],
+    ids=["its open pull request", "a closed one of another issue", "other content", "unread"],
+)
+def test_read_admission_reads_a_release_once(
+    files: Files,
+    monkeypatch: pytest.MonkeyPatch,
+    issue: int,
+    state: str,
+    release: str | None,
+    read: bool,
+) -> None:
+    """A release a pull request of the bot shows a reading of, of any issue, is not read again."""
+    report = _admission(files)
+    assert report.provider is not None
+    github = FakeGitHub()
+    if release is None:
+        release = f"{report.version} {report.content_hash}"
+    line = f"<!-- admission-reading: hold {DOMAIN} {release} -->\n" if release else ""
+    github.pull(
+        REGISTRY,
+        f"admit/{DOMAIN}-{issue}",
+        f"{proposal_marker(report.provider, report)}\n{line}Closes #{issue}\n",
+        state=state,
+    )
+    client = FakeClient(_message({**PASS, "profile": PROFILE}))
+
+    assert _read_admission(files, monkeypatch, client, github) == 0
+
+    assert len(client.requests) == read
+    assert (files.root / "work" / ADMISSION_READING).exists() == read
+
+
+def test_read_admission_fails_when_the_reading_cannot_run(
+    files: Files, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Without a verdict the command fails and writes nothing, so propose says it was not read."""
+    _admission(files)
+    client = FakeClient(_status_error(anthropic.RateLimitError, 429))
+
+    assert _read_admission(files, monkeypatch, client, FakeGitHub()) == 1
+
+    assert not (files.root / "work" / ADMISSION_READING).exists()
+    assert capsys.readouterr().err == "error: the release could not be read: the API answered 429\n"

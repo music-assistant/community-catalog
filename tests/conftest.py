@@ -552,7 +552,7 @@ class FakeGitHub:
     def _pulls(
         self, request: urllib.request.Request, repository: str, path: str
     ) -> tuple[int, bytes]:
-        """List the open pull requests of a repository, open one, or change one."""
+        """List the open pull requests of a repository, or all, open one, or change one."""
         method = request.get_method()
         pulls = self.pulls.setdefault(repository, [])
         if found := re.fullmatch(r"pulls/(\d+)", path):
@@ -570,9 +570,9 @@ class FakeGitHub:
             pull = self.pull(repository, data["head"], data["body"], title=data["title"])
             return 201, json.dumps(pull).encode()
         query = parse_qs(urlsplit(request.full_url).query)
-        assert query["state"] == ["open"]
+        assert query["state"] in (["open"], ["all"])
         size, page = int(query["per_page"][0]), int(query["page"][0])
-        listed = [pull for pull in pulls if pull["state"] == "open"]
+        listed = [pull for pull in pulls if query["state"] == ["all"] or pull["state"] == "open"]
         return 200, json.dumps(listed[(page - 1) * size : page * size]).encode()
 
     def _graphql(self, request: urllib.request.Request) -> dict[str, Any]:

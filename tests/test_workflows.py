@@ -237,9 +237,9 @@ def test_no_workflow_holds_a_key_of_the_api() -> None:
         assert "ANTHROPIC_AUTH_TOKEN" not in text, path.name
 
 
-def test_only_the_apply_job_gets_an_identity_token_for_the_reading() -> None:
+def test_only_the_jobs_that_read_get_an_identity_token_for_the_reading() -> None:
     """
-    Of the jobs that run registry code, only apply may request an identity token.
+    Of the jobs that run registry code, only apply and the read job of the admission may get one.
 
     The federation rule of the reading accepts only a token of the environment releases. The
     other job with the permission publishes to GitHub Pages, which needs it, and runs nothing but
@@ -253,11 +253,13 @@ def test_only_the_apply_job_gets_an_identity_token_for_the_reading() -> None:
     }
 
     assert {job: access for job, access in grants.items() if access} == {
+        "admission.yml:read": "write",
         "publish.yml:deploy": "write",
         "releases.yml:apply": "write",
     }
     assert _effective(RELEASES, "apply") == {"contents": "read", "id-token": "write"}
     assert RELEASES["jobs"]["apply"]["environment"] == "releases"
+    assert ADMISSION["jobs"]["read"]["environment"] == "releases"
     deploy = _load(ROOT / ".github" / "workflows" / "publish.yml")["jobs"]["deploy"]
     assert deploy["environment"]["name"] == "github-pages"
     assert [step["uses"].split("@")[0] for step in _steps(deploy)] == ["actions/deploy-pages"]
@@ -337,8 +339,8 @@ def test_admission_runs_on_submissions() -> None:
     prepare = ADMISSION["jobs"]["prepare"]["if"]
     assert "github.event.issue.state == 'open'" in prepare
     assert "contains(github.event.issue.labels.*.name, 'submission')" in prepare
-    # every event of a closed submission closes its pull request: an edit of it cancels the run
-    # of its closing
+    # every event of a closed submission closes its pull request: a later event of it takes the
+    # place of a run of its closing that waits
     propose = ADMISSION["jobs"]["propose"]["if"]
     assert "github.event.issue.state == 'closed'" in propose
     assert "github.event.action" not in propose
@@ -366,6 +368,7 @@ def test_admission_writes_only_its_comment_and_pull_request() -> None:
     assert grants == {
         "prepare": {"contents": "read", "issues": "read"},
         "check": {},
+        "read": {"contents": "read", "pull-requests": "read", "id-token": "write"},
         "propose": {"contents": "read"},
         "result": {"contents": "read", "issues": "write"},
     }
@@ -376,6 +379,58 @@ def test_admission_writes_only_its_comment_and_pull_request() -> None:
         "permission-contents": "write",
         "permission-issues": "read",
         "permission-pull-requests": "write",
+    }
+
+
+def test_the_admission_reads_without_the_token_of_the_app() -> None:
+    """
+    The read job has the ids of the reading and no token of the app, propose the reverse.
+
+    It reads only on main, from the files of the providers and the work folder of the prepare
+    step, and a reading that cannot run fails the job but neither the run nor the pull request.
+    """
+    jobs = ADMISSION["jobs"]
+    read, propose = jobs["read"], jobs["propose"]
+    steps = _steps(read)
+    command = _step(steps, run="registry read-admission")
+
+    assert read["needs"] == ["prepare", "check"]
+    assert "github.ref == 'refs/heads/main'" in read["if"]
+    assert "needs.prepare.outputs.channels != '[]'" in read["if"]
+    assert "!cancelled()" in read["if"]
+    assert read["continue-on-error"] is True
+    assert not _app_tokens(read)
+    assert "secrets." not in json.dumps(read)
+    assert {
+        name: value for name, value in command["env"].items() if name.startswith("ANTHROPIC")
+    } == {name: f"${{{{ vars.{name} }}}}" for name in FEDERATION_VARIABLES}
+    assert command["env"]["GITHUB_TOKEN"] == "${{ github.token }}"  # noqa: S105 - an expression
+    assert all("ANTHROPIC" not in json.dumps(step) for step in steps if step is not command)
+    # the code that runs is the checkout's; the artifact gives only data
+    take = _step(steps, run="cp -R")
+    assert take["run"].split("\n")[1:3] == [
+        'cp -R "$RUNNER_TEMP/admission/providers" providers',
+        'cp -R "$RUNNER_TEMP/admission/work" work',
+    ]
+    upload = _step(steps, uses="actions/upload-artifact@")
+    assert (upload["with"]["name"], upload["with"]["path"]) == ("reading", "work/reading.json")
+    # propose takes the reading as data, whatever became of the read job
+    assert propose["needs"] == ["prepare", "check", "read"]
+    assert "needs.read" not in propose["if"]
+    assert "ANTHROPIC" not in json.dumps(propose)
+    download = _step(_steps(propose), uses="actions/download-artifact@", pattern="reading")
+    assert (download["with"]["merge-multiple"], download["with"]["path"]) == (True, "work")
+    assert propose["outputs"]["reading"] == "${{ steps.propose.outputs.reading }}"
+    result = _step(_steps(jobs["result"]), run="registry check-admission")
+    assert result["env"]["READING"] == "${{ needs.propose.outputs.reading }}"
+    assert '--reading "$READING"' in result["run"]
+
+
+def test_no_admission_run_is_cancelled_for_a_newer_one() -> None:
+    """A reading that started ends and counts, so an edit waits for the run before it."""
+    assert ADMISSION["concurrency"] == {
+        "group": "${{ github.workflow }}-${{ github.event.issue.number || inputs.issue }}",
+        "cancel-in-progress": False,
     }
 
 

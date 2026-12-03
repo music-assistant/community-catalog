@@ -35,6 +35,7 @@ if TYPE_CHECKING:
     from registry.models import (
         ChannelResults,
         FetchReport,
+        Reading,
         ReadingResult,
         ReadingResults,
         VersionResult,
@@ -500,6 +501,37 @@ def post_unread_report(
     return f"#{issue.number}: updated"
 
 
+def describe_hold(reading: Reading) -> str:
+    """
+    Return what a reading that held a release found, to follow "The reading of <the release>".
+
+    Its findings are shown as code, at most MAX_FINDINGS of them; a hold of the code gives its
+    reason instead.
+
+    :param reading: The reading, a hold.
+    """
+    shown = reading.findings[:MAX_FINDINGS]
+    more = len(reading.findings) - len(shown)
+    # without a summary, the code held the release instead of the model
+    if reading.summary is None:
+        files = ", ".join(code_span(finding.file) for finding in shown)
+        files += f" and {more} more" if more else ""
+        return f"could not judge it, because {reading.reason}{': ' if files else ''}{files}."
+    items = []
+    for finding in shown:
+        line = f", line {finding.line}" if finding.line is not None else ""
+        # a finding on a file the reading was not shown names no file
+        where = f"In {code_span(finding.file)}{line}, it" if finding.file else "It"
+        items.append(
+            f"- {where} may {RULES[finding.rule]}:\n\n{code_block(finding.explanation, '  ')}"
+        )
+    if more:
+        items.append(f"- And {more} more findings.\n")
+    if not items:
+        return "held it without naming what may cross a line of the rules."
+    return f"found what may cross a line of the rules:\n\n{''.join(items).rstrip('\n')}"
+
+
 def _check_failure(provider: Provider, channel: str, result: VersionResult) -> Failure:
     """Return the failure of a version that failed the checks on a channel."""
     version = result.version
@@ -547,46 +579,25 @@ def _hold(provider: Provider, result: ReadingResult) -> Failure:
         f"Each new release is read by Claude, an AI model, against the [rules of the community "
         f"catalog]({RULES_URL}). The reading of version {version} (commit `{commit}`, {read})"
     )
-    shown = reading.findings[:MAX_FINDINGS]
-    more = len(reading.findings) - len(shown)
     waits = (
         "A person of the Music Assistant team reads the release. Until then, servers are not "
         "offered it and keep the version they have."
     )
     # without a summary, the code held the release instead of the model
     if reading.summary is None:
-        files = ", ".join(code_span(finding.file) for finding in shown)
-        files += f" and {more} more" if more else ""
         return Failure(
             key=f"hold {version}",
             heading=f"Version {version} could not be read against the catalog rules",
-            text=(
-                f"{intro} could not judge it, because {reading.reason}"
-                f"{': ' if files else ''}{files}.\n\n{waits}"
-            ),
+            text=f"{intro} {describe_hold(reading)}\n\n{waits}",
         )
-    items = []
-    for finding in shown:
-        line = f", line {finding.line}" if finding.line is not None else ""
-        # a finding on a file the reading was not shown names no file
-        where = f"In {code_span(finding.file)}{line}, it" if finding.file else "It"
-        items.append(
-            f"- {where} may {RULES[finding.rule]}:\n\n{code_block(finding.explanation, '  ')}"
-        )
-    if more:
-        items.append(f"- And {more} more findings.\n")
-    found = (
-        f"found what may cross a line of the rules:\n\n{''.join(items)}\n"
-        if items
-        else "held it without naming what may cross a line of the rules.\n\n"
-    )
     return Failure(
         key=f"hold {version}",
         heading=f"Version {version} may cross a line of the catalog rules",
         text=(
-            f"{intro} {found}What the change does, in the words of the reading:\n\n"
-            f"{code_block(reading.summary)}\n"
-            f"{waits} If {'a finding' if items else 'the hold'} is wrong, say so in this issue."
+            f"{intro} {describe_hold(reading)}\n\nWhat the change does, in the words of the "
+            f"reading:\n\n{code_block(reading.summary)}\n"
+            f"{waits} If {'a finding' if reading.findings else 'the hold'} is wrong, say so in "
+            "this issue."
         ),
     )
 

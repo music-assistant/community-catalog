@@ -10,6 +10,7 @@ import sys
 import tarfile
 import tempfile
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from registry.admission import (
     COMMENT_MARKER,
@@ -45,11 +46,14 @@ from registry.models import (
     FetchReport,
     ProviderReport,
     ProviderStatus,
+    Reading,
     ReservedDomains,
     UnreadReport,
+    Verdict,
     VersionResult,
 )
 from registry.pipeline import (
+    ADMISSION_READING,
     ADMISSION_REPORT,
     CHANNELS_FOLDER,
     FETCH_REPORT,
@@ -80,6 +84,9 @@ from registry.report import (
     post_unread_report,
 )
 from registry.reserved import add_server_domains
+
+if TYPE_CHECKING:
+    import anthropic
 
 # the token the commands that talk to GitHub read from the environment
 TOKEN_VARIABLE = "GITHUB_TOKEN"  # noqa: S105 - the name, not a token
@@ -257,22 +264,9 @@ def _read(args: argparse.Namespace) -> None:
     """Read the new versions against the rules of the community catalog, and record the verdicts."""
     # the server image the check step runs in has no client of the API
     from registry.read import read_versions  # noqa: PLC0415
-    from registry.reading import (  # noqa: PLC0415
-        ReadingConfigurationError,
-        federated_client,
-        identity_token_provider,
-    )
+    from registry.reading import ReadingConfigurationError  # noqa: PLC0415
 
-    request_url, request_token, organization, rule, account, workspace = _environment(
-        *_ID_TOKEN_VARIABLES, *_FEDERATION_VARIABLES
-    )
-    client = federated_client(
-        identity_token_provider(GitHub(request_token), request_url),
-        organization_id=organization,
-        federation_rule_id=rule,
-        service_account_id=account,
-        workspace_id=workspace,
-    )
+    client = _reading_client()
     try:
         counts = read_versions(load_registry(args.root), client, args.work)
     except ReadingConfigurationError as err:
@@ -282,6 +276,39 @@ def _read(args: argparse.Namespace) -> None:
         f"{counts.passed} passed, {counts.held} held, {counts.pending} left for another night; "
         f"{counts.usage.input_tokens} input, {counts.usage.output_tokens} output tokens"
     )
+
+
+def _read_admission(args: argparse.Namespace) -> None:
+    """Read the latest release of a submission whose checks passed, and describe it."""
+    # the server image the check step runs in has no client of the API
+    from registry.read import read_admission  # noqa: PLC0415
+    from registry.reading import (  # noqa: PLC0415
+        ReadingConfigurationError,
+        ReadingRejectedError,
+        ReadingUnavailableError,
+    )
+
+    report, results = _admission(args)
+    try:
+        read_admission(
+            load_registry(args.root),
+            report,
+            results,
+            repository=args.repository,
+            github=GitHub(_token()),
+            client=_reading_client(),
+            work=args.work,
+        )
+    except (
+        ReadingUnavailableError,
+        ReadingRejectedError,
+        ReadingConfigurationError,
+        ValueError,
+        tarfile.TarError,
+        EOFError,
+    ) as err:
+        msg = f"the release could not be read: {err}"
+        raise CommandError(msg) from err
 
 
 def _check_folder(args: argparse.Namespace) -> int:
@@ -432,7 +459,12 @@ def _check_admission(args: argparse.Namespace) -> int:
         report,
         results,
         run_url=args.run_url,
-        proposal=Proposal(Outcome(args.outcome), args.pull_request or None, args.others.split())
+        proposal=Proposal(
+            Outcome(args.outcome),
+            args.pull_request or None,
+            args.others.split(),
+            Verdict(args.reading) if args.reading else None,
+        )
         if args.proposal == "success" and args.outcome
         else None,
         proposal_failed=args.proposal == "failure",
@@ -456,6 +488,7 @@ def _post_admission_comment(args: argparse.Namespace) -> None:
 def _propose_admission(args: argparse.Namespace) -> None:
     """Open or update the pull request that adds a provider whose checks passed, or close it."""
     report, results = _admission(args)
+    path = args.work / ADMISSION_READING
     proposal = propose_admission(
         load_registry(args.root),
         report,
@@ -465,6 +498,7 @@ def _propose_admission(args: argparse.Namespace) -> None:
         author=args.author,
         run_url=args.run_url,
         github=GitHub(_token()),
+        reading=_load(path, Reading) if path.exists() else None,
     )
     print(f"{proposal.outcome}: {proposal.url or 'no pull request'}")
     for url in proposal.others:
@@ -478,7 +512,7 @@ def _propose_admission(args: argparse.Namespace) -> None:
         with args.output.open("a", encoding="utf-8") as output:
             output.write(
                 f"outcome={proposal.outcome}\nurl={proposal.url or ''}\n"
-                f"others={' '.join(proposal.others)}\n"
+                f"others={' '.join(proposal.others)}\nreading={proposal.reading or ''}\n"
             )
 
 
@@ -535,6 +569,26 @@ def _token() -> str:
     return token
 
 
+def _reading_client() -> anthropic.Anthropic:
+    """
+    Return the client of the Claude API of the reading, from the environment of the workflow job.
+
+    :raises CommandError: A variable of the identity token or the federation is not set.
+    """
+    from registry.reading import federated_client, identity_token_provider  # noqa: PLC0415
+
+    request_url, request_token, organization, rule, account, workspace = _environment(
+        *_ID_TOKEN_VARIABLES, *_FEDERATION_VARIABLES
+    )
+    return federated_client(
+        identity_token_provider(GitHub(request_token), request_url),
+        organization_id=organization,
+        federation_rule_id=rule,
+        service_account_id=account,
+        workspace_id=workspace,
+    )
+
+
 def _environment(*names: str) -> list[str]:
     """
     Return the values of variables of the environment, in their order.
@@ -548,7 +602,7 @@ def _environment(*names: str) -> list[str]:
     return [os.environ[name] for name in names]
 
 
-def _load[T: (FetchReport, ProviderReport, ChannelReport, AdmissionReport, UnreadReport)](
+def _load[T: (FetchReport, ProviderReport, ChannelReport, AdmissionReport, UnreadReport, Reading)](
     path: Path, model: type[T]
 ) -> T:
     """
@@ -739,7 +793,20 @@ def _parser() -> argparse.ArgumentParser:  # noqa: PLR0915 - a statement per arg
         default="",
         help="the pull requests of other submissions of the domain, separated by spaces",
     )
+    command.add_argument(
+        "--reading",
+        choices=["", *(verdict.value for verdict in Verdict)],
+        default="",
+        help="the verdict of the reading the pull request shows; empty for none",
+    )
     command.set_defaults(run=_check_admission)
+
+    command = commands.add_parser("read-admission", help=_read_admission.__doc__, parents=[work])
+    command.add_argument("results", type=Path, help="the folder with the results files")
+    command.add_argument(
+        "--repository", required=True, help="the repository of the registry, as owner/name"
+    )
+    command.set_defaults(run=_read_admission)
 
     command = commands.add_parser(
         "post-admission-comment", help=_post_admission_comment.__doc__, parents=[issue]
@@ -756,7 +823,9 @@ def _parser() -> argparse.ArgumentParser:  # noqa: PLR0915 - a statement per arg
     )
     command.add_argument("--run-url", required=True, help="the address of the workflow run")
     command.add_argument(
-        "--output", type=Path, help="a file to add the outputs of the job to: outcome, url, others"
+        "--output",
+        type=Path,
+        help="a file to add the outputs of the job to: outcome, url, others, reading",
     )
     command.set_defaults(run=_propose_admission)
 

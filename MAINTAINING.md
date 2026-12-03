@@ -401,7 +401,8 @@ CI runs the same checks on the provider's checkout, in one container.
 `registry/reading.py` reads a release against the
 [rules](https://github.com/music-assistant/.github/blob/main/COMMUNITY_CATALOG_RULES.md) with
 one request to the Claude API (`claude-opus-5-5`): in full, or as its change since an earlier
-version. The release pipeline reads every new version this way; `read-archive` runs it by hand.
+version. The release pipeline reads every new version this way, the admission the latest release
+of a submission (see [Admission](#admission)); `read-archive` runs it by hand.
 
 - The model gets the instructions and rules in `registry/reading/` and one message with the
   release: a header from the manifest, a table of the files that were added, changed or removed,
@@ -484,8 +485,8 @@ the registry maintainers, with why the read step did not read it in the last run
 [Release issues](#release-issues)).
 
 **Authentication.** The reading has no key of the API: it uses workload identity federation. The
-apply job has the permission `id-token: write`, and the environment `releases` holds four
-variables: `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_FEDERATION_RULE_ID`,
+apply job and the read job of the admission have the permission `id-token: write`, and the
+environment `releases` holds four variables: `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_FEDERATION_RULE_ID`,
 `ANTHROPIC_SERVICE_ACCOUNT_ID` and `ANTHROPIC_WORKSPACE_ID`. For each token of the API, the
 client requests a new identity token of the job from GitHub, for the audience
 `https://api.anthropic.com`, and exchanges it under the federation rule: an identity token lives
@@ -511,7 +512,9 @@ The workflow `admission.yml` runs when such an issue is opened, edited, reopened
 hand for an issue number (Actions → Admission → Run workflow), for example after a new release. It
 runs the workflow file and the code of the commit it runs at: `main` for an issue, the chosen branch
 by hand. Nothing of the event reaches a script but through its environment; the registry reads the
-issue (author, text) through the API, as data, and accepts only the fields of the form.
+issue (author, text) through the API, as data, and accepts only the fields of the form. One run per
+issue runs at a time and none is cancelled for a newer one, so a reading that started ends and
+counts: an event while a run is in progress waits, and a later one takes its place.
 
 It checks:
 
@@ -534,11 +537,21 @@ Its jobs:
 2. **check** runs once per channel the plan holds a version for, exactly as the check of the
    release pipeline: no token, provider code only in the containers of `scripts/check-channel.sh`.
    A submission that failed a requirement starts no check job, so its code never runs;
-3. **propose** runs only on `main`, in the environment `releases`, with a token of the Music
+3. **read** runs only on `main`, in the environment `releases`, and reads the latest release in
+   full against the rules (see [The reading of a release](#the-reading-of-a-release)), with the
+   profile of an admission: only when every requirement passed and the release passed on a
+   channel. It holds the identity token of the reading and may read pull requests, but holds no
+   token of the app. It takes only the files of the providers and the work folder of the prepare
+   job (the checks, the plan and the archive), as data, and runs only its checked out code. A
+   release is read once: nothing is read when a pull request of the bot, open or closed and of
+   any issue, shows a reading of the same domain, version and content hash, so closing and
+   reopening the issue or submitting it again buys no new reading. A reading that cannot run
+   fails this job but not the run;
+4. **propose** runs only on `main`, in the environment `releases`, with a token of the Music
    Assistant Bot app limited to the contents and pull requests of this repository, and to
-   reading its issues. It runs only its checked out code, and reads the report, the plan and the
-   results as data. It runs also for every event of a closed submission. It reads the issue
-   again, and a pull request is never changed: it holds what one run checked.
+   reading its issues. It runs only its checked out code, and reads the report, the plan, the
+   results and the reading as data. It runs also for every event of a closed submission. It reads
+   the issue again, and a pull request is never changed: it holds what one run checked and read.
    * The checks passed and the issue is still open, labelled and holds the text that was
      checked: when the open pull request of the issue holds the same `provider.json` (whatever
      its `added`) and release, as a move or not as the submission, it stands. Otherwise that
@@ -546,12 +559,24 @@ Its jobs:
      branch `admit/<domain>-<issue>` is made from `main` with one commit that adds only the
      `provider.json` (a move adds a second one that adds the domain to `moving` in the
      `reserved_domains.json` of that commit of `main`, unless that lists it already), and only
-     then the pull request "Admit <domain>" is opened, with the result, and closes the issue when
-     merged. Before it writes, it checks the provider against the `reserved_domains.json` of that
+     then the pull request "Admit <domain>" is opened, with the reading and the result, and
+     closes the issue when merged. Before it writes, it checks the provider against the `reserved_domains.json` of that
      commit, which may be newer than the checkout: the domain of a plain admission is still free,
      the one of a move is still a provider the server ships. A run cut off at any of these steps
      leaves no open pull request whose file and text disagree, and the next run finishes the
      work.
+   * The reading is a section above the result: the verdict, the findings and the summary, and
+     the profile (the service, how the audio reaches the server, the account, the requirements
+     of the manifest and what the provider uses beyond them, and the hosts it contacts); every
+     text of the model is shown as code. The second line of the pull request,
+     `<!-- admission-reading: pass <domain> <version> <content hash> -->` or `hold`, gives the
+     verdict and the release it is about. Without a reading the section says so and how to have
+     the release read: run the workflow again for the issue. A release that was read before is
+     not read again: the pull request carries the second line of the pull request with that
+     reading, and the section names that pull request for the findings. A pull request without a
+     reading does not stand for a run that read the release: the one with the reading takes its
+     place, with a line that says so on the one it closes. So does a hold for a pass, never a
+     pass for a hold. One with a reading stands for a run that read nothing.
    * Nothing is written to the branch while another pull request (of a person, say) uses it:
      the outcome is a conflict, which the result names.
    * Otherwise, and when the issue is closed, the open pull request of the issue is closed with
@@ -563,20 +588,20 @@ Its jobs:
    that no open pull request uses, left by an interrupted run, is deleted first. One propose job
    per issue runs at a time: the next waits until the one before has ended, also when that one
    was cancelled. The job reports its outcome to the next one;
-4. **result** writes the result in the job summary and as one comment on the issue, which every
+5. **result** writes the result in the job summary and as one comment on the issue, which every
    run updates, with the workflow's own token: what was checked (repository, release, commit and
    when), what passed and what happens next, also when the issue is no valid submission or the
    checks could not run. What happens next follows from the outcome of propose: only a pull
-   request that holds what this run checked is offered for merging, with its link; a closed or
-   changed issue, a conflict on the branch or a failed propose job says so instead. The job fails
-   when the checks did not pass.
+   request that holds what this run checked is offered for merging, with its link and one line
+   with the verdict of its reading; a closed or changed issue, a conflict on the branch or a
+   failed propose job says so instead. The job fails when the checks did not pass.
 
 Everything the issue, the repository or the release holds is shown as code; the repository, the
 release and the commit link to GitHub. A channel whose checks could not run shows as not checked,
 which is no failure. A registry maintainer reviews the provider against the
-[rules](https://github.com/music-assistant/.github/blob/main/COMMUNITY_CATALOG_RULES.md) and
-decides by approving and merging the pull request. The next night the release pipeline takes its
-latest release.
+[rules](https://github.com/music-assistant/.github/blob/main/COMMUNITY_CATALOG_RULES.md), with the
+reading at the top of the pull request, and decides by approving and merging it. The next night
+the release pipeline takes its latest release.
 
 Removing the label `submission` takes an issue out of the flow: no run looks at it any more, so
 whoever removes the label closes the bot's pull request of that issue by hand.
@@ -666,5 +691,4 @@ pipeline closes it once none waits.
   same app pushes the commits of the release pipeline to `main`. A separate app for the pull
   requests would remove that.
 - Running the provider's own tests in the check step.
-- A summary by a review bot of Music Assistant on the pull request of a submission.
 - Making the changes a maintainer asks for with the form "Report or change a provider" by the bot.
