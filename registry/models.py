@@ -74,6 +74,17 @@ class Verdict(StrEnum):
 
 
 @dataclass
+class AdmissionReading(StrictModel):
+    """The reading of the release a provider was admitted with, which counts as its first."""
+
+    version: str
+    # the content that was read; a release of the version with other content is refused
+    content_hash: str
+    verdict: Verdict
+    read: str
+
+
+@dataclass
 class ProviderFile(StrictModel):
     """`providers/<domain>/provider.json`: a provider, written at admission."""
 
@@ -104,6 +115,8 @@ class ProviderFile(StrictModel):
     # versions a registry maintainer accepted without a pass of the reading: a link to why, by
     # version
     cleared_versions: dict[str, str] = field(default_factory=dict)
+    # the release pipeline records it in the version file of that version when it takes it
+    admission_reading: AdmissionReading | None = None
 
 
 @dataclass

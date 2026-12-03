@@ -11,6 +11,11 @@ on:
     # after the nightly of the server, so the nightly channel is checked on tonight's image
     - cron: "17 6 * * *"
       timezone: "Europe/Amsterdam"
+  # an admission, a clearance or a block takes effect within minutes; this workflow never writes a
+  # provider.json, so its own push does not start it again
+  push:
+    branches: [main]
+    paths: ["providers/*/provider.json"]
   workflow_dispatch:
 
 permissions: {}
@@ -176,6 +181,10 @@ jobs:
               git add "$path"
             fi
           done
+          if ! git diff --cached --quiet -- "providers/*/provider.json"; then
+            echo "::error::The pipeline changed a provider.json, whose push would start it again."
+            exit 1
+          fi
           if git diff --cached --quiet; then
             echo "Nothing changed"
           else
@@ -183,7 +192,22 @@ jobs:
             git config user.name "${APP_SLUG}[bot]"
             git config user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
             git commit -m "Record new releases and check results"
-            git push "https://x-access-token:${GH_TOKEN}@github.com/${REPOSITORY}.git" HEAD:main
+            # a merge during the run moved main and starts a run of its own: the commit goes on
+            # top of it. The index files are made from the providers, so where a merge changed
+            # them as well (a clearance, say) those of main are taken and all are made again; a
+            # conflict anywhere else fails this run
+            remote="https://x-access-token:${GH_TOKEN}@github.com/${REPOSITORY}.git"
+            git fetch --quiet "$remote" main
+            git rebase FETCH_HEAD || {
+              [ -z "$(git diff --name-only --diff-filter=U -- . ':(exclude)site')" ]
+              git checkout HEAD -- site
+              GIT_EDITOR=true git rebase --continue
+            }
+            uv run --no-dev python -m registry build
+            git add site
+            git commit --quiet --amend --no-edit
+            uv run --no-dev python -m registry validate
+            git push "$remote" HEAD:main
           fi
           echo "recorded=true" >> "$GITHUB_OUTPUT"
       # what the reading found, for the issues of the report; only counts reach the log

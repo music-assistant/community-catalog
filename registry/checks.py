@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
 
     from registry.models import (
+        AdmissionReading,
         Channel,
         Channels,
         CheckResult,
@@ -112,6 +113,8 @@ def check_provider(provider: ProviderFile, reserved: ReservedDomains) -> list[st
             problems.append(f"cleared_versions: {version!r} is not a version: MAJOR.MINOR.PATCH")
         if not formats.is_https_url(url):
             problems.append(f"cleared_versions: {version}: {url!r} is not an https address")
+    if provider.admission_reading is not None:
+        problems += _admission_reading_problems(provider.admission_reading)
     problems += _date_problems("added", provider.added)
     return problems
 
@@ -164,9 +167,12 @@ def check_kept_versions(provider: ProviderFile, versions: Mapping[str, VersionFi
     """
     Return what is wrong in the versions a provider.json blocks or clears.
 
+    The version of the admission reading may be cleared before the release pipeline takes it.
+
     :param provider: The content of the provider.json.
     :param versions: The version files of the provider, by version.
     """
+    admitted = provider.admission_reading.version if provider.admission_reading else None
     return [
         f"{key}: {version} has no version file"
         for key, kept in (
@@ -174,7 +180,7 @@ def check_kept_versions(provider: ProviderFile, versions: Mapping[str, VersionFi
             ("cleared_versions", provider.cleared_versions),
         )
         for version in kept
-        if version not in versions
+        if version not in versions and not (key == "cleared_versions" and version == admitted)
     ]
 
 
@@ -283,6 +289,20 @@ def _reading_problems(reading: VersionReading, version: str) -> list[str]:
         and formats.version_key(reading.base) < formats.version_key(version)
     ):
         problems.append(f"reading.base: {reading.base!r} is not a version below {version}")
+    return problems
+
+
+def _admission_reading_problems(reading: AdmissionReading) -> list[str]:
+    """Return what is wrong in the reading of the release a provider was admitted with."""
+    problems = _date_problems("admission_reading.read", reading.read)
+    if not formats.is_version(reading.version):
+        problems.append(
+            f"admission_reading.version: {reading.version!r} is not a version: MAJOR.MINOR.PATCH"
+        )
+    if not formats.is_content_hash(reading.content_hash):
+        problems.append(
+            f"admission_reading.content_hash: {reading.content_hash!r} is not a sha256 hex digest"
+        )
     return problems
 
 

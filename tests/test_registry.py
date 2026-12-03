@@ -9,7 +9,15 @@ import pytest
 
 from registry.models import Verdict, VersionFile, VersionReading
 from registry.registry import InvalidRegistryError, load_registry
-from tests.conftest import DOMAIN, NIGHTLY_IMAGE, ROOT, manifest, provider_file, version_file
+from tests.conftest import (
+    CONTENT_HASH,
+    DOMAIN,
+    NIGHTLY_IMAGE,
+    ROOT,
+    manifest,
+    provider_file,
+    version_file,
+)
 
 if TYPE_CHECKING:
     from tests.conftest import Files
@@ -18,6 +26,7 @@ PROVIDER = f"providers/{DOMAIN}/provider.json"
 VERSION = f"providers/{DOMAIN}/versions/1.0.0.json"
 ISSUE = "https://github.com/music-assistant/community-catalog/issues/31"
 READ = "2026-11-03T03:00:00Z"
+ADMISSION = {"version": "1.0.0", "content_hash": CONTENT_HASH, "verdict": "hold", "read": READ}
 
 
 def _problems(files: Files) -> list[str]:
@@ -205,6 +214,21 @@ def test_provider_file_shape(files: Files, changes: dict[str, Any], problem: str
             DOMAIN,
             {"status": "blocked", "reason": "x", "reason_url": "https://[::1"},
             "reason_url: 'https://[::1' is not an https address",
+        ),
+        (
+            DOMAIN,
+            {"admission_reading": {**ADMISSION, "version": "1.0"}},
+            "admission_reading.version: '1.0' is not a version",
+        ),
+        (
+            DOMAIN,
+            {"admission_reading": {**ADMISSION, "content_hash": "x"}},
+            "admission_reading.content_hash: 'x' is not a sha256 hex digest",
+        ),
+        (
+            DOMAIN,
+            {"admission_reading": {**ADMISSION, "read": "2026-11-03"}},
+            "admission_reading.read: '2026-11-03' is not a date in UTC",
         ),
     ],
 )
@@ -473,6 +497,20 @@ def test_a_cleared_version_needs_a_version_file(files: Files) -> None:
     files.version("1.0.0")
 
     assert _problems(files) == [f"{PROVIDER}: cleared_versions: 2.0.0 has no version file"]
+
+
+def test_the_version_read_at_admission_is_cleared_before_its_version_file(files: Files) -> None:
+    """A held admission clears its version, which the release pipeline takes after the merge."""
+    cleared = {"1.0.0": ISSUE, "2.0.0": ISSUE}
+    files.provider(admission_reading=ADMISSION, cleared_versions=cleared)
+
+    assert _problems(files) == [f"{PROVIDER}: cleared_versions: 2.0.0 has no version file"]
+
+    files.provider(admission_reading=ADMISSION, cleared_versions={"1.0.0": ISSUE})
+    provider = load_registry(files.root).providers[DOMAIN]
+    assert provider.file.cleared_versions == {"1.0.0": ISSUE}
+    # without its version file, the cleared version is not offered
+    assert provider.accepted() == set()
 
 
 def test_blocked_version_needs_a_version_file(files: Files) -> None:

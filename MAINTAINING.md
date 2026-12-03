@@ -81,7 +81,8 @@ keeps for want of a maintainer names the people who made it.
 | `status` | Optional, default `listed`. `listed`, `withdrawn` (not offered; what is installed keeps loading) or `blocked` (loaded by no server). |
 | `reason`, `reason_url` | Why the provider is withdrawn or blocked, and an `https` link to more. Required for those two, absent for `listed`. |
 | `blocked_versions` | Optional. Version to reason. A blocked version is loaded by no server. |
-| `cleared_versions` | Optional. Version to an `https` link to why: a version a registry maintainer accepted after reading it, while it was not accepted: the [reading](#versionsversionjson) held it, had not read it yet (for example when the reading cannot run), or passed it against a base that is no longer accepted. A clearance may be removed again: the version, and a pass read against it, are then no longer accepted. |
+| `cleared_versions` | Optional. Version to an `https` link to why: a version a registry maintainer accepted after reading it, while it was not accepted: the [reading](#versionsversionjson) held it, had not read it yet (for example when the reading cannot run), or passed it against a base that is no longer accepted. A clearance may be removed again: the version, and a pass read against it, are then no longer accepted. Each cleared version has a version file, except the version of `admission_reading`, which a merged admission whose reading held clears before the release pipeline takes it. |
+| `admission_reading` | Optional, written by the bot at admission. The reading of the release the provider was admitted with: its `version`, the `content_hash` that was read, the `verdict` and when it was `read`. When the release pipeline takes that version as the first version of the provider, its version file gets this reading as a reading in full, so it counts as a reading of the night; a release of that version with another content hash is refused. Once the provider has a version, it counts for nothing. |
 
 ### versions/\<version\>.json
 
@@ -116,7 +117,7 @@ keeps for want of a maintainer names the people who made it.
 | `icon_svg` | The provider's `icon.svg`, when it has one that passes the icon rules below. |
 | `released` | When the version was released. |
 | `checks` | The result per channel in `channels.json`: passed or not, when, and why not, in one line of at most 300 printable characters. |
-| `reading` | Absent until the version is read against the rules. `verdict` is `pass` or `hold` (waits for a person), `read` when. `base` is the lower version whose change was read, or `null` when the version was read in full; it has a version file. A pass accepts the version only while its base is accepted (see [The index](#the-index)). |
+| `reading` | Absent until the version is read against the rules, at night or, for the release a provider was admitted with, at its admission. `verdict` is `pass` or `hold` (waits for a person), `read` when. `base` is the lower version whose change was read, or `null` when the version was read in full; it has a version file. A pass accepts the version only while its base is accepted (see [The index](#the-index)). |
 
 ### refused/\<version\>.json
 
@@ -310,8 +311,11 @@ branch of the server; a domain leaves the list by hand, once no supported channe
 
 ## The release pipeline
 
-The workflow `releases.yml` runs every night, after the nightly of the server, and on request;
-only a run on `main` records or reports anything. Its jobs share only files:
+The workflow `releases.yml` runs every night, after the nightly of the server, on request, and on
+a push to `main` that changes a `provider.json`, so an admission, a clearance or a block takes
+effect within minutes. Only a run on `main` records or reports anything. The pipeline never writes
+a `provider.json`: apply fails when it finds a change to one, so its own push cannot start the
+workflow again. Its jobs share only files:
 
 1. **Fetch** reads the releases of every provider that is not blocked, many repositories per
    GraphQL request, with the ids of each repository and its owner. A provider whose repository
@@ -322,8 +326,10 @@ only a run on `main` records or reports anything. Its jobs share only files:
    So of several releases since the last night only the newest is taken. It streams the archive
    of the tagged commit to disk, at most 100 MiB, and runs `add-version` on it: what that refuses
    (also a larger archive, or a provider folder of more than 100 MiB) becomes a refused file with
-   the reason, and the release is not tried again. An archive that cannot be downloaded is tried
-   again the next night. It then downloads the archives of every version the check step needs,
+   the reason, and the release is not tried again. The release of the `admission_reading` of a
+   provider gets that reading in its version file, and is refused when its content hash is not
+   the one that was read. An archive that cannot be downloaded is tried again the next night. It
+   then downloads the archives of every version the check step needs,
    and writes the plan: per channel that is tested, the versions to check whose archive it has.
    Those are the versions without a result for the channel, the current `latest` of each provider
    on the channel, and the three newest versions above it that are not blocked, so a version that
@@ -358,7 +364,12 @@ only a run on `main` records or reports anything. Its jobs share only files:
    the new versions against the rules (see [In the release pipeline](#in-the-release-pipeline)),
    writes the index files again (also when the read step was stopped before it did), validates
    and pushes to `main` with the token of the Music Assistant Bot app, which it makes once the
-   reading is done: the token lives an hour. A version that stops passing on a channel
+   reading is done: the token lives an hour. When a merge moved `main` during the run, the commit
+   is rebased onto it, the index files are written again and the registry validated again before
+   the push. Index files the merge changed as well (a clearance, say) are taken from `main` before
+   they are written again, so the readings of the run are kept; any other conflict, or a registry
+   that is no longer valid, fails the run, and the run that merge started records it all again.
+   A version that stops passing on a channel
    leaves that channel's index: the newest version that still passes there becomes `latest`. A
    check that could not run removes a failed result of its version on that channel and keeps a
    passed one, so the version is not offered there until it passes. The push starts the Publish
@@ -476,8 +487,10 @@ team reads the release, and that servers are not offered it until then. If a fin
 the maintainer says so in the issue. That person reads the release, and then accepts the version
 with `clear-version <domain> <version> --reason <issue>` or blocks it with `block-version`, in a
 pull request; the next run closes the issue when nothing else in it waits. A new provider is
-offered once the reading passed its first version or a registry maintainer cleared it: the
-admission accepts no version.
+offered once the reading passed its first version or a registry maintainer cleared it. The reading
+at admission is the first reading of the release it read (see `admission_reading` in
+[provider.json](#providerjson)): merging the admission accepts that version, a pass as a pass and
+a hold by the clearance its pull request adds, so the person who decides does so once.
 
 **Waiting.** A version of a listed provider that passed the checks on a channel and still waits
 for its reading on the third night after its release (two days after it) goes into one issue for
@@ -565,6 +578,11 @@ Its jobs:
      the one of a move is still a provider the server ships. A run cut off at any of these steps
      leaves no open pull request whose file and text disagree, and the next run finishes the
      work.
+   * With a reading, its own or the one it carries from a pull request before it, the
+     `provider.json` also holds it as `admission_reading`, and a hold clears the version in
+     `cleared_versions` with the issue as the reason; the pull request says in bold that merging
+     also accepts that version. Without a reading it holds neither, and the release pipeline
+     reads the release after the merge.
    * The reading is a section above the result: the verdict, the findings and the summary, and
      the profile (the service, how the audio reaches the server, the account, the requirements
      of the manifest and what the provider uses beyond them, and the hosts it contacts); every
@@ -600,8 +618,8 @@ Everything the issue, the repository or the release holds is shown as code; the 
 release and the commit link to GitHub. A channel whose checks could not run shows as not checked,
 which is no failure. A registry maintainer reviews the provider against the
 [rules](https://github.com/music-assistant/.github/blob/main/COMMUNITY_CATALOG_RULES.md), with the
-reading at the top of the pull request, and decides by approving and merging it. The next night
-the release pipeline takes its latest release.
+reading at the top of the pull request, and decides by approving and merging it. The merge starts
+the release pipeline, which takes its latest release within minutes.
 
 Removing the label `submission` takes an issue out of the flow: no run looks at it any more, so
 whoever removes the label closes the bot's pull request of that issue by hand.

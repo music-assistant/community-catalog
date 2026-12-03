@@ -6,6 +6,7 @@ import http.client
 import json
 import re
 import shutil
+from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -882,6 +883,15 @@ def _consistent(github: FakeGitHub, pull: dict[str, Any]) -> bool:
     if content is None or release is None or marker is None:
         return False
     provider = ProviderFile.from_dict(json.loads(content))
+    # the reading the text shows is in the file, and a hold is cleared
+    verdict = pull_request_reading(pull["body"])
+    cleared = {"1.0.0": f"https://github.com/{REGISTRY}/issues/{ISSUE}"}
+    admission = provider.admission_reading
+    if (admission and admission.verdict) != verdict or provider.cleared_versions != (
+        cleared if verdict is Verdict.HOLD else {}
+    ):
+        return False
+    provider = replace(provider, admission_reading=None, cleared_versions={})
     moving = f"Admits ` {domain} ` as a move out of the Music Assistant server" in pull["body"]
     checked = AdmissionReport(
         checked="",
@@ -1023,9 +1033,41 @@ def test_the_reading_opens_the_pull_request(files: Files, github: FakeGitHub) ->
         "  - ` the user's server `\n"
     ) in text
     assert _consistent(github, pull)
-    # the reading adds nothing to the provider.json
     content = github.files[REGISTRY, f"admit/{DOMAIN}-{ISSUE}", f"providers/{DOMAIN}/provider.json"]
-    assert "cleared_versions" not in json.loads(content)
+    proposed = ProviderFile.from_dict(json.loads(content))
+    assert proposed.admission_reading is not None
+    assert proposed.admission_reading.to_dict() == {
+        "version": "1.0.0",
+        "content_hash": CONTENT_HASH,
+        "verdict": "pass",
+        "read": proposed.admission_reading.read,
+    }
+    assert is_date(proposed.admission_reading.read)
+    assert proposed.cleared_versions == {}
+    assert "Merging accepts this version: the release pipeline takes it minutes after" in text
+
+
+def test_merging_a_held_admission_accepts_its_version(files: Files, github: FakeGitHub) -> None:
+    """The person decides once: a hold is cleared by the merge, with the issue as the reason."""
+    _propose(files, github, _passed(), reading=HELD)
+
+    [pull] = github.pulls[REGISTRY]
+    content = github.files[REGISTRY, f"admit/{DOMAIN}-{ISSUE}", f"providers/{DOMAIN}/provider.json"]
+    proposed = ProviderFile.from_dict(json.loads(content))
+    assert proposed.cleared_versions == {"1.0.0": f"https://github.com/{REGISTRY}/issues/{ISSUE}"}
+    assert proposed.admission_reading is not None
+    assert (proposed.admission_reading.verdict, proposed.admission_reading.content_hash) == (
+        Verdict.HOLD,
+        CONTENT_HASH,
+    )
+    assert (
+        "**Merging also accepts this version**: this pull request lists it in "
+        f"`cleared_versions`, with #{ISSUE} as the reason." in pull["body"]
+    )
+    assert _consistent(github, pull)
+    # what CI validates in the pull request: main with its provider.json, without a version file
+    files.write(f"providers/{DOMAIN}/provider.json", content.decode())
+    assert set(load_registry(files.root).providers) == {DOMAIN}
 
 
 @pytest.mark.parametrize(
@@ -1185,6 +1227,13 @@ def test_a_release_read_before_is_not_read_again(files: Files, github: FakeGitHu
         f"held in #{old['number']}, which shows what the reading found. It is not read again"
         in new["body"]
     )
+    # the hold it carries is recorded and cleared, so it is not read again after the merge
+    content = github.files[REGISTRY, f"admit/{DOMAIN}-{ISSUE}", f"providers/{DOMAIN}/provider.json"]
+    proposed = ProviderFile.from_dict(json.loads(content))
+    assert proposed.admission_reading is not None
+    assert proposed.admission_reading.verdict is Verdict.HOLD
+    assert "**Merging also accepts this version**" in new["body"]
+    assert _consistent(github, new)
     # the pull request it carries the reading of stands for the next run
     proposal = _propose(files, github, _passed())
     assert (proposal.outcome, proposal.url) == (Outcome.STANDS, new["html_url"])
