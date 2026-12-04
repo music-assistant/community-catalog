@@ -41,12 +41,14 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           MARKER: "<!-- not-a-form -->"
           COMMENT: |
-            This repository is the registry of the Music Assistant community catalog and gives no support, so this issue is closed.
+            This repository is the registry of the Music Assistant community catalog. It takes issues only through its two forms and gives no support, so this issue is closed.
 
-            - **Help with a provider** from the community catalog: its own maintainer, through the **Get help** button in the app or the provider's repository.
-            - **Help with Music Assistant**: the [support repository](https://github.com/music-assistant/support/issues/new/choose) or [Discord](https://discord.gg/kaVm8hGpne).
+            If you filled in one of the forms, this issue did not get the label of the form, so it is not picked up: open the form again from the links below.
+
             - **Submitting a provider**: the form [Submit a provider](https://github.com/music-assistant/community-catalog/issues/new?template=submit-provider.yml).
             - **Reporting a provider**, or changing or removing your own: the form [Report or change a provider](https://github.com/music-assistant/community-catalog/issues/new?template=report-provider.yml).
+            - **Help with a provider** from the community catalog: its own maintainer, through the **Get help** button in the app or the provider's repository.
+            - **Help with Music Assistant**: the [support repository](https://github.com/music-assistant/support/issues/new/choose) or [Discord](https://discord.gg/kaVm8hGpne).
         run: |
           posted=$(gh api --paginate "repos/$REPOSITORY/issues/$NUMBER/comments" | jq -r \
             --arg marker "$MARKER" '.[] | select(.user.login == "github-actions[bot]"
