@@ -78,7 +78,8 @@ def test_an_issue_gets_one_comment_and_is_closed(tmp_path: Path) -> None:
     assert comment[:2] == ["api", "repos/someone/registry/issues/5/comments"]
     assert comment[2] == "-f"
     assert comment[3] == f"body={MARKER}\n{STEP['env']['COMMENT']}".rstrip("\n")
-    for text in ("gives no support", "support/issues/new/choose", "discord.gg",
+    for text in ("gives no support", "did not get the label of the form",
+                 "support/issues/new/choose", "discord.gg",
                  "template=submit-provider.yml", "template=report-provider.yml"):  # fmt: skip
         assert text in comment[3], text
     assert close == CLOSE
