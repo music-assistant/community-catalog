@@ -32,6 +32,7 @@ from registry.content import read_folder
 from registry.files import parse_model
 from registry.models import (
     Reading,
+    ReadingAdvice,
     ReadingFinding,
     ReleaseHost,
     ReleaseProfile,
@@ -59,6 +60,8 @@ MAX_REQUEST = 1_500_000
 MAX_INPUT_TOKENS = 900_000
 MAX_EXPLANATION = 400
 MAX_SUMMARY = 600
+# the most advice a reading keeps, the first the model gives
+MAX_ADVICE = 5
 # each text of the profile of a release at admission, and how many hosts it names
 MAX_PROFILE_TEXT = 300
 MAX_HOSTS = 20
@@ -107,6 +110,7 @@ class ReadingAnswer(StrictModel):
 
     verdict: Verdict
     findings: list[ReadingFinding]
+    advice: list[ReadingAdvice]
     summary: str
 
 
@@ -191,9 +195,22 @@ ANSWER_SCHEMA: dict[str, Any] = {
                 "additionalProperties": False,
             },
         },
+        "advice": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "file": {"type": "string"},
+                    "line": {"anyOf": [{"type": "integer"}, {"type": "null"}]},
+                    "explanation": {"type": "string"},
+                },
+                "required": ["file", "line", "explanation"],
+                "additionalProperties": False,
+            },
+        },
         "summary": {"type": "string"},
     },
-    "required": ["verdict", "findings", "summary"],
+    "required": ["verdict", "findings", "advice", "summary"],
     "additionalProperties": False,
 }
 # the answer format at admission: also the profile of the release
@@ -546,8 +563,9 @@ def _verdict(response: Message, changes: list[FileChange], *, admission: bool) -
     Return the reading the answer of the model gives.
 
     An answer in the answer format is taken as it is meant: a hold, or a pass with findings, is a
-    hold. A citation of a file or line the model was not shown is left out, and a text that is
-    too long is shortened, as are the hosts of a profile beyond MAX_HOSTS.
+    hold, and advice changes no verdict. A citation of a file or line the model was not shown is
+    left out, and a text that is too long is shortened, as are the advice beyond MAX_ADVICE and
+    the hosts of a profile beyond MAX_HOSTS.
 
     :param response: The answer of the API.
     :param changes: The files the model was shown.
@@ -571,13 +589,16 @@ def _verdict(response: Message, changes: list[FileChange], *, admission: bool) -
         raise _invalid("it is not in the answer format") from None
     shown = {change.path: change for change in changes}
     findings = [_shown_finding(finding, shown) for finding in answer.findings]
+    advice = [_shown_advice(item, shown) for item in answer.advice[:MAX_ADVICE]]
     summary = _shorten(answer.summary, MAX_SUMMARY)
     profile = _shown_profile(answer.profile, shown) if isinstance(answer, AdmissionAnswer) else None
     if findings:
-        return Reading(Verdict.HOLD, findings=findings, summary=summary, profile=profile)
+        return Reading(
+            Verdict.HOLD, findings=findings, advice=advice, summary=summary, profile=profile
+        )
     if answer.verdict is Verdict.PASS:
-        return Reading(Verdict.PASS, summary=summary, profile=profile)
-    return Reading(Verdict.HOLD, reason=NO_FINDING, summary=summary, profile=profile)
+        return Reading(Verdict.PASS, advice=advice, summary=summary, profile=profile)
+    return Reading(Verdict.HOLD, reason=NO_FINDING, advice=advice, summary=summary, profile=profile)
 
 
 def _invalid(flaw: str) -> ReadingUnavailableError:
@@ -594,6 +615,17 @@ def _shown_finding(finding: ReadingFinding, changes: dict[str, FileChange]) -> R
     """
     file, line = _shown_citation(finding.file, finding.line, changes)
     return ReadingFinding(finding.rule, file, line, _shorten(finding.explanation, MAX_EXPLANATION))
+
+
+def _shown_advice(advice: ReadingAdvice, changes: dict[str, FileChange]) -> ReadingAdvice:
+    """
+    Return advice of the model without a file or line it was not shown, and not too long.
+
+    :param advice: The advice.
+    :param changes: The files the model was shown, by path.
+    """
+    file, line = _shown_citation(advice.file, advice.line, changes)
+    return ReadingAdvice(file, line, _shorten(advice.explanation, MAX_EXPLANATION))
 
 
 def _shown_profile(profile: ReleaseProfile, changes: dict[str, FileChange]) -> ReleaseProfile:

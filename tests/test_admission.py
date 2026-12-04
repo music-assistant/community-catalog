@@ -41,6 +41,7 @@ from registry.models import (
     Finding,
     ProviderFile,
     Reading,
+    ReadingAdvice,
     ReadingFinding,
     ReleaseHost,
     ReleaseProfile,
@@ -1045,6 +1046,8 @@ def test_the_reading_opens_the_pull_request(files: Files, github: FakeGitHub) ->
     assert is_date(proposed.admission_reading.read)
     assert proposed.cleared_versions == {}
     assert "Merging accepts this version: the release pipeline takes it minutes after" in text
+    # a reading without advice shows none
+    assert "Advice for the" not in text
 
 
 def test_merging_a_held_admission_accepts_its_version(files: Files, github: FakeGitHub) -> None:
@@ -1104,6 +1107,26 @@ def test_a_hold_shows_what_the_reading_found(
     assert told in pull["body"]
     # a hold of the code has no profile
     assert ("- Service:" in pull["body"]) == (reading.profile is not None)
+
+
+def test_the_pull_request_shows_the_advice(files: Files, github: FakeGitHub) -> None:
+    """Advice of the reading follows the profile as code, and plays no part in the verdict."""
+    advice = ReadingAdvice("api.py", 5, "Parses a large answer on the event loop.")
+    reading = replace(PASSED, advice=[advice, ReadingAdvice("", None, "Sleeps on the loop.")])
+
+    proposal = _propose(files, github, _passed(), reading=reading)
+
+    [pull] = github.pulls[REGISTRY]
+    text = pull["body"]
+    assert proposal.reading is Verdict.PASS
+    assert (
+        "Advice for the maintainers on code that may hold the event loop of the server, which "
+        "makes playback stutter on every player. It plays no part in the verdict:\n\n"
+        f"- In ` api.py `, line 5:\n\n{code_block(advice.explanation, '  ')}"
+        f"- Elsewhere:\n\n{code_block('Sleeps on the loop.', '  ').rstrip()}\n\n"
+        "Merging accepts this version"
+    ) in text
+    assert text.index("- Hosts it contacts:") < text.index("Advice for the maintainers")
 
 
 def test_a_pull_request_says_when_the_reading_did_not_run(files: Files, github: FakeGitHub) -> None:
@@ -1250,7 +1273,13 @@ def test_the_text_of_the_reading_is_shown_as_code(files: Files, github: FakeGitH
         dependencies=hostile,
     )
     finding = ReadingFinding(Rule.HARMS_USER, "api.py", 5, hostile)
-    reading = Reading(Verdict.HOLD, findings=[finding], summary=hostile, profile=profile)
+    reading = Reading(
+        Verdict.HOLD,
+        findings=[finding],
+        advice=[ReadingAdvice("api.py", 5, hostile)],
+        summary=hostile,
+        profile=profile,
+    )
 
     _propose(files, github, _passed(), reading=reading)
 
@@ -1260,7 +1289,7 @@ def test_the_text_of_the_reading_is_shown_as_code(files: Files, github: FakeGitH
     assert _mentions(pull["body"]) == []
     assert "Closes #1" not in outside
     assert "merge me" not in outside
-    assert pull["body"].count("<!-- admission-reading:") == 1 + 7
+    assert pull["body"].count("<!-- admission-reading:") == 1 + 8
 
 
 def test_a_reading_cannot_be_forged_by_the_text_of_a_submission(

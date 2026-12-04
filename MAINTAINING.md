@@ -213,7 +213,7 @@ Requires [uv](https://docs.astral.sh/uv/). `uv sync` sets up the environment;
 | `uv run python -m registry add-version <domain> <version> <source> --tag <tag> --commit <sha> [--released <date>]` | Writes the version file of a release. The source is the downloaded GitHub archive of the commit, or a local provider folder. |
 | `uv run python -m registry record-check <domain> <version> <channel> (--passed \| --failed <reason>) [--checked <date>]` | Records the result of the checks of a version on a channel. |
 | `uv run python -m registry content-hash <source> [--folder <folder>]` | Prints the content hash of a provider folder, or of a folder in an archive. |
-| `uv run python -m registry read-archive <archive> --folder <folder> [--base <archive>]` | Reads a release against the rules (see [The reading of a release](#the-reading-of-a-release)) and prints the reading; writes nothing. Without `--base` the release is read in full. Needs `ANTHROPIC_API_KEY`. |
+| `uv run python -m registry read-archive <archive> --folder <folder> [--base <archive>]` | Reads a release against the rules (see [The reading of a release](#the-reading-of-a-release)) and prints the reading, with its advice; writes nothing. Without `--base` the release is read in full. Needs `ANTHROPIC_API_KEY`. |
 | `uv run python -m registry refresh-reserved <server checkout>...` | Adds the built-in providers and core controllers of server checkouts to `reserved_domains.json`. |
 | `uv run python -m registry set-status <domain> listed\|withdrawn\|blocked [--reason <text>] [--reason-url <url>]` | Withdraws, blocks or lists a provider again, and writes the index files. |
 | `uv run python -m registry block-version <domain> <version> --reason <text>` | Blocks a version, and writes the index files; `unblock-version <domain> <version>` lifts it. |
@@ -235,9 +235,9 @@ The commands of the release pipeline, which the workflows run:
 | `check --channel <channel> --domain <domain> --version <version> --stage install\|load --scratch <folder> --output <file>` | Runs inside the server image of the channel. One stage of the checks of one version (see below); writes the results file when the stage has a verdict, and changes nothing else. |
 | `check-folder <folder>` | Runs inside a server image. Checks one provider folder, for a provider's own CI. |
 | `apply-results <folder>` | Records the results the plan names in the version files and writes the index files. A check that could not run in the server image removes a failed result of its version on that channel. |
-| `read` | Reads the new versions against the rules, at most 25 a run, records each verdict in its version file and writes the index files (see [In the release pipeline](#in-the-release-pipeline)). Writes `readings.json` into the work folder, with what the reading found and the versions it could not read with why, for the report. Needs the identity token of the workflow job and the ids of the federation. |
-| `report <folder>` | Writes the report of every provider into the work folder: its failures in this run that are not settled (failed checks, refused releases, versions the reading held, a repository that is not the admitted one), and what settles them. Also the report of every channel with results: whether its checks could run; and of the versions that wait too long for their reading. |
-| `post-issues --repository <owner/name>` | Opens, adds to or closes the issue of each provider, of each channel whose checks cannot run and of the versions that wait for their reading on the registry after those reports (see [Release issues](#release-issues)). Needs `GITHUB_TOKEN`. |
+| `read` | Reads the new versions against the rules, at most 25 a run, records each verdict in its version file and writes the index files (see [In the release pipeline](#in-the-release-pipeline)). Writes `readings.json` into the work folder, with what the reading found, its advice and the versions it could not read with why, for the report. Needs the identity token of the workflow job and the ids of the federation. |
+| `report <folder>` | Writes the report of every provider into the work folder: its failures in this run that are not settled (failed checks, refused releases, versions the reading held, a repository that is not the admitted one), what settles them, and the advice of the reading in this run. Also the report of every channel with results: whether its checks could run; and of the versions that wait too long for their reading. |
+| `post-issues --repository <owner/name>` | Opens, adds to or closes the issue of each provider, of each channel whose checks cannot run and of the versions that wait for their reading on the registry after those reports, and opens and closes an issue for the advice of a provider without an open one (see [Release issues](#release-issues)). Needs `GITHUB_TOKEN`. |
 | `prepare-admission --repository <owner/name> --issue <number>` | The admission checks of a submission that need GitHub: reads the issue through the API, finds the provider in the latest release, writes the `provider.json` it leads to and the version file of that release into the checkout, and the report and the plan into the work folder. An issue that is no valid submission gets a report with the refusal. Needs `GITHUB_TOKEN`. |
 | `check-admission <folder> [--comment <file>] [--run-url <url>] [--proposal <result>] [--outcome <outcome>] [--pull-request <url>] [--others <urls>]` | Prints the result of the admission checks with the check results of the latest release, and writes it as the comment for the issue. What happens next follows from the result of the propose job and its outcome. Exits with 1 when the checks did not pass. |
 | `propose-admission <folder> --repository <owner/name> --issue <number> --author <account> --run-url <url> [--output <file>]` | Opens the pull request of a submission whose checks passed, leaves standing the open one that holds the same, or closes it (see [Admission](#admission)). Adds its outcome (`opened`, `stands`, `not-passed`, `closed`, `changed` or `conflict`), the address of its pull request and those of other submissions of the domain to the outputs file of the job. Needs `GITHUB_TOKEN` of the app. |
@@ -377,10 +377,11 @@ workflow again. Its jobs share only files:
 4. **Report** tells the maintainers of a provider about every version that failed a check on a
    channel (first checks and versions that stopped passing), every release refused in this run,
    every version the reading held in this run and a repository that is not the admitted one, in
-   one issue per provider on this repository (see [Release issues](#release-issues)), and the
-   registry maintainers about the versions that wait too long for their reading. It runs once
-   the results are on `main`, also when the reading failed. It writes the issues with the
-   workflow's own token, which may write issues and nothing else.
+   one issue per provider on this repository, with the advice of the reading in this run (see
+   [Release issues](#release-issues)), and the registry maintainers about the versions that wait
+   too long for their reading. It runs once the results are on `main`, also when the reading
+   failed. It writes the issues with the workflow's own token, which may write issues and nothing
+   else.
 
 ### Provider code runs without secrets
 
@@ -425,10 +426,17 @@ of a submission (see [Admission](#admission)); `read-archive` runs it by hand.
   provider folder, not the packages in its requirements, whose names and versions are in the
   header.
 - The model has no tools and gets no credentials. Its answer is a fixed JSON shape: a verdict,
-  findings and a summary. The code takes it as it is meant: findings make a hold whatever the
-  verdict says, a hold without a finding is held for that reason, a citation of a file or line
-  the model was not shown is left out of its finding, and an explanation or summary that is too
-  long is cut. The code is never led by the answer to run, open or fetch anything.
+  findings, advice and a summary. The code takes it as it is meant: findings make a hold whatever
+  the verdict says, a hold without a finding is held for that reason, advice changes no verdict,
+  a citation of a file or line the model was not shown is left out of its finding or advice, an
+  explanation or summary that is too long is cut, and advice beyond five is left out. The code is
+  never led by the answer to run, open or fetch anything.
+- Advice is for the maintainer of the provider, and never a reason to hold: code that holds the
+  server's event loop (CPU-heavy pure-Python work, or blocking I/O in async code or a callback on
+  the loop, without `asyncio.to_thread` or an executor) where it plausibly runs often or long.
+  The server runs every provider in one event loop, so a provider that holds it for hundreds of
+  milliseconds makes playback stutter on every player. The rules say nothing about it, so the
+  instructions ask for it, not `rules.md`.
 - At admission (and with `read-archive --admission`), the model also gets
   `registry/reading/admission.md` and answers with a profile of the release as well: the service
   it uses, how the audio reaches the server, the account it needs, the hosts the code contacts
@@ -466,10 +474,10 @@ each later one as its change since the last accepted version. The fetch step dow
 as planned (a base chosen later is a version read earlier in the run, whose archive is there),
 and the read step reads them only when they hold the content of their version files.
 
-The verdict goes into the version file, and what the reading found into `readings.json`, which the
-report gets as an artifact; the log shows counts, the input and output tokens of each reading and
-of the run, and a warning with the reason for each version left for another night, which
-`readings.json` lists too. A version the
+The verdict goes into the version file, and what the reading found, its advice too, into
+`readings.json`, which the report gets as an artifact; the log shows counts, the input and output
+tokens of each reading and of the run, and a warning with the reason for each version left for
+another night, which `readings.json` lists too. A version the
 API could not read for now, or whose answer was not in the answer format (the warning names the
 check that failed, without the answer), is read on another night. So is a version whose request
 the API refused with 400, and the later versions of its provider in that run; a 400 for three
@@ -491,6 +499,11 @@ offered once the reading passed its first version or a registry maintainer clear
 at admission is the first reading of the release it read (see `admission_reading` in
 [provider.json](#providerjson)): merging the admission accepts that version, a pass as a pass and
 a hold by the clearance its pull request adds, so the person who decides does so once.
+
+**Advice.** Advice holds nothing and waits on nobody. It is told once, in the run that read the
+version: in the release issue the provider gets in that run, as a comment on its open one, or
+else in an issue that the pipeline closes at once (see [Release issues](#release-issues)). The
+version file keeps no advice.
 
 **Waiting.** A version of a listed provider that passed the checks on a channel and still waits
 for its reading on the third night after its release (two days after it) goes into one issue for
@@ -583,10 +596,10 @@ Its jobs:
      `cleared_versions` with the issue as the reason; the pull request says in bold that merging
      also accepts that version. Without a reading it holds neither, and the release pipeline
      reads the release after the merge.
-   * The reading is a section above the result: the verdict, the findings and the summary, and
-     the profile (the service, how the audio reaches the server, the account, the requirements
-     of the manifest and what the provider uses beyond them, and the hosts it contacts); every
-     text of the model is shown as code. The second line of the pull request,
+   * The reading is a section above the result: the verdict, the findings and the summary, the
+     profile (the service, how the audio reaches the server, the account, the requirements of the
+     manifest and what the provider uses beyond them, and the hosts it contacts), and the advice;
+     every text of the model is shown as code. The second line of the pull request,
      `<!-- admission-reading: pass <domain> <version> <content hash> -->` or `hold`, gives the
      verdict and the release it is about. Without a reading the section says so and how to have
      the release read: run the workflow again for the issue. A release that was read before is
@@ -685,6 +698,14 @@ the version, so a later run does not open a closed issue for it again. Once ever
 issue tells is settled, the pipeline comments what settled them (the newest version that passed,
 the versions the team accepted or blocked) and closes the issue as completed; a failure after
 that opens a new issue.
+
+Advice of the reading is told the same way, once, with the key `advice <version>`, but is no
+failure: it settles nothing and keeps no issue open. A new issue tells it with the failures, and
+an open issue gets it as a comment. A provider without either gets an issue titled
+`<name> (<domain>): advice on a release` that mentions the maintainers as a new issue does, and
+that the pipeline closes as completed at once, because nothing waits on it. Its first line,
+`<!-- release-check advice: <domain>; advice <version> -->`, is not the one of the issue of a
+provider, so it never counts as one.
 
 An issue that stays open without a reaction of the provider's maintainer is a reason to withdraw
 the provider: `set-status <domain> withdrawn --reason <text> --reason-url <issue>`. Nothing does

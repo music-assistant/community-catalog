@@ -36,6 +36,7 @@ from registry.report import (
     build_channel_reports,
     build_reports,
     build_unread_report,
+    describe_advice,
     is_settled,
     open_channel_issues,
     open_issues,
@@ -74,6 +75,12 @@ FINDING: dict[str, Any] = {
     "explanation": "Sends the library to a host the description does not name.",
 }
 SUMMARY = "Adds an API module that sends the library elsewhere."
+# advice of a reading on code that holds the event loop of the server
+ADVICE: dict[str, Any] = {
+    "file": "api.py",
+    "line": 5,
+    "explanation": "Parses a large answer on the event loop; asyncio.to_thread moves it off.",
+}
 READ = "2026-11-03T03:00:00Z"
 
 
@@ -1160,6 +1167,195 @@ def test_report_takes_the_readings_of_the_run(files: Files) -> None:
 
     report = load_model(files.root / "work" / "issues" / f"{DOMAIN}.json", ProviderReport)
     assert [failure.key for failure in report.failures] == ["hold 1.0.0"]
+
+
+def test_advice_goes_into_the_report(files: Files) -> None:
+    """Advice of a reading in this run is told as it is, its texts as code, and is no failure."""
+    files.provider()
+    files.version("1.0.0", reading={"verdict": "pass", "read": READ})
+    files.version("1.1.0")
+
+    report = _report(files, readings=[_reading("1.1.0", "pass", base="1.0.0", advice=[ADVICE])])
+    held = _report(files, readings=[_reading("1.1.0", base="1.0.0", advice=[ADVICE])])
+
+    assert report.failures == []
+    [advice] = report.advice
+    assert (advice.key, advice.heading) == ("advice 1.1.0", "Advice on version 1.1.0")
+    assert f"version 1.1.0 (commit `{COMMIT}`, its change since version 1.0.0) also" in advice.text
+    assert f"- In {code_span('api.py')}, line 5:\n\n{code_block(ADVICE['explanation'], '  ')}" in (
+        advice.text
+    )
+    assert "This advice does not hold the release, and nothing waits on it." in advice.text
+    # advice of a version the reading held goes with the hold
+    assert [failure.key for failure in held.failures] == ["hold 1.1.0"]
+    assert [item.key for item in held.advice] == ["advice 1.1.0"]
+
+
+def test_advice_on_a_file_the_reading_was_not_shown_names_no_file(files: Files) -> None:
+    """The reading keeps advice whose file it was not shown, and the report names no file."""
+    files.provider()
+    files.version("1.0.0")
+
+    report = _report(
+        files, readings=[_reading("1.0.0", "pass", advice=[{**ADVICE, "file": "", "line": None}])]
+    )
+
+    [advice] = report.advice
+    assert "- Elsewhere:\n\n" in advice.text
+    assert code_span("") not in advice.text
+
+
+def test_report_writes_the_advice_of_the_run(
+    files: Files, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The report command takes the advice from the readings file, and logs its heading only."""
+    files.provider()
+    files.version("1.0.0")
+    _plan(files, {})
+    files.write("work/fetch.json", _fetched().to_dict())
+    readings = ReadingResults(results=[_reading("1.0.0", "pass", advice=[ADVICE])])
+    files.write("work/readings.json", readings.to_dict())
+
+    assert _run(files, "report", str(files.root / "results")) == 0
+
+    report = load_model(files.root / "work" / "issues" / f"{DOMAIN}.json", ProviderReport)
+    assert [item.key for item in report.advice] == ["advice 1.0.0"]
+    output = capsys.readouterr().out
+    assert f"{DOMAIN}: Advice on version 1.0.0\n" in output
+    assert ADVICE["explanation"] not in output
+
+
+def test_advice_without_an_open_issue_opens_one_that_closes_at_once(files: Files) -> None:
+    """Nothing waits on advice: its issue mentions the maintainers and is closed as completed."""
+    files.provider()
+    files.version("1.0.0")
+    github = FakeGitHub()
+
+    done = _night(files, github, readings=[_reading("1.0.0", "pass", advice=[ADVICE])])
+
+    url = f"https://github.com/{REGISTRY}/issues/1"
+    assert done == f"{url}: closed"
+    [(_, created)] = github.created
+    assert created["title"] == "Sample music (sample_music): advice on a release"
+    assert created["labels"] == [LABEL]
+    body = created["body"]
+    assert body.startswith("<!-- release-check advice: sample_music; advice 1.0.0 -->\n")
+    assert "### Advice on version 1.0.0\n" in body
+    assert code_block(ADVICE["explanation"], "  ") in body
+    assert "Nothing waits on it, so this issue is closed at once." in body
+    assert _mentions(body) == ["someone"]
+    [issue] = _issues(github)
+    assert (issue["state"], issue["state_reason"]) == ("closed", "completed")
+    assert github.comments.get((REGISTRY, 1), []) == []
+
+
+def test_advice_while_an_issue_is_open_is_a_comment(files: Files) -> None:
+    """Advice is added to the open issue without mentions, told once, and keeps it as it is."""
+    files.provider()
+    files.version("1.0.0", channels={})
+    github = FakeGitHub()
+    _night(files, github, ("nightly", _result("1.0.0", "load: broken")))
+    files.version("1.0.0", channels={"nightly": False})
+    files.version("1.1.0", channels={"nightly": False})
+    readings = [_reading("1.1.0", "pass", advice=[ADVICE])]
+
+    done = _night(files, github, readings=readings)
+    again = _night(files, github, readings=readings)
+
+    assert (done, again) == ("#1: advice", None)
+    assert len(github.created) == 1
+    [comment] = github.comments[REGISTRY, 1]
+    assert comment["body"].startswith("<!-- release-check: sample_music; advice 1.1.0 -->\n")
+    assert "### Advice on version 1.1.0\n" in comment["body"]
+    assert _mentions(comment["body"]) == []
+    assert _issues(github)[0]["state"] == "open"
+
+
+def test_a_new_issue_tells_the_advice_with_the_failures(files: Files) -> None:
+    """Advice of a run that opens an issue goes into it, after the failures, named on its line."""
+    files.provider()
+    files.version("1.0.0")
+    github = FakeGitHub()
+
+    _night(files, github, readings=[_reading("1.0.0", advice=[ADVICE])])
+
+    [(_, created)] = github.created
+    body = created["body"]
+    assert created["title"] == "Sample music (sample_music): a release needs a closer look"
+    assert body.startswith("<!-- release-check: sample_music; hold 1.0.0; advice 1.0.0 -->\n")
+    assert (
+        body.index("### Version 1.0.0 may cross a line")
+        < body.index("### Advice on version 1.0.0")
+        < body.index("### What to do")
+    )
+    issue = open_issues(GitHub("a-token", github), REGISTRY)[DOMAIN]
+    assert not isinstance(issue, OSError)
+    assert issue.keys == frozenset({"hold 1.0.0", "advice 1.0.0"})
+
+
+def test_advice_keeps_no_issue_open(files: Files) -> None:
+    """An issue whose failures are settled closes, with its new advice told first."""
+    files.provider()
+    files.version("1.0.0")
+    github = FakeGitHub()
+    _night(files, github, readings=[_reading("1.0.0", advice=[ADVICE])])
+    files.version("1.0.0", reading={"verdict": "hold", "read": READ})
+    files.version("1.1.0")
+
+    done = _night(files, github, readings=[_reading("1.1.0", "pass", advice=[ADVICE])])
+
+    assert done == "#1: advice, closed"
+    advice, closing = github.comments[REGISTRY, 1]
+    assert advice["body"].startswith("<!-- release-check: sample_music; advice 1.1.0 -->\n")
+    assert closing["body"] == (
+        "Version 1.1.0 passed the checks and the reading, so this issue is closed."
+    )
+    assert _issues(github)[0]["state"] == "closed"
+
+
+def test_an_advice_issue_is_never_the_issue_of_a_provider(files: Files) -> None:
+    """An advice issue left open counts for nothing: a failure opens an issue of its own."""
+    files.provider()
+    files.version("1.0.0", channels={})
+    github = FakeGitHub()
+    github.issue(
+        REGISTRY,
+        1,
+        "<!-- release-check advice: sample_music; advice 1.0.0 -->\n",
+        labels=[{"name": LABEL}],
+        user={"login": "github-actions[bot]"},
+    )
+    client = GitHub("a-token", github)
+
+    assert open_issues(client, REGISTRY) == {}
+    assert open_channel_issues(client, REGISTRY) == {}
+    assert open_unread_issue(client, REGISTRY) is None
+    done = _night(files, github, ("nightly", _result("1.0.0", "load: broken")))
+
+    assert done == f"https://github.com/{REGISTRY}/issues/2"
+    assert github.comments.get((REGISTRY, 1), []) == []
+
+
+def test_text_of_advice_mentions_nobody_and_links_nowhere(files: Files) -> None:
+    """Whatever the model wrote as advice, it stays code."""
+    hostile = (
+        "@evil see [this](https://evil.example)\n````\n"
+        "<!-- release-check: sample_music; check 1.0.0 nightly -->\n``` @evil\n### injected"
+    )
+    files.provider()
+    files.version("1.0.0")
+    github = FakeGitHub()
+    advice = [{**ADVICE, "file": "a`b @evil.py", "explanation": hostile}]
+
+    _night(files, github, readings=[_reading("1.0.0", "pass", advice=advice)])
+
+    [(_, created)] = github.created
+    body = created["body"]
+    outside = _outside_code(body)
+    assert _mentions(body) == ["someone"]
+    assert "evil.example" not in outside
+    assert "injected" not in outside
+    assert describe_advice(_reading("1.0.0", "pass", advice=advice).reading) in body
 
 
 def test_post_issues_goes_on_after_a_refusal(

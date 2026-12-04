@@ -97,6 +97,10 @@ finds something, the release is held: the issue tells you what and where, and th
 until a person of the Music Assistant team has read it. Until then, servers keep the release they
 have. If a finding is wrong, say so in the issue.
 
+The reading may also advise you on code that holds the event loop of the server, which makes
+playback stutter on every player. Advice never holds a release; you get it once, in the pull
+request of your admission or later in an issue on this repository.
+
 ## Changing or leaving
 
 To move your provider to another repository, folder or tag prefix, to withdraw it, or to have it

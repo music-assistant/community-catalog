@@ -20,6 +20,7 @@ from registry.content import unpack
 from registry.github import GitHub
 from registry.models import (
     Reading,
+    ReadingAdvice,
     ReadingFinding,
     ReleaseHost,
     ReleaseProfile,
@@ -33,6 +34,7 @@ from registry.reading import (
     CUT_OFF,
     EFFORT,
     INSTRUCTIONS_FOLDER,
+    MAX_ADVICE,
     MAX_EXPLANATION,
     MAX_HOSTS,
     MAX_INPUT_TOKENS,
@@ -148,7 +150,12 @@ RELEASE = {
     "web/page.js": b"x" * 2001 + b"\n",
     "fonts/font.woff2": _woff(b"wOF2"),
 }
-PASS: dict[str, Any] = {"verdict": "pass", "findings": [], "summary": "Adds an API module."}
+PASS: dict[str, Any] = {
+    "verdict": "pass",
+    "findings": [],
+    "advice": [],
+    "summary": "Adds an API module.",
+}
 FINDING: dict[str, Any] = {
     "rule": "harms_user",
     "file": "api.py",
@@ -158,7 +165,13 @@ FINDING: dict[str, Any] = {
 HOLD: dict[str, Any] = {
     "verdict": "hold",
     "findings": [FINDING],
+    "advice": [],
     "summary": "Adds an API module that sends the library elsewhere.",
+}
+ADVICE: dict[str, Any] = {
+    "file": "api.py",
+    "line": 5,
+    "explanation": "Parses a large answer on the event loop; asyncio.to_thread moves it off.",
 }
 HOST: dict[str, Any] = {"host": "api.example.com", "file": "api.py", "line": 5}
 PROFILE: dict[str, Any] = {
@@ -728,6 +741,9 @@ def test_an_answer_that_stopped_for_another_reason_leaves_the_release_pending(
         {"verdict": "pass", "findings": []},
         {**HOLD, "findings": [{**FINDING, "rule": "other"}]},
         {**HOLD, "findings": [{**FINDING, "line": "5"}]},
+        {key: value for key, value in PASS.items() if key != "advice"},
+        {**PASS, "advice": [{**ADVICE, "rule": "harms_user"}]},
+        {**PASS, "advice": [{"file": "api.py", "line": 5}]},
         [PASS],
     ],
     ids=[
@@ -738,6 +754,9 @@ def test_an_answer_that_stopped_for_another_reason_leaves_the_release_pending(
         "missing-key",
         "unknown-rule",
         "line-as-text",
+        "no-advice",
+        "advice-with-a-rule",
+        "advice-without-explanation",
         "not-an-object",
     ],
 )
@@ -873,6 +892,72 @@ def test_a_finding_on_a_whole_file_not_shown(tmp_path: Path) -> None:
 
     assert reading.verdict is Verdict.HOLD
     assert [(found.file, found.line) for found in reading.findings] == [("logo.png", None)]
+
+
+@pytest.mark.parametrize(
+    ("answer", "verdict", "reason"),
+    [
+        (PASS, Verdict.PASS, None),
+        (HOLD, Verdict.HOLD, None),
+        ({**HOLD, "findings": []}, Verdict.HOLD, NO_FINDING),
+    ],
+    ids=["pass", "hold", "hold-without-findings"],
+)
+def test_advice_never_changes_the_verdict(
+    tmp_path: Path, answer: dict[str, Any], verdict: Verdict, reason: str | None
+) -> None:
+    """Findings decide a hold; advice is kept with any verdict of the model, and holds nothing."""
+    reading = _read(tmp_path, FakeClient(_message({**answer, "advice": [ADVICE]})))
+
+    assert (reading.verdict, reading.reason) == (verdict, reason)
+    assert len(reading.findings) == len(answer["findings"])
+    assert reading.advice == [ReadingAdvice("api.py", 5, ADVICE["explanation"])]
+    items = ANSWER_SCHEMA["properties"]["advice"]["items"]
+    assert items["required"] == ["file", "line", "explanation"]
+    assert "rule" not in items["properties"]
+
+
+@pytest.mark.parametrize(
+    ("advice", "file", "line"),
+    [
+        ({**ADVICE, "file": "elsewhere.py"}, "", None),
+        ({**ADVICE, "file": "unchanged.py", "line": None}, "", None),
+        ({**ADVICE, "line": 6}, "api.py", None),
+        ({**ADVICE, "file": "logo.png", "line": 1}, "logo.png", None),
+    ],
+    ids=["file-not-in-the-table", "unchanged-file", "line-past-the-end", "file-not-shown"],
+)
+def test_a_citation_of_advice_the_model_was_not_shown_is_left_out(
+    tmp_path: Path, advice: dict[str, Any], file: str, line: int | None
+) -> None:
+    """Advice on a file or line the model was not shown stays, without that file or line."""
+    reading = _read(tmp_path, FakeClient(_message({**PASS, "advice": [advice]})))
+
+    assert reading.verdict is Verdict.PASS
+    assert [(item.file, item.line) for item in reading.advice] == [(file, line)]
+
+
+def test_advice_is_shortened_and_capped(tmp_path: Path) -> None:
+    """Each explanation is cut at its length, and advice beyond MAX_ADVICE is left out."""
+    advice = [
+        {**ADVICE, "explanation": f"{number}" + "e" * 400} for number in range(MAX_ADVICE + 1)
+    ]
+
+    reading = _read(tmp_path, FakeClient(_message({**PASS, "advice": advice})))
+
+    assert reading.verdict is Verdict.PASS
+    assert [item.explanation for item in reading.advice] == [
+        (f"{number}" + "e" * 400)[: MAX_EXPLANATION - 1] + "…" for number in range(MAX_ADVICE)
+    ]
+
+
+def test_advice_at_admission(tmp_path: Path) -> None:
+    """The answer at admission takes advice as the answer of the night does."""
+    reading = _admit(tmp_path, {**PASS, "advice": [ADVICE], "profile": PROFILE})
+
+    assert reading.verdict is Verdict.PASS
+    assert reading.advice == [ReadingAdvice("api.py", 5, ADVICE["explanation"])]
+    assert ADMISSION_SCHEMA["properties"]["advice"] == ANSWER_SCHEMA["properties"]["advice"]
 
 
 @pytest.mark.parametrize(
@@ -1215,8 +1300,8 @@ def test_the_request_of_the_night_does_not_change(tmp_path: Path) -> None:
     assert request["system"] == f"{instructions}\n# The rules of the community catalog\n\n{rules}"
     schema = request["output_config"]["format"]["schema"]
     assert schema is ANSWER_SCHEMA
-    assert list(schema["properties"]) == ["verdict", "findings", "summary"]
-    assert schema["required"] == ["verdict", "findings", "summary"]
+    assert list(schema["properties"]) == ["verdict", "findings", "advice", "summary"]
+    assert schema["required"] == ["verdict", "findings", "advice", "summary"]
     assert reading.profile is None
 
 
@@ -1376,7 +1461,8 @@ def test_read_archive_prints_the_verdict_and_writes_nothing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """The local command reads an archive against a base and prints the reading as JSON."""
-    client = FakeClient(_message(HOLD))
+    answer = {**HOLD, "advice": [ADVICE]}
+    client = FakeClient(_message(answer))
     monkeypatch.setattr(anthropic, "Anthropic", lambda: client)
     (tmp_path / "release.tar.gz").write_bytes(
         build_archive({f"{FOLDER}/{path}": data for path, data in RELEASE.items()})
@@ -1390,7 +1476,7 @@ def test_read_archive_prints_the_verdict_and_writes_nothing(
                  "--base", str(tmp_path / "base.tar.gz")])  # fmt: skip
 
     assert code == 0
-    assert json.loads(capsys.readouterr().out) == {**HOLD, "reason": None}
+    assert json.loads(capsys.readouterr().out) == {**answer, "reason": None}
     assert sorted(tmp_path.rglob("*")) == before
     assert "-VALUE = 1\n+VALUE = 2" in client.requests[0]["messages"][0]["content"]
 

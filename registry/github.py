@@ -539,19 +539,26 @@ class GitHub:
         expected = 201 if replaces is None else 200
         self._json(self._request(url, json.dumps(data).encode(), method="PUT"), expected=expected)
 
-    def create_issue(self, repository: str, title: str, body: str, labels: list[str]) -> str:
+    def create_issue(
+        self, repository: str, title: str, body: str, labels: list[str]
+    ) -> tuple[int, str]:
         """
-        Open an issue and return its address.
+        Open an issue and return its number and address.
 
         :param repository: The repository, as owner/name.
         :param title: The title of the issue.
         :param body: The text of the issue, in Markdown.
         :param labels: The labels of the issue, which exist on the repository.
-        :raises GitHubError: GitHub refused the request.
+        :raises GitHubError: GitHub refused the request, or answered an issue that cannot be read.
         """
         content = json.dumps({"title": title, "body": body, "labels": labels}).encode()
         request = self._request(f"{API_URL}/repos/{repository}/issues", content)
-        return str(self._json(request, expected=201).get("html_url"))
+        found = self._json(request, expected=201)
+        try:
+            return _id(found.get("number")), _text(found.get("html_url"))
+        except TypeError as err:
+            msg = f"GitHub answered an issue that cannot be read: {err!r}"
+            raise GitHubError(msg) from err
 
     def update_issue(self, repository: str, number: int, body: str) -> None:
         """
