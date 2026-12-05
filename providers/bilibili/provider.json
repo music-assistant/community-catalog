@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-05T01:28:35Z",
+  "admission_reading": {
+    "content_hash": "ab0a485fb20ee12dafb88d02367bef9b0fa5d71333ff5f86d40509d924469e98",
+    "read": "2026-12-05T01:30:09Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "bilibili",
+  "folder": "providers/bilibili",
+  "owner_id": 19201796,
+  "repository": "MartinMC97/bili-music-assistant-provider",
+  "repository_id": 1433790338
+}
