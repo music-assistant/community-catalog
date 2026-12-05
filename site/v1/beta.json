@@ -1,12 +1,12 @@
 {
   "channel": "beta",
-  "generated": "2026-12-03T13:23:32Z",
+  "generated": "2026-12-05T05:24:53Z",
   "providers": {
     "audd_local_recognizer": {
       "added": "2026-11-17T18:53:40Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n  <circle cx=\"9\" cy=\"12\" r=\"7.5\"/>\n  <circle cx=\"9\" cy=\"12\" r=\"4.5\" stroke-opacity=\"0.45\"/>\n  <circle cx=\"9\" cy=\"12\" r=\"1.4\" fill=\"#1f2937\"/>\n  <path d=\"M18.5 10v4M21 7.5v9M23 10.5v3\" stroke=\"#2563eb\" stroke-width=\"1.6\"/>\n</svg>\n",
-      "latest": "0.10.0",
+      "latest": "0.11.0",
       "maintainers": [
         "ChrisMisker"
       ],
@@ -14,7 +14,7 @@
         "codeowners": [
           "@ChrisMisker"
         ],
-        "description": "Recognizes music on live audio sources such as a turntable. Known tracks are recognized locally from fingerprints it learns; unknown tracks are identified by sending a short sample to AudD (a paid service with a free trial; API token required). A known track without a stored length is sent to AudD once, to learn it.",
+        "description": "Recognizes music on live audio sources such as a turntable. Shows title, artist, album, artwork and the track's length and position. Private and lightweight, also on simple hardware: tracks you have played before are recognized locally from fingerprints it learns, without sending audio. New tracks are identified by sending a short sample to AudD's official API (a paid service with a free trial; API token required). A known track without a stored length or position is sent to AudD once, to learn it.",
         "documentation": "https://github.com/ChrisMisker/music-assistant-audd-local-recognizer#readme",
         "domain": "audd_local_recognizer",
         "multi_instance": false,
@@ -35,6 +35,15 @@
           "content_hash": "4e4231ab4b1cfddd40522fe8f3a075360ae3fbab79c7dbef61e3ca4eb9531449",
           "folder": "audd_local_recognizer",
           "released": "2026-11-26T05:53:04Z",
+          "requirements": [
+            "audalign==1.3.2"
+          ]
+        },
+        "0.11.0": {
+          "commit": "090460554744a1b2d3fcfb26672d6458320de576",
+          "content_hash": "9de89879abb44bff97eb15dccad5e2445e15b069cc856888b9b4c32fccbaf098",
+          "folder": "audd_local_recognizer",
+          "released": "2026-12-04T06:03:51Z",
           "requirements": [
             "audalign==1.3.2"
           ]
@@ -199,7 +208,7 @@
       "added": "2026-12-02T19:12:31Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\" fill=\"#0038b8\"/><path d=\"M7 8 17 3\" stroke=\"#0038b8\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"8.5\" cy=\"14\" r=\"3\" fill=\"#fff\"/><path d=\"M14 12h5M14 14h5M14 16h5\" stroke=\"#fff\" stroke-width=\"1.2\" stroke-linecap=\"round\"/></svg>\n",
-      "latest": "0.1.1",
+      "latest": "0.2.0",
       "maintainers": [
         "giladtamam"
       ],
@@ -229,6 +238,13 @@
           "content_hash": "821e311cef6e25544f460608df3655c8f8596f22794f7cce06e6cdf0caabe6cd",
           "folder": "israeli_radio",
           "released": "2026-12-02T19:10:43Z",
+          "requirements": []
+        },
+        "0.2.0": {
+          "commit": "990cca4b9989ef2ce63212ad19a43c623a273d93",
+          "content_hash": "33e3e8ef59c314b705d0cb2908fa0832b51d3a3557397143a7154940c464cc72",
+          "folder": "israeli_radio",
+          "released": "2026-12-04T14:11:45Z",
           "requirements": []
         }
       }
