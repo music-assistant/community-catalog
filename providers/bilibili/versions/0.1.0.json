@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-05T13:19:44Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-05T13:19:43Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-05T13:19:53Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "5911b60c489d5b434d0d55e09bf13b4e4370e096",
+  "content_hash": "ab0a485fb20ee12dafb88d02367bef9b0fa5d71333ff5f86d40509d924469e98",
+  "folder": "providers/bilibili",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n  <rect x=\"6\" y=\"14\" width=\"52\" height=\"38\" rx=\"10\" fill=\"#00A1D6\"/>\n  <path d=\"M20 8l8 7M44 8l-8 7\" stroke=\"#00A1D6\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <path d=\"M26 26v14l12-7z\" fill=\"#fff\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@MartinMC97"
+    ],
+    "credits": [
+      "[BiliMusic](https://github.com/HanversionOvO/BiliMusic) — interface behavior and title-cleaning reference",
+      "[Music Assistant](https://github.com/music-assistant/server) — provider API"
+    ],
+    "description": "Bilibili video audio as a music source (unofficial, read-only).",
+    "documentation": "https://github.com/MartinMC97/bili-music-assistant-provider",
+    "domain": "bilibili",
+    "multi_instance": true,
+    "name": "Bilibili",
+    "provides": [
+      "artist",
+      "track",
+      "playlist"
+    ],
+    "requirements": [
+      "segno>=1.6.6"
+    ],
+    "stage": "alpha",
+    "support_url": "https://github.com/MartinMC97/bili-music-assistant-provider/issues",
+    "type": "music"
+  },
+  "reading": {
+    "base": null,
+    "read": "2026-12-05T01:30:09Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-05T01:09:31Z",
+  "requirements": [
+    "segno>=1.6.6"
+  ],
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}

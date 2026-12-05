@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-05T13:21:08Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-05T13:21:34Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-05T13:21:46Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "35c78e2231bfb9ba76340b91ecb7acbf5b79355f",
+  "content_hash": "52173fe87a260fd9f2d080b7ded9a21d886565069d788f059f3ee83e266e1d3f",
+  "folder": "shabbat_mode",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M8 4c-.9 1.2-.9 2.3 0 3 .9-.7.9-1.8 0-3zM16 4c-.9 1.2-.9 2.3 0 3 .9-.7.9-1.8 0-3z\" fill=\"#f5a623\"/><rect x=\"6.5\" y=\"8\" width=\"3\" height=\"11\" rx=\"1\" fill=\"#0038b8\"/><rect x=\"14.5\" y=\"8\" width=\"3\" height=\"11\" rx=\"1\" fill=\"#0038b8\"/><rect x=\"4\" y=\"19\" width=\"16\" height=\"2\" rx=\"1\" fill=\"#0038b8\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@giladtamam"
+    ],
+    "credits": [
+      "[Hebcal](https://www.hebcal.com) (CC BY 4.0)"
+    ],
+    "description": "Stops the music on the players you choose from candle-lighting to havdalah, on Shabbat and yom tov, and stops it again if someone starts it. Shows this week's parasha and the times on the Home page, and says there when the music is stopped. Sends your chosen city or coordinates to hebcal.com once a day to get the times.",
+    "documentation": "https://github.com/giladtamam/ma-shabbat-mode#readme",
+    "domain": "shabbat_mode",
+    "multi_instance": false,
+    "name": "Shabbat Mode",
+    "page": {
+      "icon": "mdi-candle",
+      "label": "Shabbat",
+      "scope": "players.read"
+    },
+    "provides": [
+      "recommendations"
+    ],
+    "requirements": [],
+    "stage": "alpha",
+    "type": "plugin"
+  },
+  "reading": {
+    "base": null,
+    "read": "2026-12-05T13:23:06Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-04T19:35:10Z",
+  "requirements": [],
+  "tag": "v0.2.0",
+  "version": "0.2.0"
+}
