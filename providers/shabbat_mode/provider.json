@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-04T09:42:56Z",
+  "admission_reading": {
+    "content_hash": "1f789429bee01489d547f96fa19162afa62ccda2cc5e4b569d4002366b9fba97",
+    "read": "2026-12-04T09:44:22Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "shabbat_mode",
+  "folder": "shabbat_mode",
+  "owner_id": 4085945,
+  "repository": "giladtamam/ma-shabbat-mode",
+  "repository_id": 1483294508
+}
