@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-05T05:24:53Z",
+  "generated": "2026-12-05T12:01:38Z",
   "providers": {
     "audd_local_recognizer": {
       "added": "2026-11-17T18:53:40Z",
@@ -757,6 +757,41 @@
           "content_hash": "d2f2cbaba86c2d3971e908104bd4f714f794adbe78c42a4c6071c596c48d88ec",
           "folder": "vban",
           "released": "2026-11-21T20:26:33Z",
+          "requirements": []
+        }
+      }
+    },
+    "web_broadcast": {
+      "added": "2026-12-05T10:30:54Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg viewBox=\"0 0 1024 1024\" role=\"img\" aria-labelledby=\"title desc\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n  <title id=\"title\">Web Broadcast</title>\n  <desc id=\"desc\">A play symbol surrounded by radio transmission waves.</desc>\n  <defs>\n    <linearGradient id=\"wave\" x1=\"0\" y1=\"0\" x2=\"0.85\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#16c8df\"/>\n      <stop offset=\"1\" stop-color=\"#0874bd\"/>\n    </linearGradient>\n    <linearGradient id=\"disc\" x1=\"408.32\" y1=\"350\" x2=\"615.68\" y2=\"674\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0\" stop-color=\"#19c6df\"/>\n      <stop offset=\"1\" stop-color=\"#0755a2\"/>\n    </linearGradient>\n    <linearGradient xlink:href=\"#wave\" id=\"wave1\" x1=\"287.6453\" y1=\"116.58469\" x2=\"554.93442\" y2=\"431.04247\" gradientTransform=\"scale(0.53479215,1.8698853)\" gradientUnits=\"userSpaceOnUse\"/>\n    <linearGradient xlink:href=\"#wave\" id=\"wave2\" x1=\"1312.6595\" y1=\"116.58469\" x2=\"1579.9486\" y2=\"431.04247\" gradientTransform=\"scale(0.53479215,1.8698853)\" gradientUnits=\"userSpaceOnUse\"/>\n    <linearGradient xlink:href=\"#wave\" id=\"wave3\" x1=\"514.66797\" y1=\"178.4726\" x2=\"693.69484\" y2=\"389.09243\" gradientTransform=\"matrix(0.55426273,0,0,1.8041985,-40,0)\" gradientUnits=\"userSpaceOnUse\"/>\n    <linearGradient xlink:href=\"#wave\" id=\"wave4\" x1=\"1121.3698\" y1=\"178.60656\" x2=\"1300.531\" y2=\"389.38448\" gradientTransform=\"matrix(0.55467875,0,0,1.8028453,40,0)\" gradientUnits=\"userSpaceOnUse\"/>\n  </defs>\n  <g transform=\"matrix(1.4261569,0,0,1.4502912,-217.04304,-237.44471)\">\n    <path d=\"m 300,240 a 360,360 0 0 0 0,544\" style=\"fill:none;stroke:url(#wave1);stroke-width:44;stroke-linecap:round\"/>\n    <path d=\"m 724,240 a 360,360 0 0 1 0,544\" style=\"fill:none;stroke:url(#wave2);stroke-width:44;stroke-linecap:round\"/>\n    <path d=\"m 340,344 a 230,230 0 0 0 0,336\" style=\"fill:none;stroke:url(#wave3);stroke-width:44;stroke-linecap:round\"/>\n    <path d=\"m 684,344 a 230,230 0 0 1 0,336\" style=\"fill:none;stroke:url(#wave4);stroke-width:44;stroke-linecap:round\"/>\n    <circle cx=\"512\" cy=\"512\" r=\"162\" style=\"fill:url(#disc)\"/>\n    <path d=\"m 474,410 q -12,-7 -12,11 v 182 q 0,18 16,8 l 144,-85 q 20,-12 0,-24 z\" fill=\"#ffffff\"/>\n  </g>\n</svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "OzGav"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@OzGav"
+        ],
+        "description": "Gives each Music Assistant queue a stream URL on your home network, so any device that plays a URL, such as a web radio, VLC or a Toniebox through TeddyCloud, hears what you play.",
+        "documentation": "https://github.com/OzGav/music-assistant-web-broadcast#readme",
+        "domain": "web_broadcast",
+        "multi_instance": false,
+        "name": "Web Broadcast",
+        "requirements": [],
+        "stage": "beta",
+        "type": "player"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "OzGav/music-assistant-web-broadcast",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "876ee054404ea2db4653a416a0d7b8723835fe13",
+          "content_hash": "6bf09e9bdb6e2cd9b3be13c19259d0f98f9cbf128eecd37dd474590981c88817",
+          "folder": "web_broadcast",
+          "released": "2026-12-05T10:30:34Z",
           "requirements": []
         }
       }
