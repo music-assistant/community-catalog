@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-05T10:30:54Z",
+  "admission_reading": {
+    "content_hash": "6bf09e9bdb6e2cd9b3be13c19259d0f98f9cbf128eecd37dd474590981c88817",
+    "read": "2026-12-05T10:32:29Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "web_broadcast",
+  "folder": "web_broadcast",
+  "owner_id": 19848947,
+  "repository": "OzGav/music-assistant-web-broadcast",
+  "repository_id": 1483452837
+}
