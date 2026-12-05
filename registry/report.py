@@ -24,6 +24,7 @@ from registry.models import (
     UnreadReport,
     UnreadVersion,
     Verdict,
+    VersionAdvice,
 )
 from registry.pipeline import MAX_READINGS_PER_RUN, waits_for_reading
 
@@ -101,7 +102,8 @@ class OpenIssue:
     """The open issue of the pipeline for a provider."""
 
     number: int
-    # the keys of the failures it tells, in its text and in the comments of the pipeline
+    # the keys of the failures and advice it tells, in its text and in the comments of the
+    # pipeline
     keys: frozenset[str]
 
 
@@ -117,7 +119,7 @@ def build_reports(
     The failures are the releases refused in this run, the versions that failed a check, the
     versions the reading held in this run and a repository that is not the admitted one. A failure
     is settled when is_settled says so. A channel whose checks could not run in this run counts as
-    not tested.
+    not tested. The report also holds the advice of the readings in this run.
 
     :param registry: The registry, with the refused releases of the fetch step.
     :param fetched: What the fetch step found.
@@ -160,11 +162,16 @@ def build_reports(
                 provider = registry.providers[result.domain]
                 failure = _check_failure(provider, file.channel, result)
                 failures.setdefault(result.domain, []).append(failure)
+    advice: dict[str, list[VersionAdvice]] = {}
     for read in readings:
         verdicts[read.domain, read.version] = read.reading.verdict
-        if read.reading.verdict is Verdict.HOLD and read.domain in registry.providers:
-            provider = registry.providers[read.domain]
+        if read.domain not in registry.providers:
+            continue
+        provider = registry.providers[read.domain]
+        if read.reading.verdict is Verdict.HOLD:
             failures.setdefault(read.domain, []).append(_hold(provider, read))
+        if read.reading.advice:
+            advice.setdefault(read.domain, []).append(_advice(provider, read))
     reports: list[ProviderReport] = []
     for domain, provider in sorted(registry.providers.items()):
         newest = max([*provider.versions, *provider.refused], key=version_key, default=None)
@@ -182,6 +189,7 @@ def build_reports(
             reading_passed=verdicts.get((domain, newest or "")) is Verdict.PASS,
             cleared=sorted(provider.file.cleared_versions, key=version_key),
             blocked=sorted(provider.file.blocked_versions, key=version_key),
+            advice=advice.get(domain, []),
         )
         found = failures.get(domain, [])
         if state is not None and not report.admitted:
@@ -276,8 +284,9 @@ def post_report(
     Tell the maintainers of a provider about its new failures, or close its issue once settled.
 
     Without an open issue, new failures open one that mentions the maintainers. With one, they
-    are added as a comment, and an issue whose failures are all settled is closed. Returns what
-    was done, or None when nothing was.
+    are added as a comment, and an issue whose failures are all settled is closed. New advice
+    goes with the new failures; without them, it is a comment on the open issue, or else opens an
+    issue that is closed at once. Returns what was done, or None when nothing was.
 
     :param report: The report of the provider.
     :param issue: The open issue of the pipeline for the provider.
@@ -287,9 +296,10 @@ def post_report(
     """
     told = issue.keys if issue is not None else frozenset()
     new = [failure for failure in report.failures if failure.key not in told]
+    advice = [item for item in report.advice if item.key not in told]
     if issue is None:
         if not new:
-            return None
+            return _post_advice(report, advice, github, repository) if advice else None
         mentions = " ".join(f"@{handle}" for handle in report.maintainers)
         # the checks did not fail when only the reading held a release
         held = all(failure.key.startswith("hold ") for failure in new)
@@ -307,25 +317,35 @@ def post_report(
         passes = _passes([failure.key for failure in new])
         body = _fit(
             lambda room: (
-                f"{_marker_line(report.domain, new)}\n"
+                f"{_marker_line(report.domain, [*new, *advice])}\n"
                 f"The Music Assistant community catalog checks the releases of `{report.domain}`. "
                 f"This needs the attention of its maintainers:\n\n{_failures(new, room)}"
+                f"{_advice_sections(advice)}"
                 f"### What to do\n\n{fix}[Releasing updates]({README_URL}) tells how releases are "
                 f"checked. This issue closes {accepted}by itself once the newest release passes "
                 f"{passes}.\n\n{mentions}\n"
             )
         )
         outcome = "a release needs a closer look" if held else "release checks failed"
-        return github.create_issue(repository, f"{report.subject}: {outcome}", body, [LABEL])
-    if new:
-        body = _fit(lambda room: f"{_marker_line(report.domain, new)}\n{_failures(new, room)}")
+        _, url = github.create_issue(repository, f"{report.subject}: {outcome}", body, [LABEL])
+        return url
+    if new or advice:
+        body = _fit(
+            lambda room: (
+                f"{_marker_line(report.domain, [*new, *advice])}\n"
+                f"{_failures(new, room) if new else ''}{_advice_sections(advice)}"
+            )
+        )
         github.add_comment(repository, issue.number, body)
-        return f"#{issue.number}: {len(new)} new failure(s)"
-    if all(is_settled(report, key) for key in told):
-        github.add_comment(repository, issue.number, _closing(report, told))
+    if new:
+        return f"#{issue.number}: {len(new)} new failure(s)" + (" and advice" if advice else "")
+    # advice settles nothing, so it keeps no issue open
+    failed = [key for key in told if not key.startswith("advice ")]
+    if all(is_settled(report, key) for key in failed):
+        github.add_comment(repository, issue.number, _closing(report, failed))
         github.close_issue(repository, issue.number)
-        return f"#{issue.number}: closed"
-    return None
+        return f"#{issue.number}: {'advice, ' if advice else ''}closed"
+    return f"#{issue.number}: advice" if advice else None
 
 
 def open_channel_issues(github: GitHub, repository: str) -> dict[str, IssueInfo]:
@@ -396,7 +416,8 @@ def post_channel_report(
     )
     if issue is None:
         title = f"The release checks cannot run on {name}"
-        return github.create_issue(repository, title, body, [LABEL])
+        _, url = github.create_issue(repository, title, body, [LABEL])
+        return url
     if issue.body == body:
         return None
     github.update_issue(repository, issue.number, body)
@@ -494,7 +515,8 @@ def post_unread_report(
         "This issue is kept up to date while versions wait, and closes by itself once none does.\n"
     )
     if issue is None:
-        return github.create_issue(repository, "Versions wait for their reading", body, [LABEL])
+        _, url = github.create_issue(repository, "Versions wait for their reading", body, [LABEL])
+        return url
     if issue.body == body:
         return None
     github.update_issue(repository, issue.number, body)
@@ -530,6 +552,21 @@ def describe_hold(reading: Reading) -> str:
     if not items:
         return "held it without naming what may cross a line of the rules."
     return f"found what may cross a line of the rules:\n\n{''.join(items).rstrip('\n')}"
+
+
+def describe_advice(reading: Reading) -> str:
+    """
+    Return the advice of a reading as a Markdown list, its explanations shown as code.
+
+    :param reading: The reading, with advice.
+    """
+    items = []
+    for advice in reading.advice:
+        line = f", line {advice.line}" if advice.line is not None else ""
+        # advice on a file the reading was not shown names no file
+        where = f"In {code_span(advice.file)}{line}" if advice.file else "Elsewhere"
+        items.append(f"- {where}:\n\n{code_block(advice.explanation, '  ')}")
+    return "".join(items).rstrip("\n")
 
 
 def _check_failure(provider: Provider, channel: str, result: VersionResult) -> Failure:
@@ -602,6 +639,23 @@ def _hold(provider: Provider, result: ReadingResult) -> Failure:
     )
 
 
+def _advice(provider: Provider, result: ReadingResult) -> VersionAdvice:
+    """Return the advice of the reading on a version read in this run, its texts shown as code."""
+    version = result.version
+    commit = provider.versions[version].commit
+    read = f"its change since version {result.base}" if result.base is not None else "in full"
+    text = (
+        f"Each new release is read by Claude, an AI model, against the [rules of the community "
+        f"catalog]({RULES_URL}). The reading of version {version} (commit `{commit}`, {read}) also "
+        "found code that may hold the event loop of the server. The server runs every provider in "
+        "one event loop, so a provider that holds it for hundreds of milliseconds, with CPU-heavy "
+        "work or blocking I/O, makes playback stutter on every player; such work belongs in "
+        f"`asyncio.to_thread` or an executor.\n\n{describe_advice(result.reading)}\n\n"
+        "This advice does not hold the release, and nothing waits on it."
+    )
+    return VersionAdvice(key=f"advice {version}", heading=f"Advice on version {version}", text=text)
+
+
 def _repository_failure(provider: Provider, repository_id: int, owner_id: int) -> Failure:
     """Return the failure of a repository that has other ids than when it was admitted."""
     file = provider.file
@@ -661,6 +715,41 @@ def _failures(failures: list[Failure], room: int) -> str:
     return text
 
 
+def _advice_sections(advice: list[VersionAdvice]) -> str:
+    """Return advice in Markdown, each under its heading."""
+    return "".join(f"### {item.heading}\n\n{item.text}\n\n" for item in advice)
+
+
+def _post_advice(
+    report: ProviderReport, advice: list[VersionAdvice], github: GitHub, repository: str
+) -> str:
+    """
+    Tell the maintainers of a provider without an open issue about advice, in an issue of its own.
+
+    Nothing waits on advice, so the issue is closed as completed once it is opened. Its first
+    line is not the one of the issue of a provider, so it never counts as one. Returns what was
+    done.
+
+    :param report: The report of the provider.
+    :param advice: The advice to tell.
+    :param github: A client whose token may write issues on the registry.
+    :param repository: The repository of the registry, as owner/name.
+    :raises GitHubError: GitHub refused a request.
+    """
+    keys = "; ".join([report.domain, *(item.key for item in advice)])
+    mentions = " ".join(f"@{handle}" for handle in report.maintainers)
+    body = (
+        f"<!-- release-check advice: {keys} -->\n"
+        "The Music Assistant community catalog has advice for the maintainers of "
+        f"`{report.domain}`. Nothing waits on it, so this issue is closed at once.\n\n"
+        f"{_advice_sections(advice)}{mentions}\n"
+    )
+    title = f"{report.subject}: advice on a release"
+    number, url = github.create_issue(repository, title, body, [LABEL])
+    github.close_issue(repository, number)
+    return f"{url}: closed"
+
+
 def _closing(report: ProviderReport, told: Iterable[str]) -> str:
     """
     Return the comment that closes the issue of a provider: what settled the failures it tells.
@@ -693,9 +782,9 @@ def _passes(keys: Iterable[str]) -> str:
     return "the checks"
 
 
-def _marker_line(domain: str, failures: list[Failure]) -> str:
-    """Return the first line of a post of the pipeline, which names the failures it tells."""
-    return f"<!-- release-check: {'; '.join([domain, *(f.key for f in failures)])} -->"
+def _marker_line(domain: str, told: Sequence[Failure | VersionAdvice]) -> str:
+    """Return the first line of a post of the pipeline, naming the failures and advice it tells."""
+    return f"<!-- release-check: {'; '.join([domain, *(item.key for item in told)])} -->"
 
 
 def _marker(body: str) -> tuple[str, frozenset[str]] | None:

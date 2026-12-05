@@ -444,7 +444,7 @@ class FakeGitHub:
             labels=[{"name": label} for label in data.get("labels", [])],
         )
         url = f"https://github.com/{repository}/issues/{number}"
-        return 201, json.dumps({"html_url": url}).encode()
+        return 201, json.dumps({"number": number, "html_url": url}).encode()
 
     def _git(
         self, request: urllib.request.Request, repository: str, path: str

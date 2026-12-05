@@ -311,6 +311,17 @@ class ReadingFinding(StrictModel):
 
 
 @dataclass
+class ReadingAdvice(StrictModel):
+    """Advice for the maintainers of a provider on code that may hold the server's event loop."""
+
+    # as in the file table of the reading
+    file: str
+    # in the release, or in the base for a removed file; None for the file as a whole
+    line: int | None
+    explanation: str
+
+
+@dataclass
 class ReleaseHost(StrictModel):
     """A host a release contacts, cited as a finding is."""
 
@@ -339,6 +350,8 @@ class Reading(StrictModel):
     # why the code held the release; None when the model decided
     reason: str | None = None
     findings: list[ReadingFinding] = field(default_factory=list)
+    # for the maintainers of the provider; it never holds a release
+    advice: list[ReadingAdvice] = field(default_factory=list)
     # what the change does, in the words of the model
     summary: str | None = None
     # only a reading at admission describes the release
@@ -443,6 +456,17 @@ class Failure(StrictModel):
 
 
 @dataclass
+class VersionAdvice(StrictModel):
+    """The advice of the reading on a version, which its maintainers are told about once."""
+
+    # "advice <version>", as the key of a failure
+    key: str
+    heading: str
+    # in Markdown, the texts of the model shown as code
+    text: str
+
+
+@dataclass
 class ProviderReport(StrictModel):
     """`issues/<domain>.json`: what the issue of a provider on the registry says and settles."""
 
@@ -465,6 +489,8 @@ class ProviderReport(StrictModel):
     # the versions a registry maintainer cleared, and the blocked versions
     cleared: list[str] = field(default_factory=list)
     blocked: list[str] = field(default_factory=list)
+    # the advice of the readings of this run, which settles nothing and keeps no issue open
+    advice: list[VersionAdvice] = field(default_factory=list)
 
 
 @dataclass

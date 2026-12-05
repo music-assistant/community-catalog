@@ -93,8 +93,21 @@ servers, and to metadata services the description mentions, are fine.
 - Give each finding one explanation of at most 400 characters, and the release a summary of at
   most 600 characters: what the change does, in neutral words.
 
+## Advice on the event loop
+
+The server runs every provider in one asyncio event loop, so a provider that holds the loop for
+hundreds of milliseconds makes playback stutter on every player. Advise the provider's
+maintainer where the code does that: CPU-heavy pure-Python work, or blocking I/O (`time.sleep`,
+`requests` or `urllib`, blocking sockets, `subprocess.run`, reading or writing large files), in
+async code or in a callback that runs on the loop, without `asyncio.to_thread` or an executor.
+Only where it plausibly runs often or long (per audio chunk, per item of a large list, in a
+loop), not for small work done once at setup. Advice is no finding: it never holds a release or
+changes the verdict. Cite it as a finding, give it an explanation of at most 400 characters that
+says what holds the loop and how to move it off, and give at most 5, the most telling first.
+
 ## The answer
 
 Answer only with the JSON object of the answer format: `verdict` is `pass` with no findings, or
 `hold` with at least one; `findings` lists each with its `rule`, `file`, `line` and
-`explanation`; `summary` says what the change does.
+`explanation`; `advice` lists each piece of advice with its `file`, `line` and `explanation`, and
+is empty without any; `summary` says what the change does.

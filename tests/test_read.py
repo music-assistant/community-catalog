@@ -22,6 +22,7 @@ from registry.models import (
     Finding,
     ProviderFile,
     Reading,
+    ReadingAdvice,
     ReadingResults,
     ReleaseHost,
     ReleaseProfile,
@@ -41,6 +42,7 @@ from registry.reading import ADMISSION_SCHEMA
 from registry.registry import load_registry
 from tests.conftest import COMMIT, DOMAIN, FakeGitHub, provider_archive, provider_file
 from tests.test_reading import (
+    ADVICE,
     PASS,
     PROFILE,
     REQUEST_URL,
@@ -79,6 +81,7 @@ HOLD: dict[str, Any] = {
             "explanation": "Sends the library to a host the description does not name.",
         }
     ],
+    "advice": [],
     "summary": "Sets the version.",
 }
 
@@ -193,6 +196,29 @@ def test_read_records_each_verdict_oldest_first(
     )
     assert HOLD["summary"] not in output.out + output.err
     assert main(["--root", str(files.root), "validate"]) == 0
+
+
+def test_advice_goes_into_the_readings_and_not_into_the_version_file(
+    files: Files, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A pass with advice is a pass; the report gets the advice, the version file and log do not."""
+    files.provider()
+    _version(files, "1.0.0")
+    client = VersionClient({"1.0.0": _message({**PASS, "advice": [ADVICE]})})
+
+    assert _read(files, monkeypatch, client) == 0
+
+    assert _readings(files) == {"1.0.0": "pass"}
+    file = files.root / "providers" / DOMAIN / "versions" / "1.0.0.json"
+    assert set(json.loads(file.read_bytes())["reading"]) == {"verdict", "read", "base"}
+    [result] = load_model(files.root / "work" / READINGS_FILE, ReadingResults).results
+    # the provider has no api.py, so the advice keeps no file or line
+    assert result.reading.advice == [ReadingAdvice("", None, ADVICE["explanation"])]
+    output = capsys.readouterr()
+    assert output.out.endswith(
+        "1 passed, 0 held, 0 left for another night; 1 input, 1 output tokens\n"
+    )
+    assert ADVICE["explanation"] not in output.out + output.err
 
 
 def test_at_most_a_number_of_versions_a_run(files: Files, monkeypatch: pytest.MonkeyPatch) -> None:

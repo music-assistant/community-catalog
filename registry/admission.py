@@ -36,7 +36,7 @@ from registry.registry import (
     InvalidRegistryError,
     load_registry,
 )
-from registry.report import describe_hold
+from registry.report import describe_advice, describe_hold
 from registry.reserved import add_moving
 from registry.submission import (
     MOVE_FIELD,
@@ -967,6 +967,12 @@ def _reading_section(
         parts.append(f"What the provider does, in the words of the reading:\n\n{summary}")
     if reading.profile is not None:
         parts.append(_profile(reading.profile, report.requirements))
+    if reading.advice:
+        parts.append(
+            "Advice for the maintainers on code that may hold the event loop of the server, "
+            "which makes playback stutter on every player. It plays no part in the verdict:\n\n"
+            f"{describe_advice(reading)}"
+        )
     parts.append(_after_merge(reading.verdict, issue))
     return "\n\n".join(parts)
 

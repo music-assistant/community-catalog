@@ -334,8 +334,8 @@ def _report(args: argparse.Namespace) -> None:
     """
     Write the report of every provider: its failures in this run and what settles them.
 
-    Also the report of every channel with results: whether its checks could run; and the versions
-    that wait too long for their reading.
+    With them, the advice of the reading in this run. Also the report of every channel with
+    results: whether its checks could run; and the versions that wait too long for their reading.
     """
     fetched = _load(args.work / FETCH_REPORT, FetchReport)
     results = read_results(args.results, read_plan(args.work))
@@ -348,6 +348,8 @@ def _report(args: argparse.Namespace) -> None:
         (folder / f"{report.domain}.json").write_bytes(dumps(report.to_dict()))
         for failure in report.failures:
             print(f"{report.domain}: {failure.heading}")
+        for advice in report.advice:
+            print(f"{report.domain}: {advice.heading}")
     for channel in build_channel_reports(registry, results):
         (folder / CHANNELS_FOLDER / f"{channel.channel}.json").write_bytes(dumps(channel.to_dict()))
         if channel.reason is not None:
