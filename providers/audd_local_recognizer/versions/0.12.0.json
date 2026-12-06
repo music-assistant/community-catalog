@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-06T05:21:20Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-06T05:21:33Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-06T05:21:26Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "378f51682ad2fb76e3bde282a4f5b9800f2b101c",
+  "content_hash": "2961e4e2dbcef13d267c54dd8f6c778310d2867293f1f50ab156abf604fe7aa3",
+  "folder": "audd_local_recognizer",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n  <circle cx=\"9\" cy=\"12\" r=\"7.5\"/>\n  <circle cx=\"9\" cy=\"12\" r=\"4.5\" stroke-opacity=\"0.45\"/>\n  <circle cx=\"9\" cy=\"12\" r=\"1.4\" fill=\"#1f2937\"/>\n  <path d=\"M18.5 10v4M21 7.5v9M23 10.5v3\" stroke=\"#2563eb\" stroke-width=\"1.6\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@ChrisMisker"
+    ],
+    "description": "Recognizes music on live audio sources such as a turntable. Shows title, artist, album, artwork and the track's length and position. Private and lightweight, also on simple hardware: tracks you have played before are recognized locally from fingerprints it learns, without sending audio. New tracks are identified by sending a short sample to AudD's official API (a paid service with a free trial; API token required). A known track without a stored length or position is sent to AudD once, to learn it.",
+    "documentation": "https://github.com/ChrisMisker/music-assistant-audd-local-recognizer#readme",
+    "domain": "audd_local_recognizer",
+    "multi_instance": false,
+    "name": "Audio Recognizer: AudD + Local Fingerprints",
+    "requirements": [
+      "scipy==1.18.1"
+    ],
+    "stage": "beta",
+    "type": "audio_analysis"
+  },
+  "reading": {
+    "base": "0.11.0",
+    "read": "2026-12-06T05:24:40Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-05T17:00:06Z",
+  "requirements": [
+    "scipy==1.18.1"
+  ],
+  "tag": "v0.12.0",
+  "version": "0.12.0"
+}

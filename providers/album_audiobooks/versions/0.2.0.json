@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-06T05:21:08Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-06T05:21:16Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-06T05:21:07Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "08f524db855ef9b841ed62d74a535837e91fb8e2",
+  "content_hash": "ce29c99aaedb22083b0342db47f5474028fdad608482a801319bd8f7e6ae2229",
+  "folder": "album_audiobooks",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0f172a\"/><path fill=\"#38bdf8\" d=\"M12 2.5A4.5 4.5 0 0 0 7.5 7v2a1 1 0 0 0 1 1H9V7a3 3 0 0 1 6 0v3h.5a1 1 0 0 0 1-1V7A4.5 4.5 0 0 0 12 2.5z\"/><path fill=\"#f8fafc\" d=\"M4.5 12a1 1 0 0 1 1-1h5.75v8H5.5a1 1 0 0 0-1 1V12zm15 0a1 1 0 0 0-1-1h-5.75v8h5.75a1 1 0 0 1 1 1V12z\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@bdgraue"
+    ],
+    "description": "Expose selected streaming or local albums as native audiobooks with chapters and configurable resume overlap.",
+    "documentation": "https://github.com/bdgraue/music-assistant-album-audiobooks#readme",
+    "domain": "album_audiobooks",
+    "menu_actions": [
+      {
+        "icon": "mdi-book-plus-outline",
+        "id": "add_to_audiobooks",
+        "label": "Add to Audiobooks",
+        "media_types": [
+          "album"
+        ],
+        "scope": "library.write"
+      }
+    ],
+    "multi_instance": true,
+    "name": "Album Audiobooks",
+    "provides": [
+      "audiobook"
+    ],
+    "requirements": [],
+    "stage": "alpha",
+    "type": "music"
+  },
+  "reading": {
+    "base": "0.1.0",
+    "read": "2026-12-06T05:24:27Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-05T17:40:19Z",
+  "requirements": [],
+  "tag": "v0.2.0",
+  "version": "0.2.0"
+}

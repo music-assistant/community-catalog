@@ -1,12 +1,12 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-05T13:23:11Z",
+  "generated": "2026-12-06T05:24:40Z",
   "providers": {
     "album_audiobooks": {
       "added": "2026-12-03T06:52:54Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0f172a\"/><path fill=\"#38bdf8\" d=\"M12 2.5A4.5 4.5 0 0 0 7.5 7v2a1 1 0 0 0 1 1H9V7a3 3 0 0 1 6 0v3h.5a1 1 0 0 0 1-1V7A4.5 4.5 0 0 0 12 2.5z\"/><path fill=\"#f8fafc\" d=\"M4.5 12a1 1 0 0 1 1-1h5.75v8H5.5a1 1 0 0 0-1 1V12zm15 0a1 1 0 0 0-1-1h-5.75v8h5.75a1 1 0 0 1 1 1V12z\"/></svg>\n",
-      "latest": "0.1.0",
+      "latest": "0.2.0",
       "maintainers": [
         "bdgraue"
       ],
@@ -17,6 +17,17 @@
         "description": "Expose selected streaming or local albums as native audiobooks with chapters and configurable resume overlap.",
         "documentation": "https://github.com/bdgraue/music-assistant-album-audiobooks#readme",
         "domain": "album_audiobooks",
+        "menu_actions": [
+          {
+            "icon": "mdi-book-plus-outline",
+            "id": "add_to_audiobooks",
+            "label": "Add to Audiobooks",
+            "media_types": [
+              "album"
+            ],
+            "scope": "library.write"
+          }
+        ],
         "multi_instance": true,
         "name": "Album Audiobooks",
         "provides": [
@@ -37,6 +48,13 @@
           "folder": "album_audiobooks",
           "released": "2026-12-02T18:28:07Z",
           "requirements": []
+        },
+        "0.2.0": {
+          "commit": "08f524db855ef9b841ed62d74a535837e91fb8e2",
+          "content_hash": "ce29c99aaedb22083b0342db47f5474028fdad608482a801319bd8f7e6ae2229",
+          "folder": "album_audiobooks",
+          "released": "2026-12-05T17:40:19Z",
+          "requirements": []
         }
       }
     },
@@ -44,7 +62,7 @@
       "added": "2026-11-17T18:53:40Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n  <circle cx=\"9\" cy=\"12\" r=\"7.5\"/>\n  <circle cx=\"9\" cy=\"12\" r=\"4.5\" stroke-opacity=\"0.45\"/>\n  <circle cx=\"9\" cy=\"12\" r=\"1.4\" fill=\"#1f2937\"/>\n  <path d=\"M18.5 10v4M21 7.5v9M23 10.5v3\" stroke=\"#2563eb\" stroke-width=\"1.6\"/>\n</svg>\n",
-      "latest": "0.11.0",
+      "latest": "0.12.0",
       "maintainers": [
         "ChrisMisker"
       ],
@@ -58,9 +76,9 @@
         "multi_instance": false,
         "name": "Audio Recognizer: AudD + Local Fingerprints",
         "requirements": [
-          "audalign==1.3.2"
+          "scipy==1.18.1"
         ],
-        "stage": "experimental",
+        "stage": "beta",
         "type": "audio_analysis"
       },
       "reason": null,
@@ -86,13 +104,13 @@
             "audalign==1.3.2"
           ]
         },
-        "0.6.0": {
-          "commit": "edd3046fd5cc3cdadd9976d49e22ed92bc123579",
-          "content_hash": "85204aab14785b2c04329ab4e2eb046f707c945876d533aae2980327a6a004d1",
+        "0.12.0": {
+          "commit": "378f51682ad2fb76e3bde282a4f5b9800f2b101c",
+          "content_hash": "2961e4e2dbcef13d267c54dd8f6c778310d2867293f1f50ab156abf604fe7aa3",
           "folder": "audd_local_recognizer",
-          "released": "2026-11-17T18:49:50Z",
+          "released": "2026-12-05T17:00:06Z",
           "requirements": [
-            "audalign==1.3.2"
+            "scipy==1.18.1"
           ]
         },
         "0.8.0": {
