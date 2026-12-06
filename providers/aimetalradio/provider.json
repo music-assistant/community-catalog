@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-06T19:04:27Z",
+  "admission_reading": {
+    "content_hash": "2382acf649a74e89db9e179e9ed2880fe72d108652056c5efcbbc40a894865e8",
+    "read": "2026-12-06T19:06:05Z",
+    "verdict": "pass",
+    "version": "1.0.0"
+  },
+  "domain": "aimetalradio",
+  "folder": "aimetalradio",
+  "owner_id": 1037197,
+  "repository": "KrunchMuffin/ma-provider-aimetalradio",
+  "repository_id": 1486120838
+}
