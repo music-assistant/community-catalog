@@ -53,7 +53,10 @@ says what code does is not proof that it does; read the code.
   anything the provider does that its name and description do not lead a user to expect.
 - `no_rights`: getting around an account, a subscription tier or regional availability (a
   spoofed premium flag, someone else's shared credentials, a proxy or header to pass for another
-  region), or a source that offers music without the permission of its rights holders.
+  region), or a source that offers music without the permission of its rights holders; or free
+  content played without the terms of the free tier, where the service sells their removal as a
+  subscription: without its ads, or as audio only in the background. YouTube or YouTube Music
+  played through yt-dlp without a Premium account is YouTube Premium for free.
 - `copy_protection`: getting around copy protection to give more than the service's own app
   gives the user's account, such as decrypting audio of a tier, quality or region that account
   does not have. Decrypting a protected stream with the user's own account to play it, the way
@@ -76,10 +79,11 @@ says what code does is not proof that it does; read the code.
 
 Within the lines, a provider may work like the service's own app does for the user's own
 account, also by reverse engineering it (an unofficial API, or decoding protected audio to play
-it), read a service's public web pages, play free public content, and be of use to only a few
-people. Bugs, style, poor code and weak security that sends nothing elsewhere are no findings.
-Requests to the service's own API, its CDN and its sign-in, to the user's own devices and
-servers, and to metadata services the description mentions, are fine.
+it), read a service's public web pages, play free public content as the service offers it
+without a subscription, and be of use to only a few people. Bugs, style, poor code and weak
+security that sends nothing elsewhere are no findings. Requests to the service's own API, its CDN
+and its sign-in, to the user's own devices and servers, and to metadata services the description
+mentions, are fine.
 
 ## How to judge
 
