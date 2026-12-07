@@ -34,7 +34,7 @@ from registry.edit import (
     set_status,
     write_indexes,
 )
-from registry.fetch import fetch
+from registry.fetch import fetch, records
 from registry.files import dumps, load_model
 from registry.formats import format_date
 from registry.github import ACTIONS_LOGIN, GitHub
@@ -185,7 +185,10 @@ def _refresh_reserved(args: argparse.Namespace) -> None:
 
 def _fetch(args: argparse.Namespace) -> None:
     """Write a version file for the newest release of every provider, and download the archives."""
-    fetch(load_registry(args.root), GitHub(_token()), args.work)
+    report = fetch(load_registry(args.root), GitHub(_token()), args.work, light=args.light)
+    if args.output is not None:
+        with args.output.open("a", encoding="utf-8") as output:
+            output.write(f"record={'true' if records(report) else 'false'}\n")
 
 
 def _check(args: argparse.Namespace) -> None:
@@ -693,6 +696,14 @@ def _parser() -> argparse.ArgumentParser:  # noqa: PLR0915 - a statement per arg
     command.set_defaults(run=_refresh_reserved)
 
     command = commands.add_parser("fetch", help=_fetch.__doc__, parents=[work])
+    command.add_argument(
+        "--light", action="store_true", help="check only the versions taken in this run"
+    )
+    command.add_argument(
+        "--output",
+        type=Path,
+        help="a file to add the output of the job to: record, whether the run goes on",
+    )
     command.set_defaults(run=_fetch)
 
     command = commands.add_parser("check", help=_check.__doc__, parents=[work])

@@ -11,7 +11,7 @@ import pytest
 
 from registry.cli import main
 from registry.content import read_archive
-from registry.fetch import fetch
+from registry.fetch import fetch, records
 from registry.files import load_model
 from registry.github import GitHub, GitHubError
 from registry.models import CheckPlan, FetchReport, Verdict, VersionReading
@@ -19,6 +19,7 @@ from registry.pipeline import FETCH_REPORT, PLAN_FILE, archive_path, versions_to
 from registry.registry import load_registry
 from tests.conftest import (
     DOMAIN,
+    PASSED,
     FakeGitHub,
     build_archive,
     manifest,
@@ -48,9 +49,25 @@ def _fetch(files: Files, github: FakeGitHub) -> FetchReport:
     return fetch(load_registry(files.root), GitHub("a-token", github), files.root / "work")
 
 
+def _light(files: Files, github: FakeGitHub) -> FetchReport:
+    """Run the fetch step of a light run on the registry of the fixture, with its work folder."""
+    return fetch(
+        load_registry(files.root), GitHub("a-token", github), files.root / "work", light=True
+    )
+
+
 def _downloads(github: FakeGitHub) -> list[str]:
     """Return the archives downloaded so far."""
     return [r.full_url for r in github.requests if r.full_url.startswith("https://codeload")]
+
+
+def _planned(files: Files) -> dict[str, list[tuple[str, str]]]:
+    """Return the plan the fetch step wrote, as (domain, version) by channel."""
+    plan = load_model(files.root / "work" / PLAN_FILE, CheckPlan)
+    return {
+        channel: [(entry.domain, entry.version) for entry in entries]
+        for channel, entries in plan.channels.items()
+    }
 
 
 def test_only_the_newest_release_becomes_a_version(files: Files, github: FakeGitHub) -> None:
@@ -269,6 +286,85 @@ def test_archives_of_the_versions_to_read(files: Files, github: FakeGitHub) -> N
     assert archive_path(work, DOMAIN, "1.0.0").is_file()
     assert archive_path(work, DOMAIN, "1.1.0").is_file()
     assert archive_path(work, DOMAIN, "1.2.0").is_file()
+
+
+def test_a_light_run_checks_only_the_versions_it_took(files: Files, github: FakeGitHub) -> None:
+    """The new version is planned on every channel; its archive and its base are downloaded."""
+    files.provider()
+    # the latest on both channels, and the base of the reading of the new version
+    files.version(
+        "1.0.0", commit=COMMIT_1, channels={"nightly": True, "beta": True}, reading=PASSED
+    )
+    files.provider("other_music", repository="someone/other", folder="other_music")
+    # the latest on nightly, without a result for beta
+    files.version("1.0.0", "other_music", commit=COMMIT_3, folder="other_music", reading=PASSED)
+    github.repository(REPOSITORY, [release("v1.1.0", COMMIT_2)])
+    github.repository("someone/other", [release("v1.0.0", COMMIT_3)])
+    github.archives[REPOSITORY, COMMIT_1] = provider_archive()
+    github.archives[REPOSITORY, COMMIT_2] = provider_archive()
+    github.archives["someone/other", COMMIT_3] = _other_archive()
+
+    report = _light(files, github)
+
+    assert [(entry.domain, entry.version) for entry in report.taken] == [(DOMAIN, "1.1.0")]
+    assert (report.light, report.refused, records(report)) == (True, [], True)
+    assert load_model(files.root / "work" / FETCH_REPORT, FetchReport) == report
+    assert _planned(files) == {"beta": [(DOMAIN, "1.1.0")], "nightly": [(DOMAIN, "1.1.0")]}
+    assert _downloads(github) == [
+        f"https://codeload.github.com/{REPOSITORY}/tar.gz/{COMMIT_2}",
+        f"https://codeload.github.com/{REPOSITORY}/tar.gz/{COMMIT_1}",
+    ]
+    # a full run checks the latest versions of every provider again
+    assert records(_fetch(files, github))
+    assert _planned(files) == {
+        "beta": [("other_music", "1.0.0"), (DOMAIN, "1.0.0"), (DOMAIN, "1.1.0")],
+        "nightly": [("other_music", "1.0.0"), (DOMAIN, "1.0.0"), (DOMAIN, "1.1.0")],
+    }
+
+
+def test_a_light_run_without_a_new_release_ends_after_the_fetch(
+    files: Files, github: FakeGitHub, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """It downloads and plans nothing, and the output of the job says the run records nothing."""
+    files.provider()
+    # passed on both channels, and waits for its reading
+    files.version("1.0.0", commit=COMMIT_1, channels={"nightly": True, "beta": True})
+    github.repository(REPOSITORY, [release("v1.0.0", COMMIT_1)])
+    github.archives[REPOSITORY, COMMIT_1] = provider_archive()
+    monkeypatch.setenv("GITHUB_TOKEN", "a-token")
+    monkeypatch.setattr("registry.cli.GitHub", lambda token: GitHub(token, github))
+    output = files.root / "output"
+    fetch_command = ["--root", str(files.root), "fetch", "--output", str(output)]
+
+    assert main([*fetch_command, "--light"]) == 0
+
+    assert output.read_text() == "record=false\n"
+    assert _downloads(github) == []
+    assert _planned(files) == {"beta": [], "nightly": []}
+    report = load_model(files.root / "work" / FETCH_REPORT, FetchReport)
+    assert (report.light, report.taken, report.refused) == (True, [], [])
+    # a full run checks it again and reads it
+    assert main(fetch_command) == 0
+    assert output.read_text() == "record=false\nrecord=true\n"
+    assert _downloads(github) == [f"https://codeload.github.com/{REPOSITORY}/tar.gz/{COMMIT_1}"]
+    assert _planned(files) == {"beta": [(DOMAIN, "1.0.0")], "nightly": [(DOMAIN, "1.0.0")]}
+
+
+def test_a_light_run_that_refused_a_release_records_it(files: Files, github: FakeGitHub) -> None:
+    """With nothing to check, the run goes on for the refusal, and reads what waits."""
+    files.provider()
+    # passed on nightly, and waits for its reading
+    files.version("1.0.0", commit=COMMIT_1)
+    github.repository(REPOSITORY, [release("v1.1.0", COMMIT_2)])
+    github.archives[REPOSITORY, COMMIT_1] = provider_archive()
+    github.archives[REPOSITORY, COMMIT_2] = provider_archive(type="core")
+
+    report = _light(files, github)
+
+    assert [(entry.domain, entry.version) for entry in report.refused] == [(DOMAIN, "1.1.0")]
+    assert (report.taken, records(report)) == ([], True)
+    assert _planned(files) == {"beta": [], "nightly": []}
+    assert archive_path(files.root / "work", DOMAIN, "1.0.0").is_file()
 
 
 def test_repositories_are_read_in_batches(files: Files, github: FakeGitHub) -> None:

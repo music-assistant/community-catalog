@@ -4,13 +4,16 @@ name: Releases
 # files: fetch reads GitHub and plans the checks, check runs provider code in the server image of
 # each channel without any token, apply records the results, reads the new versions against the
 # catalog rules with Claude and pushes, report keeps one issue per provider with failures on this
-# repository. Only a run on main records or reports anything.
+# repository. Only a run on main records or reports anything. The hourly run is light: it checks
+# only the releases it takes, and ends after fetch when it took or refused none.
 
 on:
   schedule:
     # after the nightly of the server, so the nightly channel is checked on tonight's image
     - cron: "17 6 * * *"
       timezone: "Europe/Amsterdam"
+    # the light run, so a new release is offered within the hour
+    - cron: "47 * * * *"
   # an admission, a clearance or a block takes effect within minutes; this workflow never writes a
   # provider.json, so its own push does not start it again
   push:
@@ -33,6 +36,8 @@ jobs:
       contents: read
     outputs:
       channels: ${{ steps.channels.outputs.channels }}
+      # false for a light run that took or refused no release, which then ends here
+      record: ${{ steps.fetch.outputs.record }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,18 +47,27 @@ jobs:
           enable-cache: false
       - run: uv sync --locked --no-dev
       - name: Fetch new releases and the archives to check, and plan the checks
+        id: fetch
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: uv run --no-dev python -m registry fetch
-      # the channels that are tested, each with its server image
+          LIGHT: ${{ github.event.schedule == '47 * * * *' }}
+        run: |
+          if [ "$LIGHT" = true ]; then
+            uv run --no-dev python -m registry fetch --light --output "$GITHUB_OUTPUT"
+          else
+            uv run --no-dev python -m registry fetch --output "$GITHUB_OUTPUT"
+          fi
+      # the channels the plan checks a version on, each with its server image
       - name: List the channels
         id: channels
         run: |
-          channels=$(jq -c '[.channels | to_entries[] | select(.value.frozen != true)
+          channels=$(jq -c --slurpfile plan work/plan.json '[.channels | to_entries[]
+            | select(.value.frozen != true and (($plan[0].channels[.key] // []) | length) > 0)
             | {channel: .key, image: .value.image}]' channels.json)
           echo "channels=$channels" >> "$GITHUB_OUTPUT"
       # the code and files the check needs; the check job has no checkout and no token
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.fetch.outputs.record == 'true'
         with:
           name: fetched
           path: |
@@ -100,7 +114,9 @@ jobs:
     name: Record the results
     needs: [fetch, check]
     # also when a channel could not be checked: new version files and refusals are kept
-    if: ${{ !cancelled() && needs.fetch.result == 'success' && github.ref == 'refs/heads/main' }}
+    if: >-
+      ${{ !cancelled() && needs.fetch.result == 'success' && needs.fetch.outputs.record == 'true'
+      && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     # the read step stops after four hours at the latest; the other steps take minutes
     timeout-minutes: 270

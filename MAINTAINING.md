@@ -82,7 +82,7 @@ keeps for want of a maintainer names the people who made it.
 | `reason`, `reason_url` | Why the provider is withdrawn or blocked, and an `https` link to more. Required for those two, absent for `listed`. |
 | `blocked_versions` | Optional. Version to reason. A blocked version is loaded by no server. |
 | `cleared_versions` | Optional. Version to an `https` link to why: a version a registry maintainer accepted after reading it, while it was not accepted: the [reading](#versionsversionjson) held it, had not read it yet (for example when the reading cannot run), or passed it against a base that is no longer accepted. A clearance may be removed again: the version, and a pass read against it, are then no longer accepted. Each cleared version has a version file, except the version of `admission_reading`, which a merged admission whose reading held clears before the release pipeline takes it. |
-| `admission_reading` | Optional, written by the bot at admission. The reading of the release the provider was admitted with: its `version`, the `content_hash` that was read, the `verdict` and when it was `read`. When the release pipeline takes that version as the first version of the provider, its version file gets this reading as a reading in full, so it counts as a reading of the night; a release of that version with another content hash is refused. Once the provider has a version, it counts for nothing. |
+| `admission_reading` | Optional, written by the bot at admission. The reading of the release the provider was admitted with: its `version`, the `content_hash` that was read, the `verdict` and when it was `read`. When the release pipeline takes that version as the first version of the provider, its version file gets this reading as a reading in full, so it counts as a reading of the release pipeline; a release of that version with another content hash is refused. Once the provider has a version, it counts for nothing. |
 
 ### versions/\<version\>.json
 
@@ -117,7 +117,7 @@ keeps for want of a maintainer names the people who made it.
 | `icon_svg` | The provider's `icon.svg`, when it has one that passes the icon rules below. |
 | `released` | When the version was released. |
 | `checks` | The result per channel in `channels.json`: passed or not, when, and why not, in one line of at most 300 printable characters. |
-| `reading` | Absent until the version is read against the rules, at night or, for the release a provider was admitted with, at its admission. `verdict` is `pass` or `hold` (waits for a person), `read` when. `base` is the lower version whose change was read, or `null` when the version was read in full; it has a version file. A pass accepts the version only while its base is accepted (see [The index](#the-index)). |
+| `reading` | Absent until the version is read against the rules, by the release pipeline or, for the release a provider was admitted with, at its admission. `verdict` is `pass` or `hold` (waits for a person), `read` when. `base` is the lower version whose change was read, or `null` when the version was read in full; it has a version file. A pass accepts the version only while its base is accepted (see [The index](#the-index)). |
 
 ### refused/\<version\>.json
 
@@ -313,9 +313,11 @@ branch of the server; a domain leaves the list by hand, once no supported channe
 
 The workflow `releases.yml` runs every night, after the nightly of the server, on request, and on
 a push to `main` that changes a `provider.json`, so an admission, a clearance or a block takes
-effect within minutes. Only a run on `main` records or reports anything. The pipeline never writes
-a `provider.json`: apply fails when it finds a change to one, so its own push cannot start the
-workflow again. Its jobs share only files:
+effect within minutes: those are full runs. It also runs every hour as a light run, which checks
+only the releases it takes, so a new release is offered within the hour (see
+[The light run](#the-light-run)). Only a run on `main` records or reports anything. The pipeline
+never writes a `provider.json`: apply fails when it finds a change to one, so its own push cannot
+start the workflow again. Its jobs share only files:
 
 1. **Fetch** reads the releases of every provider that is not blocked, many repositories per
    GraphQL request, with the ids of each repository and its owner. A provider whose repository
@@ -323,20 +325,20 @@ workflow again. Its jobs share only files:
    repository GitHub could not answer for; the others are fetched all the same. It takes the
    most recently published release whose tag names a version of the provider (drafts and
    pre-releases are ignored), when that version has neither a version file nor a refused file.
-   So of several releases since the last night only the newest is taken. It streams the archive
+   So of several releases since the last run only the newest is taken. It streams the archive
    of the tagged commit to disk, at most 100 MiB, and runs `add-version` on it: what that refuses
    (also a larger archive, or a provider folder of more than 100 MiB) becomes a refused file with
    the reason, and the release is not tried again. The release of the `admission_reading` of a
    provider gets that reading in its version file, and is refused when its content hash is not
-   the one that was read. An archive that cannot be downloaded is tried again the next night. It
+   the one that was read. An archive that cannot be downloaded is tried again in the next run. It
    then downloads the archives of every version the check step needs,
    and writes the plan: per channel that is tested, the versions to check whose archive it has.
    Those are the versions without a result for the channel, the current `latest` of each provider
    on the channel, and the three newest versions above it that are not blocked, so a version that
    failed once (on a night the server image was broken, say) can pass again. A version that waits
    for its reading or for a person is above `latest` too, and keeps a recent result that way.
-2. **Check** runs once per channel that is not frozen, inside the official server image of that
-   channel. For each version of the plan, `scripts/check-channel.sh` runs two containers:
+2. **Check** runs once per channel the plan checks a version on, inside the official server image
+   of that channel. For each version of the plan, `scripts/check-channel.sh` runs two containers:
    * **install**, with network, runs no provider code: the provider folder is unpacked from the
      archive and its content hash compared with the version file, then the requirements are
      resolved against the packages of that server by the server's own code
@@ -382,6 +384,25 @@ workflow again. Its jobs share only files:
    too long for their reading. It runs once the results are on `main`, also when the reading
    failed. It writes the issues with the workflow's own token, which may write issues and nothing
    else.
+
+### The light run
+
+A run of the hourly schedule (at minute 47) is light. Its fetch step reads the releases of every
+provider as a full run does, but plans only the versions it took, on every channel that is tested,
+and downloads only their archives and those the read step needs. When it took or refused no
+release, it downloads and plans nothing, and the run ends there: nothing is checked, read,
+committed or reported. Otherwise apply and report run as in a full run:
+
+- apply records the results of the new versions; the results of the other versions stay as they
+  are, and so does what the index offers of them. Checking the `latest` of each channel again, and
+  the versions above it, waits for the next full run;
+- the read step reads as in a full run, at most 25 of the versions that wait for their reading:
+  the new versions, and also those an earlier run left for later;
+- the report tests no channel for a provider whose version the run did not check. Of such a
+  provider it tells what the run refused or read, and a repository that is not the admitted one,
+  as a full run does, but settles only a hold the team cleared or blocked (see
+  [Release issues](#release-issues)). The issues about channels and about versions that wait for
+  their reading are kept up to date as in a full run.
 
 ### Provider code runs without secrets
 
@@ -465,7 +486,7 @@ of a submission (see [Admission](#admission)); `read-archive` runs it by hand.
 The apply job runs `read` after the results are recorded and before `validate`. It reads the
 versions that are neither accepted nor blocked, without a reading or with a pass whose base is no
 longer accepted, of a provider that is not blocked, and that did not fail on every channel they
-were checked on: at most 25 a night, and the others the next night. The providers take turns, the
+were checked on: at most 25 a run, and the others in a later run. The providers take turns, the
 one with the most recently released version first, and the versions of a provider come oldest
 first. Each is read against the highest lower version that is accepted (see
 [The index](#the-index)), chosen when its turn comes, so a version that passed earlier in the run
@@ -693,11 +714,12 @@ or a refusal) passed on a channel that is tested, and:
 - for a version the reading held, the reading also passed the newest version;
 - for a repository that was not the admitted one, GitHub gives the admitted one again.
 
-A failure that is settled when it happens is not told. A hold is told only in the run that read
-the version, so a later run does not open a closed issue for it again. Once every failure an
-issue tells is settled, the pipeline comments what settled them (the newest version that passed,
-the versions the team accepted or blocked) and closes the issue as completed; a failure after
-that opens a new issue.
+A light run tests no channel for a provider whose version it did not check, so of such a provider
+it settles only a hold the team cleared or blocked. A failure that is settled when it happens is
+not told. A hold is told only in the run that read the version, so a later run does not open a
+closed issue for it again. Once every failure an issue tells is settled, the pipeline comments
+what settled them (the newest version that passed, the versions the team accepted or blocked) and
+closes the issue as completed; a failure after that opens a new issue.
 
 Advice of the reading is told the same way, once, with the key `advice <version>`, but is no
 failure: it settles nothing and keeps no issue open. A new issue tells it with the failures, and

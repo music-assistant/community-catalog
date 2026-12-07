@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import replace
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any
 
@@ -18,6 +19,7 @@ from registry.models import (
     ChannelResults,
     FetchReport,
     ProviderReport,
+    ProviderVersion,
     ReadingResult,
     ReadingResults,
     RefusedRelease,
@@ -247,6 +249,31 @@ def test_a_version_that_stops_passing_falls_back(files: Files) -> None:
         (DOMAIN, "1.1.0"),
         (DOMAIN, "1.2.0"),
     ]
+
+
+def test_a_light_run_keeps_what_it_did_not_check(files: Files) -> None:
+    """Only the new version gets results; the other files and the index stay as they were."""
+    files.provider()
+    files.version("1.0.0", channels={"nightly": True, "beta": True}, reading=PASSED)
+    files.version("1.1.0", channels={})
+    files.provider("other_music")
+    files.version("1.0.0", "other_music", channels={"nightly": True, "beta": False}, reading=PASSED)
+    assert _run(files, "build") == 0
+    kept = [
+        *(files.root / "site").rglob("*.json"),
+        *(path for path in (files.root / "providers").rglob("*.json") if path.stem != "1.1.0"),
+    ]
+    before = {path: path.read_bytes() for path in kept}
+    _plan(files, {"nightly": ["1.1.0"], "beta": ["1.1.0"]})
+    _write_result(files, "nightly", _result("1.1.0"))
+    _write_result(files, "beta", _result("1.1.0", "load: broken"))
+
+    assert _apply(files) == 0
+
+    assert {path: path.read_bytes() for path in kept} == before
+    checks = load_registry(files.root).providers[DOMAIN].versions["1.1.0"].checks
+    assert (checks["nightly"].passed, checks["beta"].passed) == (True, False)
+    assert _run(files, "validate") == 0
 
 
 @pytest.mark.parametrize(
@@ -575,6 +602,66 @@ def test_when_a_failure_is_settled(
         _refuse(files, refused, "refused")
 
     assert is_settled(_report(files), key) is settled
+
+
+def test_a_light_run_settles_nothing_of_a_provider_it_did_not_check(files: Files) -> None:
+    """
+    A light run tests no channel for a provider without a version taken in it.
+
+    So its issue stays open, where a full run with the same results counts beta as not tested and
+    closes it.
+    """
+    files.provider()
+    files.version("1.0.0", channels={"nightly": True, "beta": False})
+    files.provider("other_music")
+    files.version("2.0.0", "other_music", channels={})
+    github = FakeGitHub()
+    github.issue(
+        REGISTRY,
+        1,
+        "<!-- release-check: sample_music; check 1.0.0 beta -->\n",
+        labels=[{"name": LABEL}],
+        user={"login": "github-actions[bot]"},
+    )
+    # the version the run took, whose check could not run on beta
+    other = {"domain": "other_music"}
+    results = [
+        ChannelResults.from_dict(_results("beta", {**_unavailable("2.0.0"), **other})),
+        ChannelResults.from_dict(_results("nightly", {**_result("2.0.0"), **other})),
+    ]
+    taken = [ProviderVersion(domain="other_music", version="2.0.0")]
+    client = GitHub("a-token", github)
+
+    def run(fetched: FetchReport) -> tuple[dict[str, ProviderReport], str | None]:
+        reports = build_reports(load_registry(files.root), fetched, results)
+        by_domain = {report.domain: report for report in reports}
+        issue = open_issues(client, REGISTRY).get(DOMAIN)
+        assert not isinstance(issue, OSError)
+        return by_domain, post_report(by_domain[DOMAIN], issue, client, REGISTRY)
+
+    reports, done = run(replace(_fetched(), light=True, taken=taken))
+
+    assert (reports[DOMAIN].tested, reports[DOMAIN].passed, done) == ([], [], None)
+    assert (reports["other_music"].tested, reports["other_music"].passed) == (
+        ["nightly"],
+        ["nightly"],
+    )
+    assert _issues(github)[0]["state"] == "open"
+    assert run(replace(_fetched(), taken=taken))[1] == "#1: closed"
+
+
+def test_a_light_run_tells_what_it_refused_or_read(files: Files) -> None:
+    """Of a provider without a version taken in it, a refusal and a hold of the run are told."""
+    files.provider()
+    files.version("1.0.0")
+    _refuse(files, "2.0.0", "unknown key 'x'")
+
+    report = _report(
+        files, fetched=replace(_fetched(refused=True), light=True), readings=[_reading("1.0.0")]
+    )
+
+    assert [failure.key for failure in report.failures] == ["refused 2.0.0", "hold 1.0.0"]
+    assert (report.tested, report.passed) == ([], [])
 
 
 def test_the_report_leaves_out_what_is_settled(files: Files) -> None:

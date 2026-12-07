@@ -22,6 +22,7 @@ from registry.models import (
 from registry.registry import InvalidRegistryError
 
 if TYPE_CHECKING:
+    from collections.abc import Collection
     from pathlib import Path
 
     from registry.models import ReadingResult, UnreadVersion
@@ -44,7 +45,7 @@ _ARCHIVES_FOLDER = "archives"
 RECHECKED_ABOVE_LATEST = 3
 # a results file holds a reason of one line and at most 50 kB of output
 MAX_RESULTS_SIZE = 200_000
-# the most versions the read step reads in one run; the others wait for the next night
+# the most versions the read step reads in one run; the others wait for a later run
 MAX_READINGS_PER_RUN = 25
 
 
@@ -115,7 +116,9 @@ def versions_to_check(registry: Registry, channel: str) -> list[tuple[str, str]]
     return result
 
 
-def make_plan(registry: Registry, work: Path) -> CheckPlan:
+def make_plan(
+    registry: Registry, work: Path, checked: Collection[tuple[str, str]] | None = None
+) -> CheckPlan:
     """
     Return the plan of the check step: what to check on each channel that is tested.
 
@@ -123,13 +126,15 @@ def make_plan(registry: Registry, work: Path) -> CheckPlan:
 
     :param registry: The registry.
     :param work: The work folder, with the archives.
+    :param checked: The versions the check step may check, as (domain, version); None for any.
     """
     return CheckPlan(
         channels={
             channel: [
                 ProviderVersion(domain=domain, version=version)
                 for domain, version in versions_to_check(registry, channel)
-                if archive_path(work, domain, version).is_file()
+                if (checked is None or (domain, version) in checked)
+                and archive_path(work, domain, version).is_file()
             ]
             for channel, config in sorted(registry.channels.items())
             if not config.frozen
