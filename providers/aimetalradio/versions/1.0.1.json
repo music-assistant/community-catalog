@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-07T07:48:00Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-07T07:48:11Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-07T07:48:12Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "c60891807a2d2aabc902946f7efe7e34099c56fa",
+  "content_hash": "6e9ad15461bb604ec46173d5dd946f7abb54f53112975b88eca076615af35b90",
+  "folder": "aimetalradio",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#111\"/><g fill=\"none\" stroke=\"#e11d2e\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M20 22a17 17 0 0 0 0 20\"/><path d=\"M44 22a17 17 0 0 1 0 20\"/><path d=\"M13 15a27 27 0 0 0 0 34\"/><path d=\"M51 15a27 27 0 0 1 0 34\"/></g><circle cx=\"32\" cy=\"32\" r=\"6\" fill=\"#e11d2e\"/><path d=\"M32 38 25 54h14z\" fill=\"#e11d2e\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@KrunchMuffin"
+    ],
+    "credits": [
+      "[AI Metal Radio](https://aimetalradio.com)",
+      "[AI Mix Radio](https://aimixradio.com)"
+    ],
+    "description": "Listen to AI Metal Radio and its sister station AI Mix Radio: 24/7 AI-generated music from independent AI artists.",
+    "documentation": "https://github.com/KrunchMuffin/ma-provider-aimetalradio#readme",
+    "domain": "aimetalradio",
+    "multi_instance": false,
+    "name": "AI Metal Radio",
+    "provides": [
+      "radio"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "music"
+  },
+  "reading": {
+    "base": null,
+    "read": "2026-12-07T07:52:14Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-06T20:06:48Z",
+  "requirements": [],
+  "tag": "v1.0.1",
+  "version": "1.0.1"
+}
