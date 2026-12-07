@@ -650,6 +650,24 @@ def test_a_light_run_settles_nothing_of_a_provider_it_did_not_check(files: Files
     assert run(replace(_fetched(), taken=taken))[1] == "#1: closed"
 
 
+def test_a_light_run_that_took_a_backport_tests_no_channel(files: Files) -> None:
+    """A backport a light run took is not the newest version, so the run settles nothing of it."""
+    files.provider()
+    files.version("2.0.0", channels={"nightly": True, "beta": False})
+    files.version("1.5.0", channels={})
+    taken = [ProviderVersion(domain=DOMAIN, version="1.5.0")]
+
+    report = _report(
+        files,
+        ("beta", _unavailable("1.5.0")),
+        ("nightly", _result("1.5.0")),
+        fetched=replace(_fetched(), light=True, taken=taken),
+    )
+
+    assert (report.newest, report.tested, report.passed) == ("2.0.0", [], [])
+    assert not is_settled(report, "check 2.0.0 beta")
+
+
 def test_a_light_run_tells_what_it_refused_or_read(files: Files) -> None:
     """Of a provider without a version taken in it, a refusal and a hold of the run are told."""
     files.provider()

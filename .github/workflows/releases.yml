@@ -23,9 +23,12 @@ on:
 
 permissions: {}
 
+# one run at a time, in the order they started: a run that waits is never replaced by a newer one,
+# so an hourly run does not take the place of a full run
 concurrency:
   group: releases
   cancel-in-progress: false
+  queue: max
 
 jobs:
   fetch:

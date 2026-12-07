@@ -313,6 +313,15 @@ def test_releases_run_when_a_provider_changes_on_main() -> None:
     assert triggers["push"] == {"branches": ["main"], "paths": ["providers/*/provider.json"]}
 
 
+def test_release_runs_wait_for_each_other_in_turn() -> None:
+    """One run at a time, and a waiting run is never replaced, so no full run is skipped."""
+    assert RELEASES["concurrency"] == {
+        "group": "releases",
+        "cancel-in-progress": False,
+        "queue": "max",
+    }
+
+
 def test_the_hourly_run_is_light() -> None:
     """The hourly schedule starts a light run; the night, a push and a request start a full one."""
     nightly, hourly = _on(RELEASES)["schedule"]

@@ -119,7 +119,8 @@ def build_reports(
     The failures are the releases refused in this run, the versions that failed a check, the
     versions the reading held in this run and a repository that is not the admitted one. A failure
     is settled when is_settled says so. A channel whose checks could not run in this run counts as
-    not tested, and a light run tests no channel for a provider whose version it did not check.
+    not tested, and a light run tests no channel for a provider whose newest version it did not
+    check.
     The report also holds the advice of the readings in this run.
 
     :param registry: The registry, with the refused releases of the fetch step.
@@ -137,7 +138,7 @@ def build_reports(
         for channel, config in registry.channels.items()
         if not config.frozen and channel not in unavailable
     )
-    checked = {entry.domain for entry in fetched.taken} if fetched.light else None
+    checked = {(entry.domain, entry.version) for entry in fetched.taken} if fetched.light else None
     passed: dict[tuple[str, str, str], bool] = {
         (domain, version, channel): check.passed
         for domain, provider in registry.providers.items()
@@ -179,7 +180,7 @@ def build_reports(
         newest = max([*provider.versions, *provider.refused], key=version_key, default=None)
         state = fetched.repositories.get(provider.file.repository)
         ids = (provider.file.repository_id, provider.file.owner_id)
-        provider_tested = tested if checked is None or domain in checked else []
+        provider_tested = tested if checked is None or (domain, newest) in checked else []
         report = ProviderReport(
             domain=domain,
             subject=_subject(provider),

@@ -319,7 +319,8 @@ only the releases it takes, so a new release is offered within the hour (see
 never writes a `provider.json`: apply fails when it finds a change to one, so its own push cannot
 start the workflow again. Fetch checks out the head of the branch when it starts, not the commit
 the run was started for, and apply and report check out that same commit, so a run that waited for
-another works on what that one pushed. Its jobs share only files:
+another works on what that one pushed. Runs wait for each other in the order they started, and
+none takes the place of another that waits. Its jobs share only files:
 
 1. **Fetch** reads the releases of every provider that is not blocked, many repositories per
    GraphQL request, with the ids of each repository and its owner. A provider whose repository
@@ -400,9 +401,10 @@ committed or reported. Otherwise apply and report run as in a full run:
   the versions above it, waits for the next full run;
 - the read step reads as in a full run, at most 25 of the versions that wait for their reading:
   the new versions, and also those an earlier run left for later;
-- the report tests no channel for a provider whose version the run did not check. Of such a
-  provider it tells what the run refused or read, and a repository that is not the admitted one,
-  as a full run does, but settles only a hold the team cleared or blocked (see
+- the report tests no channel for a provider whose newest version the run did not check (a
+  backport it took is not the newest). Of such a provider it tells what the run refused or read,
+  and a repository that is not the admitted one, as a full run does, but settles only a hold the
+  team cleared or blocked (see
   [Release issues](#release-issues)). The issues about channels and about versions that wait for
   their reading are kept up to date as in a full run.
 
@@ -716,12 +718,12 @@ or a refusal) passed on a channel that is tested, and:
 - for a version the reading held, the reading also passed the newest version;
 - for a repository that was not the admitted one, GitHub gives the admitted one again.
 
-A light run tests no channel for a provider whose version it did not check, so of such a provider
-it settles only a hold the team cleared or blocked. A failure that is settled when it happens is
-not told. A hold is told only in the run that read the version, so a later run does not open a
-closed issue for it again. Once every failure an issue tells is settled, the pipeline comments
-what settled them (the newest version that passed, the versions the team accepted or blocked) and
-closes the issue as completed; a failure after that opens a new issue.
+A light run tests no channel for a provider whose newest version it did not check, so of such a
+provider it settles only a hold the team cleared or blocked. A failure that is settled when it
+happens is not told. A hold is told only in the run that read the version, so a later run does not
+open a closed issue for it again. Once every failure an issue tells is settled, the pipeline
+comments what settled them (the newest version that passed, the versions the team accepted or
+blocked) and closes the issue as completed; a failure after that opens a new issue.
 
 Advice of the reading is told the same way, once, with the key `advice <version>`, but is no
 failure: it settles nothing and keeps no issue open. A new issue tells it with the failures, and
