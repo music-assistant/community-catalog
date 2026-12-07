@@ -119,7 +119,9 @@ def build_reports(
     The failures are the releases refused in this run, the versions that failed a check, the
     versions the reading held in this run and a repository that is not the admitted one. A failure
     is settled when is_settled says so. A channel whose checks could not run in this run counts as
-    not tested. The report also holds the advice of the readings in this run.
+    not tested, and a light run tests no channel for a provider whose newest version it did not
+    check.
+    The report also holds the advice of the readings in this run.
 
     :param registry: The registry, with the refused releases of the fetch step.
     :param fetched: What the fetch step found.
@@ -136,6 +138,7 @@ def build_reports(
         for channel, config in registry.channels.items()
         if not config.frozen and channel not in unavailable
     )
+    checked = {(entry.domain, entry.version) for entry in fetched.taken} if fetched.light else None
     passed: dict[tuple[str, str, str], bool] = {
         (domain, version, channel): check.passed
         for domain, provider in registry.providers.items()
@@ -177,14 +180,19 @@ def build_reports(
         newest = max([*provider.versions, *provider.refused], key=version_key, default=None)
         state = fetched.repositories.get(provider.file.repository)
         ids = (provider.file.repository_id, provider.file.owner_id)
+        provider_tested = tested if checked is None or (domain, newest) in checked else []
         report = ProviderReport(
             domain=domain,
             subject=_subject(provider),
             maintainers=provider.maintainers()[:MAX_MENTIONS],
             failures=[],
             newest=newest,
-            tested=tested,
-            passed=[channel for channel in tested if passed.get((domain, newest or "", channel))],
+            tested=provider_tested,
+            passed=[
+                channel
+                for channel in provider_tested
+                if passed.get((domain, newest or "", channel))
+            ],
             admitted=state is not None and (state.repository_id, state.owner_id) == ids,
             reading_passed=verdicts.get((domain, newest or "")) is Verdict.PASS,
             cleared=sorted(provider.file.cleared_versions, key=version_key),

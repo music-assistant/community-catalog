@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from registry.checks import MAX_REFUSAL
 from registry.edit import CommandError, add_version, now, refuse_release
 from registry.files import dumps
-from registry.formats import format_date, is_date, release_version
+from registry.formats import format_date, is_date, release_version, version_key
 from registry.github import ArchiveTooLargeError, GitHubError
 from registry.models import (
     FetchReport,
@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from registry.registry import Provider, Registry
 
 
-def fetch(registry: Registry, github: GitHub, work: Path) -> FetchReport:
+def fetch(registry: Registry, github: GitHub, work: Path, *, light: bool = False) -> FetchReport:
     """
     Write a version file for the newest release of every provider that is not blocked.
 
@@ -44,11 +44,13 @@ def fetch(registry: Registry, github: GitHub, work: Path) -> FetchReport:
     Nothing is fetched of a provider whose repository is not the one that was admitted (its
     ids differ), or could not be read; the others are fetched all the same. The archives of
     every version the check step and the read step need are downloaded into the work folder,
-    the plan of the check step and what was found are written there.
+    the plan of the check step and what was found are written there. A light run plans only
+    the versions it took, and downloads and plans nothing when it took or refused no release.
 
     :param registry: The registry.
     :param github: The GitHub client.
     :param work: The work folder.
+    :param light: Check only the versions taken in this run.
     """
     providers = [
         provider
@@ -56,7 +58,12 @@ def fetch(registry: Registry, github: GitHub, work: Path) -> FetchReport:
         if provider.file.status != ProviderStatus.BLOCKED
     ]
     infos = github.repositories(sorted({provider.file.repository for provider in providers}))
-    report = FetchReport(repositories={}, refused=[])
+    report = FetchReport(repositories={}, refused=[], light=light)
+    known = {
+        (domain, version)
+        for domain, provider in registry.providers.items()
+        for version in provider.versions
+    }
     admitted: set[str] = set()
     for provider in sorted(providers, key=lambda provider: provider.file.domain):
         domain, repository = provider.file.domain, provider.file.repository
@@ -80,18 +87,39 @@ def fetch(registry: Registry, github: GitHub, work: Path) -> FetchReport:
         try:
             refused = take_release(registry, github, work, provider, release)
         except OSError as err:
-            # GitHub may answer again tomorrow, so this is no refusal
+            # GitHub may answer again in a later run, so this is no refusal
             print(f"warning: {domain} {release.tag}: {err}", file=sys.stderr)
             continue
         if refused is not None:
             report.refused.append(ProviderVersion(domain=domain, version=refused.version))
     registry = load_registry(registry.root)
-    download_archives(registry, github, work, admitted)
-    write_plan(make_plan(registry, work), work)
+    report.taken = [
+        ProviderVersion(domain=domain, version=version)
+        for domain, provider in sorted(registry.providers.items())
+        for version in sorted(provider.versions, key=version_key)
+        if (domain, version) not in known
+    ]
+    checked = {(entry.domain, entry.version) for entry in report.taken} if light else None
+    if records(report):
+        download_archives(registry, github, work, admitted, checked)
+    else:
+        print("no release taken or refused, so this light run records nothing")
+    write_plan(make_plan(registry, work, checked), work)
     path = work / FETCH_REPORT
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(dumps(report.to_dict()))
     return report
+
+
+def records(report: FetchReport) -> bool:
+    """
+    Return whether the run checks, records and reports after the fetch step.
+
+    A full run always does; a light run only when it took or refused a release.
+
+    :param report: What the fetch step found.
+    """
+    return not report.light or bool(report.taken or report.refused)
 
 
 def newest_release(releases: Sequence[Release], tag_prefix: str) -> Release | None:
@@ -179,25 +207,30 @@ def take_release(
 
 
 def download_archives(
-    registry: Registry, github: GitHub, work: Path, domains: Collection[str]
+    registry: Registry,
+    github: GitHub,
+    work: Path,
+    domains: Collection[str],
+    checked: Collection[tuple[str, str]] | None = None,
 ) -> None:
     """
     Download the archive of every version of some providers the check step or the read step needs.
 
     The read step needs each version it reads and the version it is read against. An archive in
     the work folder already is kept; one that cannot be downloaded is left out, and its version
-    is checked or read on another night.
+    is checked or read in a later run.
 
     :param registry: The registry.
     :param github: The GitHub client.
     :param work: The work folder.
     :param domains: The providers whose archives are downloaded.
+    :param checked: The versions the check step may check, as (domain, version); None for any.
     """
     needed = {
         (domain, version)
         for channel in registry.channels
         for domain, version in versions_to_check(registry, channel)
-        if domain in domains
+        if domain in domains and (checked is None or (domain, version) in checked)
     }
     needed |= {
         (planned.domain, version)

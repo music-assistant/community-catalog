@@ -313,6 +313,101 @@ def test_releases_run_when_a_provider_changes_on_main() -> None:
     assert triggers["push"] == {"branches": ["main"], "paths": ["providers/*/provider.json"]}
 
 
+def test_release_runs_wait_for_each_other_in_turn() -> None:
+    """One run at a time, and a waiting run is never replaced, so no full run is skipped."""
+    assert RELEASES["concurrency"] == {
+        "group": "releases",
+        "cancel-in-progress": False,
+        "queue": "max",
+    }
+
+
+def test_the_hourly_run_is_light() -> None:
+    """The hourly schedule starts a light run; the night, a push and a request start a full one."""
+    nightly, hourly = _on(RELEASES)["schedule"]
+    fetch = _step(_steps(RELEASES["jobs"]["fetch"]), run="registry fetch")
+
+    assert nightly == {"cron": "17 6 * * *", "timezone": "Europe/Amsterdam"}
+    assert set(hourly) == {"cron"}
+    assert fetch["env"]["LIGHT"] == f"${{{{ github.event.schedule == '{hourly['cron']}' }}}}"
+
+
+@pytest.mark.parametrize(
+    ("light", "options"), [("true", "--light --output out"), ("false", "--output out")]
+)
+def test_only_the_light_run_fetches_light(tmp_path: Path, light: str, options: str) -> None:
+    """The fetch step passes --light in a light run only, and adds its output to the job's."""
+    fetch = _step(_steps(RELEASES["jobs"]["fetch"]), run="registry fetch")
+    log = tmp_path / "ran"
+    uv = tmp_path / "bin" / "uv"
+    uv.parent.mkdir()
+    uv.write_text(f'#!/bin/sh\necho "$*" >> {log}\n')
+    uv.chmod(0o755)
+    bash = shutil.which("bash")
+    assert bash is not None
+    environment = {
+        **os.environ,
+        "LIGHT": light,
+        "GITHUB_OUTPUT": "out",
+        "PATH": f"{uv.parent}{os.pathsep}{os.environ['PATH']}",
+    }
+
+    subprocess.run([bash, "-e", "-c", fetch["run"]], cwd=tmp_path, env=environment, check=True)
+
+    assert log.read_text() == f"run --no-dev python -m registry fetch {options}\n"
+
+
+def test_a_run_that_records_nothing_ends_after_the_fetch() -> None:
+    """Without the output record of the fetch job, nothing is uploaded, checked or recorded."""
+    jobs = RELEASES["jobs"]
+    fetch = _step(_steps(jobs["fetch"]), run="registry fetch")
+    upload = _step(_steps(jobs["fetch"]), uses="actions/upload-artifact@")
+
+    assert fetch["id"] == "fetch"
+    assert jobs["fetch"]["outputs"]["record"] == "${{ steps.fetch.outputs.record }}"
+    assert upload["if"] == "steps.fetch.outputs.record == 'true'"
+    # such a run plans nothing, so no channel is checked
+    assert jobs["check"]["if"] == "needs.fetch.outputs.channels != '[]'"
+    assert "needs.fetch.outputs.record == 'true'" in jobs["apply"]["if"]
+    # the report runs only after the push of apply
+    assert "needs.apply.outputs.recorded == 'true'" in jobs["report"]["if"]
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
+def test_every_job_works_on_the_commit_the_fetch_job_checked_out(tmp_path: Path) -> None:
+    """
+    Fetch checks out the head of the branch, and apply and report check out the same commit.
+
+    So a run that waited for another works on what that one pushed.
+    """
+    jobs = RELEASES["jobs"]
+    steps = _steps(jobs["fetch"])
+    checkout = _step(steps, uses="actions/checkout@")
+    note = next(step for step in steps if step.get("id") == "commit")
+    run = _git(tmp_path)
+    run("init", "--quiet")
+    run("commit", "--quiet", "--allow-empty", "-m", "main")
+    output = tmp_path / "output"
+    bash = shutil.which("bash")
+    assert bash is not None
+
+    subprocess.run(
+        [bash, "-e", "-c", note["run"]],
+        cwd=tmp_path,
+        env={**os.environ, "GITHUB_OUTPUT": str(output)},
+        check=True,
+    )
+
+    assert checkout["with"]["ref"] == "${{ github.ref }}"
+    assert steps.index(note) == steps.index(checkout) + 1
+    assert output.read_text() == f"commit={run('rev-parse', 'HEAD')}"
+    assert jobs["fetch"]["outputs"]["commit"] == "${{ steps.commit.outputs.commit }}"
+    for job in ("apply", "report"):
+        assert "fetch" in jobs[job]["needs"]
+        checkout = _step(_steps(jobs[job]), uses="actions/checkout@")
+        assert checkout["with"]["ref"] == "${{ needs.fetch.outputs.commit }}", job
+
+
 @pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
 @pytest.mark.parametrize(
     ("written", "fails"),
@@ -379,8 +474,9 @@ def test_the_pipeline_pushes_on_top_of_a_moved_main(
     _git(seed)("add", "-A")
     _git(seed)("commit", "--quiet", "-m", "main")
     _git(seed)("push", "--quiet", "origin", "HEAD:main")
-    # the checkout of the run is shallow, as actions/checkout makes it
+    # the checkout of the run is shallow and detached, as actions/checkout makes it of a commit
     _git(tmp_path)("clone", "--quiet", "--depth", "1", origin.as_uri(), str(checkout))
+    _git(checkout)("checkout", "--quiet", "--detach")
     _write(seed, merged)
     _git(seed)("add", "-A")
     _git(seed)("commit", "--quiet", "-m", "merged")
@@ -639,6 +735,11 @@ def test_admission_reports_also_after_a_failure() -> None:
 
 @pytest.mark.skipif(shutil.which("jq") is None, reason="needs jq")
 @pytest.mark.parametrize(
+    ("workflow", "job"),
+    [(ADMISSION, "prepare"), (RELEASES, "fetch")],
+    ids=["admission.yml", "releases.yml"],
+)
+@pytest.mark.parametrize(
     ("plan", "channels"),
     [
         ({"channels": {}}, []),
@@ -650,11 +751,20 @@ def test_admission_reports_also_after_a_failure() -> None:
     ],
     ids=["no plan", "nothing planned", "one channel"],
 )
-def test_admission_checks_only_the_channels_of_its_plan(
-    tmp_path: Path, plan: dict[str, Any], channels: list[dict[str, str]]
+def test_only_the_channels_of_the_plan_are_checked(
+    tmp_path: Path,
+    workflow: dict[str, Any],
+    job: str,
+    plan: dict[str, Any],
+    channels: list[dict[str, str]],
 ) -> None:
-    """A submission with nothing to check starts no check job, so its code never runs."""
-    [step] = [step for step in _steps(ADMISSION["jobs"]["prepare"]) if step.get("id") == "channels"]
+    """
+    A plan with nothing to check starts no check job.
+
+    So the code of a submission that failed never runs, and a light run without a new version
+    pulls no server image.
+    """
+    [step] = [step for step in _steps(workflow["jobs"][job]) if step.get("id") == "channels"]
     (tmp_path / "work").mkdir()
     (tmp_path / "work" / "plan.json").write_text(json.dumps(plan))
     shutil.copy(ROOT / "channels.json", tmp_path)
@@ -670,7 +780,7 @@ def test_admission_checks_only_the_channels_of_its_plan(
     )
 
     assert json.loads(output.read_text().removeprefix("channels=")) == channels
-    assert ADMISSION["jobs"]["check"]["if"] == "needs.prepare.outputs.channels != '[]'"
+    assert workflow["jobs"]["check"]["if"] == f"needs.{job}.outputs.channels != '[]'"
 
 
 def _on(workflow: dict[Any, Any]) -> dict[str, Any]:

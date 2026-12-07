@@ -269,6 +269,10 @@ class FetchReport(StrictModel):
     repositories: dict[str, RepositoryState]
     # the releases refused in this run
     refused: list[ProviderVersion]
+    # the releases that became versions in this run
+    taken: list[ProviderVersion] = field(default_factory=list)
+    # a light run checks only the versions it took
+    light: bool = False
 
 
 @dataclass
