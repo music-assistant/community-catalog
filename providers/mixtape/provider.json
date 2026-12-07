@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-07T01:56:41Z",
+  "admission_reading": {
+    "content_hash": "91fa6acac4ca9433b41a809d26af48262c55ec392f99ec5636b9a7f495659b71",
+    "read": "2026-12-07T01:58:33Z",
+    "verdict": "hold",
+    "version": "0.1.6"
+  },
+  "cleared_versions": {
+    "0.1.6": "https://github.com/music-assistant/community-catalog/issues/128"
+  },
+  "domain": "mixtape",
+  "folder": "mixtape",
+  "owner_id": 1444377,
+  "repository": "jgruber/ma-mixtape",
+  "repository_id": 1486064119
+}
