@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-07T10:56:27Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-07T10:56:04Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-07T10:56:37Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "8d30ad506a93ddb4eb87c3baa8e499ad767c9d5b",
+  "content_hash": "9c0ea651cb14b6211f679e094d16dffe8e90155c4465e4bf6dc4fb9d621ac938",
+  "folder": "radio357",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\">\n  <rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#111827\"/>\n  <circle cx=\"32\" cy=\"26\" r=\"13\" fill=\"none\" stroke=\"#f9fafb\" stroke-width=\"2.5\"/>\n  <path d=\"M32 20v8l5 3\" fill=\"none\" stroke=\"#f9fafb\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <rect x=\"16\" y=\"44\" width=\"32\" height=\"3\" rx=\"1.5\" fill=\"#f9fafb\"/>\n  <text x=\"32\" y=\"56\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#f9fafb\" text-anchor=\"middle\">357</text>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@mikekacz"
+    ],
+    "description": "Stream the patron podcast episodes of your Radio 357 account.",
+    "documentation": "https://github.com/mikekacz/music-assistant-radio357",
+    "domain": "radio357",
+    "multi_instance": true,
+    "name": "Radio 357",
+    "provides": [
+      "podcast"
+    ],
+    "requirements": [],
+    "stage": "experimental",
+    "support_url": "https://github.com/mikekacz/music-assistant-radio357/issues",
+    "type": "music"
+  },
+  "reading": {
+    "base": null,
+    "read": "2026-12-07T09:20:02Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-07T09:11:46Z",
+  "requirements": [],
+  "tag": "v0.1.1",
+  "version": "0.1.1"
+}

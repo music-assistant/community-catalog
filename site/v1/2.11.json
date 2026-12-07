@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-07T07:52:14Z",
+  "generated": "2026-12-07T10:58:12Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -396,6 +396,42 @@
         }
       }
     },
+    "jwmusic": {
+      "added": "2026-12-07T01:57:15Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"48\" fill=\"#004A99\"/>\n  <text x=\"256\" y=\"268\" fill=\"#ffffff\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"248\" text-anchor=\"middle\" dominant-baseline=\"central\">JW</text>\n</svg>\n",
+      "latest": "1.1.1",
+      "maintainers": [
+        "jgruber"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@jgruber"
+        ],
+        "description": "Music catalog from jw.org. Fetches the publicly-published album lists shown at jw.org/library/music-songs/ (Sing Out Joyfully, Original Songs, Sing to Jehovah, and more) and plays each track from the official MP3 URL the site serves on its public download pages. No account required.",
+        "documentation": "https://github.com/jgruber/ma-jwmusic",
+        "domain": "jwmusic",
+        "icon": "music-note",
+        "multi_instance": false,
+        "name": "JW Music",
+        "requirements": [],
+        "stage": "alpha",
+        "type": "music"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "jgruber/ma-jwmusic",
+      "status": "listed",
+      "versions": {
+        "1.1.1": {
+          "commit": "d9dcc2140765a8208259ee79f1f51e1a74799cd7",
+          "content_hash": "143889b9ae4783e473e3b571ddb05ce4b642a797a65782bee675adccd44d8ef5",
+          "folder": "jwmusic",
+          "released": "2026-12-07T01:23:20Z",
+          "requirements": []
+        }
+      }
+    },
     "multichannel_audio": {
       "added": "2026-11-20T17:40:56Z",
       "blocked_versions": {},
@@ -608,6 +644,45 @@
           "content_hash": "b04e55dc21b88f49aa3803f6ee45f5622c39c7d84c89589e3eb7c08c8bfabcc6",
           "folder": "radiboo",
           "released": "2026-12-02T20:49:31Z",
+          "requirements": []
+        }
+      }
+    },
+    "radio357": {
+      "added": "2026-12-07T09:18:40Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\">\n  <rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#111827\"/>\n  <circle cx=\"32\" cy=\"26\" r=\"13\" fill=\"none\" stroke=\"#f9fafb\" stroke-width=\"2.5\"/>\n  <path d=\"M32 20v8l5 3\" fill=\"none\" stroke=\"#f9fafb\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <rect x=\"16\" y=\"44\" width=\"32\" height=\"3\" rx=\"1.5\" fill=\"#f9fafb\"/>\n  <text x=\"32\" y=\"56\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#f9fafb\" text-anchor=\"middle\">357</text>\n</svg>\n",
+      "latest": "0.1.1",
+      "maintainers": [
+        "mikekacz"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@mikekacz"
+        ],
+        "description": "Stream the patron podcast episodes of your Radio 357 account.",
+        "documentation": "https://github.com/mikekacz/music-assistant-radio357",
+        "domain": "radio357",
+        "multi_instance": true,
+        "name": "Radio 357",
+        "provides": [
+          "podcast"
+        ],
+        "requirements": [],
+        "stage": "experimental",
+        "support_url": "https://github.com/mikekacz/music-assistant-radio357/issues",
+        "type": "music"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "mikekacz/music-assistant-radio357",
+      "status": "listed",
+      "versions": {
+        "0.1.1": {
+          "commit": "8d30ad506a93ddb4eb87c3baa8e499ad767c9d5b",
+          "content_hash": "9c0ea651cb14b6211f679e094d16dffe8e90155c4465e4bf6dc4fb9d621ac938",
+          "folder": "radio357",
+          "released": "2026-12-07T09:11:46Z",
           "requirements": []
         }
       }
