@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-07T17:17:35Z",
+  "admission_reading": {
+    "content_hash": "aed660e297b1c2a6fe61840ddddbd54f07c83a272ddf25e357a529871fcc58ac",
+    "read": "2026-12-07T17:20:14Z",
+    "verdict": "pass",
+    "version": "1.0.0"
+  },
+  "domain": "loxone",
+  "folder": "providers/loxone",
+  "owner_id": 41083445,
+  "repository": "TheRudin/LoxoneMusicServerMusicAssistant",
+  "repository_id": 1429423381
+}
