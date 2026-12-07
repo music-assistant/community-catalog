@@ -317,7 +317,9 @@ effect within minutes: those are full runs. It also runs every hour as a light r
 only the releases it takes, so a new release is offered within the hour (see
 [The light run](#the-light-run)). Only a run on `main` records or reports anything. The pipeline
 never writes a `provider.json`: apply fails when it finds a change to one, so its own push cannot
-start the workflow again. Its jobs share only files:
+start the workflow again. Fetch checks out the head of the branch when it starts, not the commit
+the run was started for, and apply and report check out that same commit, so a run that waited for
+another works on what that one pushed. Its jobs share only files:
 
 1. **Fetch** reads the releases of every provider that is not blocked, many repositories per
    GraphQL request, with the ids of each repository and its owner. A provider whose repository

@@ -38,10 +38,18 @@ jobs:
       channels: ${{ steps.channels.outputs.channels }}
       # false for a light run that took or refused no release, which then ends here
       record: ${{ steps.fetch.outputs.record }}
+      # the commit the run works on, which apply and report check out as well
+      commit: ${{ steps.commit.outputs.commit }}
     steps:
+      # the head of the branch now, not the commit the run was started for: a run that waited for
+      # another works on what that one pushed, and does not take its releases again
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.ref }}
           persist-credentials: false
+      - name: Note the commit the run works on
+        id: commit
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
@@ -132,6 +140,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.fetch.outputs.commit }}
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -252,6 +261,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.fetch.outputs.commit }}
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:

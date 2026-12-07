@@ -365,6 +365,41 @@ def test_a_run_that_records_nothing_ends_after_the_fetch() -> None:
 
 
 @pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
+def test_every_job_works_on_the_commit_the_fetch_job_checked_out(tmp_path: Path) -> None:
+    """
+    Fetch checks out the head of the branch, and apply and report check out the same commit.
+
+    So a run that waited for another works on what that one pushed.
+    """
+    jobs = RELEASES["jobs"]
+    steps = _steps(jobs["fetch"])
+    checkout = _step(steps, uses="actions/checkout@")
+    note = next(step for step in steps if step.get("id") == "commit")
+    run = _git(tmp_path)
+    run("init", "--quiet")
+    run("commit", "--quiet", "--allow-empty", "-m", "main")
+    output = tmp_path / "output"
+    bash = shutil.which("bash")
+    assert bash is not None
+
+    subprocess.run(
+        [bash, "-e", "-c", note["run"]],
+        cwd=tmp_path,
+        env={**os.environ, "GITHUB_OUTPUT": str(output)},
+        check=True,
+    )
+
+    assert checkout["with"]["ref"] == "${{ github.ref }}"
+    assert steps.index(note) == steps.index(checkout) + 1
+    assert output.read_text() == f"commit={run('rev-parse', 'HEAD')}"
+    assert jobs["fetch"]["outputs"]["commit"] == "${{ steps.commit.outputs.commit }}"
+    for job in ("apply", "report"):
+        assert "fetch" in jobs[job]["needs"]
+        checkout = _step(_steps(jobs[job]), uses="actions/checkout@")
+        assert checkout["with"]["ref"] == "${{ needs.fetch.outputs.commit }}", job
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
 @pytest.mark.parametrize(
     ("written", "fails"),
     [
@@ -430,8 +465,9 @@ def test_the_pipeline_pushes_on_top_of_a_moved_main(
     _git(seed)("add", "-A")
     _git(seed)("commit", "--quiet", "-m", "main")
     _git(seed)("push", "--quiet", "origin", "HEAD:main")
-    # the checkout of the run is shallow, as actions/checkout makes it
+    # the checkout of the run is shallow and detached, as actions/checkout makes it of a commit
     _git(tmp_path)("clone", "--quiet", "--depth", "1", origin.as_uri(), str(checkout))
+    _git(checkout)("checkout", "--quiet", "--detach")
     _write(seed, merged)
     _git(seed)("add", "-A")
     _git(seed)("commit", "--quiet", "-m", "merged")
