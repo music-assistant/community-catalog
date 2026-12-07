@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-07T01:57:15Z",
+  "admission_reading": {
+    "content_hash": "143889b9ae4783e473e3b571ddb05ce4b642a797a65782bee675adccd44d8ef5",
+    "read": "2026-12-07T01:58:45Z",
+    "verdict": "pass",
+    "version": "1.1.1"
+  },
+  "domain": "jwmusic",
+  "folder": "jwmusic",
+  "owner_id": 1444377,
+  "repository": "jgruber/ma-jwmusic",
+  "repository_id": 1434921476
+}
