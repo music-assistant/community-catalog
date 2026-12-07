@@ -16,7 +16,7 @@ As long as it stays within the lines above, a provider may, at the user's own ri
 - be of use to only a few people;
 - work like the service's own app does for the user's own account, also by reverse engineering it: an unofficial API, or decoding protected audio to play it;
 - read a service's public web pages;
-- play free public content, in the quality the service offers without a subscription;
+- play free public content, in the form and quality the service offers without a subscription (with its ads, where it shows ads);
 - have code that would not pass review for Music Assistant itself.
 
 An unofficial API, decoding a service's audio or reading its web pages can be against the service's terms and can put your account at risk. Being listed does not change that: whether you use such a provider is your own decision.
