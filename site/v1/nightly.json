@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-07T10:58:12Z",
+  "generated": "2026-12-07T21:55:01Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -873,7 +873,7 @@
       "added": "2026-11-28T22:21:02Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\">\n  <title>Shazam Now Playing</title>\n  <path fill=\"#3b82f6\" d=\"M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z\"/>\n  <path fill=\"#1e3a8a\" d=\"M6 10a1 1 0 0 1 2 0 4 4 0 0 0 8 0 1 1 0 0 1 2 0 6 6 0 0 1-5 5.9V19h2.5a1 1 0 0 1 0 2h-7a1 1 0 0 1 0-2H11v-3.1A6 6 0 0 1 6 10z\"/>\n  <circle cx=\"18.5\" cy=\"6.5\" r=\"1.5\" fill=\"#f59e0b\"/>\n</svg>\n",
-      "latest": "0.5.0",
+      "latest": "0.5.1",
       "maintainers": [
         "mikekacz"
       ],
@@ -926,6 +926,15 @@
           "content_hash": "0c67b7dfaf231e022bb7b526547a5c4aeb288ca00799259ee251f3dd832642dc",
           "folder": "shazam_nowplaying",
           "released": "2026-12-03T12:15:16Z",
+          "requirements": [
+            "shazamio==0.9.0"
+          ]
+        },
+        "0.5.1": {
+          "commit": "97e7ec5dae0596b388e6074130bc58d49f4689bf",
+          "content_hash": "b6d8da56a1d65e72d42359214f61e1286890ec091745aea9931a873522f0b659",
+          "folder": "shazam_nowplaying",
+          "released": "2026-12-07T17:58:37Z",
           "requirements": [
             "shazamio==0.9.0"
           ]
