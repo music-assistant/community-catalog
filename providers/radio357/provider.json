@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-07T09:18:40Z",
+  "admission_reading": {
+    "content_hash": "9c0ea651cb14b6211f679e094d16dffe8e90155c4465e4bf6dc4fb9d621ac938",
+    "read": "2026-12-07T09:20:02Z",
+    "verdict": "pass",
+    "version": "0.1.1"
+  },
+  "domain": "radio357",
+  "folder": "radio357",
+  "owner_id": 11587900,
+  "repository": "mikekacz/music-assistant-radio357",
+  "repository_id": 1486752402
+}
