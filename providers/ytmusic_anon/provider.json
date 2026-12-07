@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-07T02:14:12Z",
+  "admission_reading": {
+    "content_hash": "22dec4d687ff4dccbc8470b8e34f91e496fe952b024e163879629aa2e6c0a007",
+    "read": "2026-12-07T02:15:56Z",
+    "verdict": "pass",
+    "version": "0.1.3"
+  },
+  "domain": "ytmusic_anon",
+  "folder": "ytmusic_anon",
+  "owner_id": 1444377,
+  "repository": "jgruber/ma-boombox",
+  "repository_id": 1486064063
+}
