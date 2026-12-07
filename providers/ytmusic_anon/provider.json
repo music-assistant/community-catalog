@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-07T01:55:31Z",
+  "admission_reading": {
+    "content_hash": "bd116b067e13ab67ea3dbe6f6259958e074dce7a0fc5a2c0a87a89d892b35fc3",
+    "read": "2026-12-07T01:57:31Z",
+    "verdict": "hold",
+    "version": "0.1.2"
+  },
+  "cleared_versions": {
+    "0.1.2": "https://github.com/music-assistant/community-catalog/issues/127"
+  },
+  "domain": "ytmusic_anon",
+  "folder": "ytmusic_anon",
+  "owner_id": 1444377,
+  "repository": "jgruber/ma-boombox",
+  "repository_id": 1486064063
+}
