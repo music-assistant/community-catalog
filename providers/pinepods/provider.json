@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-07T18:42:40Z",
+  "admission_reading": {
+    "content_hash": "fcc817e25a0f6cda3706eb41e16a87cd43621592d33350b1b5d264a779f84f67",
+    "read": "2026-12-07T18:44:35Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "pinepods",
+  "folder": "pinepods",
+  "owner_id": 58915,
+  "repository": "brdweb/ma-provider-pinepods",
+  "repository_id": 1480030080
+}
