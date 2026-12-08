@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-08T10:07:18Z",
+  "admission_reading": {
+    "content_hash": "ea6242136a503d44b457fab2d0de899af3aa63592363e27c8c65bd7e5549d667",
+    "read": "2026-12-08T10:08:47Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "listenbrainz_playlists",
+  "folder": "listenbrainz_playlists",
+  "owner_id": 13683094,
+  "repository": "Tommatheussen/music-assistant-listenbrainz-playlists",
+  "repository_id": 1482514376
+}
