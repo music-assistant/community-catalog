@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-08T07:50:04Z",
+  "generated": "2026-12-08T13:53:37Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -428,6 +428,43 @@
           "content_hash": "143889b9ae4783e473e3b571ddb05ce4b642a797a65782bee675adccd44d8ef5",
           "folder": "jwmusic",
           "released": "2026-12-07T01:23:20Z",
+          "requirements": []
+        }
+      }
+    },
+    "listenbrainz_playlists": {
+      "added": "2026-12-08T10:07:18Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#03a9f4\"/><path fill=\"#fff\" d=\"M10 5h7v3h-4v8.5a3 3 0 1 1-3-3z\"/></svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "Tommatheussen"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@Tommatheussen"
+        ],
+        "description": "Browse your ListenBrainz Weekly Jams and Weekly Exploration playlists and play matching tracks from your Music Assistant music sources.",
+        "documentation": "https://github.com/Tommatheussen/music-assistant-listenbrainz-playlists#readme",
+        "domain": "listenbrainz_playlists",
+        "multi_instance": false,
+        "name": "ListenBrainz Playlists",
+        "provides": [],
+        "requirements": [],
+        "stage": "alpha",
+        "support_url": "https://github.com/Tommatheussen/music-assistant-listenbrainz-playlists",
+        "type": "plugin"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "Tommatheussen/music-assistant-listenbrainz-playlists",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "a5021a8825820c0a0a768b606ea048a304a75649",
+          "content_hash": "ea6242136a503d44b457fab2d0de899af3aa63592363e27c8c65bd7e5549d667",
+          "folder": "listenbrainz_playlists",
+          "released": "2026-12-08T10:06:18Z",
           "requirements": []
         }
       }
