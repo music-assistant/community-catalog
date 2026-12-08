@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-08T07:44:48Z",
+  "generated": "2026-12-08T07:50:04Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -597,6 +597,45 @@
           "content_hash": "5d95af60184b43de0cfafb9328374400cf3649ede16e7df3c4aceb3a02cb7e40",
           "folder": "mynoise",
           "released": "2026-12-07T22:28:25Z",
+          "requirements": []
+        }
+      }
+    },
+    "pinepods": {
+      "added": "2026-12-07T18:42:40Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#125740\"/><path d=\"M32 7 20 25h6L15 40h12v9h10v-9h12L38 25h6Z\" fill=\"#fff\"/></svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "brdweb"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@brdweb"
+        ],
+        "description": "Browse your PinePods podcasts and sync listening progress.",
+        "documentation": "https://github.com/brdweb/ma-provider-pinepods#readme",
+        "domain": "pinepods",
+        "multi_instance": true,
+        "name": "PinePods",
+        "provides": [
+          "podcast"
+        ],
+        "requirements": [],
+        "stage": "alpha",
+        "support_url": "https://github.com/brdweb/ma-provider-pinepods/issues",
+        "type": "music"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "brdweb/ma-provider-pinepods",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "8c625bdae27dbde0ae0c667235cf1a07702dd755",
+          "content_hash": "fcc817e25a0f6cda3706eb41e16a87cd43621592d33350b1b5d264a779f84f67",
+          "folder": "pinepods",
+          "released": "2026-12-07T18:33:48Z",
           "requirements": []
         }
       }
