@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-07T23:50:31Z",
+  "generated": "2026-12-08T07:44:48Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -429,6 +429,50 @@
           "folder": "jwmusic",
           "released": "2026-12-07T01:23:20Z",
           "requirements": []
+        }
+      }
+    },
+    "loxone": {
+      "added": "2026-12-07T17:17:35Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6bb300\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\" fill=\"#6bb300\" fill-opacity=\"0.15\"></polygon>\n  <path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"></path>\n  <path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"></path>\n</svg>",
+      "latest": "1.0.0",
+      "maintainers": [
+        "TheRudin"
+      ],
+      "manifest": {
+        "builtin": false,
+        "codeowners": [
+          "@TheRudin"
+        ],
+        "description": "Emulates a Loxone AudioServer / Music Server, enabling full native integration into Loxone Config, Miniserver and the Loxone App.",
+        "documentation": "https://github.com/TheRudin/LoxoneMusicServerMusicAssistant#readme",
+        "domain": "loxone",
+        "icon": "speaker",
+        "multi_instance": false,
+        "name": "Loxone Music Server",
+        "requirements": [
+          "cryptography>=41.0.0",
+          "zeroconf>=0.131.0"
+        ],
+        "stage": "stable",
+        "support_url": "https://github.com/TheRudin/LoxoneMusicServerMusicAssistant/issues",
+        "type": "plugin"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "TheRudin/LoxoneMusicServerMusicAssistant",
+      "status": "listed",
+      "versions": {
+        "1.0.0": {
+          "commit": "bb1152f9f56769b29fad36a0e118b7430aeae3f5",
+          "content_hash": "aed660e297b1c2a6fe61840ddddbd54f07c83a272ddf25e357a529871fcc58ac",
+          "folder": "providers/loxone",
+          "released": "2026-12-07T17:16:14Z",
+          "requirements": [
+            "cryptography>=41.0.0",
+            "zeroconf>=0.131.0"
+          ]
         }
       }
     },
