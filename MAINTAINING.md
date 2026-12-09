@@ -592,8 +592,9 @@ Its jobs:
    full against the rules (see [The reading of a release](#the-reading-of-a-release)), with the
    profile of an admission: only when every requirement passed and the release passed on a
    channel. It holds the identity token of the reading and may read pull requests, but holds no
-   token of the app. It takes only the files of the providers and the work folder of the prepare
-   job (the checks, the plan and the archive), as data, and runs only its checked out code. A
+   token of the app. It takes only the files of the providers, the work folder of the prepare
+   job (the checks, the plan and the archive) and its reserved domains, which hold a move as its
+   pull request does, as data, and runs only its checked out code. A
    release is read once: nothing is read when a pull request of the bot, open or closed and of
    any issue, shows a reading of the same domain, version and content hash, so closing and
    reopening the issue or submitting it again buys no new reading. A reading that cannot run

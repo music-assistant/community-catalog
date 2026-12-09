@@ -139,13 +139,15 @@ jobs:
         with:
           name: admission
           path: ${{ runner.temp }}/admission
-      # only the files of the providers and the work folder (the admission checks, the plan and
-      # the archive), which are read as data only; the code that runs here is the checked out code
-      - name: Take the version file, checks, plan and archive of the prepare step
+      # only the files of the providers, the work folder (the admission checks, the plan and the
+      # archive) and the reserved domains, which hold a move as its pull request does; they are
+      # read as data only, and the code that runs here is the checked out code
+      - name: Take the version file, checks, plan, archive and reserved domains of the prepare step
         run: |
           rm -rf providers
           cp -R "$RUNNER_TEMP/admission/providers" providers
           cp -R "$RUNNER_TEMP/admission/work" work
+          cp "$RUNNER_TEMP/admission/reserved_domains.json" reserved_domains.json
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: results-*
