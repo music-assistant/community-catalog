@@ -684,11 +684,13 @@ def test_the_admission_reads_without_the_token_of_the_app() -> None:
     } == {name: f"${{{{ vars.{name} }}}}" for name in FEDERATION_VARIABLES}
     assert command["env"]["GITHUB_TOKEN"] == "${{ github.token }}"  # noqa: S105 - an expression
     assert all("ANTHROPIC" not in json.dumps(step) for step in steps if step is not command)
-    # the code that runs is the checkout's; the artifact gives only data
+    # the code that runs is the checkout's; the artifact gives only data, with the reserved
+    # domains, which hold a move as its pull request does
     take = _step(steps, run="cp -R")
-    assert take["run"].split("\n")[1:3] == [
+    assert take["run"].split("\n")[1:4] == [
         'cp -R "$RUNNER_TEMP/admission/providers" providers',
         'cp -R "$RUNNER_TEMP/admission/work" work',
+        'cp "$RUNNER_TEMP/admission/reserved_domains.json" reserved_domains.json',
     ]
     upload = _step(steps, uses="actions/upload-artifact@")
     assert (upload["with"]["name"], upload["with"]["path"]) == ("reading", "work/reading.json")
