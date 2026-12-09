@@ -168,7 +168,8 @@
   "moving": [
     "fastmcp_server",
     "msx_bridge",
-    "qqmusic"
+    "qqmusic",
+    "yandex_smarthome"
   ],
   "reserved_names": [
     "database",
