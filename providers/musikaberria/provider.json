@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-09T21:15:50Z",
+  "admission_reading": {
+    "content_hash": "cfaed33fb4b568017bc89005b9ef1674d66f329b4661a37ff91b4e297b986655",
+    "read": "2026-12-09T21:17:33Z",
+    "verdict": "pass",
+    "version": "0.1.1"
+  },
+  "domain": "musikaberria",
+  "folder": "musikaberria",
+  "owner_id": 1741252,
+  "repository": "urtzai/musikaberria-provider",
+  "repository_id": 1490323852
+}
