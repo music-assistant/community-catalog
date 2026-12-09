@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-09T12:06:07Z",
+  "generated": "2026-12-09T12:35:24Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1364,6 +1364,54 @@
           "released": "2026-11-25T01:39:14Z",
           "requirements": [
             "wyoming>=1.11.0"
+          ]
+        }
+      }
+    },
+    "yandex_smarthome": {
+      "added": "2026-12-09T12:25:26Z",
+      "blocked_versions": {},
+      "icon_svg": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<svg\n   width=\"128\"\n   height=\"128\"\n   viewBox=\"0 0 33.866665 33.866667\"\n   version=\"1.1\"\n   id=\"svg1\"\n   xml:space=\"preserve\"\n   xmlns:xlink=\"http://www.w3.org/1999/xlink\"\n   xmlns=\"http://www.w3.org/2000/svg\"><g\n     id=\"layer1\"><image\n       width=\"33.866665\"\n       height=\"33.866665\"\n       preserveAspectRatio=\"none\"\n       xlink:href=\"data:image/png;base64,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&#10;\"\n       id=\"image1\"\n       x=\"-0.037498862\"\n       y=\"0.12916781\" /></g></svg>\n",
+      "latest": "2.2.13",
+      "maintainers": [
+        "trudenboy"
+      ],
+      "manifest": {
+        "builtin": false,
+        "codeowners": [
+          "@trudenboy"
+        ],
+        "credits": [
+          "[dext0r/yandex_smart_home](https://github.com/dext0r/yandex_smart_home)"
+        ],
+        "description": "Expose Music Assistant players to Yandex Alice via Yandex Smart Home API.",
+        "documentation": "https://trudenboy.github.io/ma-provider-yandex-smarthome/",
+        "domain": "yandex_smarthome",
+        "multi_instance": false,
+        "name": "Yandex Smart Home",
+        "provides": [
+          "assistant"
+        ],
+        "requirements": [
+          "ya-passport-auth[ma]==2.2.0",
+          "ya-dialogs-api==2.4.0"
+        ],
+        "stage": "alpha",
+        "type": "plugin"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "trudenboy/ma-provider-yandex-smarthome",
+      "status": "listed",
+      "versions": {
+        "2.2.13": {
+          "commit": "e9305fede409d9a6da458c07e0f556e7353a7558",
+          "content_hash": "fe916aa4eda039803a6493f61429cba5e81a06ee7c5587dd10ed08a65c6fb0be",
+          "folder": "provider",
+          "released": "2026-12-09T12:20:20Z",
+          "requirements": [
+            "ya-passport-auth[ma]==2.2.0",
+            "ya-dialogs-api==2.4.0"
           ]
         }
       }
