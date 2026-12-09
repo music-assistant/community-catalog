@@ -97,4 +97,5 @@ convention = "pep257"
 [tool.codespell]
 # a domain of the server
 ignore-words-list = "hass"
-skip = "uv.lock,LICENSE"
+# the version files and the site hold the text of provider releases, which the pipeline writes
+skip = "uv.lock,LICENSE,./providers/*/versions,./site"

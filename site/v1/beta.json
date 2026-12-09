@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-09T12:54:09Z",
+  "generated": "2026-12-09T14:51:29Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -741,7 +741,7 @@
       "added": "2026-12-07T18:42:40Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#125740\"/><path d=\"M32 7 20 25h6L15 40h12v9h10v-9h12L38 25h6Z\" fill=\"#fff\"/></svg>\n",
-      "latest": "0.1.0",
+      "latest": "0.1.1",
       "maintainers": [
         "brdweb"
       ],
@@ -772,6 +772,13 @@
           "content_hash": "fcc817e25a0f6cda3706eb41e16a87cd43621592d33350b1b5d264a779f84f67",
           "folder": "pinepods",
           "released": "2026-12-07T18:33:48Z",
+          "requirements": []
+        },
+        "0.1.1": {
+          "commit": "37da0bd32ff969db58684b2ccc4ba76101e1196c",
+          "content_hash": "b03c25efda111ba4b1a72aac7d1cedab191defc486f2590ce257807864a4fe15",
+          "folder": "pinepods",
+          "released": "2026-12-09T14:46:30Z",
           "requirements": []
         }
       }
