@@ -567,7 +567,9 @@ class FakeGitHub:
             # GitHub keeps one open pull request per head and base
             if any(p["head"]["ref"] == data["head"] and p["state"] == "open" for p in pulls):
                 return 422, b'{"message": "A pull request already exists"}'
-            pull = self.pull(repository, data["head"], data["body"], title=data["title"])
+            pull = self.pull(
+                repository, data["head"], data["body"], title=data["title"], draft=data["draft"]
+            )
             return 201, json.dumps(pull).encode()
         query = parse_qs(urlsplit(request.full_url).query)
         assert query["state"] in (["open"], ["all"])

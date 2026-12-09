@@ -337,7 +337,7 @@ class GitHub:
         return self._pages(url, PULL_REQUESTS_PER_PAGE, _pull_request)
 
     def create_pull_request(
-        self, repository: str, *, title: str, branch: str, base: str, body: str
+        self, repository: str, *, title: str, branch: str, base: str, body: str, draft: bool
     ) -> str:
         """
         Open a pull request from a branch of the repository itself and return its address.
@@ -347,9 +347,11 @@ class GitHub:
         :param branch: The branch with the changes.
         :param base: The branch to merge into.
         :param body: The text of the pull request, in Markdown.
+        :param draft: Open it as a draft, which is not merged until it is marked ready.
         :raises GitHubError: GitHub refused the request.
         """
-        content = json.dumps({"title": title, "head": branch, "base": base, "body": body})
+        fields = {"title": title, "head": branch, "base": base, "body": body, "draft": draft}
+        content = json.dumps(fields)
         request = self._request(f"{API_URL}/repos/{repository}/pulls", content.encode())
         return str(self._json(request, expected=201).get("html_url"))
 

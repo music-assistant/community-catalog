@@ -628,12 +628,16 @@ Its jobs:
      every text of the model is shown as code. The second line of the pull request,
      `<!-- admission-reading: pass <domain> <version> <content hash> -->` or `hold`, gives the
      verdict and the release it is about. Without a reading the section says so and how to have
-     the release read: run the workflow again for the issue. A release that was read before is
+     the release read: run the workflow again for the issue; the pull request then opens as a
+     draft, so it is not merged by mistake. A release that was read before is
      not read again: the pull request carries the second line of the pull request with that
      reading, and the section names that pull request for the findings. A pull request without a
      reading does not stand for a run that read the release: the one with the reading takes its
      place, with a line that says so on the one it closes. So does a hold for a pass, never a
      pass for a hold. One with a reading stands for a run that read nothing.
+   * Above the reading, a section lists the other releases of the domain the reading held, in
+     pull requests of the bot, open or closed and of any issue, so a release submitted again
+     after a hold is not merged without a look at what held the one before.
    * Nothing is written to the branch while another pull request (of a person, say) uses it:
      the outcome is a conflict, which the result names.
    * Otherwise, and when the issue is closed, the open pull request of the issue is closed with

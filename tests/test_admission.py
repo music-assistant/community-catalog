@@ -1130,18 +1130,87 @@ def test_the_pull_request_shows_the_advice(files: Files, github: FakeGitHub) -> 
 
 
 def test_a_pull_request_says_when_the_reading_did_not_run(files: Files, github: FakeGitHub) -> None:
-    """Without a reading the pull request opens all the same, and says how to have it read."""
+    """Without a reading the pull request opens as a draft, and says how to have it read."""
     proposal = _propose(files, github, _passed())
 
     [pull] = github.pulls[REGISTRY]
     assert proposal.reading is None
     assert pull_request_reading(pull["body"]) is None
+    assert pull["draft"] is True
     assert pull["body"].split("\n")[1] == f"Closes #{ISSUE}"
     assert (
         "## Reading against the catalog rules: not read\n\nThe reading could not run"
         in (pull["body"])
     )
     assert f"runs the workflow Admission for #{ISSUE} again" in pull["body"]
+    assert "marks it ready for review" in pull["body"]
+
+
+@pytest.mark.parametrize("reading", [PASSED, HELD], ids=["pass", "hold"])
+def test_a_pull_request_with_a_reading_is_no_draft(
+    files: Files, github: FakeGitHub, reading: Reading
+) -> None:
+    """A release that was read, now or before, gets a pull request that is ready for review."""
+    _propose(files, github, _passed(), reading=reading)
+    github.issue(REGISTRY, ISSUE + 1, body())
+    _propose(files, github, _passed(ISSUE + 1), issue=ISSUE + 1)
+
+    now, before = github.pulls[REGISTRY]
+    assert (now["draft"], before["draft"]) == (False, False)
+    assert "ready for review" not in now["body"] + before["body"]
+
+
+def test_earlier_releases_held_by_the_reading_are_shown(files: Files, github: FakeGitHub) -> None:
+    """
+    A pull request lists the other releases of its domain that the reading held, newest first.
+
+    Those are in pull requests of the bot, open or closed and of any issue; not passes, other
+    domains, forks, nor the release itself, whose earlier reading the pull request carries.
+    """
+    for number, (version, reading) in enumerate(
+        [("0.1.0", HELD), ("0.2.0", PASSED), ("0.3.0", HELD), ("0.3.0", HELD)], start=1
+    ):
+        github.issue(REGISTRY, ISSUE + number, body())
+        earlier = _passed(ISSUE + number)
+        earlier.version, earlier.content_hash = version, f"{number}" * 64
+        _propose(files, github, earlier, issue=ISSUE + number, reading=reading)
+        github.pulls[REGISTRY][-1]["state"] = "closed"
+    first, _, third, fourth = github.pulls[REGISTRY]
+    # another domain, and a fork
+    marker = f"<!-- admission-reading: hold other_music 0.1.0 {'9' * 64} -->"
+    github.pull(REGISTRY, "admit/other_music-9", f"x\n{marker}")
+    github.pull(REGISTRY, "admit/sample_music-8", fourth["body"], head={
+        "ref": "admit/sample_music-8", "repo": {"full_name": "someone/fork"}})  # fmt: skip
+
+    _propose(files, github, _passed(), reading=PASSED)
+
+    new = github.pulls[REGISTRY][-1]["body"]
+    assert (
+        "## Earlier releases held by the reading\n\nThe reading held other releases of "
+        f"` {DOMAIN} `:\n\n- ` 0.3.0 ` in #{fourth['number']}\n"
+        f"- ` 0.3.0 ` in #{third['number']}\n- ` 0.1.0 ` in #{first['number']}\n\n"
+        "Before merging, a registry maintainer checks that what held them does not hold this "
+        "release."
+    ) in new
+    assert new.index("## Earlier releases") < new.index("## Reading against")
+    # a release held before carries that hold, and is not listed among the others
+    github.issue(REGISTRY, ISSUE + 20, body())
+    again = _passed(ISSUE + 20)
+    again.version, again.content_hash = "0.3.0", "4" * 64
+    _propose(files, github, again, issue=ISSUE + 20)
+    carried = github.pulls[REGISTRY][-1]["body"]
+    assert f"held before\n\nThis release was read before and held in #{fourth['number']}" in carried
+    assert (
+        f":\n\n- ` 0.3.0 ` in #{third['number']}\n- ` 0.1.0 ` in #{first['number']}\n\nBefore"
+    ) in carried
+
+
+def test_no_earlier_hold_no_section(files: Files, github: FakeGitHub) -> None:
+    """A domain the reading never held gets no list of earlier holds."""
+    _propose(files, github, _passed(), reading=PASSED)
+
+    [pull] = github.pulls[REGISTRY]
+    assert "Earlier releases held" not in pull["body"]
 
 
 def test_a_reading_takes_the_place_of_a_pull_request_without_one(

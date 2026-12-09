@@ -365,11 +365,13 @@ def propose_admission(
     read = "" if shown is None else f"{_reading_marker(report, shown)}\n"
     body = (
         f"{marker}\n{read}Closes #{issue}\n\n{what}\n\n"
+        f"{_holds_section(github, repository, report)}"
         f"{_reading_section(report, reading, issue, earlier)}\n\n"
         f"{admission_comment(result, run_url)}"
     )
+    # a release that was not read is not merged by mistake
     url = github.create_pull_request(
-        repository, title=title, branch=branch, base=BASE_BRANCH, body=body
+        repository, title=title, branch=branch, base=BASE_BRANCH, body=body, draft=shown is None
     )
     return Proposal(Outcome.OPENED, url, others, shown)
 
@@ -952,7 +954,9 @@ def _reading_section(
             f"{_READING_TITLE}: not read\n\nThe reading could not run, so this pull request holds "
             "the checks only. To have the release read, a registry maintainer runs the workflow "
             f"Admission for #{issue} again (Actions → Admission → Run workflow): a pull request "
-            f"with the reading then takes the place of this one. {_READ_AFTER_MERGE}"
+            f"with the reading then takes the place of this one. {_READ_AFTER_MERGE} It opens as "
+            "a draft: a registry maintainer who merges it without a reading marks it ready for "
+            "review first."
         )
     intro = (
         f"Claude, an AI model, read release {code_span(report.tag or '')} in full against the "
@@ -987,6 +991,46 @@ def _after_merge(verdict: Verdict | None, issue: int) -> str:
     return (
         "Merging accepts this version: the release pipeline takes it minutes after the merge, "
         "with this reading as its first, and does not read it again."
+    )
+
+
+def _earlier_holds(
+    github: GitHub, repository: str, report: AdmissionReport
+) -> list[tuple[int, str]]:
+    """
+    Return the other releases of a domain the reading held, as pull request and version.
+
+    Those are in pull requests of the bot, open or closed and of any issue, newest first; the
+    release of the report itself is not one of them.
+
+    :param github: A client that may read the pull requests of the registry.
+    :param repository: The repository of the registry, as owner/name.
+    :param report: The report of the run, with the release it checked.
+    :raises GitHubError: GitHub refused a request.
+    """
+    release = (report.domain, report.version, report.content_hash)
+    held = [
+        (pull.number, line[3])
+        for pull in github.pull_requests(repository, closed=True)
+        if pull.head_repository == repository
+        and _BRANCH.fullmatch(pull.branch)
+        and (line := _reading_line(pull.body)) is not None
+        and line[1] == Verdict.HOLD
+        and line[2] == report.domain
+        and line.groups()[1:] != release
+    ]
+    return sorted(held, reverse=True)
+
+
+def _holds_section(github: GitHub, repository: str, report: AdmissionReport) -> str:
+    """Return the earlier holds of a domain as a section of its pull request, empty for none."""
+    if not (holds := _earlier_holds(github, repository, report)):
+        return ""
+    listed = "".join(f"- {code_span(version)} in #{number}\n" for number, version in holds)
+    return (
+        "## Earlier releases held by the reading\n\nThe reading held other releases of "
+        f"{code_span(report.domain or '')}:\n\n{listed}\nBefore merging, a registry maintainer "
+        "checks that what held them does not hold this release.\n\n"
     )
 
 
