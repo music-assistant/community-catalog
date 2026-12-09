@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-09T10:44:08Z",
+  "admission_reading": {
+    "content_hash": "42ec53b192eb3d09288ef6ca9d0d5c166a11ea3cbe823b996591eeb77bf9c601",
+    "read": "2026-12-09T10:46:42Z",
+    "verdict": "pass",
+    "version": "2.2.10"
+  },
+  "domain": "fastmcp_server",
+  "folder": "provider",
+  "owner_id": 139659391,
+  "repository": "trudenboy/ma-provider-mcp",
+  "repository_id": 1234112380
+}
