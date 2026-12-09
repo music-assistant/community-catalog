@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-09T07:51:42Z",
+  "generated": "2026-12-09T08:51:42Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1000,7 +1000,7 @@
       "added": "2026-11-28T22:21:02Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\">\n  <title>Shazam Now Playing</title>\n  <path fill=\"#3b82f6\" d=\"M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z\"/>\n  <path fill=\"#1e3a8a\" d=\"M6 10a1 1 0 0 1 2 0 4 4 0 0 0 8 0 1 1 0 0 1 2 0 6 6 0 0 1-5 5.9V19h2.5a1 1 0 0 1 0 2h-7a1 1 0 0 1 0-2H11v-3.1A6 6 0 0 1 6 10z\"/>\n  <circle cx=\"18.5\" cy=\"6.5\" r=\"1.5\" fill=\"#f59e0b\"/>\n</svg>\n",
-      "latest": "0.5.1",
+      "latest": "0.5.2",
       "maintainers": [
         "mikekacz"
       ],
@@ -1010,7 +1010,7 @@
         "codeowners": [
           "@mikekacz"
         ],
-        "description": "Identifies what a live input such as a turntable, or a radio station that sends no titles, plays, using Shazam's unofficial API (at your own risk). Speech detection downloads a CLAP model from Hugging Face (about 590 MB of weights, ~1 GB of RAM while loaded); a diagnostic option can save one window to disk. Optionally plays a chime or speaks a reminder when a record side ends, and fires a Home Assistant event (shazam_nowplaying_side_end) that an automation can act on.",
+        "description": "Identifies what a live input such as a turntable, or a radio station that sends no titles, plays, using Shazam's unofficial API (at your own risk). Speech detection downloads a CLAP model from Hugging Face (about 590 MB of weights, ~1 GB of RAM while loaded); a diagnostic option can save one window to disk. Optionally plays a chime or speaks a reminder when a record side ends, and fires a Home Assistant event (shazam_nowplaying_side_end) that an automation can act on. Two options off by default call Apple's public catalogue, a second outbound host besides Shazam: one adds the length of a track the library does not know, the other asks for the cover at full size.",
         "documentation": "https://github.com/mikekacz/music-assistant-shazam#readme",
         "domain": "shazam_nowplaying",
         "icon": "music-note",
@@ -1062,6 +1062,15 @@
           "content_hash": "b6d8da56a1d65e72d42359214f61e1286890ec091745aea9931a873522f0b659",
           "folder": "shazam_nowplaying",
           "released": "2026-12-07T17:58:37Z",
+          "requirements": [
+            "shazamio==0.9.0"
+          ]
+        },
+        "0.5.2": {
+          "commit": "cfb4bf4fa91274a7a7aa0759d311e513f6b21a27",
+          "content_hash": "7b69bb011297cb6237deba81e4e364a1bbc474433290d47485ca63b98b1c75e3",
+          "folder": "shazam_nowplaying",
+          "released": "2026-12-09T08:46:01Z",
           "requirements": [
             "shazamio==0.9.0"
           ]
