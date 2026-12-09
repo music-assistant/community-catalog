@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-09T14:51:29Z",
+  "generated": "2026-12-09T16:52:44Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -616,7 +616,7 @@
       "added": "2026-11-20T17:40:56Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "0.1.4",
+      "latest": "0.1.5",
       "maintainers": [
         "iVolt1"
       ],
@@ -640,15 +640,6 @@
       "repository": "iVolt1/ma-multichannel-audio",
       "status": "listed",
       "versions": {
-        "0.1.0": {
-          "commit": "9b0927b3c718486d9bfe4750c97d064894591f05",
-          "content_hash": "48947e120298eb91ba4ddeefe06aefd5457b7ca887b6fbeeaaba3b85a9ca1ab1",
-          "folder": "multichannel_audio",
-          "released": "2026-11-20T17:37:10Z",
-          "requirements": [
-            "numpy==2.3.5"
-          ]
-        },
         "0.1.1": {
           "commit": "902195ae6b66a413ecfd98f3cd7fd1e2d3098b1b",
           "content_hash": "010f99d8b0a279cb6e5d9decf1dd372c6907b8b327c3afb1726040a634594210",
@@ -681,6 +672,15 @@
           "content_hash": "a7f9a3f73163b5b7c117f34c4e6998510d2d6b45e933fbdfcdb3e50c881907d9",
           "folder": "multichannel_audio",
           "released": "2026-12-07T02:35:23Z",
+          "requirements": [
+            "numpy>=2.3"
+          ]
+        },
+        "0.1.5": {
+          "commit": "881215af36697b0d9b6e3d9207a011f0c2b9a828",
+          "content_hash": "98ff9e7143e8130b399b3bb1b11afa51c8b58ec5f8824b7f3db54551b2af4b64",
+          "folder": "multichannel_audio",
+          "released": "2026-12-09T15:55:24Z",
           "requirements": [
             "numpy>=2.3"
           ]
