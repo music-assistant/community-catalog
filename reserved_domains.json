@@ -167,6 +167,7 @@
   ],
   "moving": [
     "fastmcp_server",
+    "msx_bridge",
     "qqmusic"
   ],
   "reserved_names": [
