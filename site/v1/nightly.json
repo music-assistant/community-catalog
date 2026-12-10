@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-10T08:53:48Z",
+  "generated": "2026-12-10T11:18:06Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -887,7 +887,7 @@
       "added": "2026-12-10T00:26:59Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#37474f\"/><path fill=\"#fff\" d=\"M5 9h3l4-3.5v13L8 15H5z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" d=\"M15 9.2a4 4 0 0 1 0 5.6M17.4 7a7 7 0 0 1 0 10\"/></svg>\n",
-      "latest": "0.1.5",
+      "latest": "0.1.6",
       "maintainers": [
         "marcelveldt"
       ],
@@ -909,13 +909,6 @@
       "repository": "marcelveldt/ma-provider-raat",
       "status": "listed",
       "versions": {
-        "0.1.1": {
-          "commit": "a6ca21817743973a790f485945a5960017dc7cf0",
-          "content_hash": "36b9aed5622b54ad30424a0542dc1ec429e9953b754e83fb6efb3bc03ff58c3a",
-          "folder": "raat",
-          "released": "2026-12-10T00:49:37Z",
-          "requirements": []
-        },
         "0.1.2": {
           "commit": "3460b4fd98310fa8e07e6ac41fff171700044476",
           "content_hash": "4027725746c42fa02daec3ef69f4754ff8adfc1a86c3a4943bdbfdd93e112d11",
@@ -942,6 +935,13 @@
           "content_hash": "21c875efc8637251462660ca0b78f31fb0d34e4dc215a7386445da3aab3e2b9a",
           "folder": "raat",
           "released": "2026-12-10T01:49:52Z",
+          "requirements": []
+        },
+        "0.1.6": {
+          "commit": "0ddcc2f48b9917cca5cb29b7833bd203532f39f2",
+          "content_hash": "d3f83aa209d3a58a1cd25437efcbf826b70e526f172190a8d2c40dd0a5861933",
+          "folder": "raat",
+          "released": "2026-12-10T11:11:39Z",
           "requirements": []
         }
       }
