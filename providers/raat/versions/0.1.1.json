@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-10T00:53:24Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-10T00:53:42Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-10T00:53:21Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "a6ca21817743973a790f485945a5960017dc7cf0",
+  "content_hash": "36b9aed5622b54ad30424a0542dc1ec429e9953b754e83fb6efb3bc03ff58c3a",
+  "folder": "raat",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#37474f\"/><path fill=\"#fff\" d=\"M5 9h3l4-3.5v13L8 15H5z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" d=\"M15 9.2a4 4 0 0 1 0 5.6M17.4 7a7 7 0 0 1 0 10\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@marcelveldt"
+    ],
+    "description": "Experimental: plays to devices that support RAAT, alone or in sync with other speakers. Based on reverse engineering of the protocol and not endorsed by Roon. A firmware update that adds extra security to a device can stop it from working.",
+    "documentation": "https://github.com/marcelveldt/ma-provider-raat#readme",
+    "domain": "raat",
+    "multi_instance": false,
+    "name": "RAAT",
+    "requirements": [],
+    "stage": "alpha",
+    "type": "player"
+  },
+  "reading": {
+    "base": "0.1.0",
+    "read": "2026-12-10T00:55:53Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-10T00:49:37Z",
+  "requirements": [],
+  "tag": "v0.1.1",
+  "version": "0.1.1"
+}
