@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-10T01:59:04Z",
+  "generated": "2026-12-10T05:31:39Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -104,7 +104,7 @@
       "added": "2026-11-17T18:53:40Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n  <circle cx=\"9\" cy=\"12\" r=\"7.5\"/>\n  <circle cx=\"9\" cy=\"12\" r=\"4.5\" stroke-opacity=\"0.45\"/>\n  <circle cx=\"9\" cy=\"12\" r=\"1.4\" fill=\"#1f2937\"/>\n  <path d=\"M18.5 10v4M21 7.5v9M23 10.5v3\" stroke=\"#2563eb\" stroke-width=\"1.6\"/>\n</svg>\n",
-      "latest": "0.12.0",
+      "latest": "0.13.0",
       "maintainers": [
         "ChrisMisker"
       ],
@@ -112,7 +112,7 @@
         "codeowners": [
           "@ChrisMisker"
         ],
-        "description": "Recognizes music on live audio sources such as a turntable. Shows title, artist, album, artwork and the track's length and position. Private and lightweight, also on simple hardware: tracks you have played before are recognized locally from fingerprints it learns, without sending audio. New tracks are identified by sending a short sample to AudD's official API (a paid service with a free trial; API token required). A known track without a stored length or position is sent to AudD once, to learn it.",
+        "description": "Recognizes music on live audio sources such as a turntable. Shows title, artist, album, artwork and the track's length and position. Private and lightweight, also on simple hardware: tracks you have played before are recognized locally from fingerprints it learns, without sending audio. New tracks are identified by sending a short sample to AudD's official API (a paid service with a free trial; API token required). A known track without a stored length or position is sent to AudD to learn it: once per track, with a few more tries if AudD misses.",
         "documentation": "https://github.com/ChrisMisker/music-assistant-audd-local-recognizer#readme",
         "domain": "audd_local_recognizer",
         "multi_instance": false,
@@ -155,13 +155,13 @@
             "scipy==1.18.1"
           ]
         },
-        "0.8.0": {
-          "commit": "5f5f71d4b8bc1972059029175776602823219199",
-          "content_hash": "339ac099685addc13416d346a5f90e68f996830d96c06d2d92f43db9cf9eb790",
+        "0.13.0": {
+          "commit": "38d24c3c92e3f8bb1a67af987b2f41dd86d100f4",
+          "content_hash": "f2ef08851c53bbab47d021f07bcd0588c667bffa55aa50ff61d1e6528c27fbcd",
           "folder": "audd_local_recognizer",
-          "released": "2026-11-18T14:57:15Z",
+          "released": "2026-12-10T05:21:10Z",
           "requirements": [
-            "audalign==1.3.2"
+            "scipy==1.18.1"
           ]
         },
         "0.9.0": {
