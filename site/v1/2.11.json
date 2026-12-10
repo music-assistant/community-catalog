@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-10T01:33:23Z",
+  "generated": "2026-12-10T01:52:32Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -844,7 +844,7 @@
       "added": "2026-12-10T00:26:59Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#37474f\"/><path fill=\"#fff\" d=\"M5 9h3l4-3.5v13L8 15H5z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" d=\"M15 9.2a4 4 0 0 1 0 5.6M17.4 7a7 7 0 0 1 0 10\"/></svg>\n",
-      "latest": "0.1.3",
+      "latest": "0.1.4",
       "maintainers": [
         "marcelveldt"
       ],
@@ -892,6 +892,13 @@
           "content_hash": "f0bce7be48cb1f4b747f4123479a145702f9d14e3e1bccabf77a799069e7b865",
           "folder": "raat",
           "released": "2026-12-10T01:27:35Z",
+          "requirements": []
+        },
+        "0.1.4": {
+          "commit": "75d2b34c4f2493f45bb42d9bb017f8b849f725e3",
+          "content_hash": "f2f654c4708e1b930e5b8c59cc13b1b3eb473b7e895237f3c73f7d26837aa6d0",
+          "folder": "raat",
+          "released": "2026-12-10T01:46:04Z",
           "requirements": []
         }
       }
