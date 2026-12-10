@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-10T13:51:05Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-10T13:51:08Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-10T13:51:10Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "be6444465587f182ca4d10ba2ff75dddf4e02016",
+  "content_hash": "39851e5052c83ec60a14402adc9936471173eeb38f769f3068d577d3863a44e4",
+  "folder": "multichannel_audio",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@iVolt1"
+    ],
+    "description": "Play 5.1/7.1 surround audio through a multichannel PulseAudio sink (e.g. Creative X-Fi, HD Audio surround cards).",
+    "documentation": "https://github.com/iVolt1/ma-multichannel-audio#readme",
+    "domain": "multichannel_audio",
+    "multi_instance": true,
+    "name": "Multichannel Audio Out",
+    "requirements": [
+      "numpy>=2.3"
+    ],
+    "stage": "experimental",
+    "type": "player"
+  },
+  "reading": {
+    "base": "0.1.5",
+    "read": "2026-12-10T13:51:34Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-10T12:59:50Z",
+  "requirements": [
+    "numpy>=2.3"
+  ],
+  "tag": "v0.1.6",
+  "version": "0.1.6"
+}
