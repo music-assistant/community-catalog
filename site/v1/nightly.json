@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-10T07:59:54Z",
+  "generated": "2026-12-10T08:53:48Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1037,7 +1037,7 @@
       "added": "2026-11-22T20:25:41Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0f766e\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"#fff\"/></svg>\n",
-      "latest": "0.5.2",
+      "latest": "0.6.0",
       "maintainers": [
         "riqiu"
       ],
@@ -1081,6 +1081,13 @@
           "content_hash": "56bb12a6882b32fa0fa2639ecf38644baa05536a71401be10b4701bf3224c09f",
           "folder": "radioplayer",
           "released": "2026-11-26T20:36:01Z",
+          "requirements": []
+        },
+        "0.6.0": {
+          "commit": "fa4840ab59646727b787a1ad65fa4f50561e3e2e",
+          "content_hash": "8cbf464021568fa7dc27cfd2455dbd3dd54fad96f4dbc49d89f7fd59a33c9f43",
+          "folder": "radioplayer",
+          "released": "2026-12-10T07:54:39Z",
           "requirements": []
         }
       }
