@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-10T00:26:59Z",
+  "admission_reading": {
+    "content_hash": "598d4cbd0b5e462fe83d5e71067a5caee07b3f1019d3aece9a21cb83afc52073",
+    "read": "2026-12-10T00:28:39Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "raat",
+  "folder": "raat",
+  "owner_id": 6389780,
+  "repository": "marcelveldt/ma-provider-raat",
+  "repository_id": 1490492162
+}
