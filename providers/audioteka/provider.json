@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-12T07:25:15Z",
+  "admission_reading": {
+    "content_hash": "7abbf4bd3087e792089045cd15b455f26c56fc1912feb7c5d996ea238644185e",
+    "read": "2026-12-12T07:26:56Z",
+    "verdict": "pass",
+    "version": "0.2.0"
+  },
+  "domain": "audioteka",
+  "folder": "audioteka",
+  "owner_id": 681176,
+  "repository": "MartinNuc/ma-audioteka",
+  "repository_id": 1493628148
+}
