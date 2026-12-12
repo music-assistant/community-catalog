@@ -1116,7 +1116,7 @@ def test_a_token_the_api_refuses_stops_the_reading(tmp_path: Path, status: int) 
     """A refused token is exchanged again once; a token the API still refuses is a fault."""
     api, service = FakeAPI(messages=status), FakeTokenService()
 
-    with pytest.raises(ReadingConfigurationError, match=f"Error code: {status}"):
+    with pytest.raises(ReadingConfigurationError, match=f"the API refused the request: .*{status}"):
         _read(tmp_path, api.client(service))
 
     assert len(api.exchanges) == (2 if status == 401 else 1)
