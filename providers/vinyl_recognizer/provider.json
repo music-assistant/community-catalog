@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-11T13:08:25Z",
+  "admission_reading": {
+    "content_hash": "a52c0a58debef2cb2bd4827c8141dfa4ddcb49e94f60e2fa19d4c0f7c77ac79e",
+    "read": "2026-12-11T13:10:29Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "vinyl_recognizer",
+  "folder": "vinyl_recognizer",
+  "owner_id": 37826263,
+  "repository": "ChrisMisker/music-assistant-vinyl-recognizer",
+  "repository_id": 1492660500
+}
