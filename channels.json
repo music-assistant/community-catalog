@@ -2,7 +2,7 @@
   "channels": {
     "2.11": {
       "frozen": false,
-      "image": "ghcr.io/music-assistant/server:beta"
+      "image": "ghcr.io/music-assistant/server:2.11"
     },
     "beta": {
       "frozen": false,
