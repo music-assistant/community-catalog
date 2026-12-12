@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-12T17:49:39Z",
+  "generated": "2026-12-12T21:18:33Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1422,6 +1422,52 @@
           "folder": "vban",
           "released": "2026-12-09T07:33:42Z",
           "requirements": []
+        }
+      }
+    },
+    "vinyl_recognizer": {
+      "added": "2026-12-11T13:08:25Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\">\n    <path d=\"M1.5 6V3a1.5 1.5 0 0 1 1.5-1.5h3\"/><path d=\"M18 1.5h3A1.5 1.5 0 0 1 22.5 3v3\"/>\n    <path d=\"M22.5 18v3a1.5 1.5 0 0 1-1.5 1.5h-3\"/><path d=\"M6 22.5H3A1.5 1.5 0 0 1 1.5 21v-3\"/>\n  </g>\n  <circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"#1f2937\"/>\n  <g fill=\"none\" stroke=\"#6b7280\" stroke-width=\"0.6\"><circle cx=\"12\" cy=\"12\" r=\"6.4\"/><circle cx=\"12\" cy=\"12\" r=\"4.9\"/></g>\n  <circle cx=\"12\" cy=\"12\" r=\"2.8\" fill=\"#2563eb\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"0.7\" fill=\"#fff\"/>\n</svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "ChrisMisker"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@ChrisMisker"
+        ],
+        "description": "Your records, recognized and remembered. Put a record on your turntable and see what's playing: title, artist, album, the cover of your own pressing, and where you are in the song. A record you have played before is recognized locally, on your own server, in seconds: private, no online service needed. With your Discogs collection, or records you enter yourself, the next track appears the moment it starts. Works out of the box: no account, nothing to fill in. New tracks are identified by Shazam (free, unofficial API), or by AudD if you prefer (paid); track lengths come from Apple's public catalogue and silence detection.",
+        "documentation": "https://github.com/ChrisMisker/music-assistant-vinyl-recognizer#readme",
+        "domain": "vinyl_recognizer",
+        "multi_instance": false,
+        "name": "Vinyl Recognizer",
+        "page": {
+          "icon": "mdi-album",
+          "label": "Vinyl Recognizer",
+          "scope": "library.read"
+        },
+        "requirements": [
+          "scipy==1.18.1",
+          "shazamio-core==2.0.0"
+        ],
+        "stage": "beta",
+        "type": "audio_analysis"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "ChrisMisker/music-assistant-vinyl-recognizer",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "45b67b2f2ee023ce88c0a9163a7a4430e212400d",
+          "content_hash": "a52c0a58debef2cb2bd4827c8141dfa4ddcb49e94f60e2fa19d4c0f7c77ac79e",
+          "folder": "vinyl_recognizer",
+          "released": "2026-12-11T13:00:15Z",
+          "requirements": [
+            "scipy==1.18.1",
+            "shazamio-core==2.0.0"
+          ]
         }
       }
     },
