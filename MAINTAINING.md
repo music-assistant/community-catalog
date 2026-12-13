@@ -174,7 +174,8 @@ files, and `generated` changes only when the content of that index changes.
 
 An index file holds at most 4 MiB: a server gives up on an index it cannot download within 10
 seconds and keeps its old copy, with which it misses every new block. `build` and `validate`
-refuse a larger one. The limits on a manifest and its requirements keep each provider small.
+refuse a larger one. The limits on a manifest, its requirements and its notes keep each provider
+small.
 
 ### The content hash
 
