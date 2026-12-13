@@ -691,7 +691,10 @@ a registry maintainer reads it and makes the change in an ordinary pull request:
 
 - **it breaks the rules**, or **a copyright or takedown request**: when it holds, block the
   provider (`set-status <domain> blocked --reason <text> --reason-url <issue>`), withdraw it
-  (`set-status <domain> withdrawn ...`), or block one version (`block-version`);
+  (`set-status <domain> withdrawn ...`), or block one version (`block-version`). When only the
+  notes of a version break the rules, set its `notes` to `null` in the version file instead: the
+  reading does not read the notes, and the check of the changed files refuses that pull request,
+  so it is merged by an administrator;
 - **its maintainer changed the repository, folder or tag prefix**: check that the author owns the
   repository or is a code owner in its manifest, then edit `repository` (and `repository_id` and
   `owner_id` when it is another repository or was transferred: `gh api repos/<owner>/<name> --jq
