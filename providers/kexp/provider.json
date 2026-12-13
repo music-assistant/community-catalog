@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-13T05:03:27Z",
+  "admission_reading": {
+    "content_hash": "02a1b195b91cf9c75f104fc2ae8b8bbec919a0c32716ccafc413cdf219d34afb",
+    "read": "2026-12-13T05:04:53Z",
+    "verdict": "pass",
+    "version": "1.0.0"
+  },
+  "domain": "kexp",
+  "folder": "kexp",
+  "owner_id": 45941,
+  "repository": "scottynomad/ma-kexp",
+  "repository_id": 1494208515
+}
