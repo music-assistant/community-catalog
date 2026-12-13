@@ -33,6 +33,7 @@
     "stage": "alpha",
     "type": "player"
   },
+  "notes": "- No more clock error in the log when another source (the TV, say) takes over the RAAT device during playback",
   "reading": {
     "base": "0.1.7",
     "read": "2026-12-12T14:29:37Z",

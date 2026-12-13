@@ -36,6 +36,7 @@
     "support_url": "https://github.com/Extrunder/ma-vban-player-provider/issues",
     "type": "player"
   },
+  "notes": "Community player provider for Music Assistant that sends audio\nto VBAN receivers over UDP.\n\nFeatures:\n- PCM 16/24-bit, mono/stereo, 44.1/48/96 kHz.\n- Playback, pause/resume, stop, software volume and mute.\n- Multiple independently configured receivers.\n- English and Russian configuration interface.\n\nValidation:\n- 56 local tests passed.\n- Community loading and FFmpeg/UDP integration tested with\n  Music Assistant 2.11.0.dev2026112103.\n\nCommunity catalog admission is pending.\nLicense: Apache-2.0.",
   "reading": {
     "base": null,
     "read": "2026-11-25T05:24:57Z",

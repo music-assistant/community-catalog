@@ -33,6 +33,7 @@
     "stage": "alpha",
     "type": "player"
   },
+  "notes": "- The RAAT bridge starts sooner after a seek, next or a short pause, so a Sendspin group waits less for it\n- A device counts as active for as long as its output plays, so a resume after a short pause skips the input switch",
   "reading": {
     "base": "0.1.6",
     "read": "2026-12-11T13:51:28Z",

@@ -37,6 +37,7 @@
     "stage": "beta",
     "type": "player"
   },
+  "notes": "Initial release of the Roku SoundBridge player provider for Music Assistant.\n\n### Highlights\n- Optional player provider (`builtin: false`, zero external PyPI dependencies) supporting multiple Roku and Pinnacle SoundBridge devices simultaneously.\n- Dual discovery: automatic Bonjour/mDNS discovery (`_roku-rcp._tcp.local.`) plus optional manual `host` / `host:port` list for devices across VLANs/subnets.\n- Defaults new players to MP3 + basic ICY in-stream metadata (~3s click-to-audio, live VFD display updates) with WAV fallback via RCP `SetWorkingSongInfo`.\n- Clean standby wake (`SetPowerState on yes`), standby power-off, volume, mute, play/pause/stop, and instant queue-transition display updates.\n- Verified against live SoundBridge hardware on Music Assistant `2.11.0b10` and automated nightly Community Catalog checks.",
   "reading": {
     "base": null,
     "read": "2026-11-25T05:24:54Z",

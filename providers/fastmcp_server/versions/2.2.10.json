@@ -48,6 +48,7 @@
     "stage": "experimental",
     "type": "plugin"
   },
+  "notes": "## What's Changed\n* feat: serve Connect Wizard via MA Provider Pages and fix docs URL by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/457\n* chore(release): bump version to 2.2.10 by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/458\n\n\n**Full Changelog**: https://github.com/trudenboy/ma-provider-mcp/compare/v2.2.9...v2.2.10",
   "reading": {
     "base": null,
     "read": "2026-12-09T10:46:42Z",

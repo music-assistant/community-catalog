@@ -40,6 +40,7 @@
     "stage": "beta",
     "type": "music"
   },
+  "notes": "AI Mix Radio now streams from its own address, radio.aimixradio.com. Nothing else changed.",
   "reading": {
     "base": null,
     "read": "2026-12-07T07:52:14Z",

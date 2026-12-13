@@ -33,6 +33,7 @@
     "stage": "beta",
     "type": "player"
   },
+  "notes": "First release of Web Broadcast. Each station gets a fixed stream address on your home network that any web radio, browser or VLC can play, with its own Music Assistant queue. The stream stays open and plays silence when nothing is on. Needs Music Assistant 2.11 or newer.",
   "reading": {
     "base": null,
     "read": "2026-12-05T10:32:29Z",

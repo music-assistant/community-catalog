@@ -41,6 +41,7 @@
     "support_url": "https://github.com/urtzai/musikaberria-provider/issues",
     "type": "music"
   },
+  "notes": "The Dutch translation no longer carries the name and the description of the template's example music source (found by the community catalog admission reading). No behaviour change.",
   "reading": {
     "base": null,
     "read": "2026-12-10T07:59:54Z",

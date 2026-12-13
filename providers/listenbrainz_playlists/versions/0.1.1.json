@@ -35,6 +35,7 @@
     "support_url": "https://github.com/Tommatheussen/music-assistant-listenbrainz-playlists",
     "type": "plugin"
   },
+  "notes": "Patch release to add missing logo and added some debug logging",
   "reading": {
     "base": "0.1.0",
     "read": "2026-12-09T12:54:09Z",

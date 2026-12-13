@@ -37,6 +37,7 @@
     "stage": "beta",
     "type": "player"
   },
+  "notes": "### Features\n\n- Support lossless uncompressed WAV playback via per-track `/single/` mode (`PlayerFeature.ENQUEUE` with clean end-of-track handoff), omitting `remoteStream 1` for uncompressed formats and displaying native per-track title, artist, album, and progress/duration on the SoundBridge VFD.\n- Display the shared album name on VFD line 2 for single tracks and full-album queues in continuous MP3 + ICY flow mode (falling back to `Music Assistant` for mixed-album queues).\n\n### Fixes\n\n- Always disconnect stale server sessions (`ServerDisconnect`) before reconnecting `Internet Radio` after standby wake, retrying once on `ConnectionFailedAlreadyConnected`.\n- Query live power and transport state in `ensure_ready_for_playback()` to catch standby transitions between polls.\n- Preserve persisted ICY metadata settings when playing per-track `/single/` WAV streams, and automatically disable/restore ICY framing if uncompressed audio is played in forced `/flow/` mode.\n- Route RCP `TX:`/`RX:` debug logs through the provider's child logger and remove ineffective mid-stream `SetWorkingSongInfo` updates.",
   "reading": {
     "base": "0.1.0",
     "read": "2026-11-29T05:23:52Z",

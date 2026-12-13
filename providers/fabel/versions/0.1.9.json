@@ -36,6 +36,7 @@
     "stage": "alpha",
     "type": "music"
   },
+  "notes": "## Changes\n- Fix listening-hour under-reporting with a dedicated `ListeningTracker`:\n  - Anchor each playback at `on_stream_started` (`seek_position`) so the first stretch before MA's initial 30s `on_played` report is counted\n  - Count re-listened audio after backward seeks (removed `max(last_position, position)` cap) and avoid over-reporting large forward seeks\n  - Queue completed intervals and only remove them once `POST /listening-sessions/batch` succeeds; failed uploads are retried in batch on subsequent playback events and on provider `unload`\n- Add unit tests covering all playback, seek, pause/resume, and retry scenarios\n\nFollow-up to review feedback on music-assistant/community-catalog#58.",
   "reading": {
     "base": null,
     "read": "2026-11-25T05:24:39Z",

@@ -35,6 +35,7 @@
     "support_url": "https://github.com/Tommatheussen/music-assistant-listenbrainz-playlists",
     "type": "plugin"
   },
+  "notes": "## Initial release\nThis is the initial release of the ListenBrainz Playlist provider. Features:\n\n- Loads 'Weekly Jams' and 'Weekly Exploration' playlists for the configured username\n- Playlist tracks are matched by MusicBrainz ID, using MA's build-in track matching\n- Playlists are lookup up every 6 hours\n\nThe provider extends the base listenbrainz API handler from MA, allowing us to share the rate limiting to make sure we're not hammering the ListenBrainz servers",
   "reading": {
     "base": null,
     "read": "2026-12-08T10:08:47Z",

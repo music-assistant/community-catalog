@@ -35,6 +35,7 @@
     "stage": "experimental",
     "type": "player"
   },
+  "notes": "### Fixed\n- The server refused to load the provider after it moved to numpy 2.5.5\n  (\"Requirements of multichannel_audio clash with server\"). The provider now requires\n  numpy>=2.3 and uses whatever version the server has.",
   "reading": {
     "base": "0.1.0",
     "read": "2026-11-24T03:25:56Z",

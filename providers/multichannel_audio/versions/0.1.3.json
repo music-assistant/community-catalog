@@ -35,6 +35,7 @@
     "stage": "experimental",
     "type": "player"
   },
+  "notes": "## Changes\n\n- More than one instance: add Multichannel Audio Out once per sound card or layout, each with its own player. A second instance with the same sinks as one that is running is refused with an error in the log (#2).\n- A file that is resumed at or past its end starts again from the beginning.\n- A stalled sound card is restarted by suspending and resuming its sink.",
   "reading": {
     "base": "0.1.2",
     "read": "2026-12-05T13:23:01Z",

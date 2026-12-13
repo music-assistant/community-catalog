@@ -34,6 +34,7 @@
     "stage": "alpha",
     "type": "music"
   },
+  "notes": "Patch release: CI maintenance only. No functional changes to the provider.\n\n- **Fix test** ([5bb1265](https://github.com/jgruber/ma-jwmusic/commit/5bb1265)): the integration test called ``provider.get_audio_stream``, which the provider does not implement — JW Music serves direct HTTP streams (``stream_type=HTTP``), so MA's HTTP streamer owns playback. Replaced the stale call with a direct HTTP fetch of the resolved URL.\n- **Clean up ruff violations** ([d9dcc21](https://github.com/jgruber/ma-jwmusic/commit/d9dcc21)): auto-fixes for docstring and import-order rules, plus three small manual fixes (``search`` split for C901, a D401 imperative-mood docstring, and three mypy nits around a missing dict type argument and two int|None → declared-type conversions).",
   "reading": {
     "base": null,
     "read": "2026-12-07T01:58:45Z",

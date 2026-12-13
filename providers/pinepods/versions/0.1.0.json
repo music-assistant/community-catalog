@@ -37,6 +37,7 @@
     "support_url": "https://github.com/brdweb/ma-provider-pinepods/issues",
     "type": "music"
   },
+  "notes": "First release of the PinePods provider for Music Assistant.\n\n- Lists your PinePods subscriptions as library podcasts, with episode counts that stay current after each library sync.\n- Browses your queue, saved, downloaded, in-progress and recent episodes and your playlists.\n- Plays episodes from the feed's enclosure, or through PinePods for episodes downloaded on the server.\n- Reports playback position and completion back to the same PinePods account, and resumes where another PinePods client stopped.\n- Subscribes to and unsubscribes from podcasts in PinePods from Music Assistant's library.\n\nDeveloped against the Music Assistant 2.11 community provider API. See the README for setup.",
   "reading": {
     "base": null,
     "read": "2026-12-07T18:44:35Z",

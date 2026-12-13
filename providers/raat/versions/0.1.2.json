@@ -33,6 +33,7 @@
     "stage": "alpha",
     "type": "player"
   },
+  "notes": "Show the position in the track a group plays, also right after a track change.",
   "reading": {
     "base": "0.1.1",
     "read": "2026-12-10T01:05:53Z",

@@ -41,6 +41,7 @@
     "support_url": "https://github.com/eyecreate/music-assistant-mynoise/issues",
     "type": "music"
   },
+  "notes": "Fixed missing password option for login.",
   "reading": {
     "base": "1.0.0",
     "read": "2026-12-07T23:50:31Z",

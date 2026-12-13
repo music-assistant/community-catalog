@@ -37,6 +37,7 @@
     "support_url": "https://github.com/mikekacz/music-assistant-radio357/issues",
     "type": "music"
   },
+  "notes": "The provider now shows Radio 357's own logo — the station's sygnet, the disc with three rings, taken unchanged from its logo and shipped with the provider, so a redesign of the site cannot break it.\n\nTwo new browse folders are built from Music Assistant's own playlog, because Radio 357 keeps listening progress in the browser and exposes no history endpoint. *In progress* groups the unfinished episodes by programme — one folder per programme, named \"Name — N in progress\" — and opens into that programme's unfinished episodes; *Recently played* is the flat listening log, finished episodes included. Both carry your resume position, so a half-heard episode shows where it stopped. A **Folder size** setting (25 by default, 0 for everything) caps the programmes *In progress* lists and the episodes *Recently played* shows.",
   "reading": {
     "base": "0.1.1",
     "read": "2026-12-09T12:54:06Z",

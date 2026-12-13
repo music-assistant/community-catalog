@@ -36,6 +36,7 @@
     "stage": "beta",
     "type": "music"
   },
+  "notes": "Easier setup for everyone, no DevTools experience needed.\n\n- **Illustrated setup guide** in [English](https://github.com/MartinNuc/ma-audioteka/blob/main/docs/setup-guide.md) and [Czech](https://github.com/MartinNuc/ma-audioteka/blob/main/docs/setup-guide.cs.md), linked from the setup form (\"?\" next to each field).\n- **Czech texts** for the setup form and errors when Music Assistant's UI language is Czech.\n- **Forgiving form:** pasted DevTools rows, `name=value` cookie strings, quotes and extra spaces are cleaned up automatically; pasting the `api_token` cookie by mistake is caught right away.\n- **Precise errors** shown on the field they concern: wrong device id, expired login, Audioteka unreachable.\n\nNo changes to playback or the playback cache.",
   "reading": {
     "base": null,
     "read": "2026-12-12T07:26:56Z",

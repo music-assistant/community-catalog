@@ -36,6 +36,7 @@
     "stage": "experimental",
     "type": "music"
   },
+  "notes": "- Covers show what kind of mix to expect: the energy of the day sets the wave next to the dots, the\n  saturation, brightness and bloom of the colours, and how lit and busy the glyph of each style is.\n- A strip above the foot of a cover shows the day round the clock, a bar for every quarter of an hour,\n  with the busiest in the accent colour and the sun of the horizon glyph on the same hour.\n- The key and mode of a cover are those of its track.\n- Days of a daylight saving change fill the strip evenly, and their covers are kept once the day is over\n  instead of being read again every hour.\n- A cover of a finished day is never kept from a failed read of Home Assistant; it is drawn again later.\n  Turning the day-character setting on or off draws the covers anew.\n- Covers read Home Assistant at most two at a time, so a full grid of covers does not flood it.\n- The README opens with the icon.",
   "reading": {
     "base": null,
     "read": "2026-11-25T05:24:44Z",

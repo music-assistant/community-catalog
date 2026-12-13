@@ -33,6 +33,7 @@
     "stage": "alpha",
     "type": "player"
   },
+  "notes": "- A device that refuses our script (firmware that only runs signed scripts) is no longer offered as a RAAT output and gets no Sendspin bridge; it is tried again after a firmware update\n- RAAT is preferred over Squeezelite to carry the Sendspin output of a device",
   "reading": {
     "base": "0.1.5",
     "read": "2026-12-10T11:18:06Z",

@@ -35,6 +35,7 @@
     "stage": "experimental",
     "type": "player"
   },
+  "notes": "First release of Multichannel Audio Out as a Music Assistant community provider.\n\nPlays discrete 5.1 and 7.1 audio through a surround sound card or HDMI output, with each\nchannel pair going to its own PulseAudio stereo sink.\n\n### What it does\n- Multichannel local files (FLAC, WAV and similar from a filesystem music source) are read\n  directly, so all channels reach their speakers. Music Assistant otherwise mixes every\n  source down to stereo before it reaches a player.\n- Stereo files, radio and streaming services play through Music Assistant's normal stream\n  on the front pair.\n- One sink setting per channel pair (front, center/LFE, surround, side), listed from\n  PulseAudio by name; Auto-detect still finds `<prefix>_front_stereo`-style remap sinks.\n- Seek, pause and a progress bar that follows what you hear.\n- Each track plays out to its end before the next one starts.\n\n### Requirements\n- A Music Assistant server with PulseAudio access (for example the Music Assistant app on\n  Home Assistant OS).\n- One PulseAudio remap sink per channel pair on the surround output.\n\n### Known limitations\n- A short gap between two consecutive multichannel tracks.\n- No sync groups with other players.\n- Audio is resampled to the output sink's rate.",
   "reading": {
     "base": null,
     "read": "2026-11-21T00:09:26Z",

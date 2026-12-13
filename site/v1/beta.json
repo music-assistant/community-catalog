@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-13T22:58:20Z",
+  "generated": "2026-12-13T23:38:37Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -30,7 +30,7 @@
         "stage": "beta",
         "type": "music"
       },
-      "notes": null,
+      "notes": "AI Mix Radio now streams from its own address, radio.aimixradio.com. Nothing else changed.",
       "reason": null,
       "reason_url": null,
       "repository": "KrunchMuffin/ma-provider-aimetalradio",
@@ -81,7 +81,7 @@
         "stage": "alpha",
         "type": "music"
       },
-      "notes": null,
+      "notes": "## Add to Audiobooks\n\nOn Music Assistant versions that support provider menu actions, open an album’s menu and choose **Album Audiobooks → Add to Audiobooks**. This adds disc 1, track 1 to the editable Music Assistant library playlist configured for that provider instance. If any track from the album is already in the playlist, the action reports that and leaves the playlist unchanged.\n\nAlbum Audiobooks uses the single track to find the full book, with one chapter per album track. The README now explains this workflow and how to install and update the provider through the Marketplace.\n\n[Full changes](https://github.com/bdgraue/music-assistant-album-audiobooks/compare/v0.1.0...v0.2.0)",
       "reason": null,
       "reason_url": null,
       "repository": "bdgraue/music-assistant-album-audiobooks",
@@ -128,7 +128,7 @@
         "stage": "beta",
         "type": "audio_analysis"
       },
-      "notes": null,
+      "notes": "The last release of Audio Recognizer: it is replaced by\n[Vinyl Recognizer](https://github.com/ChrisMisker/music-assistant-vinyl-recognizer), which does\neverything this provider does, and more: free with Shazam (an unofficial API) or with AudD as\nbefore, your Discogs collection for the names and cover of your own pressing and the next track the\nmoment it starts, and a page in Music Assistant with what you played.\n\n- **What to do:** install Vinyl Recognizer from the Marketplace, then remove Audio Recognizer. Both\n  on one source would both report what is playing.\n- **What you learned is not carried over:** Vinyl Recognizer learns your records again as you play\n  them (the first play of a record asks Shazam or AudD, as here).\n- **Nothing else changes:** Audio Recognizer keeps working, with a notice at the top of its\n  settings and in its log. It gets no more updates, and will be withdrawn from the Marketplace.",
       "reason": null,
       "reason_url": null,
       "repository": "ChrisMisker/music-assistant-audd-local-recognizer",
@@ -210,7 +210,7 @@
         "stage": "beta",
         "type": "music"
       },
-      "notes": null,
+      "notes": "Easier setup for everyone, no DevTools experience needed.\n\n- **Illustrated setup guide** in [English](https://github.com/MartinNuc/ma-audioteka/blob/main/docs/setup-guide.md) and [Czech](https://github.com/MartinNuc/ma-audioteka/blob/main/docs/setup-guide.cs.md), linked from the setup form (\"?\" next to each field).\n- **Czech texts** for the setup form and errors when Music Assistant's UI language is Czech.\n- **Forgiving form:** pasted DevTools rows, `name=value` cookie strings, quotes and extra spaces are cleaned up automatically; pasting the `api_token` cookie by mistake is caught right away.\n- **Precise errors** shown on the field they concern: wrong device id, expired login, Audioteka unreachable.\n\nNo changes to playback or the playback cache.",
       "reason": null,
       "reason_url": null,
       "repository": "MartinNuc/ma-audioteka",
@@ -259,7 +259,7 @@
         "support_url": "https://github.com/MartinMC97/bili-music-assistant-provider/issues",
         "type": "music"
       },
-      "notes": null,
+      "notes": "## What's Changed\n* feat: support direct BV/av lookup in Bilibili search by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/1\n* ci: auto-build provider on new upstream MA stable releases by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/2\n* fix: make upstream stable check use GHCR state, not Actions variables by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/3\n* docs: document deploying the prebuilt GHCR image by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/4\n* Revise README for clarity and feature updates by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/5\n* feat: play Bilibili UP collections as playlists (BSEASON:) by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/9\n* chore: align lint and test setup with music-assistant/server by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/10\n* feat(i18n): localize provider labels and mirror upstream convention checks by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/11\n* refactor: cache payloads with @use_cache and add a monochrome icon by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/12\n* fix: skip non-video entries in favorite folders by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/13\n* feat: play Bilibili audio (au) tracks from favorite folders by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/14\n* ci: pin smoke-test tools to the pyproject versions by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/15\n* docs: add English README and keep Chinese as README.zh-CN.md by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/16\n* chore: prepare the community catalog listing and switch distribution to the Marketplace by @MartinMC97 in https://github.com/MartinMC97/bili-music-assistant-provider/pull/17\n\n## New Contributors\n* @MartinMC97 made their first contribution in https://github.com/MartinMC97/bili-music-assistant-provider/pull/1\n\n**Full Changelog**: https://github.com/MartinMC97/bili-music-assistant-provider/commits/v0.1.0",
       "reason": null,
       "reason_url": null,
       "repository": "MartinMC97/bili-music-assistant-provider",
@@ -301,7 +301,7 @@
         "stage": "experimental",
         "type": "music"
       },
-      "notes": null,
+      "notes": "- Covers show what kind of mix to expect: the energy of the day sets the wave next to the dots, the\n  saturation, brightness and bloom of the colours, and how lit and busy the glyph of each style is.\n- A strip above the foot of a cover shows the day round the clock, a bar for every quarter of an hour,\n  with the busiest in the accent colour and the sun of the horizon glyph on the same hour.\n- The key and mode of a cover are those of its track.\n- Days of a daylight saving change fill the strip evenly, and their covers are kept once the day is over\n  instead of being read again every hour.\n- A cover of a finished day is never kept from a failed read of Home Assistant; it is drawn again later.\n  Turning the day-character setting on or off draws the covers anew.\n- Covers read Home Assistant at most two at a time, so a full grid of covers does not flood it.\n- The README opens with the icon.",
       "reason": null,
       "reason_url": null,
       "repository": "jozefKruszynski/ma-entropy-fm",
@@ -344,7 +344,7 @@
         "stage": "beta",
         "type": "music"
       },
-      "notes": null,
+      "notes": "## What's new in v0.2.0\n\n- **Full catalogue search**: Searches Fabel's full Algolia audiobook catalogue (with automatic profile filtering for child profiles and adult-only plans), flags non-streamable titles via `ProviderMapping.available`, populates genre metadata, and falls back gracefully to cached library lists if Algolia is unreachable.\n- **Discover & Genres browsing**: Added curated **Discover** (`home-page` book lists with cover thumbnails) and **Genres** (`/genresV2` + `/genres/{id}/books`) folders under Browse, with localized English and Norwegian Bokmål (`nb`) labels.\n- **Manage Fabel favorites from Music Assistant**: Implements `ProviderFeature.LIBRARY_AUDIOBOOKS_EDIT` (`library_add` / `library_remove`) backed by `POST` / `DELETE /api/me/profile/favorites` (idempotent on 404).\n- **Two-way progress sync back to the Fabel app**: In addition to importing resume positions/completion state and reporting listening hours, `on_played()` now pushes playback position (`PUT /api/books/{isbn}/progress`, throttled during playback and flushed on pause/stop) and marks finished books completed (`POST /api/me/profile/completed`).\n- **Stage promoted to `beta`**: Updated `manifest.json` from `alpha` to `beta` and expanded unit test coverage to 45 tests.",
       "reason": null,
       "reason_url": null,
       "repository": "pissten/music-assistant-fabel",
@@ -404,7 +404,7 @@
         "stage": "experimental",
         "type": "plugin"
       },
-      "notes": null,
+      "notes": "## What's Changed\n* feat: serve Connect Wizard via MA Provider Pages and fix docs URL by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/457\n* chore(release): bump version to 2.2.10 by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/458\n\n\n**Full Changelog**: https://github.com/trudenboy/ma-provider-mcp/compare/v2.2.9...v2.2.10",
       "reason": null,
       "reason_url": null,
       "repository": "trudenboy/ma-provider-mcp",
@@ -449,7 +449,7 @@
         "support_url": "https://github.com/HearthisAt/hearthis-musicassistant/issues",
         "type": "music"
       },
-      "notes": null,
+      "notes": "First version of the hearthis.at provider for Music Assistant, without login: search, browse (Popular, New, Genres), profiles as artists, sets as playlists, similar sounds. Playback through the hearthis.at cast address (one play per playback).",
       "reason": null,
       "reason_url": null,
       "repository": "HearthisAt/hearthis-musicassistant",
@@ -489,7 +489,7 @@
         "stage": "alpha",
         "type": "music"
       },
-      "notes": null,
+      "notes": "Eleven more stations: KAN Reka, Kol Chai Music 102.5 (with the song on air), and the regional stations Radio Jerusalem 101, Radio Haifa 107.5, Radio Tzafon 104.5, Radio Darom 97, Lev HaMedina 91FM, Galei Israel 94, Kol Rega 96, 90FM Emtza HaDerech and Radio Nahariya.",
       "reason": null,
       "reason_url": null,
       "repository": "giladtamam/ma-israeli-radio",
@@ -535,7 +535,7 @@
         "stage": "alpha",
         "type": "music"
       },
-      "notes": null,
+      "notes": "Patch release: CI maintenance only. No functional changes to the provider.\n\n- **Fix test** ([5bb1265](https://github.com/jgruber/ma-jwmusic/commit/5bb1265)): the integration test called ``provider.get_audio_stream``, which the provider does not implement — JW Music serves direct HTTP streams (``stream_type=HTTP``), so MA's HTTP streamer owns playback. Replaced the stale call with a direct HTTP fetch of the resolved URL.\n- **Clean up ruff violations** ([d9dcc21](https://github.com/jgruber/ma-jwmusic/commit/d9dcc21)): auto-fixes for docstring and import-order rules, plus three small manual fixes (``search`` split for C901, a D401 imperative-mood docstring, and three mypy nits around a missing dict type argument and two int|None → declared-type conversions).",
       "reason": null,
       "reason_url": null,
       "repository": "jgruber/ma-jwmusic",
@@ -576,7 +576,7 @@
         "stage": "beta",
         "type": "music"
       },
-      "notes": null,
+      "notes": "Initial release:\n- Radio stream with realtime playlist joined in to surface cover art, DJ note, and musicbrainz ids.\n- Podcasts folder\n- Streaming Archive folder",
       "reason": null,
       "reason_url": null,
       "repository": "scottynomad/ma-kexp",
@@ -615,7 +615,7 @@
         "support_url": "https://github.com/Tommatheussen/music-assistant-listenbrainz-playlists",
         "type": "plugin"
       },
-      "notes": null,
+      "notes": "Patch release to add missing logo and added some debug logging",
       "reason": null,
       "reason_url": null,
       "repository": "Tommatheussen/music-assistant-listenbrainz-playlists",
@@ -666,7 +666,7 @@
         "support_url": "https://github.com/TheRudin/LoxoneMusicServerMusicAssistant/issues",
         "type": "plugin"
       },
-      "notes": null,
+      "notes": "## Loxone Music Server — v1.0.0\n\nInitial release of the **Loxone Music Server** plugin provider for [Music Assistant](https://music-assistant.io/), ready for the Music Assistant Community Catalog.\n\n### Features\n- **Native Loxone AudioServer Emulation:** Integrates Music Assistant directly into Loxone Config, Miniserver, and the Loxone App.\n- **Automatic Discovery & Pairing:** Built-in UDP discovery (port `7070`) and mDNS advertisement (`_http._tcp.local.`), plus Miniserver startup notifications.\n- **Dual-Protocol Server:** Transparently serves plain HTTP/WebSocket and TLS-encrypted HTTPS/WSS on the Loxone App (`7091`) and Miniserver (`7095`) ports, with automatic self-signed certificate generation.\n- **Flexible Zone Mapping:** Map up to 12 Loxone zones (AudioServer outputs 1–4 + Stereo Extensions) to individual Music Assistant players, stereo pairs, or speaker groups.\n- **Full Playback & Library Control:** Supports zone control, volume/mute, queues, groups, room favorites, alerts, and Music Assistant cover art proxying.\n- **Localization:** English (`strings.json`) and German (`translations/de.json`) UI strings.\n\n### Installation\n1. Enable the **Community Catalog** in Music Assistant under **Settings → Marketplace**.\n2. Search for **Loxone Music Server** and install the plugin.\n3. Configure the plugin under **Settings → Plugins** and pair it in Loxone Config (see [LOXONE_SETUP.md](https://github.com/TheRudin/LoxoneMusicServerMusicAssistant/blob/main/LOXONE_SETUP.md)).",
       "reason": null,
       "reason_url": null,
       "repository": "TheRudin/LoxoneMusicServerMusicAssistant",
@@ -709,7 +709,7 @@
         "stage": "beta",
         "type": "player"
       },
-      "notes": null,
+      "notes": "## What's Changed\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-msx-bridge/pull/305\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-msx-bridge/pull/306\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-msx-bridge/pull/308\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-msx-bridge/pull/309\n* feat: sync upstream msx_bridge changes and prepare for community catalog by @trudenboy in https://github.com/trudenboy/ma-provider-msx-bridge/pull/356\n* chore(release): bump version to 1.7.0 by @trudenboy in https://github.com/trudenboy/ma-provider-msx-bridge/pull/358\n\n\n**Full Changelog**: https://github.com/trudenboy/ma-provider-msx-bridge/compare/v1.6.5...v1.7.0",
       "reason": null,
       "reason_url": null,
       "repository": "trudenboy/ma-provider-msx-bridge",
@@ -750,7 +750,7 @@
         "stage": "experimental",
         "type": "player"
       },
-      "notes": null,
+      "notes": "## Changes\n\n- Gapless albums: set the player's Playback method (in its Generic settings) to \"Track by track, queued on the player\", and the next track plays on into the open sinks without a gap. The default, \"Track by track, started by Music Assistant\", is unchanged. A track with a different channel count than the one before, such as a stereo track after a 5.1 file, still starts after a short gap. Needs a server with playback methods (the 2.11 nightlies on); older servers are unchanged (#11, thanks vingerha for finding the issue testing).",
       "reason": null,
       "reason_url": null,
       "repository": "iVolt1/ma-multichannel-audio",
@@ -837,7 +837,7 @@
         "support_url": "https://github.com/urtzai/musikaberria-provider/issues",
         "type": "music"
       },
-      "notes": null,
+      "notes": "The Dutch translation no longer carries the name and the description of the template's example music source (found by the community catalog admission reading). No behaviour change.",
       "reason": null,
       "reason_url": null,
       "repository": "urtzai/musikaberria-provider",
@@ -882,7 +882,7 @@
         "support_url": "https://github.com/eyecreate/music-assistant-mynoise/issues",
         "type": "music"
       },
-      "notes": null,
+      "notes": "Fixed missing password option for login.",
       "reason": null,
       "reason_url": null,
       "repository": "eyecreate/music-assistant-mynoise",
@@ -931,7 +931,7 @@
         "support_url": "https://github.com/brdweb/ma-provider-pinepods/issues",
         "type": "music"
       },
-      "notes": null,
+      "notes": "Performance fix for large PinePods libraries:\n\n- Replace the 10 req/s rate throttler in `PinePodsClient` with an `asyncio.Semaphore(10)` concurrency limit while preserving HTTP `429 Retry-After` fail-fast handling.\n- Increase episode/list pagination `limit` in `PinePodsClient.rows()` from `100` to `1000`, cutting multi-thousand-episode show scans from ~14s to sub-second latency.",
       "reason": null,
       "reason_url": null,
       "repository": "brdweb/ma-provider-pinepods",
@@ -987,7 +987,7 @@
         "stage": "unmaintained",
         "type": "music"
       },
-      "notes": null,
+      "notes": "QQ Music names its original author as code owner again.",
       "reason": null,
       "reason_url": null,
       "repository": "music-assistant/unmaintained-providers",
@@ -1036,7 +1036,7 @@
         "stage": "alpha",
         "type": "player"
       },
-      "notes": null,
+      "notes": "- Announcements and other changes start sooner on a group that a RAAT device plays in: once the device plays, the group plans its audio less far ahead",
       "reason": null,
       "reason_url": null,
       "repository": "marcelveldt/ma-provider-raat",
@@ -1111,7 +1111,7 @@
         "stage": "beta",
         "type": "music"
       },
-      "notes": null,
+      "notes": "First release: sign in with radi.boo, Style Stations, Mood Channels and Your mix as endless stations, likes, saved releases and playlists, search, artists and releases.",
       "reason": null,
       "reason_url": null,
       "repository": "bonq/radiboo-music-assistant",
@@ -1152,7 +1152,7 @@
         "support_url": "https://github.com/mikekacz/music-assistant-radio357/issues",
         "type": "music"
       },
-      "notes": null,
+      "notes": "The provider now shows Radio 357's own logo — the station's sygnet, the disc with three rings, taken unchanged from its logo and shipped with the provider, so a redesign of the site cannot break it.\n\nTwo new browse folders are built from Music Assistant's own playlog, because Radio 357 keeps listening progress in the browser and exposes no history endpoint. *In progress* groups the unfinished episodes by programme — one folder per programme, named \"Name — N in progress\" — and opens into that programme's unfinished episodes; *Recently played* is the flat listening log, finished episodes included. Both carry your resume position, so a half-heard episode shows where it stopped. A **Folder size** setting (25 by default, 0 for everything) caps the programmes *In progress* lists and the episodes *Recently played* shows.",
       "reason": null,
       "reason_url": null,
       "repository": "mikekacz/music-assistant-radio357",
@@ -1200,7 +1200,7 @@
         "stage": "alpha",
         "type": "music"
       },
-      "notes": null,
+      "notes": "## Fixed\n\n- **HLS stations show the stream's title when the feed can't be reached** (#11, #12). Music Assistant reads no titles from an HLS stream whose provider follows its metadata itself, so this fallback was empty on HLS. The provider now reads the title of the segment the server plays: from the playlist (`#EXTINF`, as `Artist - Title` or `title=` and `artist=`) or from an ID3 tag in the segment (VRT, Triton). A segment that marks an ad names no song.\n- **A feed that names nothing falls back to the stream's title too** (#15). Radioplayer sometimes answers with only the station, without a song, programme or history (De Tijdloze on 13 December), and with empty fields for an unknown station id. Until now that showed only the station.\n\n## Notes\n\n- **Song timing on HLS is unchanged:** the song follows the feed with a delay for the stream's live edge, without a progress bar. The stream's titles are not used for timing, as some stations name a song well after it starts or rotate it with their own name (#14).\n- **Some HLS stations rotate their title** (song, station name, programme), so the fallback can show their name between song titles.\n- **Requests:** while an HLS station plays and only to its stream host, one playlist per segment length and at most the first 16 KiB of a new segment; a host that asks to wait (429/503) is left alone for at least a minute.",
       "reason": null,
       "reason_url": null,
       "repository": "riqiu/ma-radioplayer",
@@ -1277,7 +1277,7 @@
         "stage": "beta",
         "type": "music"
       },
-      "notes": null,
+      "notes": "- Provider is now available only for RiPlay FOSS version\n- Fix url mapping\n\n**Full Changelog**: https://github.com/fast4x/riplay-music-assistant/compare/v0.1.0...v0.2.0",
       "reason": null,
       "reason_url": null,
       "repository": "fast4x/riplay-music-assistant",
@@ -1320,7 +1320,7 @@
         "stage": "beta",
         "type": "player"
       },
-      "notes": null,
+      "notes": "### Features\n\n- Support lossless uncompressed WAV playback via per-track `/single/` mode (`PlayerFeature.ENQUEUE` with clean end-of-track handoff), omitting `remoteStream 1` for uncompressed formats and displaying native per-track title, artist, album, and progress/duration on the SoundBridge VFD.\n- Display the shared album name on VFD line 2 for single tracks and full-album queues in continuous MP3 + ICY flow mode (falling back to `Music Assistant` for mixed-album queues).\n\n### Fixes\n\n- Always disconnect stale server sessions (`ServerDisconnect`) before reconnecting `Internet Radio` after standby wake, retrying once on `ConnectionFailedAlreadyConnected`.\n- Query live power and transport state in `ensure_ready_for_playback()` to catch standby transitions between polls.\n- Preserve persisted ICY metadata settings when playing per-track `/single/` WAV streams, and automatically disable/restore ICY framing if uncompressed audio is played in forced `/flow/` mode.\n- Route RCP `TX:`/`RX:` debug logs through the provider's child logger and remove ineffective mid-stream `SetWorkingSongInfo` updates.",
       "reason": null,
       "reason_url": null,
       "repository": "pgenera/ma-roku-soundbridge",
@@ -1368,7 +1368,7 @@
         "stage": "alpha",
         "type": "plugin"
       },
-      "notes": null,
+      "notes": "A Home page row says when Shabbat mode is on and when music may play again; during the week it shows the coming Shabbat's parasha and times.",
       "reason": null,
       "reason_url": null,
       "repository": "giladtamam/ma-shabbat-mode",
@@ -1413,7 +1413,7 @@
         "stage": "beta",
         "type": "audio_analysis"
       },
-      "notes": null,
+      "notes": "Two features contributed by `lichuu`, both made opt-in so no existing install changes behaviour\nor talks to a new host without being asked, plus the hardening they needed.\n\n- **Full-size Apple artwork** (pull request #3, thanks `lichuu`). Shazam links 400x400 covers;\n  *Use full-size Apple artwork* asks Apple's artwork server for 1200x1200 instead, which looks\n  sharp on a TV or dashboard. Off by default, because each cover then downloads about five times\n  larger. Apple never upscales past the original, so a small source is returned as it is. The URL\n  rewrite matches the host exactly and leaves a URL carrying a query string alone.\n- **Track length from Apple for a record the library does not know** (pull request #4, thanks\n  `lichuu`). *Look up the length on Apple* asks Apple's public catalogue (`itunes.apple.com`,\n  no key) for the length of the recording Shazam matched, by the id most answers carry, so the\n  end of a track outside the library can be armed instead of relying on the fixed 180 s. Off by\n  default as it is a second outbound host. One request per track, cached; an empty answer is\n  cached as \"Apple does not carry it\".\n- **A failing Apple is not asked once per track.** A failed lookup (host unreachable, or junk\n  answer) is not cached but holds off every further request for *Back off from Apple after a\n  failure* (`apple_retry_seconds`, 120 s by default), so a dead host cannot add the 5 s timeout to\n  every answer. A length shorter than a second is ignored, mirroring the library's own guard, so a\n  junk value cannot arm the track immediately and pin the cadence to the quick interval.",
       "reason": null,
       "reason_url": null,
       "repository": "mikekacz/music-assistant-shazam",
@@ -1497,7 +1497,7 @@
         "type": "audio_analysis",
         "version": "0.1.0"
       },
-      "notes": null,
+      "notes": "The first release of Song Recognition, a community provider that names the song playing on a live input with no\nmetadata of its own, such as a turntable or a line-in. Install it from the community catalog in the Marketplace.\n\n## What it recognises\n\n- Follows live sources that allow audio analysis, such as the Sendspin source, and never tracks, radio or podcasts.\n  A Sendspin source device allows it unless you turn analysis off in that device's settings, so turn it off for any\n  input whose sound you don't want sent anywhere.\n- Shows the **title, artist, album, cover art and elapsed time** on every player of the source, about 10 seconds into\n  a song.\n- Never overwrites a source's own metadata: once a source reports metadata, its audio stops being sent.\n- When a side ends, the last song stays on show until the next one is recognised or the source stops.\n\n## Settings\n\n- **Recognition service:** Shazam (the default) or ACRCloud.\n- **Shazam** needs no account. It works through the unofficial API of Shazam's app, which can change or stop working\n  without notice, and using it may be against Shazam's terms.\n- **ACRCloud** needs a project of your own: enter its host, access key and access secret. Until all three are set, the\n  provider doesn't start and says what's missing. If ACRCloud refuses the key or secret, recognition stops until you\n  change the settings.\n- ACRCloud returns no cover art, so for its matches the provider searches your own music providers once per song and\n  shows the cover of, and a link to, the track it finds.\n\n## How often it sends a sample\n\n- 10 seconds after a source starts, and 10 seconds into the sound after each gap of 2 or more quiet seconds (the\n  run-out between tracks).\n- After a match: with ACRCloud, 4 seconds after the song should end; with Shazam, which gives no song length, a minute\n  later.\n- When nothing is recognised: after 20, 40 and 60 seconds, then every 2 minutes.\n- At least 15 seconds apart for one source, and at most one request every 10 seconds across all sources. It holds\n  back when a service asks it to wait (5 minutes for a rate limit, an hour when ACRCloud's quota is used up), and\n  tries again a minute after a failed request.\n- Roughly one request per track with ACRCloud, and one a minute with Shazam.\n\n## What it sends where\n\n- Only to the service you chose: the last 10 seconds of the input's audio, mono at 16 kHz. Shazam gets a fingerprint\n  computed from it, with the time and the server's time zone, not the audio itself. ACRCloud gets the audio sample.\n- No account, location or other data goes with a sample, and nothing is stored: no audio, no results.",
       "reason": null,
       "reason_url": null,
       "repository": "raine-works/ma-song-recognition",
@@ -1536,7 +1536,7 @@
         "stage": "beta",
         "type": "music"
       },
-      "notes": null,
+      "notes": "First release: test tones to check your speakers (left and right, low and high tones, a sweep and pink noise).",
       "reason": null,
       "reason_url": null,
       "repository": "marcelveldt/ma-test-tones",
@@ -1576,7 +1576,7 @@
         "support_url": "https://github.com/Extrunder/ma-vban-player-provider/issues",
         "type": "player"
       },
-      "notes": null,
+      "notes": "This release improves software volume performance and introduces a more natural volume curve.\n\nImprovements\nReplaced per-sample Python processing with native NumPy operations for 16-bit and 24-bit PCM.\nPreserved immediate volume and mute changes without restarting playback.\nKept the zero-copy bypass at 100% volume and exact digital silence when muted.\nVolume behaviour change\nVolume now follows a 60 dB logarithmic scale:\n\n100%: unchanged, original level.\n50%: −30 dB.\n0%: digital silence.\nLevels below 100% will sound quieter than in 0.2.0. Adjust your saved volume settings as needed.\n\nPerformance\nProcessing benchmarks on Linux/x86_64 showed approximately 49× faster scaling at 16-bit / 48 kHz stereo and 12× at 24-bit / 96 kHz stereo compared with the previous Python loop. Results vary by hardware; Raspberry Pi performance has not been measured.\n\nValidation\n79 unit tests passed.\nOfficial community catalog checker passed.\nReal FFmpeg/UDP playback, live volume/mute changes and cleanup verified on MA 2.10.13 and 2.11 development builds.",
       "reason": null,
       "reason_url": null,
       "repository": "Extrunder/ma-vban-player-provider",
@@ -1629,7 +1629,7 @@
         "stage": "beta",
         "type": "audio_analysis"
       },
-      "notes": null,
+      "notes": "Better use of your records (Discogs or added by hand). Nothing changes in what is sent, stored\nor logged; nothing to do after updating.\n\n- **Titles spelled differently find your record.** A service and Discogs often spell a title a\n  little differently: \"Walkin'\" and \"Walking\", \"Romeo & Juliet\" and \"Romeo and Juliet\", \"Joe\n  Turner's Blues\" and \"Joe Turner Blues\", a slash with or without spaces, or one typo. Such a\n  track was not matched to your record, so its names and cover were not shown and the next track\n  was not predicted. Now it counts as the same title when the artist is the same. The *Learned\n  tracks* and *My records* pages use the same rule, so these tracks no longer show as not learned.\n- **A track on two of your records gets the right one.** A song on a best-of and on an album, for\n  example, was placed on the record it was linked to before, even while the other record played.\n  Now the order you play decides: after the next track the record is known, and the earlier\n  tracks are corrected. Until then the record you are most likely playing is shown: the one where\n  the track opens a side when you just put a side on, else the one you played most.",
       "reason": null,
       "reason_url": null,
       "repository": "ChrisMisker/music-assistant-vinyl-recognizer",
@@ -1680,7 +1680,7 @@
         "stage": "beta",
         "type": "player"
       },
-      "notes": null,
+      "notes": "First release of Web Broadcast. Each station gets a fixed stream address on your home network that any web radio, browser or VLC can play, with its own Music Assistant queue. The stream stays open and plays silence when nothing is on. Needs Music Assistant 2.11 or newer.",
       "reason": null,
       "reason_url": null,
       "repository": "OzGav/music-assistant-web-broadcast",
@@ -1722,7 +1722,7 @@
         "stage": "alpha",
         "type": "plugin"
       },
-      "notes": null,
+      "notes": "Initial release of Wyoming TTS plugin for Music Assistant.\n\n**Full Changelog**: https://github.com/mill1000/ma-wyoming-tts/commits/2026.11.0",
       "reason": null,
       "reason_url": null,
       "repository": "mill1000/ma-wyoming-tts",
@@ -1771,7 +1771,7 @@
         "stage": "alpha",
         "type": "plugin"
       },
-      "notes": null,
+      "notes": "## What's Changed\n* fix: log previously silent broad exception handlers by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/151\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/152\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/153\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/154\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/162\n* feat: sync upstream yandex_smarthome changes and prepare for community catalog by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/166\n* chore(release): bump version to 2.2.13 by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/168\n\n\n**Full Changelog**: https://github.com/trudenboy/ma-provider-yandex-smarthome/compare/v2.2.12...v2.2.13",
       "reason": null,
       "reason_url": null,
       "repository": "trudenboy/ma-provider-yandex-smarthome",

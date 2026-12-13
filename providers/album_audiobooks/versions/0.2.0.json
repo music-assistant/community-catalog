@@ -47,6 +47,7 @@
     "stage": "alpha",
     "type": "music"
   },
+  "notes": "## Add to Audiobooks\n\nOn Music Assistant versions that support provider menu actions, open an album’s menu and choose **Album Audiobooks → Add to Audiobooks**. This adds disc 1, track 1 to the editable Music Assistant library playlist configured for that provider instance. If any track from the album is already in the playlist, the action reports that and leaves the playlist unchanged.\n\nAlbum Audiobooks uses the single track to find the full book, with one chapter per album track. The README now explains this workflow and how to install and update the provider through the Marketplace.\n\n[Full changes](https://github.com/bdgraue/music-assistant-album-audiobooks/compare/v0.1.0...v0.2.0)",
   "reading": {
     "base": "0.1.0",
     "read": "2026-12-06T05:24:27Z",
