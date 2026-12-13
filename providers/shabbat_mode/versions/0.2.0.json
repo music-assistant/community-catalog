@@ -44,6 +44,7 @@
     "stage": "alpha",
     "type": "plugin"
   },
+  "notes": "A Home page row says when Shabbat mode is on and when music may play again; during the week it shows the coming Shabbat's parasha and times.",
   "reading": {
     "base": null,
     "read": "2026-12-05T13:23:06Z",

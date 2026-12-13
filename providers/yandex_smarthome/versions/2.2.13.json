@@ -43,6 +43,7 @@
     "stage": "alpha",
     "type": "plugin"
   },
+  "notes": "## What's Changed\n* fix: log previously silent broad exception handlers by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/151\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/152\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/153\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/154\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/162\n* feat: sync upstream yandex_smarthome changes and prepare for community catalog by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/166\n* chore(release): bump version to 2.2.13 by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-smarthome/pull/168\n\n\n**Full Changelog**: https://github.com/trudenboy/ma-provider-yandex-smarthome/compare/v2.2.12...v2.2.13",
   "reading": {
     "base": null,
     "read": "2026-12-09T12:35:24Z",

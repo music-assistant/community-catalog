@@ -33,6 +33,7 @@
     "stage": "beta",
     "type": "music"
   },
+  "notes": "First release: test tones to check your speakers (left and right, low and high tones, a sweep and pink noise).",
   "reading": {
     "base": null,
     "read": "2026-11-19T12:26:09Z",

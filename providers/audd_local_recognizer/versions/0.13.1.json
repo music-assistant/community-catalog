@@ -35,6 +35,7 @@
     "stage": "beta",
     "type": "audio_analysis"
   },
+  "notes": "The last release of Audio Recognizer: it is replaced by\n[Vinyl Recognizer](https://github.com/ChrisMisker/music-assistant-vinyl-recognizer), which does\neverything this provider does, and more: free with Shazam (an unofficial API) or with AudD as\nbefore, your Discogs collection for the names and cover of your own pressing and the next track the\nmoment it starts, and a page in Music Assistant with what you played.\n\n- **What to do:** install Vinyl Recognizer from the Marketplace, then remove Audio Recognizer. Both\n  on one source would both report what is playing.\n- **What you learned is not carried over:** Vinyl Recognizer learns your records again as you play\n  them (the first play of a record asks Shazam or AudD, as here).\n- **Nothing else changes:** Audio Recognizer keeps working, with a notice at the top of its\n  settings and in its log. It gets no more updates, and will be withdrawn from the Marketplace.",
   "reading": {
     "base": "0.13.0",
     "read": "2026-12-13T05:51:11Z",

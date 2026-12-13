@@ -33,6 +33,7 @@
     "stage": "alpha",
     "type": "player"
   },
+  "notes": "- Announcements and other changes start sooner on a group that a RAAT device plays in: once the device plays, the group plans its audio less far ahead",
   "reading": {
     "base": "0.1.8",
     "read": "2026-12-12T17:49:39Z",

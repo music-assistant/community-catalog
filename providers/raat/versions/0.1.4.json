@@ -33,6 +33,7 @@
     "stage": "alpha",
     "type": "player"
   },
+  "notes": "Recover playback after the device switched to another input and back.",
   "reading": {
     "base": "0.1.3",
     "read": "2026-12-10T01:52:32Z",

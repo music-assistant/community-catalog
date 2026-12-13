@@ -35,6 +35,7 @@
     "stage": "experimental",
     "type": "player"
   },
+  "notes": "## Changes\n\n- Fixes albums and queues stopping after the first track on current nightly servers: the player now plays a queue track by track and starts the next item itself when one ends. Older servers are unchanged (#8).\n- Local files in other layouts, such as 3.1, 4.0 (quad) and 5.0, now land on the right speaker pairs: ffmpeg lays each file out on the player's own layout. A 7.1 file on a 5.1 player has its side channels mixed in instead of dropped, and a 5.1 file on a 7.1 player plays its surrounds on the side pair (#5, thanks vingerha).\n- The Custom channel map setting explains what each number means, with examples (#9).",
   "reading": {
     "base": "0.1.4",
     "read": "2026-12-09T16:52:44Z",

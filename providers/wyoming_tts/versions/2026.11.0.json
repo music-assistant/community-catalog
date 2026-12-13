@@ -38,6 +38,7 @@
     "stage": "alpha",
     "type": "plugin"
   },
+  "notes": "Initial release of Wyoming TTS plugin for Music Assistant.\n\n**Full Changelog**: https://github.com/mill1000/ma-wyoming-tts/commits/2026.11.0",
   "reading": {
     "base": null,
     "read": "2026-11-25T05:24:34Z",

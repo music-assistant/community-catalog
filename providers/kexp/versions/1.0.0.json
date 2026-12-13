@@ -37,6 +37,7 @@
     "stage": "beta",
     "type": "music"
   },
+  "notes": "Initial release:\n- Radio stream with realtime playlist joined in to surface cover art, DJ note, and musicbrainz ids.\n- Podcasts folder\n- Streaming Archive folder",
   "reading": {
     "base": null,
     "read": "2026-12-13T05:04:53Z",

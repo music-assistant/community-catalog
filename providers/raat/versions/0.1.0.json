@@ -33,6 +33,7 @@
     "stage": "alpha",
     "type": "player"
   },
+  "notes": "First experimental release: play to RAAT devices on their own, or in sync with other speakers through a Sendspin bridge. Based on reverse engineering of the protocol and not endorsed by Roon.",
   "reading": {
     "base": null,
     "read": "2026-12-10T00:28:39Z",

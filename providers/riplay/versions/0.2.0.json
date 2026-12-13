@@ -41,6 +41,7 @@
     "stage": "beta",
     "type": "music"
   },
+  "notes": "- Provider is now available only for RiPlay FOSS version\n- Fix url mapping\n\n**Full Changelog**: https://github.com/fast4x/riplay-music-assistant/compare/v0.1.0...v0.2.0",
   "reading": {
     "base": null,
     "read": "2026-11-25T05:24:49Z",

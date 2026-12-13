@@ -36,6 +36,7 @@
     "stage": "alpha",
     "type": "music"
   },
+  "notes": "## Fixed\n\n- **HLS stations show the stream's title when the feed can't be reached** (#11, #12). Music Assistant reads no titles from an HLS stream whose provider follows its metadata itself, so this fallback was empty on HLS. The provider now reads the title of the segment the server plays: from the playlist (`#EXTINF`, as `Artist - Title` or `title=` and `artist=`) or from an ID3 tag in the segment (VRT, Triton). A segment that marks an ad names no song.\n- **A feed that names nothing falls back to the stream's title too** (#15). Radioplayer sometimes answers with only the station, without a song, programme or history (De Tijdloze on 13 December), and with empty fields for an unknown station id. Until now that showed only the station.\n\n## Notes\n\n- **Song timing on HLS is unchanged:** the song follows the feed with a delay for the stream's live edge, without a progress bar. The stream's titles are not used for timing, as some stations name a song well after it starts or rotate it with their own name (#14).\n- **Some HLS stations rotate their title** (song, station name, programme), so the fallback can show their name between song titles.\n- **Requests:** while an HLS station plays and only to its stream host, one playlist per segment length and at most the first 16 KiB of a new segment; a host that asks to wait (429/503) is left alone for at least a minute.",
   "reading": {
     "base": "0.6.0",
     "read": "2026-12-13T14:51:13Z",

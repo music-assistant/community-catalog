@@ -36,6 +36,7 @@
     "stage": "alpha",
     "type": "music"
   },
+  "notes": "## Fixed\n\n- **A search without a country now says why it finds nothing.** When no country is picked in the settings of the provider (for example on a server outside Radioplayer's countries) and no own station matches, the search of Music Assistant shows one entry under Radio: \"Pick one or more countries in the Radioplayer settings\". It can't be played.",
   "reading": {
     "base": null,
     "read": "2026-11-25T05:24:44Z",

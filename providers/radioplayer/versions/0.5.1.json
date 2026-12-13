@@ -36,6 +36,7 @@
     "stage": "alpha",
     "type": "music"
   },
+  "notes": "## Changed\n\n- **All stations lists every country.** Browse → Radioplayer → All stations now always shows all 13 countries Radioplayer serves: the countries picked in the settings first, then the rest by name. The folder is there also when no country is picked. The country setting now only scopes search.\n- **A folder per language** in a country whose stations use several languages, most used first (Belgium: French, Dutch; Switzerland: German, French, English, Italian). Other countries go straight to the letters, as before.\n\n## Notes\n\n- A country's directory is fetched only when you open it, and cached for a day.\n- Folder paths changed to `all/<country>[/<language>]/<letter>`; nothing stored refers to them.",
   "reading": {
     "base": "0.4.1",
     "read": "2026-11-26T05:24:11Z",

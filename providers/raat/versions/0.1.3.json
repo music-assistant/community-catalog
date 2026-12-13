@@ -33,6 +33,7 @@
     "stage": "alpha",
     "type": "player"
   },
+  "notes": "Play again after the device switched to another input and back, and show the cover when the device plays on its own.",
   "reading": {
     "base": "0.1.2",
     "read": "2026-12-10T01:33:23Z",

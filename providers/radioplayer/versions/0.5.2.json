@@ -36,6 +36,7 @@
     "stage": "alpha",
     "type": "music"
   },
+  "notes": "## Changed\n\n- **Stations come from Radioplayer's live list**, the one its web player at play.radioplayer.org uses, instead of the old station directory that missed many stations and listed dead streams. Finland now lists all 93 stations (was 4), in Finnish and Swedish folders, and its stations play again. Other countries gain stations too (France 625 → 2251, Luxembourg 1 → 14). Thanks @MaZZly (#8).\n- **A station with several streams plays the first that answers**, best bit rate first, as some stations list dead streams beside working ones.\n- **Larger logos** (600×600) straight from the list.\n\n## Notes\n\n- A station the live list no longer has, such as one added to the library earlier, still plays from the old directory.\n- The cached country lists are fetched anew after the update.",
   "reading": {
     "base": "0.5.1",
     "read": "2026-11-27T05:24:54Z",

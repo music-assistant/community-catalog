@@ -36,6 +36,7 @@
     "stage": "beta",
     "type": "music"
   },
+  "notes": "## What's new in v0.2.0\n\n- **Full catalogue search**: Searches Fabel's full Algolia audiobook catalogue (with automatic profile filtering for child profiles and adult-only plans), flags non-streamable titles via `ProviderMapping.available`, populates genre metadata, and falls back gracefully to cached library lists if Algolia is unreachable.\n- **Discover & Genres browsing**: Added curated **Discover** (`home-page` book lists with cover thumbnails) and **Genres** (`/genresV2` + `/genres/{id}/books`) folders under Browse, with localized English and Norwegian Bokmål (`nb`) labels.\n- **Manage Fabel favorites from Music Assistant**: Implements `ProviderFeature.LIBRARY_AUDIOBOOKS_EDIT` (`library_add` / `library_remove`) backed by `POST` / `DELETE /api/me/profile/favorites` (idempotent on 404).\n- **Two-way progress sync back to the Fabel app**: In addition to importing resume positions/completion state and reporting listening hours, `on_played()` now pushes playback position (`PUT /api/books/{isbn}/progress`, throttled during playback and flushed on pause/stop) and marks finished books completed (`POST /api/me/profile/completed`).\n- **Stage promoted to `beta`**: Updated `manifest.json` from `alpha` to `beta` and expanded unit test coverage to 45 tests.",
   "reading": {
     "base": "0.1.9",
     "read": "2026-11-26T05:24:19Z",

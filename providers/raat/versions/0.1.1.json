@@ -33,6 +33,7 @@
     "stage": "alpha",
     "type": "player"
   },
+  "notes": "Show the cover of what a group plays on the device.",
   "reading": {
     "base": "0.1.0",
     "read": "2026-12-10T00:55:53Z",

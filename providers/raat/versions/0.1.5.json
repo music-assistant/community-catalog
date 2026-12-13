@@ -33,6 +33,7 @@
     "stage": "alpha",
     "type": "player"
   },
+  "notes": "Start cleanly after the device switched to another input and back.",
   "reading": {
     "base": "0.1.4",
     "read": "2026-12-10T01:59:04Z",

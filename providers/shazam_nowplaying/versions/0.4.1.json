@@ -41,6 +41,7 @@
     "stage": "beta",
     "type": "audio_analysis"
   },
+  "notes": "Follow-up to the catalog reading of 0.4.0, which accepted the release and left three suggestions.\n\n- **The diagnostic window is labelled and documented.** *Save one window to disk for diagnosis*\n  now has a label and a description in the settings, and writes under the server's storage\n  (`<storage>/shazam_nowplaying/debug`) instead of a hardcoded `/data/shazam-debug`. It remains\n  off by default and holds a copy of the source audio, which is worth deleting afterwards.\n- **The CLAP weights are pinned and loaded as safetensors.** `laion/clap-htsat-fused` is fetched\n  at revision `365dea6ef167def6676140ed93bbc43f84dabb28` with `use_safetensors=True`: the model is\n  data, so a release cannot change under it, and nothing is unpickled.\n- **The manifest description names the download** — about 590 MB of weights from Hugging Face,\n  ~1 GB of RAM while loaded — because that description is what the Marketplace shows.\n- **A missing `torch`/`transformers` says so.** They are the server's own, not requirements of\n  this provider; a server that stops shipping them now logs which package is missing instead of\n  disabling speech detection with a generic error.",
   "reading": {
     "base": "0.4.0",
     "read": "2026-12-03T05:32:28Z",

@@ -35,6 +35,7 @@
     "stage": "experimental",
     "type": "player"
   },
+  "notes": "## Changes\n\n- Gapless albums: set the player's Playback method (in its Generic settings) to \"Track by track, queued on the player\", and the next track plays on into the open sinks without a gap. The default, \"Track by track, started by Music Assistant\", is unchanged. A track with a different channel count than the one before, such as a stereo track after a 5.1 file, still starts after a short gap. Needs a server with playback methods (the 2.11 nightlies on); older servers are unchanged (#11, thanks vingerha for finding the issue testing).",
   "reading": {
     "base": "0.1.5",
     "read": "2026-12-10T13:51:34Z",

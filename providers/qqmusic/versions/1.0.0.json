@@ -44,6 +44,7 @@
     "stage": "unmaintained",
     "type": "music"
   },
+  "notes": "The first release of QQ Music from this repository, with the code it had in the Music Assistant server.",
   "reading": {
     "base": null,
     "read": "2026-11-28T05:23:37Z",

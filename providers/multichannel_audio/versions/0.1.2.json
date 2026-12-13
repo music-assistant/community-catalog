@@ -35,6 +35,7 @@
     "stage": "experimental",
     "type": "player"
   },
+  "notes": "### Fixed\n- Sinks running at 24-bit (for example a Creative X-Fi) or 16-bit played noise instead of\n  music. The provider now writes audio to each channel pair in that sink's own sample\n  format. 32-bit sinks, such as many HDMI outputs, were not affected.",
   "reading": {
     "base": "0.1.1",
     "read": "2026-12-03T05:32:23Z",
