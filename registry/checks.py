@@ -33,6 +33,8 @@ MAX_REQUIREMENT_LENGTH = 100
 MAX_CODEOWNERS = 10
 # the reason of a refused release goes into an issue for the maintainer
 MAX_REFUSAL = 2000
+# the notes of a release, which the Marketplace shows when it offers the version
+MAX_NOTES = 5000
 
 
 def check_channels(channels: Channels) -> list[str]:
@@ -151,6 +153,8 @@ def check_version(
     if version.requirements != version.manifest.get("requirements", []):
         problems.append("requirements: differ from the requirements in the manifest")
     problems += _date_problems("released", version.released)
+    if version.notes is not None and len(version.notes) > MAX_NOTES:
+        problems.append(f"notes: is longer than {MAX_NOTES} characters")
     if version.icon_svg is not None:
         try:
             check_icon(version.icon_svg)

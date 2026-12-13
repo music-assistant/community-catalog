@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-13T14:51:13Z",
+  "generated": "2026-12-13T22:58:20Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -30,6 +30,7 @@
         "stage": "beta",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "KrunchMuffin/ma-provider-aimetalradio",
@@ -40,7 +41,8 @@
           "content_hash": "6e9ad15461bb604ec46173d5dd946f7abb54f53112975b88eca076615af35b90",
           "folder": "aimetalradio",
           "released": "2026-12-06T20:06:48Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v1.0.1"
         }
       }
     },
@@ -79,6 +81,7 @@
         "stage": "alpha",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "bdgraue/music-assistant-album-audiobooks",
@@ -89,14 +92,16 @@
           "content_hash": "babe54cd59536d1b0ab48df3dd06101df69c19e28c57563aa3df08a8a7fdaadc",
           "folder": "album_audiobooks",
           "released": "2026-12-02T18:28:07Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.0"
         },
         "0.2.0": {
           "commit": "08f524db855ef9b841ed62d74a535837e91fb8e2",
           "content_hash": "ce29c99aaedb22083b0342db47f5474028fdad608482a801319bd8f7e6ae2229",
           "folder": "album_audiobooks",
           "released": "2026-12-05T17:40:19Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.2.0"
         }
       }
     },
@@ -123,6 +128,7 @@
         "stage": "beta",
         "type": "audio_analysis"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "ChrisMisker/music-assistant-audd-local-recognizer",
@@ -135,7 +141,8 @@
           "released": "2026-11-26T05:53:04Z",
           "requirements": [
             "audalign==1.3.2"
-          ]
+          ],
+          "tag": "v0.10.0"
         },
         "0.11.0": {
           "commit": "090460554744a1b2d3fcfb26672d6458320de576",
@@ -144,7 +151,8 @@
           "released": "2026-12-04T06:03:51Z",
           "requirements": [
             "audalign==1.3.2"
-          ]
+          ],
+          "tag": "v0.11.0"
         },
         "0.12.0": {
           "commit": "378f51682ad2fb76e3bde282a4f5b9800f2b101c",
@@ -153,7 +161,8 @@
           "released": "2026-12-05T17:00:06Z",
           "requirements": [
             "scipy==1.18.1"
-          ]
+          ],
+          "tag": "v0.12.0"
         },
         "0.13.0": {
           "commit": "38d24c3c92e3f8bb1a67af987b2f41dd86d100f4",
@@ -162,7 +171,8 @@
           "released": "2026-12-10T05:21:10Z",
           "requirements": [
             "scipy==1.18.1"
-          ]
+          ],
+          "tag": "v0.13.0"
         },
         "0.13.1": {
           "commit": "432023bbbe278815207811010aac1698ecc8d45e",
@@ -171,7 +181,8 @@
           "released": "2026-12-13T05:46:52Z",
           "requirements": [
             "scipy==1.18.1"
-          ]
+          ],
+          "tag": "v0.13.1"
         }
       }
     },
@@ -199,6 +210,7 @@
         "stage": "beta",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "MartinNuc/ma-audioteka",
@@ -209,7 +221,8 @@
           "content_hash": "7abbf4bd3087e792089045cd15b455f26c56fc1912feb7c5d996ea238644185e",
           "folder": "audioteka",
           "released": "2026-12-12T07:23:34Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.2.0"
         }
       }
     },
@@ -246,6 +259,7 @@
         "support_url": "https://github.com/MartinMC97/bili-music-assistant-provider/issues",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "MartinMC97/bili-music-assistant-provider",
@@ -258,7 +272,8 @@
           "released": "2026-12-05T01:09:31Z",
           "requirements": [
             "segno>=1.6.6"
-          ]
+          ],
+          "tag": "v0.1.0"
         }
       }
     },
@@ -286,6 +301,7 @@
         "stage": "experimental",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "jozefKruszynski/ma-entropy-fm",
@@ -299,7 +315,8 @@
           "requirements": [
             "numpy>=2.3",
             "pedalboard==0.9.26"
-          ]
+          ],
+          "tag": "v1.0.1"
         }
       }
     },
@@ -327,6 +344,7 @@
         "stage": "beta",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "pissten/music-assistant-fabel",
@@ -337,14 +355,16 @@
           "content_hash": "92dee3894d562f0f79246c057806dc9a4ce30b93af829376b5c490dfd545a3b2",
           "folder": "fabel",
           "released": "2026-11-24T20:03:28Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.9"
         },
         "0.2.0": {
           "commit": "3e0fc73e75283c99bed224b00928e03e0c35e416",
           "content_hash": "e0868cd6f713f118ff756ed12d79024e7aa18a4359d2f5c195cdf2756ca73e61",
           "folder": "fabel",
           "released": "2026-11-25T08:06:35Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.2.0"
         }
       }
     },
@@ -384,6 +404,7 @@
         "stage": "experimental",
         "type": "plugin"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "trudenboy/ma-provider-mcp",
@@ -396,7 +417,8 @@
           "released": "2026-12-09T10:35:20Z",
           "requirements": [
             "fastmcp==4.1.3"
-          ]
+          ],
+          "tag": "v2.2.10"
         }
       }
     },
@@ -427,6 +449,7 @@
         "support_url": "https://github.com/HearthisAt/hearthis-musicassistant/issues",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "HearthisAt/hearthis-musicassistant",
@@ -437,7 +460,8 @@
           "content_hash": "dfeaf3024be911f70c22e969ebba0d872973fd0ebd59d6df6f7149c2d26062e4",
           "folder": "hearthis",
           "released": "2026-11-29T12:22:41Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.0"
         }
       }
     },
@@ -465,6 +489,7 @@
         "stage": "alpha",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "giladtamam/ma-israeli-radio",
@@ -475,14 +500,16 @@
           "content_hash": "821e311cef6e25544f460608df3655c8f8596f22794f7cce06e6cdf0caabe6cd",
           "folder": "israeli_radio",
           "released": "2026-12-02T19:10:43Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.1"
         },
         "0.2.0": {
           "commit": "990cca4b9989ef2ce63212ad19a43c623a273d93",
           "content_hash": "33e3e8ef59c314b705d0cb2908fa0832b51d3a3557397143a7154940c464cc72",
           "folder": "israeli_radio",
           "released": "2026-12-04T14:11:45Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.2.0"
         }
       }
     },
@@ -508,6 +535,7 @@
         "stage": "alpha",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "jgruber/ma-jwmusic",
@@ -518,7 +546,8 @@
           "content_hash": "143889b9ae4783e473e3b571ddb05ce4b642a797a65782bee675adccd44d8ef5",
           "folder": "jwmusic",
           "released": "2026-12-07T01:23:20Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v1.1.1"
         }
       }
     },
@@ -547,6 +576,7 @@
         "stage": "beta",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "scottynomad/ma-kexp",
@@ -557,7 +587,8 @@
           "content_hash": "02a1b195b91cf9c75f104fc2ae8b8bbec919a0c32716ccafc413cdf219d34afb",
           "folder": "kexp",
           "released": "2026-12-13T05:01:32Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v1.0.0"
         }
       }
     },
@@ -584,6 +615,7 @@
         "support_url": "https://github.com/Tommatheussen/music-assistant-listenbrainz-playlists",
         "type": "plugin"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "Tommatheussen/music-assistant-listenbrainz-playlists",
@@ -594,14 +626,16 @@
           "content_hash": "ea6242136a503d44b457fab2d0de899af3aa63592363e27c8c65bd7e5549d667",
           "folder": "listenbrainz_playlists",
           "released": "2026-12-08T10:06:18Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "0.1.0"
         },
         "0.1.1": {
           "commit": "3f7afa6ae157175b1ea2b1cb3a06e4f5a6a6c977",
           "content_hash": "7ab3763da384e9bf55ee97d9355d24492e8b638f6afed0e535675567afc4321c",
           "folder": "listenbrainz_playlists",
           "released": "2026-12-09T12:37:09Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "0.1.1"
         }
       }
     },
@@ -632,6 +666,7 @@
         "support_url": "https://github.com/TheRudin/LoxoneMusicServerMusicAssistant/issues",
         "type": "plugin"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "TheRudin/LoxoneMusicServerMusicAssistant",
@@ -645,7 +680,8 @@
           "requirements": [
             "cryptography>=41.0.0",
             "zeroconf>=0.131.0"
-          ]
+          ],
+          "tag": "v1.0.0"
         }
       }
     },
@@ -673,6 +709,7 @@
         "stage": "beta",
         "type": "player"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "trudenboy/ma-provider-msx-bridge",
@@ -685,7 +722,8 @@
           "released": "2026-12-09T11:50:15Z",
           "requirements": [
             "segno==1.6.6"
-          ]
+          ],
+          "tag": "v1.7.0"
         }
       }
     },
@@ -712,6 +750,7 @@
         "stage": "experimental",
         "type": "player"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "iVolt1/ma-multichannel-audio",
@@ -724,7 +763,8 @@
           "released": "2026-12-02T20:45:18Z",
           "requirements": [
             "numpy>=2.3"
-          ]
+          ],
+          "tag": "v0.1.2"
         },
         "0.1.3": {
           "commit": "be42382597e52ffe6a79f3755ec0d6459902f320",
@@ -733,7 +773,8 @@
           "released": "2026-12-05T13:15:32Z",
           "requirements": [
             "numpy>=2.3"
-          ]
+          ],
+          "tag": "v0.1.3"
         },
         "0.1.4": {
           "commit": "bba63fdda2aeaf9cc7e5723fbd96af78986ddb2e",
@@ -742,7 +783,8 @@
           "released": "2026-12-07T02:35:23Z",
           "requirements": [
             "numpy>=2.3"
-          ]
+          ],
+          "tag": "v0.1.4"
         },
         "0.1.5": {
           "commit": "881215af36697b0d9b6e3d9207a011f0c2b9a828",
@@ -751,7 +793,8 @@
           "released": "2026-12-09T15:55:24Z",
           "requirements": [
             "numpy>=2.3"
-          ]
+          ],
+          "tag": "v0.1.5"
         },
         "0.1.6": {
           "commit": "be6444465587f182ca4d10ba2ff75dddf4e02016",
@@ -760,7 +803,8 @@
           "released": "2026-12-10T12:59:50Z",
           "requirements": [
             "numpy>=2.3"
-          ]
+          ],
+          "tag": "v0.1.6"
         }
       }
     },
@@ -793,6 +837,7 @@
         "support_url": "https://github.com/urtzai/musikaberria-provider/issues",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "urtzai/musikaberria-provider",
@@ -803,7 +848,8 @@
           "content_hash": "2249601b3e769f36fa279884b4c1deea212ff789d8ddd79a93ba92c7ac0e0a30",
           "folder": "musikaberria",
           "released": "2026-12-09T21:21:15Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.2"
         }
       }
     },
@@ -836,6 +882,7 @@
         "support_url": "https://github.com/eyecreate/music-assistant-mynoise/issues",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "eyecreate/music-assistant-mynoise",
@@ -846,14 +893,16 @@
           "content_hash": "ca77d99225d51a070eb004b3a22c5ea93a1c0c38ad8ae1836ca8b146974638bc",
           "folder": "mynoise",
           "released": "2026-11-20T16:29:11Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "1.0.0"
         },
         "1.0.1": {
           "commit": "b36ff4ae6b9789d5fe2406a9278149c9df770306",
           "content_hash": "5d95af60184b43de0cfafb9328374400cf3649ede16e7df3c4aceb3a02cb7e40",
           "folder": "mynoise",
           "released": "2026-12-07T22:28:25Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "1.0.1"
         }
       }
     },
@@ -882,6 +931,7 @@
         "support_url": "https://github.com/brdweb/ma-provider-pinepods/issues",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "brdweb/ma-provider-pinepods",
@@ -892,14 +942,16 @@
           "content_hash": "fcc817e25a0f6cda3706eb41e16a87cd43621592d33350b1b5d264a779f84f67",
           "folder": "pinepods",
           "released": "2026-12-07T18:33:48Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.0"
         },
         "0.1.1": {
           "commit": "37da0bd32ff969db58684b2ccc4ba76101e1196c",
           "content_hash": "b03c25efda111ba4b1a72aac7d1cedab191defc486f2590ce257807864a4fe15",
           "folder": "pinepods",
           "released": "2026-12-09T14:46:30Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.1"
         }
       }
     },
@@ -935,6 +987,7 @@
         "stage": "unmaintained",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "music-assistant/unmaintained-providers",
@@ -947,7 +1000,8 @@
           "released": "2026-11-27T18:58:03Z",
           "requirements": [
             "qqmusic-api-python==0.8.2"
-          ]
+          ],
+          "tag": "qqmusic-1.0.0"
         },
         "1.0.1": {
           "commit": "7685ef913f667d1cfae4c25d12b2cd7b25b1ab35",
@@ -956,7 +1010,8 @@
           "released": "2026-12-03T11:27:49Z",
           "requirements": [
             "qqmusic-api-python==0.8.2"
-          ]
+          ],
+          "tag": "qqmusic-1.0.1"
         }
       }
     },
@@ -981,6 +1036,7 @@
         "stage": "alpha",
         "type": "player"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "marcelveldt/ma-provider-raat",
@@ -991,35 +1047,40 @@
           "content_hash": "21c875efc8637251462660ca0b78f31fb0d34e4dc215a7386445da3aab3e2b9a",
           "folder": "raat",
           "released": "2026-12-10T01:49:52Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.5"
         },
         "0.1.6": {
           "commit": "0ddcc2f48b9917cca5cb29b7833bd203532f39f2",
           "content_hash": "d3f83aa209d3a58a1cd25437efcbf826b70e526f172190a8d2c40dd0a5861933",
           "folder": "raat",
           "released": "2026-12-10T11:11:39Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.6"
         },
         "0.1.7": {
           "commit": "4b41f1db765c942cc37b811e1bf4c62811e64d13",
           "content_hash": "352e27c5bf6f24aaf599df21fddc2c1da1e9ab832fce8551257e25ee1e0274a7",
           "folder": "raat",
           "released": "2026-12-11T13:45:29Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.7"
         },
         "0.1.8": {
           "commit": "9889cf0b260fc9fbea95e93b7d71c9b583666822",
           "content_hash": "5bb5e7885345214335ff2955caad26ad6edd12d669c0fc234bf49b34d3f17f02",
           "folder": "raat",
           "released": "2026-12-12T14:24:01Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.8"
         },
         "0.1.9": {
           "commit": "21c3fc692b6302de712a33c251018f3b795c115c",
           "content_hash": "2dece9ee8f27aa5396983cf805be2240346dcd05dc734fcef91a5819e2b78da7",
           "folder": "raat",
           "released": "2026-12-12T17:43:41Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.9"
         }
       }
     },
@@ -1050,6 +1111,7 @@
         "stage": "beta",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "bonq/radiboo-music-assistant",
@@ -1060,7 +1122,8 @@
           "content_hash": "b04e55dc21b88f49aa3803f6ee45f5622c39c7d84c89589e3eb7c08c8bfabcc6",
           "folder": "radiboo",
           "released": "2026-12-02T20:49:31Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.0"
         }
       }
     },
@@ -1089,6 +1152,7 @@
         "support_url": "https://github.com/mikekacz/music-assistant-radio357/issues",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "mikekacz/music-assistant-radio357",
@@ -1099,14 +1163,16 @@
           "content_hash": "9c0ea651cb14b6211f679e094d16dffe8e90155c4465e4bf6dc4fb9d621ac938",
           "folder": "radio357",
           "released": "2026-12-07T09:11:46Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.1"
         },
         "0.1.2": {
           "commit": "0ffd00c8211fb7d8d484a5a38e453fd674f5596a",
           "content_hash": "08bb4f989d99c9412d62495eceb9c71c7a86d70e043362400bedce48d7f351ea",
           "folder": "radio357",
           "released": "2026-12-09T12:42:58Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.2"
         }
       }
     },
@@ -1134,6 +1200,7 @@
         "stage": "alpha",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "riqiu/ma-radioplayer",
@@ -1144,35 +1211,40 @@
           "content_hash": "cbf22459446c50a9b71a72d28a15fcb906fc99789fad5c1b0e3b0aee1c05c68c",
           "folder": "radioplayer",
           "released": "2026-11-24T19:07:37Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.4.1"
         },
         "0.5.1": {
           "commit": "0e094cc6ea8588d1279ccfc8ba6656b63f2b95bd",
           "content_hash": "06e995a73f04726d8791c9834faf92e4e50afcf778d542e52bfbcc50c3accd79",
           "folder": "radioplayer",
           "released": "2026-11-25T17:47:06Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.5.1"
         },
         "0.5.2": {
           "commit": "e51e7bb1b026608da3dc7be476e9324887a2f8a2",
           "content_hash": "56bb12a6882b32fa0fa2639ecf38644baa05536a71401be10b4701bf3224c09f",
           "folder": "radioplayer",
           "released": "2026-11-26T20:36:01Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.5.2"
         },
         "0.6.0": {
           "commit": "fa4840ab59646727b787a1ad65fa4f50561e3e2e",
           "content_hash": "8cbf464021568fa7dc27cfd2455dbd3dd54fad96f4dbc49d89f7fd59a33c9f43",
           "folder": "radioplayer",
           "released": "2026-12-10T07:54:39Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.6.0"
         },
         "0.6.1": {
           "commit": "ffd9db444de3daf89b625993192f41c2dcdb8b5f",
           "content_hash": "819226ddffcb66cabd047959c2607eeca0f1b0a0739bbe348c7678090d0f2209",
           "folder": "radioplayer",
           "released": "2026-12-13T13:58:32Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.6.1"
         }
       }
     },
@@ -1205,6 +1277,7 @@
         "stage": "beta",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "fast4x/riplay-music-assistant",
@@ -1217,7 +1290,8 @@
           "released": "2026-11-24T15:31:34Z",
           "requirements": [
             "aiohttp>=3.9.0"
-          ]
+          ],
+          "tag": "v0.2.0"
         }
       }
     },
@@ -1246,6 +1320,7 @@
         "stage": "beta",
         "type": "player"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "pgenera/ma-roku-soundbridge",
@@ -1256,7 +1331,8 @@
           "content_hash": "cd8852f2a86200366069bc673a22364b4d1ff7f73d19d9fc3c85115d7115befb",
           "folder": "roku_soundbridge",
           "released": "2026-11-28T16:38:40Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.2.0"
         }
       }
     },
@@ -1292,6 +1368,7 @@
         "stage": "alpha",
         "type": "plugin"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "giladtamam/ma-shabbat-mode",
@@ -1302,7 +1379,8 @@
           "content_hash": "52173fe87a260fd9f2d080b7ded9a21d886565069d788f059f3ee83e266e1d3f",
           "folder": "shabbat_mode",
           "released": "2026-12-04T19:35:10Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.2.0"
         }
       }
     },
@@ -1335,6 +1413,7 @@
         "stage": "beta",
         "type": "audio_analysis"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "mikekacz/music-assistant-shazam",
@@ -1347,7 +1426,8 @@
           "released": "2026-11-30T21:07:20Z",
           "requirements": [
             "shazamio==0.9.0"
-          ]
+          ],
+          "tag": "v0.4.0"
         },
         "0.4.1": {
           "commit": "440cf16a897ef3794ba8256d9e35a569628c2e2d",
@@ -1356,7 +1436,8 @@
           "released": "2026-12-02T07:27:27Z",
           "requirements": [
             "shazamio==0.9.0"
-          ]
+          ],
+          "tag": "v0.4.1"
         },
         "0.5.0": {
           "commit": "1a083613277c582e4aac75b1a3806909b39eb004",
@@ -1365,7 +1446,8 @@
           "released": "2026-12-03T12:15:16Z",
           "requirements": [
             "shazamio==0.9.0"
-          ]
+          ],
+          "tag": "v0.5.0"
         },
         "0.5.1": {
           "commit": "97e7ec5dae0596b388e6074130bc58d49f4689bf",
@@ -1374,7 +1456,8 @@
           "released": "2026-12-07T17:58:37Z",
           "requirements": [
             "shazamio==0.9.0"
-          ]
+          ],
+          "tag": "v0.5.1"
         },
         "0.5.2": {
           "commit": "cfb4bf4fa91274a7a7aa0759d311e513f6b21a27",
@@ -1383,7 +1466,8 @@
           "released": "2026-12-09T08:46:01Z",
           "requirements": [
             "shazamio==0.9.0"
-          ]
+          ],
+          "tag": "v0.5.2"
         }
       }
     },
@@ -1413,6 +1497,7 @@
         "type": "audio_analysis",
         "version": "0.1.0"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "raine-works/ma-song-recognition",
@@ -1425,7 +1510,8 @@
           "released": "2026-11-30T08:14:13Z",
           "requirements": [
             "shazamio-core==2.0.0"
-          ]
+          ],
+          "tag": "v0.1.0"
         }
       }
     },
@@ -1450,6 +1536,7 @@
         "stage": "beta",
         "type": "music"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "marcelveldt/ma-test-tones",
@@ -1460,7 +1547,8 @@
           "content_hash": "f12b6b2bda9636fa8bad852292fa68170cd5541dd5d7d985bda6fb3428d8694d",
           "folder": "test_tones",
           "released": "2026-11-15T11:21:00Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v1.0.0"
         }
       }
     },
@@ -1488,6 +1576,7 @@
         "support_url": "https://github.com/Extrunder/ma-vban-player-provider/issues",
         "type": "player"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "Extrunder/ma-vban-player-provider",
@@ -1498,14 +1587,16 @@
           "content_hash": "d2f2cbaba86c2d3971e908104bd4f714f794adbe78c42a4c6071c596c48d88ec",
           "folder": "vban",
           "released": "2026-11-21T20:26:33Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.2.0"
         },
         "0.2.1": {
           "commit": "282623a2212389e50d8990775ed87965e9ab9dea",
           "content_hash": "388f2d54894ab5554c0c60f3546a31b8afecec5059fa1354bc50fb9e2da75d4d",
           "folder": "vban",
           "released": "2026-12-09T07:33:42Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.2.1"
         }
       }
     },
@@ -1538,6 +1629,7 @@
         "stage": "beta",
         "type": "audio_analysis"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "ChrisMisker/music-assistant-vinyl-recognizer",
@@ -1551,7 +1643,8 @@
           "requirements": [
             "scipy==1.18.1",
             "shazamio-core==2.0.0"
-          ]
+          ],
+          "tag": "v0.1.0"
         },
         "0.1.1": {
           "commit": "079cdf7c304229c2028987a2096d4804dac9e5ee",
@@ -1561,7 +1654,8 @@
           "requirements": [
             "scipy==1.18.1",
             "shazamio-core==2.0.0"
-          ]
+          ],
+          "tag": "v0.1.1"
         }
       }
     },
@@ -1586,6 +1680,7 @@
         "stage": "beta",
         "type": "player"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "OzGav/music-assistant-web-broadcast",
@@ -1596,7 +1691,8 @@
           "content_hash": "6bf09e9bdb6e2cd9b3be13c19259d0f98f9cbf128eecd37dd474590981c88817",
           "folder": "web_broadcast",
           "released": "2026-12-05T10:30:34Z",
-          "requirements": []
+          "requirements": [],
+          "tag": "v0.1.0"
         }
       }
     },
@@ -1626,6 +1722,7 @@
         "stage": "alpha",
         "type": "plugin"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "mill1000/ma-wyoming-tts",
@@ -1638,7 +1735,8 @@
           "released": "2026-11-25T01:39:14Z",
           "requirements": [
             "wyoming>=1.11.0"
-          ]
+          ],
+          "tag": "2026.11.0"
         }
       }
     },
@@ -1673,6 +1771,7 @@
         "stage": "alpha",
         "type": "plugin"
       },
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "trudenboy/ma-provider-yandex-smarthome",
@@ -1686,7 +1785,8 @@
           "requirements": [
             "ya-passport-auth[ma]==2.2.0",
             "ya-dialogs-api==2.4.0"
-          ]
+          ],
+          "tag": "v2.2.13"
         }
       }
     }

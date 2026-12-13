@@ -133,6 +133,7 @@ def _index_provider(provider: Provider, channel: str) -> IndexProvider:
         maintainers=provider.maintainers(),
         icon_svg=shown.icon_svg,
         latest=latest.version if latest else None,
+        notes=latest.notes if latest else None,
         versions={version.version: _index_version(version) for version in passed[:LISTED_VERSIONS]},
         blocked_versions=file.blocked_versions,
     )
@@ -141,6 +142,7 @@ def _index_provider(provider: Provider, channel: str) -> IndexProvider:
 def _index_version(version: VersionFile) -> IndexVersion:
     """Return a version as the index lists it."""
     return IndexVersion(
+        tag=version.tag,
         commit=version.commit,
         folder=version.folder,
         content_hash=version.content_hash,

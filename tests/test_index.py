@@ -40,10 +40,11 @@ SERVER_PROVIDER_FIELDS = {
     "maintainers",
     "icon_svg",
     "latest",
+    "notes",
     "versions",
     "blocked_versions",
 }
-SERVER_VERSION_FIELDS = {"commit", "folder", "content_hash", "requirements", "released"}
+SERVER_VERSION_FIELDS = {"tag", "commit", "folder", "content_hash", "requirements", "released"}
 
 
 def _index(files: Files, channel: str = "nightly") -> dict[str, Any]:
@@ -54,7 +55,7 @@ def _index(files: Files, channel: str = "nightly") -> dict[str, Any]:
 def test_index_has_the_shape_the_server_reads(files: Files) -> None:
     """The index has exactly the fields of the server's CatalogIndex, schema 1."""
     files.provider()
-    files.version(reading=PASSED)
+    files.version(reading=PASSED, notes="Faster search")
 
     index = _index(files)
 
@@ -74,8 +75,10 @@ def test_index_has_the_shape_the_server_reads(files: Files) -> None:
         "maintainers": ["someone"],
         "icon_svg": ICON,
         "latest": "1.0.0",
+        "notes": "Faster search",
         "versions": {
             "1.0.0": {
+                "tag": "v1.0.0",
                 "commit": COMMIT,
                 "folder": f"providers/{DOMAIN}",
                 "content_hash": CONTENT_HASH,
@@ -160,6 +163,29 @@ def test_only_versions_that_passed_for_the_channel(files: Files) -> None:
     assert nightly["icon_svg"] is None
     assert (beta["latest"], set(beta["versions"])) == ("1.0.0", {"1.0.0"})
     assert beta["icon_svg"] == ICON
+
+
+def test_only_the_notes_of_latest(files: Files) -> None:
+    """The index lists the tag of each version, and the notes of latest only."""
+    files.provider(tag_prefix="sample-")
+    files.version("1.0.0", tag="sample-1.0.0", notes="First", reading=PASSED)
+    files.version("1.1.0", tag="sample-v1.1.0", notes="Second", reading=PASSED)
+    files.version("1.2.0", tag="sample-v1.2.0", notes="Unread")
+    failed = {"beta": False}
+    files.version("2.0.0", channels=failed, tag="sample-v2.0.0", notes="Failed", reading=PASSED)
+
+    nightly = _index(files)["providers"][DOMAIN]
+    beta = _index(files, "beta")["providers"][DOMAIN]
+
+    assert nightly["notes"] == "Second"
+    assert {version: v["tag"] for version, v in nightly["versions"].items()} == {
+        "1.0.0": "sample-1.0.0",
+        "1.1.0": "sample-v1.1.0",
+    }
+    # notes are of a version that is offered, not of the one that shows the provider
+    assert (beta["latest"], beta["notes"]) == (None, None)
+    files.version("1.1.0", tag="sample-v1.1.0", reading=PASSED)
+    assert _index(files)["providers"][DOMAIN]["notes"] is None
 
 
 def test_the_five_highest_versions(files: Files) -> None:

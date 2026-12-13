@@ -329,6 +329,7 @@ def test_provider_folder_without_provider_file(files: Files) -> None:
         ),
         ({"requirements": []}, "requirements: differ from the requirements in the manifest"),
         ({"released": "2026-11-01T12:00:00+01:00"}, "released: '2026-11-01T12:00:00+01:00'"),
+        ({"notes": "x" * 5001}, "notes: is longer than 5000 characters"),
         ({"icon_svg": "<svg/>"}, "icon_svg: its root element is not an SVG element"),
         (
             {"checks": {"2.10": {"passed": True, "checked": "2026-11-02T03:00:00Z"}}},

@@ -268,6 +268,8 @@ class FakeGitHub:
         self.errors: dict[str, dict[str, Any]] = {}
         # the archive of each commit, by (owner/name, commit)
         self.archives: dict[tuple[str, str], bytes] = {}
+        # the text of each release that has one, by (owner/name, tag)
+        self.release_bodies: dict[tuple[str, str], str] = {}
         # what reading the answer to an address raises, by address
         self.broken: dict[str, Exception] = {}
         self.created: list[tuple[str, dict[str, Any]]] = []
@@ -381,11 +383,13 @@ class FakeGitHub:
         return 404, b"{}"
 
     def _repository_api(self, request: urllib.request.Request) -> tuple[int, bytes]:
-        """Answer for the issues, pull requests, branches, files and commits of a repository."""
+        """Answer for the releases, issues, pull requests, branches, files and commits."""
         url = request.full_url
         found = re.fullmatch(r"https://api\.github\.com/repos/([\w-]+/[\w-]+)/(.+)", url)
         assert found is not None, url
         repository, path = found[1], found[2]
+        if path.startswith("releases/tags/"):
+            return self._release(repository, unquote(path.removeprefix("releases/tags/")))
         if path.startswith("pulls"):
             return self._pulls(request, repository, path)
         if path.startswith("issues"):
@@ -395,6 +399,14 @@ class FakeGitHub:
         if path.startswith("commits?"):
             return self._commits(request, repository)
         return self._git(request, repository, path)
+
+    def _release(self, repository: str, tag: str) -> tuple[int, bytes]:
+        """Read a published release by its tag; GitHub answers null for one without text."""
+        nodes = self.repositories.get(repository, {}).get("releases", {}).get("nodes", [])
+        if not any(node["tagName"] == tag and not node["isDraft"] for node in nodes):
+            return 404, b'{"message": "Not Found"}'
+        answer = {"tag_name": tag, "body": self.release_bodies.get((repository, tag))}
+        return 200, json.dumps(answer).encode()
 
     def _issues(
         self, request: urllib.request.Request, repository: str, path: str

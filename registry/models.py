@@ -153,6 +153,8 @@ class VersionFile(StrictModel):
     manifest: dict[str, Any]
     requirements: list[str]
     released: str
+    # the text of the GitHub release when the release pipeline took it; None when it had none
+    notes: str | None = None
     icon_svg: str | None = None
     # the result by channel
     checks: dict[str, CheckResult] = field(default_factory=dict)
@@ -516,6 +518,7 @@ class ChannelReport(StrictModel):
 class IndexVersion(DataClassDictMixin):
     """A version of a provider in the index."""
 
+    tag: str
     commit: str
     folder: str
     content_hash: str
@@ -536,6 +539,8 @@ class IndexProvider(DataClassDictMixin):
     maintainers: list[str]
     icon_svg: str | None
     latest: str | None
+    # the notes of latest only: every server downloads the index
+    notes: str | None
     versions: dict[str, IndexVersion]
     blocked_versions: dict[str, str]
 
