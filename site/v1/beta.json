@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-13T11:51:13Z",
+  "generated": "2026-12-13T14:51:13Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1114,7 +1114,7 @@
       "added": "2026-11-22T20:25:41Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0f766e\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"#fff\"/></svg>\n",
-      "latest": "0.6.0",
+      "latest": "0.6.1",
       "maintainers": [
         "riqiu"
       ],
@@ -1122,7 +1122,7 @@
         "codeowners": [
           "@riqiu"
         ],
-        "description": "Radio stations from Radioplayer, found by search, browsed by letter or listed by you, showing the artist, title and cover of what plays now, and the songs they played last, from the public Radioplayer feed; a song opens the matching tracks of your other music providers.",
+        "description": "Radio stations from Radioplayer, found by search, browsed by letter or listed by you, showing the artist, title and cover of what plays now, and the titles the station's stream carries, and the songs they played last, from the public Radioplayer feed; a song opens the matching tracks of your other music providers.",
         "documentation": "https://github.com/riqiu/ma-radioplayer#readme",
         "domain": "radioplayer",
         "multi_instance": false,
@@ -1165,6 +1165,13 @@
           "content_hash": "8cbf464021568fa7dc27cfd2455dbd3dd54fad96f4dbc49d89f7fd59a33c9f43",
           "folder": "radioplayer",
           "released": "2026-12-10T07:54:39Z",
+          "requirements": []
+        },
+        "0.6.1": {
+          "commit": "ffd9db444de3daf89b625993192f41c2dcdb8b5f",
+          "content_hash": "819226ddffcb66cabd047959c2607eeca0f1b0a0739bbe348c7678090d0f2209",
+          "folder": "radioplayer",
+          "released": "2026-12-13T13:58:32Z",
           "requirements": []
         }
       }
