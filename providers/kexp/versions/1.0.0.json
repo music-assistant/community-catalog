@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-13T05:33:10Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-13T05:32:44Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-13T05:33:03Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "1bd97fc8e57c813cf81a5c186d6a502fcf813453",
+  "content_hash": "02a1b195b91cf9c75f104fc2ae8b8bbec919a0c32716ccafc413cdf219d34afb",
+  "folder": "kexp",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 152\"><path fill=\"#f5b21f\" d=\"M10 31h26v104H10zm36 28h25v76H46zm35-40h26v116H81zm36 23h25v93h-25z\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@scottynomad"
+    ],
+    "description": "KEXP's community-supported live radio stream, podcast repository, and two week streaming archive.",
+    "documentation": "https://github.com/scottynomad/ma-kexp#readme",
+    "domain": "kexp",
+    "multi_instance": false,
+    "name": "KEXP",
+    "provides": [
+      "radio",
+      "podcast"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "music"
+  },
+  "reading": {
+    "base": null,
+    "read": "2026-12-13T05:04:53Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-13T05:01:32Z",
+  "requirements": [],
+  "tag": "v1.0.0",
+  "version": "1.0.0"
+}

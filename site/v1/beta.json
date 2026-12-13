@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-12T21:25:25Z",
+  "generated": "2026-12-13T05:36:43Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -518,6 +518,45 @@
           "content_hash": "143889b9ae4783e473e3b571ddb05ce4b642a797a65782bee675adccd44d8ef5",
           "folder": "jwmusic",
           "released": "2026-12-07T01:23:20Z",
+          "requirements": []
+        }
+      }
+    },
+    "kexp": {
+      "added": "2026-12-13T05:03:27Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 152\"><path fill=\"#f5b21f\" d=\"M10 31h26v104H10zm36 28h25v76H46zm35-40h26v116H81zm36 23h25v93h-25z\"/></svg>\n",
+      "latest": "1.0.0",
+      "maintainers": [
+        "scottynomad"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@scottynomad"
+        ],
+        "description": "KEXP's community-supported live radio stream, podcast repository, and two week streaming archive.",
+        "documentation": "https://github.com/scottynomad/ma-kexp#readme",
+        "domain": "kexp",
+        "multi_instance": false,
+        "name": "KEXP",
+        "provides": [
+          "radio",
+          "podcast"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "type": "music"
+      },
+      "reason": null,
+      "reason_url": null,
+      "repository": "scottynomad/ma-kexp",
+      "status": "listed",
+      "versions": {
+        "1.0.0": {
+          "commit": "1bd97fc8e57c813cf81a5c186d6a502fcf813453",
+          "content_hash": "02a1b195b91cf9c75f104fc2ae8b8bbec919a0c32716ccafc413cdf219d34afb",
+          "folder": "kexp",
+          "released": "2026-12-13T05:01:32Z",
           "requirements": []
         }
       }
