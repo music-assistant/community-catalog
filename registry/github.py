@@ -211,6 +211,23 @@ class GitHub:
                         result[name] = err
         return result
 
+    def release_body(self, repository: str, tag: str) -> str:
+        """
+        Return the text of a published release, empty when it has none.
+
+        :param repository: The repository, as owner/name.
+        :param tag: The tag of the release.
+        :raises NotFoundError: The repository has no published release with this tag.
+        :raises GitHubError: GitHub refused the request, or answered no release.
+        """
+        url = f"{API_URL}/repos/{repository}/releases/tags/{urllib.parse.quote(tag)}"
+        found = self._json(self._request(url))
+        try:
+            return _text(found.get("body") or "")
+        except TypeError as err:
+            msg = f"{url} answered no release: {err!r}"
+            raise GitHubError(msg) from err
+
     def download_archive(self, repository: str, commit: str, target: Path) -> None:
         """
         Download the GitHub archive of a commit, which is what a server installs from.

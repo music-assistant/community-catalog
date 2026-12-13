@@ -43,6 +43,7 @@ def add_version(
     commit: str,
     released: str | None = None,
     reading: AdmissionReading | None = None,
+    notes: str | None = None,
 ) -> VersionFile:
     """
     Write the version file of a release, from its provider folder or its GitHub archive.
@@ -56,6 +57,7 @@ def add_version(
     :param released: When it was released; now when omitted.
     :param reading: A reading of this content in full, which the version file records as its
         reading; None for a version that is not read yet.
+    :param notes: The notes of the release; None without notes.
     :raises CommandError: There is no such provider, the version exists already, the source
         holds what a server would not install, or other content than the reading read.
     :raises InvalidRegistryError: The version file would not be valid.
@@ -88,6 +90,7 @@ def add_version(
         manifest=content.manifest,
         requirements=requirements if isinstance(requirements, list) else [],
         released=released or format_date(now()),
+        notes=notes,
         icon_svg=icon_svg,
         reading=None
         if reading is None

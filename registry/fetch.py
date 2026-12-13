@@ -5,7 +5,7 @@ from __future__ import annotations
 import sys
 from typing import TYPE_CHECKING
 
-from registry.checks import MAX_REFUSAL
+from registry.checks import MAX_NOTES, MAX_REFUSAL
 from registry.edit import CommandError, add_version, now, refuse_release
 from registry.files import dumps
 from registry.formats import format_date, is_date, release_version, version_key
@@ -145,17 +145,19 @@ def take_release(
     """
     Write the version file of a release, or record why it is refused.
 
-    A release whose version has a version file or a refusal already is left alone. The release
-    of the admission reading gets that reading when it is the first version of the provider,
-    and is refused when its content is not the content that was read. Returns the refusal,
-    when the release was refused now.
+    A release whose version has a version file or a refusal already is left alone. The version
+    file records the text of the release as its notes. The release of the admission reading
+    gets that reading when it is the first version of the provider, and is refused when its
+    content is not the content that was read. Returns the refusal, when the release was
+    refused now.
 
     :param registry: The registry.
     :param github: The GitHub client.
     :param work: The work folder, which keeps the archive of the release.
     :param provider: The provider.
     :param release: A release whose tag names a version of the provider.
-    :raises OSError: The archive could not be downloaded.
+    :raises OSError: The text of the release could not be read, or the archive could not be
+        downloaded.
     """
     domain = provider.file.domain
     version = release_version(release.tag, provider.file.tag_prefix)
@@ -169,6 +171,7 @@ def take_release(
     # the provider.json names
     if provider.versions or (admission is not None and admission.version != version):
         admission = None
+    notes = release_notes(github.release_body(provider.file.repository, release.tag))
     try:
         github.download_archive(provider.file.repository, release.commit, archive)
         add_version(
@@ -180,6 +183,7 @@ def take_release(
             commit=release.commit,
             released=released,
             reading=admission,
+            notes=notes,
         )
     except (ArchiveTooLargeError, CommandError, InvalidRegistryError) as err:
         problems = err.problems if isinstance(err, InvalidRegistryError) else [str(err)]
@@ -204,6 +208,22 @@ def take_release(
         return refused
     print(f"{domain} {release.tag}: added version {version}")
     return None
+
+
+def release_notes(body: str) -> str | None:
+    """
+    Return the notes a version file records of the text of a release; None when it is empty.
+
+    Line ends become plain newlines, and a text longer than MAX_NOTES characters is cut to that
+    length, ending in an ellipsis.
+
+    :param body: The text of the GitHub release.
+    """
+    # a release can hold what plain JSON cannot
+    notes = body.replace("\r\n", "\n").strip().encode(errors="replace").decode()
+    if len(notes) > MAX_NOTES:
+        notes = f"{notes[: MAX_NOTES - 1]}…"
+    return notes or None
 
 
 def download_archives(

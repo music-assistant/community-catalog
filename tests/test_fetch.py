@@ -102,6 +102,53 @@ def test_only_the_newest_release_becomes_a_version(files: Files, github: FakeGit
     assert load_model(files.root / "work" / FETCH_REPORT, FetchReport) == report
 
 
+@pytest.mark.parametrize(
+    ("body", "notes"),
+    [
+        ("\r\n## What's new\r\n\r\n- Faster search\r\n", "## What's new\n\n- Faster search"),
+        (" \r\n", None),
+        (None, None),
+        ("x" * 6000, "x" * 4999 + "…"),
+        # a lone surrogate, which plain JSON cannot hold
+        ("\ud800 Fixed", "? Fixed"),
+    ],
+)
+def test_the_text_of_the_release_becomes_its_notes(
+    files: Files, github: FakeGitHub, body: str | None, notes: str | None
+) -> None:
+    """The version file records the text of the release as plain JSON, cut at 5000 characters."""
+    files.provider()
+    github.repository(REPOSITORY, [release("v1.0.0", COMMIT_1)])
+    github.archives[REPOSITORY, COMMIT_1] = provider_archive()
+    if body is not None:
+        github.release_bodies[REPOSITORY, "v1.0.0"] = body
+
+    _fetch(files, github)
+
+    assert load_registry(files.root).providers[DOMAIN].versions["1.0.0"].notes == notes
+
+
+def test_a_release_whose_text_cannot_be_read_is_taken_later(
+    files: Files, github: FakeGitHub, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A text GitHub does not answer is no refusal: nothing is recorded until a later run."""
+    files.provider()
+    github.repository(REPOSITORY, [release("v1.0.0", COMMIT_1)])
+    github.archives[REPOSITORY, COMMIT_1] = provider_archive()
+    github.release_bodies[REPOSITORY, "v1.0.0"] = "Faster search"
+    url = f"https://api.github.com/repos/{REPOSITORY}/releases/tags/v1.0.0"
+    github.broken[url] = http.client.IncompleteRead(b"", 100)
+
+    report = _fetch(files, github)
+
+    provider = load_registry(files.root).providers[DOMAIN]
+    assert (provider.versions, provider.refused, report.refused) == ({}, {}, [])
+    assert "sample_music v1.0.0: the answer broke off" in capsys.readouterr().err
+    del github.broken[url]
+    _fetch(files, github)
+    assert load_registry(files.root).providers[DOMAIN].versions["1.0.0"].notes == "Faster search"
+
+
 def test_the_most_recently_published_release_counts(files: Files, github: FakeGitHub) -> None:
     """A release for an older channel, published after a higher version, is taken."""
     files.provider()

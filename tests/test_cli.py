@@ -65,6 +65,7 @@ def test_add_version_from_an_archive(files: Files, tmp_path: Path) -> None:
     assert version.requirements == ["some-package==1.0"]
     assert version.icon_svg == ICON
     assert version.checks == {}
+    assert version.notes is None
 
 
 def test_a_provider_folder_named_otherwise(files: Files, tmp_path: Path) -> None:
@@ -569,7 +570,7 @@ def test_an_index_beyond_the_limit_is_refused(
     monkeypatch.setattr("registry.index.MAX_INDEX_SIZE", 1000)
 
     assert _run(files, "build") == 1
-    assert "site/v1/nightly.json: 1195 bytes, more than" in capsys.readouterr().err
+    assert "site/v1/nightly.json: 1243 bytes, more than" in capsys.readouterr().err
     assert _run(files, "validate") == 1
     assert "more than the 1000 bytes a server is sure to download" in capsys.readouterr().err
 

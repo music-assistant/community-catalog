@@ -97,6 +97,7 @@ keeps for want of a maintainer names the people who made it.
   "requirements": ["some-package==1.0"],
   "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">...</svg>",
   "released": "2026-11-14T12:00:00Z",
+  "notes": "## What's new\n\n- Faster search",
   "checks": {
     "nightly": {"passed": true, "checked": "2026-11-15T03:00:00Z", "reason": null},
     "beta": {"passed": false, "checked": "2026-11-15T03:00:00Z", "reason": "dependencies: some-package==1.0 clashes with the server"}
@@ -116,6 +117,7 @@ keeps for want of a maintainer names the people who made it.
 | `requirements` | The requirements of the manifest: at most 50 package names with version specifiers only, no URLs, markers or options, each one line of at most 100 printable characters. |
 | `icon_svg` | The provider's `icon.svg`, when it has one that passes the icon rules below. |
 | `released` | When the version was released. |
+| `notes` | The text of the GitHub release when the release pipeline took it, which the Marketplace shows with the update: at most 5000 characters, a longer text is cut. `null` when the release has no text. A later edit of the release on GitHub is not followed. |
 | `checks` | The result per channel in `channels.json`: passed or not, when, and why not, in one line of at most 300 printable characters. |
 | `reading` | Absent until the version is read against the rules, by the release pipeline or, for the release a provider was admitted with, at its admission. `verdict` is `pass` or `hold` (waits for a person), `read` when. `base` is the lower version whose change was read, or `null` when the version was read in full; it has a version file. A pass accepts the version only while its base is accepted (see [The index](#the-index)). |
 
@@ -152,8 +154,11 @@ Each `site/v1/<channel>.json` holds, for every provider with at least one versio
   its blocked versions;
 - `latest`: the highest accepted version that passed the checks for this channel. Versions are
   compared as versions (`1.10.0` is above `1.9.0`), not as text and not by date;
-- `versions`: the five highest of those, each with its commit, folder, content hash,
-  requirements and release date;
+- `versions`: the five highest of those, each with its release tag, commit, folder, content
+  hash, requirements and release date;
+- `notes`: the notes of `latest`, `null` when it has none or there is no `latest`. The notes of
+  the other versions are left out: every server downloads the index, and the notes of five
+  versions would multiply its size;
 - the manifest and icon of `latest`; when no version passed for this channel, those of the
   highest accepted version, or of the highest version when none is accepted.
 
@@ -169,7 +174,8 @@ files, and `generated` changes only when the content of that index changes.
 
 An index file holds at most 4 MiB: a server gives up on an index it cannot download within 10
 seconds and keeps its old copy, with which it misses every new block. `build` and `validate`
-refuse a larger one. The limits on a manifest and its requirements keep each provider small.
+refuse a larger one. The limits on a manifest, its requirements and its notes keep each provider
+small.
 
 ### The content hash
 
@@ -328,13 +334,14 @@ none takes the place of another that waits. Its jobs share only files:
    repository GitHub could not answer for; the others are fetched all the same. It takes the
    most recently published release whose tag names a version of the provider (drafts and
    pre-releases are ignored), when that version has neither a version file nor a refused file.
-   So of several releases since the last run only the newest is taken. It streams the archive
-   of the tagged commit to disk, at most 100 MiB, and runs `add-version` on it: what that refuses
-   (also a larger archive, or a provider folder of more than 100 MiB) becomes a refused file with
-   the reason, and the release is not tried again. The release of the `admission_reading` of a
-   provider gets that reading in its version file, and is refused when its content hash is not
-   the one that was read. An archive that cannot be downloaded is tried again in the next run. It
-   then downloads the archives of every version the check step needs,
+   So of several releases since the last run only the newest is taken. It reads the text of the
+   release as its notes, streams the archive of the tagged commit to disk, at most 100 MiB, and
+   runs `add-version` on it: what that refuses (also a larger archive, or a provider folder of
+   more than 100 MiB) becomes a refused file with the reason, and the release is not tried again.
+   The release of the `admission_reading` of a provider gets that reading in its version file,
+   and is refused when its content hash is not the one that was read. A release whose text or
+   archive cannot be downloaded is tried again in the next run. It then downloads the archives of
+   every version the check step needs,
    and writes the plan: per channel that is tested, the versions to check whose archive it has.
    Those are the versions without a result for the channel, the current `latest` of each provider
    on the channel, and the three newest versions above it that are not blocked, so a version that
@@ -684,7 +691,10 @@ a registry maintainer reads it and makes the change in an ordinary pull request:
 
 - **it breaks the rules**, or **a copyright or takedown request**: when it holds, block the
   provider (`set-status <domain> blocked --reason <text> --reason-url <issue>`), withdraw it
-  (`set-status <domain> withdrawn ...`), or block one version (`block-version`);
+  (`set-status <domain> withdrawn ...`), or block one version (`block-version`). When only the
+  notes of a version break the rules, set its `notes` to `null` in the version file instead: the
+  reading does not read the notes, and the check of the changed files refuses that pull request,
+  so it is merged by an administrator;
 - **its maintainer changed the repository, folder or tag prefix**: check that the author owns the
   repository or is a code owner in its manifest, then edit `repository` (and `repository_id` and
   `owner_id` when it is another repository or was transferred: `gh api repos/<owner>/<name> --jq

@@ -89,6 +89,11 @@ that is refused or fails gets an issue on this repository that mentions you, wit
 closes by itself when a later release passes. A refused release is not tried again; publish a new
 version.
 
+The text of your GitHub release is what the Marketplace shows as "What's new" when it offers the
+update, up to its first 5,000 characters. The registry keeps the text as it is when it takes the
+release, within the hour, so write it before you publish: a later edit does not reach the
+Marketplace.
+
 Each new release is also read by Claude, an AI model, against the
 [rules of the community catalog](https://github.com/music-assistant/.github/blob/main/COMMUNITY_CATALOG_RULES.md):
 your first release in full when you submit it, and each later one as its change since the last
