@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-14T22:51:38Z",
+  "generated": "2026-12-14T23:18:50Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -277,6 +277,49 @@
         }
       }
     },
+    "dlna_receiver": {
+      "added": "2026-12-14T17:24:14Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"DLNA Receiver\">\n  <rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#9070B8\"/>\n  <path fill=\"#FFFFFF\" d=\"M3 18v2.5h2.5A2.5 2.5 0 0 0 3 18Zm0-4v1.8a4.7 4.7 0 0 1 4.7 4.7H9.5A6.5 6.5 0 0 0 3 14Zm0-4v1.8a8.7 8.7 0 0 1 8.7 8.7h1.8A10.5 10.5 0 0 0 3 10Zm17-6H5a2 2 0 0 0-2 2v1.8h1.8V6H20v11h-6v1.8h6a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z\"/>\n</svg>\n",
+      "latest": "1.3.1",
+      "maintainers": [
+        "trudenboy"
+      ],
+      "manifest": {
+        "builtin": false,
+        "codeowners": [
+          "@trudenboy"
+        ],
+        "description": "Expose Music Assistant as a UPnP/DLNA MediaRenderer so external apps can cast audio to any MA player.",
+        "documentation": "https://trudenboy.github.io/ma-provider-dlna-receiver/",
+        "domain": "dlna_receiver",
+        "icon": "cast-audio",
+        "multi_instance": false,
+        "name": "DLNA Receiver",
+        "provides": [
+          "audio_source"
+        ],
+        "requirements": [],
+        "stage": "alpha",
+        "support_url": "https://github.com/trudenboy/ma-provider-dlna-receiver/issues",
+        "type": "plugin"
+      },
+      "notes": "Music Assistant 2.11 compatibility release. Requires Music Assistant 2.11 or newer.\n\n### Added\n\n- The provider manifest now declares its live audio-source capability and links to its issue tracker for support.\n- CI now runs the official Music Assistant community-catalog checks against the 2.11 and nightly server channels.\n\n### Changed\n\n- Compatibility with Music Assistant 2.11: connected-player discovery, renderer source ownership, playback pause/resume, and live metadata updates now follow the 2.11 server contracts.\n- Renderer audio sources now report their bound player and use the provider name, matching Music Assistant's source list.\n- The provider documentation link now opens the published DLNA Receiver guide, and Music Assistant 2.11 or newer is required.\n- Configuration help now uses the connected-player terminology and describes the empty-selection behavior accurately.\n\n### Fixed\n\n- Live track metadata and playback progress now reach Music Assistant 2.11 players during DLNA playback.\n- Sender Pause and resume now control the bound output player on Music Assistant 2.11.\n- Releasing a live DLNA source in Music Assistant now resets the renderer transport state and clears stale playback ownership.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "trudenboy/ma-provider-dlna-receiver",
+      "status": "listed",
+      "versions": {
+        "1.3.1": {
+          "commit": "67967f991167dc4e513997beeac69d1d0def9cb5",
+          "content_hash": "aec90c201fdc97d1524fd1d7d1422010795857dc2cb977c4680778664f2c0457",
+          "folder": "provider",
+          "released": "2026-12-14T17:19:17Z",
+          "requirements": [],
+          "tag": "v1.3.1"
+        }
+      }
+    },
     "entropy_fm": {
       "added": "2026-11-23T22:20:43Z",
       "blocked_versions": {},
@@ -372,7 +415,7 @@
       "added": "2026-12-09T10:44:08Z",
       "blocked_versions": {},
       "icon_svg": "<svg width=\"180\" height=\"180\" viewBox=\"0 0 180 180\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g clip-path=\"url(#clip0_19_13)\">\n<path d=\"M18 84.8528L85.8822 16.9706C95.2548 7.59798 110.451 7.59798 119.823 16.9706V16.9706C129.196 26.3431 129.196 41.5391 119.823 50.9117L68.5581 102.177\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n<path d=\"M69.2652 101.47L119.823 50.9117C129.196 41.5391 144.392 41.5391 153.765 50.9117L154.118 51.2652C163.491 60.6378 163.491 75.8338 154.118 85.2063L92.7248 146.6C89.6006 149.724 89.6006 154.789 92.7248 157.913L105.331 170.52\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n<path d=\"M102.853 33.9411L52.6482 84.1457C43.2756 93.5183 43.2756 108.714 52.6482 118.087V118.087C62.0208 127.459 77.2167 127.459 86.5893 118.087L136.794 67.8822\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n</g>\n<defs>\n<clipPath id=\"clip0_19_13\">\n<rect width=\"180\" height=\"180\" fill=\"white\"/>\n</clipPath>\n</defs>\n</svg>\n",
-      "latest": "2.3.1",
+      "latest": "2.4.0",
       "maintainers": [
         "trudenboy"
       ],
@@ -404,7 +447,7 @@
         "stage": "experimental",
         "type": "plugin"
       },
-      "notes": "## What's Changed\n* fix: guard community provider Connect Wizard action URLs by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/484\n* fix: localize community wizard action guidance by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/486\n* chore: release 2.3.1 by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/487\n\n\n**Full Changelog**: https://github.com/trudenboy/ma-provider-mcp/compare/v2.3.0...v2.3.1",
+      "notes": "## What's Changed\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/488\n* feat: refresh Connect Wizard client catalogue and add agent prompt by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/489\n* chore: release 2.4.0 by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/492\n\n\n**Full Changelog**: https://github.com/trudenboy/ma-provider-mcp/compare/v2.3.1...v2.4.0",
       "reason": null,
       "reason_url": null,
       "repository": "trudenboy/ma-provider-mcp",
@@ -449,6 +492,16 @@
             "fastmcp==4.2.9"
           ],
           "tag": "v2.3.1"
+        },
+        "2.4.0": {
+          "commit": "f8c2e9e667d2a9e5896d77acc591ba6efa51439f",
+          "content_hash": "f2687c89eff41b0ab154a2d02b7d335dac6bba5d4d0b59f7da77fadbdec41fff",
+          "folder": "provider",
+          "released": "2026-12-14T23:08:11Z",
+          "requirements": [
+            "fastmcp==4.2.9"
+          ],
+          "tag": "v2.4.0"
         }
       }
     },

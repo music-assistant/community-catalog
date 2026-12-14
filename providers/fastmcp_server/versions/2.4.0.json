@@ -1,0 +1,63 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-14T23:14:12Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-14T23:14:15Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-14T23:14:22Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "f8c2e9e667d2a9e5896d77acc591ba6efa51439f",
+  "content_hash": "f2687c89eff41b0ab154a2d02b7d335dac6bba5d4d0b59f7da77fadbdec41fff",
+  "folder": "provider",
+  "icon_svg": "<svg width=\"180\" height=\"180\" viewBox=\"0 0 180 180\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g clip-path=\"url(#clip0_19_13)\">\n<path d=\"M18 84.8528L85.8822 16.9706C95.2548 7.59798 110.451 7.59798 119.823 16.9706V16.9706C129.196 26.3431 129.196 41.5391 119.823 50.9117L68.5581 102.177\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n<path d=\"M69.2652 101.47L119.823 50.9117C129.196 41.5391 144.392 41.5391 153.765 50.9117L154.118 51.2652C163.491 60.6378 163.491 75.8338 154.118 85.2063L92.7248 146.6C89.6006 149.724 89.6006 154.789 92.7248 157.913L105.331 170.52\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n<path d=\"M102.853 33.9411L52.6482 84.1457C43.2756 93.5183 43.2756 108.714 52.6482 118.087V118.087C62.0208 127.459 77.2167 127.459 86.5893 118.087L136.794 67.8822\" stroke=\"black\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n</g>\n<defs>\n<clipPath id=\"clip0_19_13\">\n<rect width=\"180\" height=\"180\" fill=\"white\"/>\n</clipPath>\n</defs>\n</svg>\n",
+  "manifest": {
+    "builtin": false,
+    "codeowners": [
+      "@trudenboy"
+    ],
+    "credits": [
+      "[FastMCP](https://github.com/jlowin/fastmcp)",
+      "[Model Context Protocol](https://modelcontextprotocol.io/)"
+    ],
+    "description": "The extended, community maintained MCP server, with its own token policies, a connect wizard for AI clients and the full Music Assistant command catalog.",
+    "documentation": "https://trudenboy.github.io/ma-provider-mcp/",
+    "domain": "fastmcp_server",
+    "multi_instance": false,
+    "name": "MCP Server (Community)",
+    "page": {
+      "icon": "mdi-connection",
+      "label": "MCP Connect Wizard",
+      "scope": "providers.read"
+    },
+    "provides": [
+      "assistant"
+    ],
+    "requirements": [
+      "fastmcp==4.2.9"
+    ],
+    "stage": "experimental",
+    "type": "plugin"
+  },
+  "notes": "## What's Changed\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/488\n* feat: refresh Connect Wizard client catalogue and add agent prompt by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/489\n* chore: release 2.4.0 by @trudenboy in https://github.com/trudenboy/ma-provider-mcp/pull/492\n\n\n**Full Changelog**: https://github.com/trudenboy/ma-provider-mcp/compare/v2.3.1...v2.4.0",
+  "reading": {
+    "base": "2.3.1",
+    "read": "2026-12-14T23:18:50Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-14T23:08:11Z",
+  "requirements": [
+    "fastmcp==4.2.9"
+  ],
+  "tag": "v2.4.0",
+  "version": "2.4.0"
+}

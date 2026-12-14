@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-14T23:13:33Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-14T23:13:31Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-14T23:13:37Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "67967f991167dc4e513997beeac69d1d0def9cb5",
+  "content_hash": "aec90c201fdc97d1524fd1d7d1422010795857dc2cb977c4680778664f2c0457",
+  "folder": "provider",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"DLNA Receiver\">\n  <rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#9070B8\"/>\n  <path fill=\"#FFFFFF\" d=\"M3 18v2.5h2.5A2.5 2.5 0 0 0 3 18Zm0-4v1.8a4.7 4.7 0 0 1 4.7 4.7H9.5A6.5 6.5 0 0 0 3 14Zm0-4v1.8a8.7 8.7 0 0 1 8.7 8.7h1.8A10.5 10.5 0 0 0 3 10Zm17-6H5a2 2 0 0 0-2 2v1.8h1.8V6H20v11h-6v1.8h6a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z\"/>\n</svg>\n",
+  "manifest": {
+    "builtin": false,
+    "codeowners": [
+      "@trudenboy"
+    ],
+    "description": "Expose Music Assistant as a UPnP/DLNA MediaRenderer so external apps can cast audio to any MA player.",
+    "documentation": "https://trudenboy.github.io/ma-provider-dlna-receiver/",
+    "domain": "dlna_receiver",
+    "icon": "cast-audio",
+    "multi_instance": false,
+    "name": "DLNA Receiver",
+    "provides": [
+      "audio_source"
+    ],
+    "requirements": [],
+    "stage": "alpha",
+    "support_url": "https://github.com/trudenboy/ma-provider-dlna-receiver/issues",
+    "type": "plugin"
+  },
+  "notes": "Music Assistant 2.11 compatibility release. Requires Music Assistant 2.11 or newer.\n\n### Added\n\n- The provider manifest now declares its live audio-source capability and links to its issue tracker for support.\n- CI now runs the official Music Assistant community-catalog checks against the 2.11 and nightly server channels.\n\n### Changed\n\n- Compatibility with Music Assistant 2.11: connected-player discovery, renderer source ownership, playback pause/resume, and live metadata updates now follow the 2.11 server contracts.\n- Renderer audio sources now report their bound player and use the provider name, matching Music Assistant's source list.\n- The provider documentation link now opens the published DLNA Receiver guide, and Music Assistant 2.11 or newer is required.\n- Configuration help now uses the connected-player terminology and describes the empty-selection behavior accurately.\n\n### Fixed\n\n- Live track metadata and playback progress now reach Music Assistant 2.11 players during DLNA playback.\n- Sender Pause and resume now control the bound output player on Music Assistant 2.11.\n- Releasing a live DLNA source in Music Assistant now resets the renderer transport state and clears stale playback ownership.",
+  "reading": {
+    "base": null,
+    "read": "2026-12-14T17:25:55Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-14T17:19:17Z",
+  "requirements": [],
+  "tag": "v1.3.1",
+  "version": "1.3.1"
+}
