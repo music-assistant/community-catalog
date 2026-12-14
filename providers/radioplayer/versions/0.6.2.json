@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-14T10:50:41Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-14T10:50:44Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-14T10:50:47Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "bef3dca9233272618cf34ffbadb1cdbec6ddf8b3",
+  "content_hash": "bfafdbf5e77a2f2f5547fc2c630d8622c51efc76ed67e9762d6fcf4d0e583d64",
+  "folder": "radioplayer",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0f766e\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"#fff\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@riqiu"
+    ],
+    "description": "Radio stations from Radioplayer, found by search, browsed by letter or listed by you, showing the artist, title and cover of what plays now, and the titles the station's stream carries, and the songs they played last, from the public Radioplayer feed; a song opens the matching tracks of your other music providers.",
+    "documentation": "https://github.com/riqiu/ma-radioplayer#readme",
+    "domain": "radioplayer",
+    "multi_instance": false,
+    "name": "Radioplayer",
+    "provides": [
+      "radio"
+    ],
+    "requirements": [],
+    "stage": "alpha",
+    "type": "music"
+  },
+  "notes": "## Fixed\n\n- **A feed hiccup no longer drops the song** (#17). When the feed can't be reached for a moment, its last answer stands for up to 3 minutes more, instead of the stream's title showing for a minute. If the song ends while the feed is still down, the stream's title shows.\n- **A rate limit no longer reads as a station that is gone** (#17). A 408 or 429 from Radioplayer is a hiccup: playing a station found by search no longer fails with \"no stream for station\". After a 429 the provider sends Radioplayer nothing until the wait it names is over, at least a minute.\n- **The station's name is not an artist** (#17). In the stream's title, `Studio Brussel - Het Land van Ooit` on VRT Studio Brussel stays whole, without an artist, so it no longer reads as a song. This applies when the artist is the station's whole name or two or more of its words in a row; `MAGIC! - Rude` on Magic Radio stays a song.\n\n## Notes\n\n- During a 429 wait, stations found through the search can't be started, as their stream is looked up at Radioplayer. Stations from the settings play as usual.",
+  "reading": {
+    "base": "0.6.1",
+    "read": "2026-12-14T10:51:11Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-14T10:32:51Z",
+  "requirements": [],
+  "tag": "v0.6.2",
+  "version": "0.6.2"
+}

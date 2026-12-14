@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-14T08:53:55Z",
+  "generated": "2026-12-14T10:51:11Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1180,7 +1180,7 @@
       "added": "2026-11-22T20:25:41Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0f766e\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"#fff\"/></svg>\n",
-      "latest": "0.6.1",
+      "latest": "0.6.2",
       "maintainers": [
         "riqiu"
       ],
@@ -1200,20 +1200,12 @@
         "stage": "alpha",
         "type": "music"
       },
-      "notes": "## Fixed\n\n- **HLS stations show the stream's title when the feed can't be reached** (#11, #12). Music Assistant reads no titles from an HLS stream whose provider follows its metadata itself, so this fallback was empty on HLS. The provider now reads the title of the segment the server plays: from the playlist (`#EXTINF`, as `Artist - Title` or `title=` and `artist=`) or from an ID3 tag in the segment (VRT, Triton). A segment that marks an ad names no song.\n- **A feed that names nothing falls back to the stream's title too** (#15). Radioplayer sometimes answers with only the station, without a song, programme or history (De Tijdloze on 13 December), and with empty fields for an unknown station id. Until now that showed only the station.\n\n## Notes\n\n- **Song timing on HLS is unchanged:** the song follows the feed with a delay for the stream's live edge, without a progress bar. The stream's titles are not used for timing, as some stations name a song well after it starts or rotate it with their own name (#14).\n- **Some HLS stations rotate their title** (song, station name, programme), so the fallback can show their name between song titles.\n- **Requests:** while an HLS station plays and only to its stream host, one playlist per segment length and at most the first 16 KiB of a new segment; a host that asks to wait (429/503) is left alone for at least a minute.",
+      "notes": "## Fixed\n\n- **A feed hiccup no longer drops the song** (#17). When the feed can't be reached for a moment, its last answer stands for up to 3 minutes more, instead of the stream's title showing for a minute. If the song ends while the feed is still down, the stream's title shows.\n- **A rate limit no longer reads as a station that is gone** (#17). A 408 or 429 from Radioplayer is a hiccup: playing a station found by search no longer fails with \"no stream for station\". After a 429 the provider sends Radioplayer nothing until the wait it names is over, at least a minute.\n- **The station's name is not an artist** (#17). In the stream's title, `Studio Brussel - Het Land van Ooit` on VRT Studio Brussel stays whole, without an artist, so it no longer reads as a song. This applies when the artist is the station's whole name or two or more of its words in a row; `MAGIC! - Rude` on Magic Radio stays a song.\n\n## Notes\n\n- During a 429 wait, stations found through the search can't be started, as their stream is looked up at Radioplayer. Stations from the settings play as usual.",
       "reason": null,
       "reason_url": null,
       "repository": "riqiu/ma-radioplayer",
       "status": "listed",
       "versions": {
-        "0.4.1": {
-          "commit": "a55d67fda8a51a02f666965c97fb89fb6dfa3110",
-          "content_hash": "cbf22459446c50a9b71a72d28a15fcb906fc99789fad5c1b0e3b0aee1c05c68c",
-          "folder": "radioplayer",
-          "released": "2026-11-24T19:07:37Z",
-          "requirements": [],
-          "tag": "v0.4.1"
-        },
         "0.5.1": {
           "commit": "0e094cc6ea8588d1279ccfc8ba6656b63f2b95bd",
           "content_hash": "06e995a73f04726d8791c9834faf92e4e50afcf778d542e52bfbcc50c3accd79",
@@ -1245,6 +1237,14 @@
           "released": "2026-12-13T13:58:32Z",
           "requirements": [],
           "tag": "v0.6.1"
+        },
+        "0.6.2": {
+          "commit": "bef3dca9233272618cf34ffbadb1cdbec6ddf8b3",
+          "content_hash": "bfafdbf5e77a2f2f5547fc2c630d8622c51efc76ed67e9762d6fcf4d0e583d64",
+          "folder": "radioplayer",
+          "released": "2026-12-14T10:32:51Z",
+          "requirements": [],
+          "tag": "v0.6.2"
         }
       }
     },
