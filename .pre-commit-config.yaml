@@ -23,12 +23,14 @@ repos:
         require_serial: true
         pass_filenames: false
 
+      # the whole checkout, as CI checks it: the skip list in pyproject.toml applies to the
+      # folders codespell walks, not to file names given to it
       - id: codespell
         name: codespell
         entry: uv run codespell
         language: system
         types: [text]
-        exclude: ^(uv\.lock|LICENSE)$
+        pass_filenames: false
 
       # every file of the registry is valid and the index files are up to date
       - id: validate
