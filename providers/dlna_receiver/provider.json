@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-14T17:24:14Z",
+  "admission_reading": {
+    "content_hash": "aec90c201fdc97d1524fd1d7d1422010795857dc2cb977c4680778664f2c0457",
+    "read": "2026-12-14T17:25:55Z",
+    "verdict": "pass",
+    "version": "1.3.1"
+  },
+  "domain": "dlna_receiver",
+  "folder": "provider",
+  "owner_id": 139659391,
+  "repository": "trudenboy/ma-provider-dlna-receiver",
+  "repository_id": 1203987871
+}
