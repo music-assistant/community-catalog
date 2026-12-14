@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-14T08:53:03Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-14T08:53:34Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-14T08:53:01Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "d0b230c42689d40c1bb418827a2010078add526e",
+  "content_hash": "bc28f5e24ba17f7f0c0d74e327a484a305cec2d793e64a20c8354cd158d23f62",
+  "folder": "vinyl_recognizer",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\">\n    <path d=\"M1.5 6V3a1.5 1.5 0 0 1 1.5-1.5h3\"/><path d=\"M18 1.5h3A1.5 1.5 0 0 1 22.5 3v3\"/>\n    <path d=\"M22.5 18v3a1.5 1.5 0 0 1-1.5 1.5h-3\"/><path d=\"M6 22.5H3A1.5 1.5 0 0 1 1.5 21v-3\"/>\n  </g>\n  <circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"#1f2937\"/>\n  <g fill=\"none\" stroke=\"#6b7280\" stroke-width=\"0.6\"><circle cx=\"12\" cy=\"12\" r=\"6.4\"/><circle cx=\"12\" cy=\"12\" r=\"4.9\"/></g>\n  <circle cx=\"12\" cy=\"12\" r=\"2.8\" fill=\"#2563eb\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"0.7\" fill=\"#fff\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@ChrisMisker"
+    ],
+    "description": "Your records, recognized and remembered. Put a record on your turntable and see what's playing: title, artist, album, the cover of your own pressing, and where you are in the song. A record you have played before is recognized locally, on your own server, in seconds: private, no online service needed. With your Discogs collection, or records you enter yourself, the next track appears the moment it starts. Works out of the box: no account, nothing to fill in. New tracks are identified by Shazam (free, unofficial API), or by AudD if you prefer (paid); track lengths come from Apple's public catalogue and silence detection.",
+    "documentation": "https://github.com/ChrisMisker/music-assistant-vinyl-recognizer#readme",
+    "domain": "vinyl_recognizer",
+    "multi_instance": false,
+    "name": "Vinyl Recognizer",
+    "page": {
+      "icon": "mdi-album",
+      "label": "Vinyl Recognizer",
+      "scope": "library.read"
+    },
+    "requirements": [
+      "scipy==1.18.1",
+      "shazamio-core==2.0.0"
+    ],
+    "stage": "beta",
+    "type": "audio_analysis"
+  },
+  "notes": "- **Track lengths from Shazam work again.** The length of a track Shazam named was looked up in\n  the wrong Apple Music store and usually came back empty. Without a length the provider cannot\n  tell where a gapless track ends, and every later play of the track spent up to two Shazam\n  requests trying to learn it. Now the right store is asked, and a track learned without a length\n  gets it from Apple's catalogue the next time it plays, without asking Shazam.\n- **Nothing is missed while Shazam makes us wait.** Shazam sometimes turns requests away for a\n  while, and the provider then retries for up to about 80 seconds. During that wait it stopped\n  listening, so that part of a new track was never learned and the next play of it could need\n  Shazam again. Now it keeps fingerprinting and learning meanwhile, and a track it knows is still\n  recognized locally during the wait.\n- **A doubtful name is no longer learned before it is checked.** When the recognition service\n  names a track at a position that makes no sense (it matched a long mix someone uploaded, for\n  example), the name is checked once more. If that check got no answer, the name was learned\n  anyway, and every later play showed it. Now the provider asks again later (up to 3 times in\n  all) and learns the track only once the name is confirmed or corrected. This can cost up to two\n  extra requests for such a track.\n- **The next track corrects a wrong name before it** (with Discogs or your own records). When the\n  service names a track after something else (an uploaded mix, a similar song) and that name is on\n  none of your records and was already in doubt, the next track on the record shows what it really\n  was: the history and what is learned get the record's name. A first track of a side that no\n  service knew is now learned too, once the second track is recognized.\n- **A record added on Discogs today is used today.** The collection was read once a day, so a\n  record you had just added gave no record names or next-track predictions until the next day\n  (unless you pressed *Refresh from Discogs*). Now, when a recognized track is on none of your\n  records, the collection is read again in the background (at most once every 10 minutes), and\n  the next track uses the new record. This sends a few small extra requests to Discogs while you\n  play records that are not in your collection.\n- **The search field stays in view.** On *Learned tracks* and *My records* the search field (and\n  the record filter) no longer scrolls away with the list.",
+  "reading": {
+    "base": "0.1.1",
+    "read": "2026-12-14T08:53:55Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-14T07:56:08Z",
+  "requirements": [
+    "scipy==1.18.1",
+    "shazamio-core==2.0.0"
+  ],
+  "tag": "v0.1.2",
+  "version": "0.1.2"
+}
