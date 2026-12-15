@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-15T15:05:39Z",
+  "generated": "2026-12-15T23:43:49Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1902,6 +1902,42 @@
           "tag": "2026.11.0"
         }
       }
+    },
+    "yandex_alice": {
+      "added": "2026-12-15T17:05:43Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 1.563c-.959 0-2 .45-3.134 1.453C5.734 4.017 4.605 5.49 3.506 7.32c-1.088 1.816-1.814 3.515-2.109 4.974-.294 1.462-.134 2.553.36 3.321.536.83 1.51 1.542 2.948 2.05 1.433.504 3.24.773 5.295.773l.759-.013c1.742-.059 3.282-.32 4.536-.76 1.438-.508 2.412-1.22 2.947-2.05.495-.768.655-1.859.36-3.321-.294-1.46-1.02-3.158-2.109-4.974-1.098-1.83-2.227-3.303-3.36-4.304C12.002 2.013 10.96 1.562 10 1.562Z\" stroke=\"#7A55FF\" stroke-width=\"2.5\"/></svg>\n",
+      "latest": null,
+      "maintainers": [
+        "trudenboy"
+      ],
+      "manifest": {
+        "builtin": false,
+        "codeowners": [
+          "@trudenboy"
+        ],
+        "credits": [
+          "[AlexxIT/YandexDialogs](https://github.com/AlexxIT/YandexDialogs)"
+        ],
+        "description": "Voice control of Music Assistant via a Yandex Dialogs custom skill (Russian NLU, full command surface).",
+        "documentation": "https://github.com/trudenboy/ma-provider-yandex-alice",
+        "domain": "yandex_alice",
+        "multi_instance": false,
+        "name": "Yandex Alice",
+        "requirements": [
+          "ya-passport-auth==2.2.1",
+          "segno==1.6.6",
+          "ya-dialogs-api==2.4.0"
+        ],
+        "stage": "experimental",
+        "type": "plugin"
+      },
+      "notes": null,
+      "reason": null,
+      "reason_url": null,
+      "repository": "trudenboy/ma-provider-yandex-alice",
+      "status": "listed",
+      "versions": {}
     },
     "yandex_smarthome": {
       "added": "2026-12-09T12:25:26Z",
