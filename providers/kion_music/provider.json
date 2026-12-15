@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-15T10:53:25Z",
+  "admission_reading": {
+    "content_hash": "fe39d1bf10494667fe581375f66fe9fbd34c375ed80d199d8b4996c6ad281ad2",
+    "read": "2026-12-15T10:55:15Z",
+    "verdict": "hold",
+    "version": "3.0.14"
+  },
+  "cleared_versions": {
+    "3.0.14": "https://github.com/music-assistant/community-catalog/issues/182"
+  },
+  "domain": "kion_music",
+  "folder": "provider",
+  "owner_id": 139659391,
+  "repository": "trudenboy/ma-provider-kion-music",
+  "repository_id": 1161706488
+}
