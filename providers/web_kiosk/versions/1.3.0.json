@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-15T14:57:58Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-15T14:57:16Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-15T14:56:37Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "e3187d8b7bc00073f10dd85339e1cbad31e9a047",
+  "content_hash": "1523b5507e5aeb83ea5f050e9557a3622e304217b424df05cee0594796ecd571",
+  "folder": "provider",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <path fill=\"currentColor\" d=\"M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@TrudenBoy"
+    ],
+    "description": "Turn any browser into a fullscreen kiosk player with Sendspin multiroom sync",
+    "documentation": "https://music-assistant.io/player-support/web-kiosk",
+    "domain": "web_kiosk",
+    "icon": "md:monitor",
+    "multi_instance": false,
+    "name": "Web Kiosk",
+    "requirements": [
+      "segno==1.6.6"
+    ],
+    "stage": "beta",
+    "type": "player"
+  },
+  "notes": "## What's Changed\n* chore: move spec 0010 to done by @trudenboy in https://github.com/trudenboy/ma-provider-web-kiosk/pull/110\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-web-kiosk/pull/113\n* feat: migrate to MA 2.11 PlayerProtocol and align runtime dependency by @trudenboy in https://github.com/trudenboy/ma-provider-web-kiosk/pull/120\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-web-kiosk/pull/116\n* chore: release 1.3.0 by @trudenboy in https://github.com/trudenboy/ma-provider-web-kiosk/pull/122\n\n\n**Full Changelog**: https://github.com/trudenboy/ma-provider-web-kiosk/compare/v1.2.0...v1.3.0",
+  "reading": {
+    "base": null,
+    "read": "2026-12-15T10:54:27Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-15T10:38:15Z",
+  "requirements": [
+    "segno==1.6.6"
+  ],
+  "tag": "v1.3.0",
+  "version": "1.3.0"
+}
