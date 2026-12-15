@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-15T18:01:52Z",
+  "admission_reading": {
+    "content_hash": "48a1d5b1e48ce49c8bce33b96fb5e668de99053730c0730d3bc1dbb4b5af9dbc",
+    "read": "2026-12-15T18:03:50Z",
+    "verdict": "hold",
+    "version": "0.3.0"
+  },
+  "cleared_versions": {
+    "0.3.0": "https://github.com/music-assistant/community-catalog/issues/190"
+  },
+  "domain": "music_quiz_plus",
+  "folder": "music_quiz_plus",
+  "owner_id": 240229662,
+  "repository": "dwilke99/music-assistant-quiz-plus",
+  "repository_id": 1497544531
+}
