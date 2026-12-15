@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-15T08:37:44Z",
+  "generated": "2026-12-15T08:46:59Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1042,11 +1042,11 @@
       "added": "2026-11-27T18:47:29Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "1.0.0",
+      "latest": null,
       "maintainers": [],
       "manifest": {
         "codeowners": [
-          "@music-assistant"
+          "@xiasi0"
         ],
         "credits": [
           "[QQMusicApi](https://github.com/L-1124/QQMusicApi)"
@@ -1068,23 +1068,12 @@
         "stage": "unmaintained",
         "type": "music"
       },
-      "notes": "The first release of QQ Music from this repository, with the code it had in the Music Assistant server.",
+      "notes": null,
       "reason": "QQ Music is built into Music Assistant again from 2.11.0.",
       "reason_url": "https://github.com/music-assistant/server/pull/8921",
       "repository": "music-assistant/unmaintained-providers",
       "status": "withdrawn",
-      "versions": {
-        "1.0.0": {
-          "commit": "629944480ac8610e4be328c2784af9b8aa74d818",
-          "content_hash": "73dd67bcbd09b1a39fa853afc45e83ed3e1d82fd1494a939693167d570cf17c8",
-          "folder": "providers/qqmusic",
-          "released": "2026-11-27T18:58:03Z",
-          "requirements": [
-            "qqmusic-api-python==0.8.2"
-          ],
-          "tag": "qqmusic-1.0.0"
-        }
-      }
+      "versions": {}
     },
     "raat": {
       "added": "2026-12-10T00:26:59Z",
