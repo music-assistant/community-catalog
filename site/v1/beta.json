@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-15T14:58:31Z",
+  "generated": "2026-12-15T15:05:39Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -672,6 +672,56 @@
           "released": "2026-12-13T05:01:32Z",
           "requirements": [],
           "tag": "v1.0.0"
+        }
+      }
+    },
+    "kion_music": {
+      "added": "2026-12-15T10:53:25Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 144 144\">\n    <defs>\n        <linearGradient id=\"bg\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n            <stop offset=\"0%\" style=\"stop-color:#5B2D91\"/>\n            <stop offset=\"100%\" style=\"stop-color:#E31E52\"/>\n        </linearGradient>\n    </defs>\n    <rect width=\"144\" height=\"144\" rx=\"24\" fill=\"url(#bg)\"/>\n    <circle cx=\"52\" cy=\"100\" r=\"22\" fill=\"#FFFFFF\"/>\n    <polygon points=\"82,32 118,22 110,46 74,56\" fill=\"#FFFFFF\"/>\n    <polygon points=\"82,52 118,42 110,66 74,76\" fill=\"#FFFFFF\"/>\n</svg>\n",
+      "latest": "3.0.14",
+      "maintainers": [
+        "trudenboy"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@trudenboy"
+        ],
+        "credits": [
+          "[yandex-music-api](https://github.com/MarshalX/yandex-music-api)"
+        ],
+        "description": "Stream music, personalized recommendations, and lossless FLAC from KION Music — including My Wave radio and library sync.",
+        "documentation": "https://music-assistant.io/music-providers/kion-music/",
+        "domain": "kion_music",
+        "multi_instance": true,
+        "name": "KION Music",
+        "provides": [
+          "artist",
+          "album",
+          "track",
+          "playlist"
+        ],
+        "requirements": [
+          "yandex-music[async]==3.2.3"
+        ],
+        "stage": "beta",
+        "type": "music"
+      },
+      "notes": "## What's Changed\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-kion-music/pull/242\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-kion-music/pull/243\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-kion-music/pull/246\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-kion-music/pull/247\n* reverse-sync: Show fewer recommendation rows on the home screen by default (#8918) by @trudenboy in https://github.com/trudenboy/ma-provider-kion-music/pull/244\n* reverse-sync: Clearer and corrected setting help texts (#8980) by @trudenboy in https://github.com/trudenboy/ma-provider-kion-music/pull/245\n* chore: release 3.0.14 by @trudenboy in https://github.com/trudenboy/ma-provider-kion-music/pull/249\n\n\n**Full Changelog**: https://github.com/trudenboy/ma-provider-kion-music/compare/v3.0.13...v3.0.14",
+      "reason": null,
+      "reason_url": null,
+      "repository": "trudenboy/ma-provider-kion-music",
+      "status": "listed",
+      "versions": {
+        "3.0.14": {
+          "commit": "711f741bd1051b077b57b30e399eaadfafb2e914",
+          "content_hash": "fe39d1bf10494667fe581375f66fe9fbd34c375ed80d199d8b4996c6ad281ad2",
+          "folder": "provider",
+          "released": "2026-12-15T10:38:33Z",
+          "requirements": [
+            "yandex-music[async]==3.2.3"
+          ],
+          "tag": "v3.0.14"
         }
       }
     },
