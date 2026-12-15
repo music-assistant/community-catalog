@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-15T16:29:19Z",
+  "admission_reading": {
+    "content_hash": "923c4be3025de11c381d89af44aef9a024d51bbf082271f58d4bce3ae2ad89f1",
+    "read": "2026-12-15T16:31:07Z",
+    "verdict": "hold",
+    "version": "0.2.0"
+  },
+  "cleared_versions": {
+    "0.2.0": "https://github.com/music-assistant/community-catalog/issues/185"
+  },
+  "domain": "telegram",
+  "folder": "provider",
+  "owner_id": 139659391,
+  "repository": "trudenboy/ma-provider-telegram",
+  "repository_id": 1497742022
+}
