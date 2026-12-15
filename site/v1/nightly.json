@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-15T05:31:55Z",
+  "generated": "2026-12-15T08:37:44Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1069,10 +1069,10 @@
         "type": "music"
       },
       "notes": "The first release of QQ Music from this repository, with the code it had in the Music Assistant server.",
-      "reason": null,
-      "reason_url": null,
+      "reason": "QQ Music is built into Music Assistant again from 2.11.0.",
+      "reason_url": "https://github.com/music-assistant/server/pull/8921",
       "repository": "music-assistant/unmaintained-providers",
-      "status": "listed",
+      "status": "withdrawn",
       "versions": {
         "1.0.0": {
           "commit": "629944480ac8610e4be328c2784af9b8aa74d818",
