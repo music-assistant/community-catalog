@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-15T18:39:41Z",
+  "admission_reading": {
+    "content_hash": "89cb8abd80cb0772c0d76892615d7086bf20e496cb1504c938bcdd1e25716be9",
+    "read": "2026-12-15T18:41:23Z",
+    "verdict": "hold",
+    "version": "1.0.0"
+  },
+  "cleared_versions": {
+    "1.0.0": "https://github.com/music-assistant/community-catalog/issues/192"
+  },
+  "domain": "alexa_devices",
+  "folder": "alexa_devices",
+  "owner_id": 57354320,
+  "repository": "chemelli74/music-assistant-alexa-devices",
+  "repository_id": 1491710103
+}
