@@ -1,17 +1,17 @@
 {
   "checks": {
     "2.11": {
-      "checked": "2026-12-15T09:12:21Z",
+      "checked": "2026-12-15T12:55:42Z",
       "passed": false,
       "reason": "dependencies: Requirements of qqmusic clash with server: error: No solution found when resolving dependencies cause: Because you require qqmusic-api-python==0.8.2 and qqmusic-api-python==0.9.1, we can conclude that your requirements are unsatisfiable."
     },
     "beta": {
-      "checked": "2026-12-15T09:12:32Z",
+      "checked": "2026-12-15T12:56:20Z",
       "passed": false,
       "reason": "dependencies: Requirements of qqmusic clash with server: error: No solution found when resolving dependencies cause: Because you require qqmusic-api-python==0.8.2 and qqmusic-api-python==0.9.1, we can conclude that your requirements are unsatisfiable."
     },
     "nightly": {
-      "checked": "2026-12-15T09:12:12Z",
+      "checked": "2026-12-15T12:56:02Z",
       "passed": false,
       "reason": "dependencies: Requirements of qqmusic clash with server: error: No solution found when resolving dependencies cause: Because you require qqmusic-api-python==0.8.2 and qqmusic-api-python==0.9.1, we can conclude that your requirements are unsatisfiable."
     }

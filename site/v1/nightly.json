@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-15T09:00:22Z",
+  "generated": "2026-12-15T12:58:45Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1079,7 +1079,7 @@
       "added": "2026-12-10T00:26:59Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#37474f\"/><path fill=\"#fff\" d=\"M5 9h3l4-3.5v13L8 15H5z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" d=\"M15 9.2a4 4 0 0 1 0 5.6M17.4 7a7 7 0 0 1 0 10\"/></svg>\n",
-      "latest": "0.1.9",
+      "latest": "0.1.10",
       "maintainers": [
         "marcelveldt"
       ],
@@ -1096,19 +1096,19 @@
         "stage": "alpha",
         "type": "player"
       },
-      "notes": "- Announcements and other changes start sooner on a group that a RAAT device plays in: once the device plays, the group plans its audio less far ahead",
+      "notes": "- Fix a crash on some RAAT devices when playback starts after the device was quiet for a while",
       "reason": null,
       "reason_url": null,
       "repository": "marcelveldt/ma-provider-raat",
       "status": "listed",
       "versions": {
-        "0.1.5": {
-          "commit": "950d29387b610198c906290eb2367083b505fa9c",
-          "content_hash": "21c875efc8637251462660ca0b78f31fb0d34e4dc215a7386445da3aab3e2b9a",
+        "0.1.10": {
+          "commit": "6bdc0488d1cca535ce96d33aac5032eb9979d062",
+          "content_hash": "fa6c0367d9d6431a4bea449fc5f94ae259e78c76b9b0680bf4165a647fb12be5",
           "folder": "raat",
-          "released": "2026-12-10T01:49:52Z",
+          "released": "2026-12-15T12:52:29Z",
           "requirements": [],
-          "tag": "v0.1.5"
+          "tag": "v0.1.10"
         },
         "0.1.6": {
           "commit": "0ddcc2f48b9917cca5cb29b7833bd203532f39f2",
