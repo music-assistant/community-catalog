@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-15T08:46:59Z",
+  "generated": "2026-12-15T09:00:22Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -129,10 +129,10 @@
         "type": "audio_analysis"
       },
       "notes": "The last release of Audio Recognizer: it is replaced by\n[Vinyl Recognizer](https://github.com/ChrisMisker/music-assistant-vinyl-recognizer), which does\neverything this provider does, and more: free with Shazam (an unofficial API) or with AudD as\nbefore, your Discogs collection for the names and cover of your own pressing and the next track the\nmoment it starts, and a page in Music Assistant with what you played.\n\n- **What to do:** install Vinyl Recognizer from the Marketplace, then remove Audio Recognizer. Both\n  on one source would both report what is playing.\n- **What you learned is not carried over:** Vinyl Recognizer learns your records again as you play\n  them (the first play of a record asks Shazam or AudD, as here).\n- **Nothing else changes:** Audio Recognizer keeps working, with a notice at the top of its\n  settings and in its log. It gets no more updates, and will be withdrawn from the Marketplace.",
-      "reason": null,
-      "reason_url": null,
+      "reason": "Replaced by Vinyl Recognizer. Install Vinyl Recognizer from the Marketplace, then remove this provider.",
+      "reason_url": "https://github.com/ChrisMisker/music-assistant-audd-local-recognizer#readme",
       "repository": "ChrisMisker/music-assistant-audd-local-recognizer",
-      "status": "listed",
+      "status": "withdrawn",
       "versions": {
         "0.10.0": {
           "commit": "5af282a2eab0608439b01aa7929266b394fb1185",
