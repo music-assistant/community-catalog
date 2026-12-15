@@ -7,6 +7,9 @@
   "domain": "audd_local_recognizer",
   "folder": "audd_local_recognizer",
   "owner_id": 37826263,
+  "reason": "Replaced by Vinyl Recognizer. Install Vinyl Recognizer from the Marketplace, then remove this provider.",
+  "reason_url": "https://github.com/ChrisMisker/music-assistant-audd-local-recognizer#readme",
   "repository": "ChrisMisker/music-assistant-audd-local-recognizer",
-  "repository_id": 1459649643
+  "repository_id": 1459649643,
+  "status": "withdrawn"
 }
