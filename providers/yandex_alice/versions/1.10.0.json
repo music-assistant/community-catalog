@@ -1,17 +1,17 @@
 {
   "checks": {
     "2.11": {
-      "checked": "2026-12-16T05:26:25Z",
-      "passed": false,
-      "reason": "dependencies: Requirements of yandex_alice clash with server: error: No solution found when resolving dependencies cause: Because you require ya-passport-auth==2.2.1 and ya-passport-auth==2.2.0, we can conclude that your requirements are unsatisfiable."
+      "checked": "2026-12-16T23:29:09Z",
+      "passed": true,
+      "reason": null
     },
     "beta": {
-      "checked": "2026-12-16T05:24:21Z",
-      "passed": false,
-      "reason": "dependencies: Requirements of yandex_alice clash with server: error: No solution found when resolving dependencies cause: Because you require ya-passport-auth==2.2.1 and ya-passport-auth==2.2.0, we can conclude that your requirements are unsatisfiable."
+      "checked": "2026-12-16T23:28:16Z",
+      "passed": true,
+      "reason": null
     },
     "nightly": {
-      "checked": "2026-12-16T05:26:11Z",
+      "checked": "2026-12-16T23:28:03Z",
       "passed": true,
       "reason": null
     }
