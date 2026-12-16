@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-16T19:51:11Z",
+  "generated": "2026-12-16T21:50:55Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -684,7 +684,7 @@
       "added": "2026-12-13T05:03:27Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 152\"><path fill=\"#f5b21f\" d=\"M10 31h26v104H10zm36 28h25v76H46zm35-40h26v116H81zm36 23h25v93h-25z\"/></svg>\n",
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "maintainers": [
         "scottynomad"
       ],
@@ -705,7 +705,7 @@
         "stage": "beta",
         "type": "music"
       },
-      "notes": "Initial release:\n- Radio stream with realtime playlist joined in to surface cover art, DJ note, and musicbrainz ids.\n- Podcasts folder\n- Streaming Archive folder",
+      "notes": "Now-playing refreshes every 30 seconds, so it keeps up with the playlist on kexp.org instead of falling up to a minute behind.",
       "reason": null,
       "reason_url": null,
       "repository": "scottynomad/ma-kexp",
@@ -718,6 +718,14 @@
           "released": "2026-12-13T05:01:32Z",
           "requirements": [],
           "tag": "v1.0.0"
+        },
+        "1.0.1": {
+          "commit": "2c1b5be43c1bb46e0bb4f31de41824cbcf779fa6",
+          "content_hash": "404c54aaeb85daebf8aaa012883a05b3556510ab507082bac9e608891fa27ff5",
+          "folder": "kexp",
+          "released": "2026-12-16T21:11:19Z",
+          "requirements": [],
+          "tag": "v1.0.1"
         }
       }
     },
