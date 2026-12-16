@@ -101,9 +101,15 @@ SERVER_BRANCH = "dev"
 SERVER_BRANCHES = ("dev", "stable")
 SERVER_PROVIDERS = "music_assistant/providers"
 _BRANCH = re.compile(rf"{BRANCH_PREFIX}([a-z][a-z0-9_]*)-([1-9][0-9]*)")
-_TITLE = "## Admission checks"
+_TITLE = "## Technical admission checks"
 _GITHUB_URL = "https://github.com"
 _READING_TITLE = "## Reading against the catalog rules"
+_CHECKS_MET = "The release met the technical admission requirements"
+_HOLD_WARNING = (
+    "> [!WARNING]\n"
+    "> **Manual rules review required.** Merging the pull request overrides the hold and "
+    "accepts this release."
+)
 # the second line of a pull request whose release was read: the verdict, and the domain, version
 # and content hash of the release
 _READING_MARKER = re.compile(
@@ -116,12 +122,9 @@ _READ_AFTER_MERGE = (
 )
 # what happens next for a submission whose checks passed and that gets no pull request
 _NOT_PROPOSED = {
-    Outcome.CLOSED: (
-        "Every check passed, but the issue was closed, so the submission is withdrawn."
-    ),
+    Outcome.CLOSED: f"{_CHECKS_MET}, but the issue was closed, so the submission is withdrawn.",
     Outcome.CHANGED: (
-        "Every check passed, but the issue changed while it was checked, so this result does "
-        "not count."
+        f"{_CHECKS_MET}, but the issue changed while it was checked, so this result does not count."
     ),
 }
 
@@ -231,8 +234,9 @@ def check_admission(
         verdict = _proposal_verdict(proposal, proposal_failed=proposal_failed, run_url=run_url)
     else:
         verdict = (
-            "Not every check passed. Fix what failed, then edit this issue, or close and reopen "
-            "it after you publish a new release; the checks then run again."
+            "The technical admission requirements were not met. Fix what failed, then edit "
+            "this issue, or close and reopen it after you publish a new release; the checks "
+            "then run again."
         )
     title = f"{_TITLE} for {code_span(report.domain)}"
     if report.moving:
@@ -365,6 +369,7 @@ def propose_admission(
     read = "" if shown is None else f"{_reading_marker(report, shown)}\n"
     body = (
         f"{marker}\n{read}Closes #{issue}\n\n{what}\n\n"
+        f"{_HOLD_WARNING + '\n\n' if shown is Verdict.HOLD else ''}"
         f"{_holds_section(github, repository, report)}"
         f"{_reading_section(report, reading, issue, earlier)}\n\n"
         f"{admission_comment(result, run_url)}"
@@ -867,11 +872,11 @@ def _proposal_verdict(
     if proposal_failed:
         run = f"[the run]({run_url})" if run_url else "the run"
         return (
-            "Every check passed, but a step after the checks could not finish. A registry "
+            f"{_CHECKS_MET}, but a step after the checks could not finish. A registry "
             f"maintainer looks into it; {run} shows why."
         )
     if proposal is None:
-        return "Every check passed. A test run from a branch opens no pull request."
+        return f"{_CHECKS_MET}. A test run from a branch opens no pull request."
     outcome = proposal.outcome
     if outcome in {Outcome.OPENED, Outcome.STANDS}:
         adds = (
@@ -879,17 +884,27 @@ def _proposal_verdict(
             if proposal.url
             else "this pull request"
         )
-        verdict = (
-            "Every check passed. A registry maintainer reviews the provider against the "
-            f"[rules of the community catalog]({RULES_URL}) and decides by merging "
-            f"{adds}; there is nothing more for you to do."
-        )
-        if proposal.reading is not None and proposal.url:
-            verdict += (
-                f"\n\nClaude, an AI model, read the release against the rules and "
-                f"{'passed' if proposal.reading is Verdict.PASS else 'held'} it; "
-                f"[the pull request]({proposal.url}) shows what the reading found."
+        if proposal.reading is Verdict.HOLD and proposal.url:
+            verdict = (
+                f"{_CHECKS_MET}.\n\n{_HOLD_WARNING}\n\n"
+                "Rules review: Claude, an AI model, held the release. "
+                f"[The pull request]({proposal.url}) shows what the reading found. "
+                "There is nothing more for you to do."
             )
+        else:
+            verdict = (
+                f"{_CHECKS_MET}. A registry maintainer reviews the provider against the "
+                f"[rules of the community catalog]({RULES_URL}) and decides by merging "
+                f"{adds}; there is nothing more for you to do."
+            )
+            if proposal.url:
+                if proposal.reading is Verdict.PASS:
+                    verdict += (
+                        "\n\nRules review: Claude, an AI model, passed the release. "
+                        f"[The pull request]({proposal.url}) shows what the reading found."
+                    )
+                else:
+                    verdict += "\n\nRules review: No AI reading is available."
         if proposal.others:
             links = ", ".join(f"[#{url.rsplit('/', 1)[-1]}]({url})" for url in proposal.others)
             verdict += (
@@ -899,10 +914,10 @@ def _proposal_verdict(
         return verdict
     if outcome == Outcome.CONFLICT:
         return (
-            "Every check passed. Before the provider can be added, a registry maintainer "
+            f"{_CHECKS_MET}. Before the provider can be added, a registry maintainer "
             f"resolves a conflict with [another pull request]({proposal.url})."
         )
-    return _NOT_PROPOSED.get(outcome, "Every check passed.")
+    return _NOT_PROPOSED.get(outcome, f"{_CHECKS_MET}.")
 
 
 def _proposed(report: AdmissionReport, provider: ProviderFile, lists: list[str]) -> str:
@@ -952,11 +967,12 @@ def _reading_section(
     if reading is None:
         return (
             f"{_READING_TITLE}: not read\n\nThe reading could not run, so this pull request holds "
-            "the checks only. To have the release read, a registry maintainer runs the workflow "
-            f"Admission for #{issue} again (Actions → Admission → Run workflow): a pull request "
-            f"with the reading then takes the place of this one. {_READ_AFTER_MERGE} It opens as "
-            "a draft: a registry maintainer who merges it without a reading marks it ready for "
-            "review first."
+            "the technical results only. To have the release read, a registry maintainer runs "
+            f"the workflow Admission for #{issue} again (Actions → Admission → Run workflow): "
+            "a pull request with the reading then takes the place of this one. "
+            f"{_READ_AFTER_MERGE} "
+            "It opens as a draft: a registry maintainer who merges it without a reading marks it "
+            "ready for review first."
         )
     intro = (
         f"Claude, an AI model, read release {code_span(report.tag or '')} in full against the "
@@ -984,10 +1000,7 @@ def _reading_section(
 def _after_merge(verdict: Verdict | None, issue: int) -> str:
     """Return what merging the pull request of a release with a reading of that verdict does."""
     if verdict is Verdict.HOLD:
-        return (
-            "**Merging also accepts this version**: this pull request lists it in "
-            f"`cleared_versions`, with #{issue} as the reason."
-        )
+        return f"This pull request records the override in `cleared_versions`, citing #{issue}."
     return (
         "Merging accepts this version: the release pipeline takes it minutes after the merge, "
         "with this reading as its first, and does not read it again."
