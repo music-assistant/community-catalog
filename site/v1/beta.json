@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-16T21:50:55Z",
+  "generated": "2026-12-16T22:50:23Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1422,7 +1422,7 @@
       "added": "2026-11-22T20:25:41Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0f766e\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"#fff\"/></svg>\n",
-      "latest": "0.6.2",
+      "latest": "0.7.0",
       "maintainers": [
         "riqiu"
       ],
@@ -1430,7 +1430,7 @@
         "codeowners": [
           "@riqiu"
         ],
-        "description": "Radio stations from Radioplayer, found by search, browsed by letter or listed by you, showing the artist, title and cover of what plays now, and the titles the station's stream carries, and the songs they played last, from the public Radioplayer feed; a song opens the matching tracks of your other music providers.",
+        "description": "Radio stations from Radioplayer in 13 European countries: search them, browse them by country or add your own. Shows the artist, title and cover of the song on air from the public Radioplayer feed, checked against the station's own stream so songs that never air are not shown, and the songs each station played last; a song opens the matching tracks of your other music providers.",
         "documentation": "https://github.com/riqiu/ma-radioplayer#readme",
         "domain": "radioplayer",
         "multi_instance": false,
@@ -1439,23 +1439,15 @@
           "radio"
         ],
         "requirements": [],
-        "stage": "alpha",
+        "stage": "beta",
         "type": "music"
       },
-      "notes": "## Fixed\n\n- **A feed hiccup no longer drops the song** (#17). When the feed can't be reached for a moment, its last answer stands for up to 3 minutes more, instead of the stream's title showing for a minute. If the song ends while the feed is still down, the stream's title shows.\n- **A rate limit no longer reads as a station that is gone** (#17). A 408 or 429 from Radioplayer is a hiccup: playing a station found by search no longer fails with \"no stream for station\". After a 429 the provider sends Radioplayer nothing until the wait it names is over, at least a minute.\n- **The station's name is not an artist** (#17). In the stream's title, `Studio Brussel - Het Land van Ooit` on VRT Studio Brussel stays whole, without an artist, so it no longer reads as a song. This applies when the artist is the station's whole name or two or more of its words in a row; `MAGIC! - Rude` on Magic Radio stays a song.\n\n## Notes\n\n- During a 429 wait, stations found through the search can't be started, as their stream is looked up at Radioplayer. Stations from the settings play as usual.",
+      "notes": "## Changed\n\n- **Only songs that really air** (#18). Radioplayer's feed also lists songs some stations never air: songs queued in their playout system, adverts and test entries. The provider now checks the feed against the station's own stream: once a stream title names a song of the feed, only the stream decides when the song changes, and a song the feed lists but the station never airs is not shown.\n- **The station's name until the stream confirms the feed** (#18). A station shows its name and logo at the start rather than a song that may not be on air. The first stream title usually confirms the feed within seconds. This is remembered for 7 days, across restarts, and a station moved to another speaker keeps the song it shows.\n- **No fake progress bar** (#18). Some stations give every song the same length (180 or 200 seconds). Those lengths are now treated as unknown: no progress bar, and the song stays until the stream names the next one.\n- **Stage: beta.** The provider is feature complete for live radio. Browsing by genre, podcasts and recommended stations are left out on purpose; the README says why.\n\n## Notes\n\n- A station whose stream titles never name a song (ids or advert markers only) shows its name for a few minutes the first time, then the feed's song with a 20-second delay, as before. That is remembered for 7 days.\n- HLS stations are unchanged.",
       "reason": null,
       "reason_url": null,
       "repository": "riqiu/ma-radioplayer",
       "status": "listed",
       "versions": {
-        "0.5.1": {
-          "commit": "0e094cc6ea8588d1279ccfc8ba6656b63f2b95bd",
-          "content_hash": "06e995a73f04726d8791c9834faf92e4e50afcf778d542e52bfbcc50c3accd79",
-          "folder": "radioplayer",
-          "released": "2026-11-25T17:47:06Z",
-          "requirements": [],
-          "tag": "v0.5.1"
-        },
         "0.5.2": {
           "commit": "e51e7bb1b026608da3dc7be476e9324887a2f8a2",
           "content_hash": "56bb12a6882b32fa0fa2639ecf38644baa05536a71401be10b4701bf3224c09f",
@@ -1487,6 +1479,14 @@
           "released": "2026-12-14T10:32:51Z",
           "requirements": [],
           "tag": "v0.6.2"
+        },
+        "0.7.0": {
+          "commit": "ffdea3a968d1ab156d018fdc9184833fdf086041",
+          "content_hash": "2a920a05f87f9a710be108ff6734193e4d95d239accb34d8dfb22d4298a46051",
+          "folder": "radioplayer",
+          "released": "2026-12-16T22:45:13Z",
+          "requirements": [],
+          "tag": "v0.7.0"
         }
       }
     },

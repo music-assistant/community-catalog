@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-16T22:49:59Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-16T22:50:02Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-16T22:49:56Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "ffdea3a968d1ab156d018fdc9184833fdf086041",
+  "content_hash": "2a920a05f87f9a710be108ff6734193e4d95d239accb34d8dfb22d4298a46051",
+  "folder": "radioplayer",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0f766e\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"#fff\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@riqiu"
+    ],
+    "description": "Radio stations from Radioplayer in 13 European countries: search them, browse them by country or add your own. Shows the artist, title and cover of the song on air from the public Radioplayer feed, checked against the station's own stream so songs that never air are not shown, and the songs each station played last; a song opens the matching tracks of your other music providers.",
+    "documentation": "https://github.com/riqiu/ma-radioplayer#readme",
+    "domain": "radioplayer",
+    "multi_instance": false,
+    "name": "Radioplayer",
+    "provides": [
+      "radio"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "music"
+  },
+  "notes": "## Changed\n\n- **Only songs that really air** (#18). Radioplayer's feed also lists songs some stations never air: songs queued in their playout system, adverts and test entries. The provider now checks the feed against the station's own stream: once a stream title names a song of the feed, only the stream decides when the song changes, and a song the feed lists but the station never airs is not shown.\n- **The station's name until the stream confirms the feed** (#18). A station shows its name and logo at the start rather than a song that may not be on air. The first stream title usually confirms the feed within seconds. This is remembered for 7 days, across restarts, and a station moved to another speaker keeps the song it shows.\n- **No fake progress bar** (#18). Some stations give every song the same length (180 or 200 seconds). Those lengths are now treated as unknown: no progress bar, and the song stays until the stream names the next one.\n- **Stage: beta.** The provider is feature complete for live radio. Browsing by genre, podcasts and recommended stations are left out on purpose; the README says why.\n\n## Notes\n\n- A station whose stream titles never name a song (ids or advert markers only) shows its name for a few minutes the first time, then the feed's song with a 20-second delay, as before. That is remembered for 7 days.\n- HLS stations are unchanged.",
+  "reading": {
+    "base": "0.6.2",
+    "read": "2026-12-16T22:50:23Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-16T22:45:13Z",
+  "requirements": [],
+  "tag": "v0.7.0",
+  "version": "0.7.0"
+}
