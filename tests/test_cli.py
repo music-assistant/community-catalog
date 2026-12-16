@@ -457,7 +457,7 @@ def test_check_admission(files: Files, capsys: pytest.CaptureFixture[str]) -> No
     assert _run(files, "check-admission", results, "--comment", str(comment), "--proposal",
                 "success", "--outcome", "opened", "--pull-request", url) == 0  # fmt: skip
     out = capsys.readouterr().out
-    assert "Every check passed. A registry maintainer reviews" in out
+    assert "The release met the technical admission requirements." in out
     assert f"[the pull request that adds it]({url})" in out
     assert comment.read_text() == out.removesuffix("\n")
     # a declined proposal is never offered for merging

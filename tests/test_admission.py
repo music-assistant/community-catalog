@@ -310,7 +310,7 @@ def test_a_submission_that_passes(files: Files, github: FakeGitHub) -> None:
 
     assert passed
     assert text.startswith(
-        f"## Admission checks for ` {DOMAIN} `\n\nChecked {report.checked}: repository "
+        f"## Technical admission checks for ` {DOMAIN} `\n\nChecked {report.checked}: repository "
         f"[` {REPOSITORY} `](https://github.com/{REPOSITORY}), release "
         f"[` v1.0.0 `](https://github.com/{REPOSITORY}/releases/tag/v1.0.0) (commit "
         f"[` {COMMIT} `](https://github.com/{REPOSITORY}/tree/{COMMIT}/{DOMAIN})).\n\n"
@@ -320,7 +320,7 @@ def test_a_submission_that_passes(files: Files, github: FakeGitHub) -> None:
         "- ❌ Failed on the beta channel: ` load: ModuleNotFoundError: No module named 'x' `"
         in text
     )
-    assert "Every check passed. A registry maintainer reviews the provider against" in text
+    assert "The release met the technical admission requirements." in text
     assert f"[rules of the community catalog]({RULES_URL})" in text
 
 
@@ -362,7 +362,8 @@ def test_the_release_must_pass_on_a_channel(files: Files, github: FakeGitHub) ->
     assert not other
     assert "- ⚪ Not checked on the beta channel" in failed_text
     assert "- ❌ Failed on the nightly channel:" in failed_text
-    assert "Not every check passed. Fix what failed, then edit this issue" in failed_text
+    assert "The technical admission requirements were not met." in failed_text
+    assert "Fix what failed, then edit this issue" in failed_text
     assert "close and reopen it after you publish a new release" in failed_text
 
 
@@ -477,7 +478,7 @@ def test_a_submission_that_cannot_be_checked(
     assert load_model(files.root / "work" / PLAN_FILE, CheckPlan).channels == {}
     passed, text = check_admission(load_registry(files.root), report, [], run_url=RUN_URL)
     assert not passed
-    assert text.startswith("## Admission checks\n\nChecked ")
+    assert text.startswith("## Technical admission checks\n\nChecked ")
     assert "This issue is not a valid submission, so nothing was checked:" in text
     assert f"The [form]({FORM_URL}) says what each field holds." in text
 
@@ -516,7 +517,7 @@ def test_what_was_checked_links_to_github(
     _, text = check_admission(load_registry(files.root), report, [])
 
     assert text.startswith(
-        f"## Admission checks\n\nChecked {CHECKED}: repository "
+        f"## Technical admission checks\n\nChecked {CHECKED}: repository "
         f"[` {REPOSITORY} `](https://github.com/{REPOSITORY}), release {release} "
         f"(commit {linked_commit}).\n\n"
     )
@@ -792,7 +793,7 @@ def test_a_refusal_is_quoted_as_code(files: Files) -> None:
 
     assert not passed
     assert text.startswith(
-        f"## Admission checks\n\nChecked {CHECKED}: the issue.\n\n"
+        f"## Technical admission checks\n\nChecked {CHECKED}: the issue.\n\n"
         "This issue is not a valid submission"
     )
     assert f"\n`````\n{refusal}\n`````\n" in text
@@ -805,7 +806,7 @@ def test_checks_that_could_not_run(files: Files) -> None:
     passed, text = check_admission(load_registry(files.root), None, [], run_url=RUN_URL)
 
     assert not passed
-    assert text.startswith("## Admission checks\n\nThe checks could not finish.")
+    assert text.startswith("## Technical admission checks\n\nThe checks could not finish.")
     assert f"[The run of these checks]({RUN_URL})" in text
 
 
@@ -853,12 +854,13 @@ def test_the_result_says_what_became_of_the_pull_request(
 
 def test_a_comment_holds_the_result_up_to_its_limit() -> None:
     """A result too long for a comment on GitHub is replaced by where to find it."""
-    result = "## Admission checks for ` sample_music `\n\n- ✅ The domain is free\n"
+    result = "## Technical admission checks for ` sample_music `\n\n- ✅ The domain is free\n"
     long = result + "x" * MAX_COMMENT_SIZE
 
     assert admission_comment(result, RUN_URL) == result
     assert admission_comment(long, RUN_URL) == (
-        "## Admission checks\n\nThe result is too long for a comment; it is in the summary of "
+        "## Technical admission checks\n\nThe result is too long for a comment; it is in the "
+        "summary of "
         f"[the run of these checks]({RUN_URL}).\n"
     )
 
@@ -1019,7 +1021,7 @@ def test_the_reading_opens_the_pull_request(files: Files, github: FakeGitHub) ->
     ]
     assert pull_request_reading(text) is Verdict.PASS
     section = text.index("## Reading against the catalog rules: passed\n")
-    assert text.index("Adds ` providers/") < section < text.index("## Admission checks")
+    assert text.index("Adds ` providers/") < section < text.index("## Technical admission checks")
     assert (
         "Claude, an AI model, read release ` v1.0.0 ` in full against the [rules of the "
         f"community catalog]({RULES_URL}) and passed it." in text
@@ -1064,9 +1066,11 @@ def test_merging_a_held_admission_accepts_its_version(files: Files, github: Fake
         CONTENT_HASH,
     )
     assert (
-        "**Merging also accepts this version**: this pull request lists it in "
-        f"`cleared_versions`, with #{ISSUE} as the reason." in pull["body"]
+        "> [!WARNING]\n> **Manual rules review required.** Merging the pull request overrides "
+        "the hold and accepts this release." in pull["body"]
     )
+    assert pull["body"].index("> [!WARNING]") < pull["body"].index("## Reading against")
+    assert "The release met the technical admission requirements." in pull["body"]
     assert _consistent(github, pull)
     # what CI validates in the pull request: main with its provider.json, without a version file
     files.write(f"providers/{DOMAIN}/provider.json", content.decode())
@@ -1324,11 +1328,19 @@ def test_a_release_read_before_is_not_read_again(files: Files, github: FakeGitHu
     proposed = ProviderFile.from_dict(json.loads(content))
     assert proposed.admission_reading is not None
     assert proposed.admission_reading.verdict is Verdict.HOLD
-    assert "**Merging also accepts this version**" in new["body"]
+    assert "> [!WARNING]\n> **Manual rules review required.**" in new["body"]
     assert _consistent(github, new)
     # the pull request it carries the reading of stands for the next run
     proposal = _propose(files, github, _passed())
     assert (proposal.outcome, proposal.url) == (Outcome.STANDS, new["html_url"])
+    _, text = check_admission(
+        load_registry(files.root),
+        _passed(),
+        [_results("nightly", passed=True)],
+        proposal=proposal,
+    )
+    assert "> [!WARNING]\n> **Manual rules review required.**" in text
+    assert f"[The pull request]({new['html_url']}) shows what the reading found." in text
 
 
 def test_the_text_of_the_reading_is_shown_as_code(files: Files, github: FakeGitHub) -> None:
@@ -1382,30 +1394,36 @@ def test_a_reading_cannot_be_forged_by_the_text_of_a_submission(
     [
         (
             Verdict.PASS,
-            f"read the release against the rules and passed it; [the pull request]({PULL}) shows",
+            "Rules review: Claude, an AI model, passed the release.",
         ),
         (
             Verdict.HOLD,
-            f"read the release against the rules and held it; [the pull request]({PULL}) shows",
+            "Rules review: Claude, an AI model, held the release.",
         ),
-        (None, None),
+        (None, "Rules review: No AI reading is available."),
     ],
     ids=["pass", "hold", "not read"],
 )
 def test_the_result_names_the_verdict_of_the_reading(
-    files: Files, reading: Verdict | None, line: str | None
+    files: Files, reading: Verdict | None, line: str
 ) -> None:
     """The comment on the issue says in one line what the reading decided, with the link."""
-    _, text = check_admission(
+    passed, text = check_admission(
         load_registry(files.root),
         _passed(),
         [_results("nightly", passed=True)],
         proposal=Proposal(Outcome.OPENED, PULL, reading=reading),
     )
 
-    assert ("Claude, an AI model, read the release" in text) == (line is not None)
-    if line is not None:
-        assert line in text
+    assert passed
+    assert "The release met the technical admission requirements." in text
+    assert line in text
+    assert (f"[The pull request]({PULL}) shows" in text) == (reading is not None)
+    warning = (
+        "> [!WARNING]\n> **Manual rules review required.** Merging the pull request overrides "
+        "the hold and accepts this release."
+    )
+    assert (warning in text) == (reading is Verdict.HOLD)
 
 
 def test_the_commands_carry_the_verdict_of_the_reading(
@@ -1436,7 +1454,7 @@ def test_the_commands_carry_the_verdict_of_the_reading(
     assert main([*root, "check-admission", results, "--proposal", "success",
                  "--outcome", "opened", "--pull-request", pull["html_url"],
                  "--reading", "hold"]) == 0  # fmt: skip
-    assert "against the rules and held it;" in capsys.readouterr().out
+    assert "Rules review: Claude, an AI model, held the release." in capsys.readouterr().out
 
 
 def _interrupting(github: FakeGitHub, writes: int) -> Transport:
