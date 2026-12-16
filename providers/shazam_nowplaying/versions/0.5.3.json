@@ -42,6 +42,11 @@
     "type": "audio_analysis"
   },
   "notes": "- **A recognised track carries its Apple Music link.** When Shazam includes the recording's\n  Apple Music id, the report's `uri` is `apple_music://track/<id>` instead of the Shazam web\n  page, so a server that resolves the currently playing track can fetch the exact item for\n  favourites and playlists. No extra request is made; without a numeric id the uri is empty.\n- **The station or input name no longer joins the album string.** It is reported as\n  `description` instead, so the album stays clean for track lookup by name. Clients that show\n  the description beside the album (the Music Assistant server change) keep the source name\n  on the card.",
+  "reading": {
+    "base": "0.5.2",
+    "read": "2026-12-16T16:51:40Z",
+    "verdict": "pass"
+  },
   "released": "2026-12-16T13:38:48Z",
   "requirements": [
     "shazamio==0.9.0"

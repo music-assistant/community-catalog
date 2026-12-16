@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-16T08:50:45Z",
+  "generated": "2026-12-16T16:51:40Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -775,7 +775,7 @@
       "added": "2026-12-08T10:07:18Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"144\" height=\"144\" viewBox=\"9 0 144 144\"><path fill=\"#eb743b\" d=\"M82.789.258v144l61-35v-74Z\"/><path fill=\"#353070\" d=\"m77.789.258-61 35v74l61 35z\"/><path fill=\"#fffedb\" d=\"M116.789 106.458a6.1 6.1 0 0 0-8.6-.66 6.1 6.1 0 0 0-2.1 5.4c-1.9.7-4.3 1.4-5.3 1.3-.82-.043-1.3-.34-2.2-.97-1.2-.8-2.4-1.5-4.1-1.8 2.9-2.8 6-6.8 8.6-13a6.2 6.2 0 0 0 5-3c1.7-2.9.77-6.7-2.1-8.4a6.1 6.1 0 0 0-3.1-.86 6.2 6.2 0 0 0-5.3 3 6.1 6.1 0 0 0-.68 4.6 6.1 6.1 0 0 0 2.3 3.4c-4.1 9.2-9.2 13-13 15a2 2 0 0 0-.36.17c-1.2.53-2 .7-2.6.81v4c.28-.03 1.9-.12 4.2-1.2 5.3-1.4 6.8-.35 8.4.71 1 .69 2.3 1.6 4.3 1.7q.147.009.31.009c2.1 0 5.2-1 7-1.7a6.1 6.1 0 0 0 4.3 1.8 6.1 6.1 0 0 0 4-1.5 6.1 6.1 0 0 0 2.1-4.2 6.1 6.1 0 0 0-1.5-4.5m-16-17a2.11 2.11 0 0 1 3.6 2.2 2.1 2.1 0 0 1-1.8 1c-.38 0-.76-.1-1.1-.3a2.1 2.1 0 0 1-.96-1.3 2.1 2.1 0 0 1 .23-1.6m13 22a2.1 2.1 0 0 1-3-.22 2.1 2.1 0 0 1 .23-3 2.1 2.1 0 0 1 1.4-.51 2.1 2.1 0 0 1 2.1 2.3 2.1 2.1 0 0 1-.73 1.4m1-81a6.1 6.1 0 0 0-2.7-3.8 6.1 6.1 0 0 0-3.3-.94 6.1 6.1 0 0 0-5.2 2.8 6.1 6.1 0 0 0 .14 6.8c-3.6 4.1-8.7 4.3-9.9 4.3-3.7-1.6-7.2-2.2-10-2.3v4c2.4.14 5.6.69 8.7 2.1l.015.005c3.4 1.6 6.3 3.9 8.6 7a6 6 0 0 0-.38.54c-1.8 2.9-.94 6.6 1.9 8.4.98.62 2.1.95 3.3.95a6.1 6.1 0 0 0 5.2-2.9c1.8-2.9.95-6.6-1.9-8.5-1.4-.87-3.1-1.1-4.7-.76-1.5-2.2-3.3-4-5.3-5.6 2.5-.78 5.4-2.3 7.8-5.1a6.2 6.2 0 0 0 1.8.27 6.1 6.1 0 0 0 5.2-2.8 6.1 6.1 0 0 0 .8-4.6m-11 23a2.1 2.1 0 0 1 2.9-.66 2.1 2.1 0 0 1 .66 2.9 2.1 2.1 0 0 1-2.9.66 2.1 2.1 0 0 1-.66-2.9m6.4-20c-.6.95-1.9 1.3-2.9.65l-.096-.062a2.1 2.1 0 0 1-.56-2.9 2.1 2.1 0 0 1 1.8-.98 2.1 2.1 0 0 1 1.8 3.2\"/><path fill=\"#fffedb\" d=\"M122.789 71.458a6 6 0 0 0 2.1 2.6 6.1 6.1 0 0 0 3.6 1.1 6.1 6.1 0 0 0 5.2-2.8 6.1 6.1 0 0 0 .8-4.6 6.1 6.1 0 0 0-2.7-3.8 6.1 6.1 0 0 0-3.3-.94c-.12 0-.25.008-.38.018-.71-3.2-.92-7.8.035-11 .11.01.22.024.34.024a6.1 6.1 0 0 0 5.2-2.8 6.1 6.1 0 0 0 .8-4.6 6.1 6.1 0 0 0-2.7-3.8 6.1 6.1 0 0 0-3.3-.94 6.1 6.1 0 0 0-5.2 2.8 6.1 6.1 0 0 0 1 7.8c.021.02.048.037.071.059-1.3 4.5-1.1 10-.036 14-.14.13-.29.25-.43.4a6.3 6.3 0 0 0-.63.82 6.2 6.2 0 0 0-.71 1.6c-3.4.49-5.2 1.7-6.8 2.7-2 1.3-4 2.6-9.6 2.7-2-.23-3.6-.18-5.3-.12-1.4.052-2.9.1-4.8.003-1.3-.071-2.1-.88-3.5-2.4-1.8-2.1-4.2-4.6-9.4-5v4c3.3.3 4.8 1.9 6.4 3.7 1.5 1.7 3.2 3.6 6.3 3.8 2.1.11 3.8.052 5.2 0 2.5-.091 4.5-.16 7.9.68 2.6.64 12 9.7 15 14-.11.14-.22.28-.31.43-1.7 2.8-1 6.4 1.6 8.3.072.053.15.1.28.19.98.62 2.1.95 3.3.95a6.1 6.1 0 0 0 5.2-2.8 6.1 6.1 0 0 0 .8-4.6 6.1 6.1 0 0 0-2.7-3.8 6.1 6.1 0 0 0-4.8-.75c-2.6-4.2-8.7-10-13-14 1.8-.63 3-1.4 4.2-2.2 1.4-.93 2.6-1.7 4.9-2.1m3.9-27a2.1 2.1 0 0 1 1.8-.98c.4 0 .79.11 1.1.32.48.3.81.78.94 1.3a2.1 2.1 0 0 1-.28 1.6c-.6.95-1.9 1.3-2.9.65l-.093-.061a2.1 2.1 0 0 1-.56-2.8m0 23a2.1 2.1 0 0 1 1.8-.98c.4 0 .79.11 1.1.33.48.3.81.77.94 1.3a2.1 2.1 0 0 1-.28 1.6c-.6.95-1.9 1.3-2.9.65l-.093-.062a2.1 2.1 0 0 1-.56-2.8m0 26a2.1 2.1 0 0 1 1.8-.98c.4 0 .79.11 1.1.33.48.3.81.78.94 1.3a2.1 2.1 0 0 1-.28 1.6c-.6.95-1.9 1.3-2.9.65l-.093-.062a2.1 2.1 0 0 1-.56-2.9\"/><path fill=\"#eb743b\" d=\"M61.789 94.458c-.24 0-.48-.072-.69-.22a1.2 1.2 0 0 1-.29-1.7c.27-.39.52-.8.73-1.2a9 9 0 0 0-.5-9 1.2 1.2 0 1 1 2-1.3c2.2 3.4 2.4 7.7.63 11a12 12 0 0 1-.92 1.5 1.2 1.2 0 0 1-.99.51m5.6 2.9a1.2 1.2 0 0 1-.97-1.9c.45-.62.85-1.3 1.2-2a13 13 0 0 0-1.3-14 1.2 1.2 0 1 1 1.9-1.4 16 16 0 0 1 1.5 16c-.4.82-.88 1.6-1.4 2.3a1.2 1.2 0 0 1-.98.5m-11-5.9a1.2 1.2 0 0 1-1-1.8 4.8 4.8 0 0 0 .18-4.4 1.208 1.208 0 0 1 2.2-1 7.2 7.2 0 0 1-.27 6.6 1.2 1.2 0 0 1-1.1.61\"/><path fill=\"#fffedb\" d=\"M73.789 36.458c-10 0-20 3.7-27 9.5-6.9 6.4-11 16-10 28a4 4 0 0 0-3.4 3.9v18a4 4 0 0 0 4 4h2c.32 0 .62-.047.91-.12v1.6c0 2.2 1.6 4 3.5 4h1.9c1.9 0 3.5-1.8 3.5-4v-30c0-2.2-1.6-4-3.5-4h-1.9c-1.7 0-3.1 1.4-3.4 3.3.065-1.9.2-3.7.44-5.1 1.2-7.2 4.1-13 8.7-17 5.7-5.2 15-8.6 24-8.6 1 0 3.2.043 4.3.14v-3.5c-1.2-.12-3.2-.15-4.3-.15zm-34 59a2.7 2.7 0 0 1-2.7-2.6v-12a2.7 2.7 0 0 1 2.7-2.7h.91v17z\"/></svg>\n",
-      "latest": "0.1.1",
+      "latest": "0.2.0",
       "maintainers": [
         "Tommatheussen"
       ],
@@ -783,18 +783,19 @@
         "codeowners": [
           "@Tommatheussen"
         ],
-        "description": "Browse your ListenBrainz Weekly Jams and Weekly Exploration playlists and play matching tracks from your Music Assistant music sources.",
+        "description": "Browse your personalized ListenBrainz playlists and play matching tracks from your Music Assistant music sources.",
         "documentation": "https://github.com/Tommatheussen/music-assistant-listenbrainz-playlists#readme",
         "domain": "listenbrainz_playlists",
-        "multi_instance": false,
+        "multi_instance": true,
         "name": "ListenBrainz Playlists",
         "provides": [],
         "requirements": [],
+        "self_service": false,
         "stage": "alpha",
         "support_url": "https://github.com/Tommatheussen/music-assistant-listenbrainz-playlists",
         "type": "plugin"
       },
-      "notes": "Patch release to add missing logo and added some debug logging",
+      "notes": "> **Upgrade note**: To ensure existing installations use the new per-instance IDs, we recommend removing your configured ListenBrainz Playlists instance under Settings → Plugins and adding it again after updating. Reinstalling the Marketplace package alone does not reset its configuration.\n\n**What’s new**\n- Added optional yearly playlists: Top Discoveries and Top Missed Recordings (#10)\n- Added Daily Jams, when available for your ListenBrainz account (#11)\n- Added support for multiple plugin instances with different ListenBrainz usernames (#8)\n- Added optional rotating library playlists with stable IDs for automations (#6 and #9)\n- Added a Keep old playlists setting to retain cached playlists that ListenBrainz no longer lists, instead of removing them from Music Assistant (#5)\n- Preload MusicBrainz metadata for Jams and exploration playlists to help reduce track-matching delays when opening or playing them. Yearly playlists are excluded from this background warming (#7)",
       "reason": null,
       "reason_url": null,
       "repository": "Tommatheussen/music-assistant-listenbrainz-playlists",
@@ -815,6 +816,14 @@
           "released": "2026-12-09T12:37:09Z",
           "requirements": [],
           "tag": "0.1.1"
+        },
+        "0.2.0": {
+          "commit": "62b23075e5dd53fd687daa4cdac75f3f27b6dfc2",
+          "content_hash": "f34ba561b44428fc2bb58d50d3a11c59a21783773420fe9e4ba56f8bc9540f29",
+          "folder": "listenbrainz_playlists",
+          "released": "2026-12-16T16:46:50Z",
+          "requirements": [],
+          "tag": "0.2.0"
         }
       }
     },
@@ -1594,7 +1603,7 @@
       "added": "2026-11-28T22:21:02Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\">\n  <title>Shazam Now Playing</title>\n  <path fill=\"#3b82f6\" d=\"M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z\"/>\n  <path fill=\"#1e3a8a\" d=\"M6 10a1 1 0 0 1 2 0 4 4 0 0 0 8 0 1 1 0 0 1 2 0 6 6 0 0 1-5 5.9V19h2.5a1 1 0 0 1 0 2h-7a1 1 0 0 1 0-2H11v-3.1A6 6 0 0 1 6 10z\"/>\n  <circle cx=\"18.5\" cy=\"6.5\" r=\"1.5\" fill=\"#f59e0b\"/>\n</svg>\n",
-      "latest": "0.5.2",
+      "latest": "0.5.3",
       "maintainers": [
         "mikekacz"
       ],
@@ -1619,22 +1628,12 @@
         "stage": "beta",
         "type": "audio_analysis"
       },
-      "notes": "Two features contributed by `lichuu`, both made opt-in so no existing install changes behaviour\nor talks to a new host without being asked, plus the hardening they needed.\n\n- **Full-size Apple artwork** (pull request #3, thanks `lichuu`). Shazam links 400x400 covers;\n  *Use full-size Apple artwork* asks Apple's artwork server for 1200x1200 instead, which looks\n  sharp on a TV or dashboard. Off by default, because each cover then downloads about five times\n  larger. Apple never upscales past the original, so a small source is returned as it is. The URL\n  rewrite matches the host exactly and leaves a URL carrying a query string alone.\n- **Track length from Apple for a record the library does not know** (pull request #4, thanks\n  `lichuu`). *Look up the length on Apple* asks Apple's public catalogue (`itunes.apple.com`,\n  no key) for the length of the recording Shazam matched, by the id most answers carry, so the\n  end of a track outside the library can be armed instead of relying on the fixed 180 s. Off by\n  default as it is a second outbound host. One request per track, cached; an empty answer is\n  cached as \"Apple does not carry it\".\n- **A failing Apple is not asked once per track.** A failed lookup (host unreachable, or junk\n  answer) is not cached but holds off every further request for *Back off from Apple after a\n  failure* (`apple_retry_seconds`, 120 s by default), so a dead host cannot add the 5 s timeout to\n  every answer. A length shorter than a second is ignored, mirroring the library's own guard, so a\n  junk value cannot arm the track immediately and pin the cadence to the quick interval.",
+      "notes": "- **A recognised track carries its Apple Music link.** When Shazam includes the recording's\n  Apple Music id, the report's `uri` is `apple_music://track/<id>` instead of the Shazam web\n  page, so a server that resolves the currently playing track can fetch the exact item for\n  favourites and playlists. No extra request is made; without a numeric id the uri is empty.\n- **The station or input name no longer joins the album string.** It is reported as\n  `description` instead, so the album stays clean for track lookup by name. Clients that show\n  the description beside the album (the Music Assistant server change) keep the source name\n  on the card.",
       "reason": null,
       "reason_url": null,
       "repository": "mikekacz/music-assistant-shazam",
       "status": "listed",
       "versions": {
-        "0.4.0": {
-          "commit": "a10bfc036b1d4dc0c0e424acf5ead77c21cdda71",
-          "content_hash": "dfa9b3b5ebb39e03fe2ef130a794f9c29cf37e49413a15116c487d1cae752d8f",
-          "folder": "shazam_nowplaying",
-          "released": "2026-11-30T21:07:20Z",
-          "requirements": [
-            "shazamio==0.9.0"
-          ],
-          "tag": "v0.4.0"
-        },
         "0.4.1": {
           "commit": "440cf16a897ef3794ba8256d9e35a569628c2e2d",
           "content_hash": "dcc4da90b69381be6161bcb3096ff236e255f9234af31ffb027494f00062d831",
@@ -1674,6 +1673,16 @@
             "shazamio==0.9.0"
           ],
           "tag": "v0.5.2"
+        },
+        "0.5.3": {
+          "commit": "940296016fb79dae1b14f845ce9f25e50807d091",
+          "content_hash": "797c8ebbe6772be0d4c2fb690951788da14c39ef55a3dd5628cfbc721135217d",
+          "folder": "shazam_nowplaying",
+          "released": "2026-12-16T13:38:48Z",
+          "requirements": [
+            "shazamio==0.9.0"
+          ],
+          "tag": "v0.5.3"
         }
       }
     },
