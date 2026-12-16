@@ -1,17 +1,17 @@
 {
   "checks": {
     "2.11": {
-      "checked": "2026-12-15T23:50:10Z",
+      "checked": "2026-12-16T05:26:34Z",
       "passed": true,
       "reason": null
     },
     "beta": {
-      "checked": "2026-12-15T23:49:05Z",
+      "checked": "2026-12-16T05:24:27Z",
       "passed": true,
       "reason": null
     },
     "nightly": {
-      "checked": "2026-12-15T23:50:27Z",
+      "checked": "2026-12-16T05:26:15Z",
       "passed": false,
       "reason": "dependencies: Requirements of yandex_smarthome clash with server: error: No solution found when resolving dependencies cause: Because you require ya-passport-auth[ma]==2.2.0 and ya-passport-auth==2.2.1, we can conclude that your requirements are unsatisfiable."
     }
