@@ -104,7 +104,7 @@ _BRANCH = re.compile(rf"{BRANCH_PREFIX}([a-z][a-z0-9_]*)-([1-9][0-9]*)")
 _TITLE = "## Technical admission checks"
 _GITHUB_URL = "https://github.com"
 _READING_TITLE = "## Reading against the catalog rules"
-_TECHNICAL_PASS = "The release met the technical admission requirements"
+_CHECKS_MET = "The release met the technical admission requirements"
 _HOLD_WARNING = (
     "> [!WARNING]\n"
     "> **Manual rules review required.** Merging the pull request overrides the hold and "
@@ -122,12 +122,9 @@ _READ_AFTER_MERGE = (
 )
 # what happens next for a submission whose checks passed and that gets no pull request
 _NOT_PROPOSED = {
-    Outcome.CLOSED: (
-        f"{_TECHNICAL_PASS}, but the issue was closed, so the submission is withdrawn."
-    ),
+    Outcome.CLOSED: f"{_CHECKS_MET}, but the issue was closed, so the submission is withdrawn.",
     Outcome.CHANGED: (
-        f"{_TECHNICAL_PASS}, but the issue changed while it was checked, so this result does "
-        "not count."
+        f"{_CHECKS_MET}, but the issue changed while it was checked, so this result does not count."
     ),
 }
 
@@ -370,10 +367,9 @@ def propose_admission(
     )[1]
     what = _proposed(report, provider, _lists_added(reserved, moved, provider.domain))
     read = "" if shown is None else f"{_reading_marker(report, shown)}\n"
-    warning = f"{_HOLD_WARNING}\n\n" if shown is Verdict.HOLD else ""
     body = (
         f"{marker}\n{read}Closes #{issue}\n\n{what}\n\n"
-        f"{warning}"
+        f"{_HOLD_WARNING + '\n\n' if shown is Verdict.HOLD else ''}"
         f"{_holds_section(github, repository, report)}"
         f"{_reading_section(report, reading, issue, earlier)}\n\n"
         f"{admission_comment(result, run_url)}"
@@ -876,11 +872,11 @@ def _proposal_verdict(
     if proposal_failed:
         run = f"[the run]({run_url})" if run_url else "the run"
         return (
-            f"{_TECHNICAL_PASS}, but a step after the checks could not finish. A registry "
+            f"{_CHECKS_MET}, but a step after the checks could not finish. A registry "
             f"maintainer looks into it; {run} shows why."
         )
     if proposal is None:
-        return f"{_TECHNICAL_PASS}. A test run from a branch opens no pull request."
+        return f"{_CHECKS_MET}. A test run from a branch opens no pull request."
     outcome = proposal.outcome
     if outcome in {Outcome.OPENED, Outcome.STANDS}:
         adds = (
@@ -890,14 +886,14 @@ def _proposal_verdict(
         )
         if proposal.reading is Verdict.HOLD and proposal.url:
             verdict = (
-                f"{_TECHNICAL_PASS}.\n\n{_HOLD_WARNING}\n\n"
+                f"{_CHECKS_MET}.\n\n{_HOLD_WARNING}\n\n"
                 "Rules review: Claude, an AI model, held the release. "
                 f"[The pull request]({proposal.url}) shows what the reading found. "
                 "There is nothing more for you to do."
             )
         else:
             verdict = (
-                f"{_TECHNICAL_PASS}. A registry maintainer reviews the provider against the "
+                f"{_CHECKS_MET}. A registry maintainer reviews the provider against the "
                 f"[rules of the community catalog]({RULES_URL}) and decides by merging "
                 f"{adds}; there is nothing more for you to do."
             )
@@ -918,10 +914,10 @@ def _proposal_verdict(
         return verdict
     if outcome == Outcome.CONFLICT:
         return (
-            f"{_TECHNICAL_PASS}. Before the provider can be added, a registry maintainer "
+            f"{_CHECKS_MET}. Before the provider can be added, a registry maintainer "
             f"resolves a conflict with [another pull request]({proposal.url})."
         )
-    return _NOT_PROPOSED.get(outcome, f"{_TECHNICAL_PASS}.")
+    return _NOT_PROPOSED.get(outcome, f"{_CHECKS_MET}.")
 
 
 def _proposed(report: AdmissionReport, provider: ProviderFile, lists: list[str]) -> str:
@@ -973,7 +969,8 @@ def _reading_section(
             f"{_READING_TITLE}: not read\n\nThe reading could not run, so this pull request holds "
             "the technical results only. To have the release read, a registry maintainer runs "
             f"the workflow Admission for #{issue} again (Actions → Admission → Run workflow): "
-            f"a pull request with the reading then takes the place of this one. {_READ_AFTER_MERGE} "
+            "a pull request with the reading then takes the place of this one. "
+            f"{_READ_AFTER_MERGE} "
             "It opens as a draft: a registry maintainer who merges it without a reading marks it "
             "ready for review first."
         )
