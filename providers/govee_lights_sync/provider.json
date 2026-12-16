@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-16T19:35:26Z",
+  "admission_reading": {
+    "content_hash": "47e249ce16c4665a47ba0c95ff1a20e96987ba42fd208ca5b4015d9ff2fd1df9",
+    "read": "2026-12-16T19:37:09Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "govee_lights_sync",
+  "folder": "govee_lights_sync",
+  "owner_id": 196827304,
+  "repository": "amenne5/Govee-Music-Assistant-Sync",
+  "repository_id": 1499684948
+}
