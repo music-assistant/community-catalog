@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-15T19:31:18Z",
+  "admission_reading": {
+    "content_hash": "4cdcae435212b3f7cbdd9fc04aa34a6dfbf14496b15f59507db8eb8ee401351d",
+    "read": "2026-12-15T19:33:09Z",
+    "verdict": "pass",
+    "version": "0.3.1"
+  },
+  "domain": "music_quiz_plus",
+  "folder": "music_quiz_plus",
+  "owner_id": 240229662,
+  "repository": "dwilke99/music-assistant-quiz-plus",
+  "repository_id": 1497544531
+}
