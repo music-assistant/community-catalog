@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-16T19:50:28Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-16T19:50:14Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-16T19:50:25Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "2c0af3f73fa2ab506f0b070629d1605f18fcffe1",
+  "content_hash": "1ae915091d22e8e459212711a83b9fd8ef0ea679dbdb24241306c36820de8255",
+  "folder": "music_quiz_plus",
+  "icon_svg": null,
+  "manifest": {
+    "builtin": false,
+    "codeowners": [
+      "@dwilke99"
+    ],
+    "description": "Companion TV screen, smart song snippets and new games (guess the year, AI background questions) for the Music Quiz.",
+    "documentation": "https://github.com/dwilke99/music-assistant-quiz-plus",
+    "domain": "music_quiz_plus",
+    "icon": "television-play",
+    "multi_instance": false,
+    "name": "Musikquiz Plus",
+    "page": {
+      "icon": "mdi-television-play",
+      "label": "Musikquiz Plus",
+      "scope": "players.read"
+    },
+    "provides": [
+      "fun"
+    ],
+    "requirements": [
+      "segno==1.6.6"
+    ],
+    "type": "plugin"
+  },
+  "notes": "Behoben: Die QR-Codes zum Mitmachen und für den Fernseher werden wieder angezeigt.\n\nNeuer Look: Spielleitung, Handy-Seite und Fernseher sehen jetzt aus wie das eingebaute Musikquiz von Music Assistant.\n\nFarben, Karten, Symbole und Avatare von Music Assistant, in Hell und Dunkel (folgt dem Gerät)\nSpielleitung: neues Spiel in fünf Schritten (Spielart, Musik, Einstellungen, Wiedergabe, Übersicht), Steuerleiste mit „Quiz starten“, „Antwort anzeigen“ und „Nächste Runde“, Karten „Erraten“ und „Rangliste“\n„Spieler einladen“ und „Fernseher“ zeigen den QR-Code mit „Link kopieren“\nHandy: Beitreten mit Namen, Zeitbalken, Auflösung mit „Richtig!“ oder „Leider falsch“, Endstand mit „Dein Spiel“\nFernseher: großer Titel, Rundenanzeige, Countdown-Ring, Rangliste mit Punkten der Runde",
+  "reading": {
+    "base": "0.3.1",
+    "read": "2026-12-16T19:51:11Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-16T18:55:27Z",
+  "requirements": [
+    "segno==1.6.6"
+  ],
+  "tag": "v0.4.0",
+  "version": "0.4.0"
+}

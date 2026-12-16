@@ -1,0 +1,50 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-16T19:50:20Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-16T19:50:04Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-16T19:50:16Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "eb0fe536cefa68addbe14d09d1a52dc6fe5d54fa",
+  "content_hash": "7438ca2a85b9071472fdf6186fad5c3d2def3852e5fcfcbdcf5a6eff5bb526cf",
+  "folder": "multichannel_audio",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@iVolt1"
+    ],
+    "description": "Play 5.1/7.1 surround audio through a multichannel PulseAudio sink (e.g. Creative X-Fi, HD Audio surround cards), or with each channel pair on its own AirPlay receiver, sent with Music Assistant's own AirPlay sender.",
+    "documentation": "https://github.com/iVolt1/ma-multichannel-audio#readme",
+    "domain": "multichannel_audio",
+    "multi_instance": true,
+    "name": "Multichannel Audio Out",
+    "requirements": [
+      "numpy>=2.3"
+    ],
+    "stage": "experimental",
+    "type": "player"
+  },
+  "notes": "## v0.2.0 – AirPlay outputs\n\nMultichannel playback no longer needs a multichannel sound card. A multichannel player can now play each channel pair of a 5.1 or 7.1 file on its own AirPlay receiver, using Music Assistant's own AirPlay sender.\n\n### New\n- **AirPlay output type**: choose an AirPlay receiver for each pair (front, center/sub, rear, side) instead of a PulseAudio sink.\n- **AirPlay 2 first**: each receiver plays AirPlay 2 on the AirPlay provider's shared PTP clock. If a receiver turns that down, the player falls back to the AirPlay 2 compatibility flow, then to AirPlay 1.\n- **All pairs start together**: the senders run on the server's audio timeline. Each gets a second of audio before it starts, and the player waits for every receiver's clock to be ready, so all pairs start at the same moment.\n- **24-bit**: the set plays at 48 kHz 24-bit when Music Assistant's AirPlay sends 24-bit to every receiver in it. Otherwise it plays at 44.1 kHz 16-bit, and the log names the receivers that keep it at 16-bit.\n- **Volume**: the player's volume and mute set the receivers' own volume. The audio itself is no longer scaled.\n- **Audio details**: the player's audio-details panel now shows a multichannel file's input format, its processing and the output format.\n\n### Fixed\n- The progress bar no longer runs ahead of the audio, and seeking and skipping line up again.\n- The PulseAudio client library is only required when a PulseAudio sink is configured.\n\n### Notes\n- Changing a receiver's 24-bit setting in Music Assistant needs a reload of the provider before the multichannel player picks it up.\n- Music Assistant's volume normalization and DSP don't apply to multichannel files.\n- Known issue: an AirPlay player's ID is built from its receivers, so changing the receivers creates a new player, and its settings start fresh.\n\n**Full changelog**: https://github.com/iVolt1/ma-multichannel-audio/compare/v0.1.6...v0.2.0",
+  "reading": {
+    "base": "0.1.6",
+    "read": "2026-12-16T19:51:03Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-16T19:03:20Z",
+  "requirements": [
+    "numpy>=2.3"
+  ],
+  "tag": "v0.2.0",
+  "version": "0.2.0"
+}

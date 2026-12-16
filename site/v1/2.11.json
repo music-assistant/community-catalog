@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-16T16:51:40Z",
+  "generated": "2026-12-16T19:51:11Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -919,7 +919,7 @@
       "added": "2026-11-20T17:40:56Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "0.1.6",
+      "latest": "0.2.0",
       "maintainers": [
         "iVolt1"
       ],
@@ -927,7 +927,7 @@
         "codeowners": [
           "@iVolt1"
         ],
-        "description": "Play 5.1/7.1 surround audio through a multichannel PulseAudio sink (e.g. Creative X-Fi, HD Audio surround cards).",
+        "description": "Play 5.1/7.1 surround audio through a multichannel PulseAudio sink (e.g. Creative X-Fi, HD Audio surround cards), or with each channel pair on its own AirPlay receiver, sent with Music Assistant's own AirPlay sender.",
         "documentation": "https://github.com/iVolt1/ma-multichannel-audio#readme",
         "domain": "multichannel_audio",
         "multi_instance": true,
@@ -938,22 +938,12 @@
         "stage": "experimental",
         "type": "player"
       },
-      "notes": "## Changes\n\n- Gapless albums: set the player's Playback method (in its Generic settings) to \"Track by track, queued on the player\", and the next track plays on into the open sinks without a gap. The default, \"Track by track, started by Music Assistant\", is unchanged. A track with a different channel count than the one before, such as a stereo track after a 5.1 file, still starts after a short gap. Needs a server with playback methods (the 2.11 nightlies on); older servers are unchanged (#11, thanks vingerha for finding the issue testing).",
+      "notes": "## v0.2.0 – AirPlay outputs\n\nMultichannel playback no longer needs a multichannel sound card. A multichannel player can now play each channel pair of a 5.1 or 7.1 file on its own AirPlay receiver, using Music Assistant's own AirPlay sender.\n\n### New\n- **AirPlay output type**: choose an AirPlay receiver for each pair (front, center/sub, rear, side) instead of a PulseAudio sink.\n- **AirPlay 2 first**: each receiver plays AirPlay 2 on the AirPlay provider's shared PTP clock. If a receiver turns that down, the player falls back to the AirPlay 2 compatibility flow, then to AirPlay 1.\n- **All pairs start together**: the senders run on the server's audio timeline. Each gets a second of audio before it starts, and the player waits for every receiver's clock to be ready, so all pairs start at the same moment.\n- **24-bit**: the set plays at 48 kHz 24-bit when Music Assistant's AirPlay sends 24-bit to every receiver in it. Otherwise it plays at 44.1 kHz 16-bit, and the log names the receivers that keep it at 16-bit.\n- **Volume**: the player's volume and mute set the receivers' own volume. The audio itself is no longer scaled.\n- **Audio details**: the player's audio-details panel now shows a multichannel file's input format, its processing and the output format.\n\n### Fixed\n- The progress bar no longer runs ahead of the audio, and seeking and skipping line up again.\n- The PulseAudio client library is only required when a PulseAudio sink is configured.\n\n### Notes\n- Changing a receiver's 24-bit setting in Music Assistant needs a reload of the provider before the multichannel player picks it up.\n- Music Assistant's volume normalization and DSP don't apply to multichannel files.\n- Known issue: an AirPlay player's ID is built from its receivers, so changing the receivers creates a new player, and its settings start fresh.\n\n**Full changelog**: https://github.com/iVolt1/ma-multichannel-audio/compare/v0.1.6...v0.2.0",
       "reason": null,
       "reason_url": null,
       "repository": "iVolt1/ma-multichannel-audio",
       "status": "listed",
       "versions": {
-        "0.1.2": {
-          "commit": "cdb76d8b37b1f8ff096e2ebf4cb8f970a3950f5c",
-          "content_hash": "996708a8e13fe3edc2dee5469653348fd4ca9b749962d53c40c0407173d9abec",
-          "folder": "multichannel_audio",
-          "released": "2026-12-02T20:45:18Z",
-          "requirements": [
-            "numpy>=2.3"
-          ],
-          "tag": "v0.1.2"
-        },
         "0.1.3": {
           "commit": "be42382597e52ffe6a79f3755ec0d6459902f320",
           "content_hash": "ea2ef9a4c9e5742beacbb70d31c96dd71067e1064698b271cde2bb637523bfaf",
@@ -993,6 +983,16 @@
             "numpy>=2.3"
           ],
           "tag": "v0.1.6"
+        },
+        "0.2.0": {
+          "commit": "eb0fe536cefa68addbe14d09d1a52dc6fe5d54fa",
+          "content_hash": "7438ca2a85b9071472fdf6186fad5c3d2def3852e5fcfcbdcf5a6eff5bb526cf",
+          "folder": "multichannel_audio",
+          "released": "2026-12-16T19:03:20Z",
+          "requirements": [
+            "numpy>=2.3"
+          ],
+          "tag": "v0.2.0"
         }
       }
     },
@@ -1000,7 +1000,7 @@
       "added": "2026-12-15T19:31:18Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "0.3.1",
+      "latest": "0.4.0",
       "maintainers": [
         "dwilke99"
       ],
@@ -1028,7 +1028,7 @@
         ],
         "type": "plugin"
       },
-      "notes": "**Full Changelog**: https://github.com/dwilke99/music-assistant-quiz-plus/compare/v0.3.0...v0.3.1",
+      "notes": "Behoben: Die QR-Codes zum Mitmachen und für den Fernseher werden wieder angezeigt.\n\nNeuer Look: Spielleitung, Handy-Seite und Fernseher sehen jetzt aus wie das eingebaute Musikquiz von Music Assistant.\n\nFarben, Karten, Symbole und Avatare von Music Assistant, in Hell und Dunkel (folgt dem Gerät)\nSpielleitung: neues Spiel in fünf Schritten (Spielart, Musik, Einstellungen, Wiedergabe, Übersicht), Steuerleiste mit „Quiz starten“, „Antwort anzeigen“ und „Nächste Runde“, Karten „Erraten“ und „Rangliste“\n„Spieler einladen“ und „Fernseher“ zeigen den QR-Code mit „Link kopieren“\nHandy: Beitreten mit Namen, Zeitbalken, Auflösung mit „Richtig!“ oder „Leider falsch“, Endstand mit „Dein Spiel“\nFernseher: großer Titel, Rundenanzeige, Countdown-Ring, Rangliste mit Punkten der Runde",
       "reason": null,
       "reason_url": null,
       "repository": "dwilke99/music-assistant-quiz-plus",
@@ -1043,6 +1043,16 @@
             "segno==1.6.6"
           ],
           "tag": "v0.3.1"
+        },
+        "0.4.0": {
+          "commit": "2c0af3f73fa2ab506f0b070629d1605f18fcffe1",
+          "content_hash": "1ae915091d22e8e459212711a83b9fd8ef0ea679dbdb24241306c36820de8255",
+          "folder": "music_quiz_plus",
+          "released": "2026-12-16T18:55:27Z",
+          "requirements": [
+            "segno==1.6.6"
+          ],
+          "tag": "v0.4.0"
         }
       }
     },
@@ -1148,7 +1158,7 @@
       "added": "2026-12-07T18:42:40Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#125740\"/><path d=\"M32 7 20 25h6L15 40h12v9h10v-9h12L38 25h6Z\" fill=\"#fff\"/></svg>\n",
-      "latest": "0.1.1",
+      "latest": "0.2.0",
       "maintainers": [
         "brdweb"
       ],
@@ -1162,14 +1172,15 @@
         "multi_instance": true,
         "name": "PinePods",
         "provides": [
-          "podcast"
+          "podcast",
+          "playlist"
         ],
         "requirements": [],
-        "stage": "alpha",
+        "stage": "beta",
         "support_url": "https://github.com/brdweb/ma-provider-pinepods/issues",
         "type": "music"
       },
-      "notes": "Performance fix for large PinePods libraries:\n\n- Replace the 10 req/s rate throttler in `PinePodsClient` with an `asyncio.Semaphore(10)` concurrency limit while preserving HTTP `429 Retry-After` fail-fast handling.\n- Increase episode/list pagination `limit` in `PinePodsClient.rows()` from `100` to `1000`, cutting multi-thousand-episode show scans from ~14s to sub-second latency.",
+      "notes": "PinePods playlists now appear on Music Assistant's Playlists page:\n\n- Each PinePods playlist syncs to the library as a playlist of podcast episodes and plays as a whole.\n- Playlists are read-only here: PinePods fills them by its own rules. Music Assistant refreshes their contents about every 15 minutes.\n- Every playlist of the account is listed, including system playlists that are currently empty. A playlist uses the artwork of its first episode.\n- The provider's own **Playlists** browse folder now shows the same playlists.\n\nThe provider also moves from alpha to beta.",
       "reason": null,
       "reason_url": null,
       "repository": "brdweb/ma-provider-pinepods",
@@ -1190,6 +1201,14 @@
           "released": "2026-12-09T14:46:30Z",
           "requirements": [],
           "tag": "v0.1.1"
+        },
+        "0.2.0": {
+          "commit": "8ce881ef236bf8ae078a093c8cd5984b850a8053",
+          "content_hash": "fcd4024f8a9f06f0ef06d0d6d4e33c97829c7e02f02f60884f2e7d3b927e0f8f",
+          "folder": "pinepods",
+          "released": "2026-12-16T19:21:31Z",
+          "requirements": [],
+          "tag": "v0.2.0"
         }
       }
     },
