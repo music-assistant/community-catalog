@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-15T23:50:44Z",
+  "generated": "2026-12-16T08:50:45Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -984,6 +984,56 @@
             "numpy>=2.3"
           ],
           "tag": "v0.1.6"
+        }
+      }
+    },
+    "music_quiz_plus": {
+      "added": "2026-12-15T19:31:18Z",
+      "blocked_versions": {},
+      "icon_svg": null,
+      "latest": "0.3.1",
+      "maintainers": [
+        "dwilke99"
+      ],
+      "manifest": {
+        "builtin": false,
+        "codeowners": [
+          "@dwilke99"
+        ],
+        "description": "Companion TV screen, smart song snippets and new games (guess the year, AI background questions) for the Music Quiz.",
+        "documentation": "https://github.com/dwilke99/music-assistant-quiz-plus",
+        "domain": "music_quiz_plus",
+        "icon": "television-play",
+        "multi_instance": false,
+        "name": "Musikquiz Plus",
+        "page": {
+          "icon": "mdi-television-play",
+          "label": "Musikquiz Plus",
+          "scope": "players.read"
+        },
+        "provides": [
+          "fun"
+        ],
+        "requirements": [
+          "segno==1.6.6"
+        ],
+        "type": "plugin"
+      },
+      "notes": "**Full Changelog**: https://github.com/dwilke99/music-assistant-quiz-plus/compare/v0.3.0...v0.3.1",
+      "reason": null,
+      "reason_url": null,
+      "repository": "dwilke99/music-assistant-quiz-plus",
+      "status": "listed",
+      "versions": {
+        "0.3.1": {
+          "commit": "5df0fbf9787741aafdd7628443cc137892c0bb4c",
+          "content_hash": "4cdcae435212b3f7cbdd9fc04aa34a6dfbf14496b15f59507db8eb8ee401351d",
+          "folder": "music_quiz_plus",
+          "released": "2026-12-15T19:29:32Z",
+          "requirements": [
+            "segno==1.6.6"
+          ],
+          "tag": "v0.3.1"
         }
       }
     },
