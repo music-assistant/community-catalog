@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-17T07:50:10Z",
+  "generated": "2026-12-17T08:10:24Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -548,6 +548,49 @@
             "fastmcp==4.2.9"
           ],
           "tag": "v2.4.0"
+        }
+      }
+    },
+    "govee_lights_sync": {
+      "added": "2026-12-16T19:35:26Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg fill=\"black\" xmlns=\"http://www.w3.org/2000/svg\" id=\"mdi-lightbulb-group\" viewBox=\"0 0 24 24\"><path d=\"M15 14V16A1 1 0 0 1 14 17H10A1 1 0 0 1 9 16V14A5 5 0 1 1 15 14M14 18H10V19A1 1 0 0 0 11 20H13A1 1 0 0 0 14 19M7 19V18H5V19A1 1 0 0 0 6 20H7.17A2.93 2.93 0 0 1 7 19M5 10A6.79 6.79 0 0 1 5.68 7A4 4 0 0 0 4 14.45V16A1 1 0 0 0 5 17H7V14.88A6.92 6.92 0 0 1 5 10M17 18V19A2.93 2.93 0 0 1 16.83 20H18A1 1 0 0 0 19 19V18M18.32 7A6.79 6.79 0 0 1 19 10A6.92 6.92 0 0 1 17 14.88V17H19A1 1 0 0 0 20 16V14.45A4 4 0 0 0 18.32 7Z\" /></svg>\n",
+      "latest": "0.1.1",
+      "maintainers": [
+        "amenne5"
+      ],
+      "manifest": {
+        "builtin": false,
+        "codeowners": [
+          "@amenne5"
+        ],
+        "depends_on": "sendspin",
+        "description": "Sync Govee lights to music over the Govee LAN API.",
+        "documentation": "https://github.com/amenne5/Govee-Music-Assistant-Sync",
+        "domain": "govee_lights_sync",
+        "icon": "lightbulb-group",
+        "multi_instance": true,
+        "name": "Govee Lights Sync",
+        "provides": [
+          "visualizer"
+        ],
+        "requirements": [],
+        "stage": "experimental",
+        "type": "plugin"
+      },
+      "notes": "Six new effects, a different effect for each light, and a cleaner settings screen.\n\n### New\n- **Six effects that each look different:** Glow (slow color waves), Spectrum bars (one bar per segment, with peak caps that fall slowly), Pulse (kicks burst out from the middle), Comets (every kick fires a comet down the strip), Party (color blocks that swap on every kick) and Strobe (a hard flash on every beat).\n- **An effect for each light:** with two or more lights, each one can run its own effect.\n- **Simpler settings:** seven everyday settings, the rest under Advanced. Presets are gone.\n\nYour saved style carries over to the closest new effect: Smooth and Ambient become Glow, Energetic becomes Pulse, Kick and Flashing become Strobe.\n\n### Fixed\n- The plugin can be added on Music Assistant 2.11 again.\n- Lights are found when Home Assistant's Govee integration runs on the same machine.\n- A light on weak wifi that misses the startup scan is found later, without a restart.\n- Follow speaker no longer slows down Music Assistant while it analyses the audio.\n\nTested on the H61C5 with Music Assistant 2.11.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "amenne5/Govee-Music-Assistant-Sync",
+      "status": "listed",
+      "versions": {
+        "0.1.1": {
+          "commit": "3ea2868d69d8f1c0ba1c755f58a8d18cf22ffc4a",
+          "content_hash": "af646dc36e85ac801a98f03fb0015c95a889e588d43ee4073253d9237347874c",
+          "folder": "govee_lights_sync",
+          "released": "2026-12-17T01:49:04Z",
+          "requirements": [],
+          "tag": "v0.1.1"
         }
       }
     },
