@@ -1,0 +1,50 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-17T12:50:25Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-17T12:50:21Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-17T12:50:40Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "1981bb23a73ed9a7047d6f69afc08802c8712121",
+  "content_hash": "3a68b96222fed9d3b4c7950bd0a7786a3ea05e534b2bb8edfcb124873ebd39e9",
+  "folder": "nrk_radio",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@fyksen"
+    ],
+    "description": "Stream podcasts from NRK, the Norwegian public broadcaster.",
+    "documentation": "https://github.com/fyksen/ma-provider-nrk#readme",
+    "domain": "nrk_radio",
+    "icon": "podcast",
+    "multi_instance": false,
+    "name": "NRK Radio",
+    "provides": [
+      "podcast"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "music"
+  },
+  "notes": "Faster episode listings for long-running series.\n\n- Requests to NRK's API are paced at 10/s instead of 2/s, so listing a full catalogue is several times faster: Dagsnytt 18's 3,700+ episodes now list in about 8 seconds instead of half a minute (and are cached for six hours afterwards).\n- The \"maximum episodes per podcast\" setting now stops fetching as soon as the cap is reached — a capped listing of that same series is two requests instead of 75.",
+  "reading": {
+    "base": "0.1.0",
+    "read": "2026-12-17T12:51:08Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-17T12:05:29Z",
+  "requirements": [],
+  "tag": "v0.1.1",
+  "version": "0.1.1"
+}
