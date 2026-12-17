@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-17T22:46:20Z",
+  "generated": "2026-12-17T22:50:32Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1286,6 +1286,47 @@
         }
       }
     },
+    "npo_luister": {
+      "added": "2026-12-17T20:23:59Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect x=\"66\" y=\"66\" width=\"380\" height=\"380\" rx=\"72\" transform=\"rotate(45 256 256)\" fill=\"#ff6d00\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-width=\"28\" d=\"M180 292v-36a76 76 0 0 1 152 0v36\"/><rect x=\"152\" y=\"266\" width=\"56\" height=\"88\" rx=\"22\" fill=\"#fff\"/><rect x=\"304\" y=\"266\" width=\"56\" height=\"88\" rx=\"22\" fill=\"#fff\"/></svg>\n",
+      "latest": "0.2.0",
+      "maintainers": [
+        "bramkragten"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@bramkragten"
+        ],
+        "description": "Listen to the live radio and the podcasts of NPO Luister, the Dutch public broadcaster. Sign in with an NPO-id to follow podcasts with your account.",
+        "documentation": "https://github.com/bramkragten/ma-npo-luister#readme",
+        "domain": "npo_luister",
+        "multi_instance": true,
+        "name": "NPO Luister",
+        "provides": [
+          "radio",
+          "podcast"
+        ],
+        "requirements": [],
+        "stage": "alpha",
+        "type": "music"
+      },
+      "notes": "Live radio from NPO Luister.\n\n- All 20 stations of NPO Luister: NPO Radio 1, 2, 3FM, Klassiek, Radio 5, Sterren NL, Blend, Campus, Politiek & Nieuws and the FunX stations. They need no account.\n- While a station plays you see the track on air with its cover, or else the programme and its presenters.\n- Search and browse the stations next to the podcasts.\n- A new icon in the shape of the NPO diamond.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "bramkragten/ma-npo-luister",
+      "status": "listed",
+      "versions": {
+        "0.2.0": {
+          "commit": "753ec7820a325bf1774ebb8f74f40309227aadcb",
+          "content_hash": "749babdbf78f0ac87e2c09536ef90bf80b4096942cdb67ff00ab842973b431e5",
+          "folder": "npo_luister",
+          "released": "2026-12-17T20:02:25Z",
+          "requirements": [],
+          "tag": "v0.2.0"
+        }
+      }
+    },
     "nrk_radio": {
       "added": "2026-12-17T08:50:14Z",
       "blocked_versions": {},
@@ -1602,7 +1643,7 @@
       "added": "2026-11-22T20:25:41Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0f766e\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"#fff\"/></svg>\n",
-      "latest": "0.7.1",
+      "latest": "0.7.2",
       "maintainers": [
         "riqiu"
       ],
@@ -1622,20 +1663,12 @@
         "stage": "beta",
         "type": "music"
       },
-      "notes": "## Changed\n\n- **New description** in the community catalog and the Marketplace. No code changes since v0.7.0.",
+      "notes": "## Fixed\n\n- **The new description now shows in the app.** The provider settings still showed the old text, because the app reads it from the translations, not the manifest. No code changes since v0.7.1.",
       "reason": null,
       "reason_url": null,
       "repository": "riqiu/ma-radioplayer",
       "status": "listed",
       "versions": {
-        "0.6.0": {
-          "commit": "fa4840ab59646727b787a1ad65fa4f50561e3e2e",
-          "content_hash": "8cbf464021568fa7dc27cfd2455dbd3dd54fad96f4dbc49d89f7fd59a33c9f43",
-          "folder": "radioplayer",
-          "released": "2026-12-10T07:54:39Z",
-          "requirements": [],
-          "tag": "v0.6.0"
-        },
         "0.6.1": {
           "commit": "ffd9db444de3daf89b625993192f41c2dcdb8b5f",
           "content_hash": "819226ddffcb66cabd047959c2607eeca0f1b0a0739bbe348c7678090d0f2209",
@@ -1667,6 +1700,14 @@
           "released": "2026-12-17T07:07:34Z",
           "requirements": [],
           "tag": "v0.7.1"
+        },
+        "0.7.2": {
+          "commit": "4bf6853917bbc46300a3aa33de053689d932395d",
+          "content_hash": "3e97247b7eb0833b67b85846cbc986af4d2ec95b198cea60813ccf554dbf4aca",
+          "folder": "radioplayer",
+          "released": "2026-12-17T22:31:15Z",
+          "requirements": [],
+          "tag": "v0.7.2"
         }
       }
     },

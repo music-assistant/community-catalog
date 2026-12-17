@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-17T22:49:48Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-17T22:49:48Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-17T22:50:00Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "4bf6853917bbc46300a3aa33de053689d932395d",
+  "content_hash": "3e97247b7eb0833b67b85846cbc986af4d2ec95b198cea60813ccf554dbf4aca",
+  "folder": "radioplayer",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0f766e\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"#fff\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@riqiu"
+    ],
+    "description": "Listen to 7,000+ European radio stations and always see the song that's really on air. Artist, title and cover from Radioplayer, checked against the station's own stream, plus recently played songs to replay from your other providers.",
+    "documentation": "https://github.com/riqiu/ma-radioplayer#readme",
+    "domain": "radioplayer",
+    "multi_instance": false,
+    "name": "Radioplayer",
+    "provides": [
+      "radio"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "music"
+  },
+  "notes": "## Fixed\n\n- **The new description now shows in the app.** The provider settings still showed the old text, because the app reads it from the translations, not the manifest. No code changes since v0.7.1.",
+  "reading": {
+    "base": "0.7.1",
+    "read": "2026-12-17T22:50:28Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-17T22:31:15Z",
+  "requirements": [],
+  "tag": "v0.7.2",
+  "version": "0.7.2"
+}

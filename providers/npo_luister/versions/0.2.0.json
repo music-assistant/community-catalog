@@ -1,0 +1,50 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-17T22:49:41Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-17T22:49:39Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-17T22:49:53Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "753ec7820a325bf1774ebb8f74f40309227aadcb",
+  "content_hash": "749babdbf78f0ac87e2c09536ef90bf80b4096942cdb67ff00ab842973b431e5",
+  "folder": "npo_luister",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect x=\"66\" y=\"66\" width=\"380\" height=\"380\" rx=\"72\" transform=\"rotate(45 256 256)\" fill=\"#ff6d00\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-width=\"28\" d=\"M180 292v-36a76 76 0 0 1 152 0v36\"/><rect x=\"152\" y=\"266\" width=\"56\" height=\"88\" rx=\"22\" fill=\"#fff\"/><rect x=\"304\" y=\"266\" width=\"56\" height=\"88\" rx=\"22\" fill=\"#fff\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@bramkragten"
+    ],
+    "description": "Listen to the live radio and the podcasts of NPO Luister, the Dutch public broadcaster. Sign in with an NPO-id to follow podcasts with your account.",
+    "documentation": "https://github.com/bramkragten/ma-npo-luister#readme",
+    "domain": "npo_luister",
+    "multi_instance": true,
+    "name": "NPO Luister",
+    "provides": [
+      "radio",
+      "podcast"
+    ],
+    "requirements": [],
+    "stage": "alpha",
+    "type": "music"
+  },
+  "notes": "Live radio from NPO Luister.\n\n- All 20 stations of NPO Luister: NPO Radio 1, 2, 3FM, Klassiek, Radio 5, Sterren NL, Blend, Campus, Politiek & Nieuws and the FunX stations. They need no account.\n- While a station plays you see the track on air with its cover, or else the programme and its presenters.\n- Search and browse the stations next to the podcasts.\n- A new icon in the shape of the NPO diamond.",
+  "reading": {
+    "base": null,
+    "read": "2026-12-17T20:25:47Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-17T20:02:25Z",
+  "requirements": [],
+  "tag": "v0.2.0",
+  "version": "0.2.0"
+}
