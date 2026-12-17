@@ -18,7 +18,7 @@ from registry.fetch import newest_release, repository_state, take_release
 from registry.files import dumps, loads, parse_model
 from registry.formats import format_date, is_commit, release_version
 from registry.github import ArchiveTooLargeError, GitHubError
-from registry.markdown import code_block, code_span, github_link
+from registry.markdown import code_block, code_span, github_link, literal_paragraph
 from registry.models import (
     AdmissionReading,
     AdmissionReport,
@@ -948,7 +948,7 @@ def _reading_section(
     """
     Return what the reading of the release found, as a section of its pull request.
 
-    Everything the model wrote is shown as code; the requirements come from the manifest.
+    The summary wraps as prose; findings, profile values and advice are shown as code.
 
     :param report: The report of the run, with the release.
     :param reading: The reading of the release in this run; None when it did not run.
@@ -983,7 +983,7 @@ def _reading_section(
     else:
         parts = [f"{_READING_TITLE}: held", f"{intro} {describe_hold(reading)}"]
     if reading.summary is not None:
-        summary = code_block(reading.summary).rstrip("\n")
+        summary = literal_paragraph(reading.summary)
         parts.append(f"What the provider does, in the words of the reading:\n\n{summary}")
     if reading.profile is not None:
         parts.append(_profile(reading.profile, report.requirements))
