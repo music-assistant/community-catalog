@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-17T20:23:59Z",
+  "admission_reading": {
+    "content_hash": "749babdbf78f0ac87e2c09536ef90bf80b4096942cdb67ff00ab842973b431e5",
+    "read": "2026-12-17T20:25:47Z",
+    "verdict": "pass",
+    "version": "0.2.0"
+  },
+  "domain": "npo_luister",
+  "folder": "npo_luister",
+  "owner_id": 5662298,
+  "repository": "bramkragten/ma-npo-luister",
+  "repository_id": 1501137556
+}
