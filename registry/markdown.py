@@ -9,7 +9,7 @@ from registry.formats import is_repository
 
 _GITHUB_URL = "https://github.com"
 _MARKUP_OR_REFERENCE = re.compile(
-    r"[\\`*_\[\]<>~|&@#$]|:.*:|://|www\.|\bgh-\d+|\b[0-9a-f]{7,40}\b", re.I
+    r"[\\`*_\[\]<>~|&@#$]|:.*:|://|www\.|\bgh-\d+|\b[0-9a-f]{7,40}\b", re.IGNORECASE
 )
 
 
