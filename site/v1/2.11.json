@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-16T23:29:31Z",
+  "generated": "2026-12-17T00:52:03Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1717,7 +1717,7 @@
       "added": "2026-11-30T08:20:21Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#4c3a8f\"/><circle cx=\"220\" cy=\"292\" r=\"150\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#3b2f63\" stroke-width=\"5\"><circle cx=\"220\" cy=\"292\" r=\"128\"/><circle cx=\"220\" cy=\"292\" r=\"108\"/><circle cx=\"220\" cy=\"292\" r=\"88\"/></g><circle cx=\"220\" cy=\"292\" r=\"58\" fill=\"#f4f1ff\"/><circle cx=\"220\" cy=\"292\" r=\"10\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#f4f1ff\" stroke-linecap=\"round\" stroke-width=\"22\"><path d=\"M340 150a96 96 0 0 1 52 52\"/><path d=\"M356 92a156 156 0 0 1 92 92\"/></g></svg>\n",
-      "latest": "0.1.0",
+      "latest": "0.2.0",
       "maintainers": [
         "raine-works"
       ],
@@ -1725,7 +1725,7 @@
         "codeowners": [
           "@raine-works"
         ],
-        "description": "Names the song playing on a live input without metadata, such as a turntable: every so often it sends a 10-second audio sample of the input to Shazam or your own ACRCloud project and shows the title, artist and album it names, with cover art from Shazam or, for ACRCloud, from a search of your own music providers.",
+        "description": "Names the song playing on a live input without metadata, such as a turntable: every so often it sends a 10-second audio sample of the input to Shazam, your own ACRCloud project or your own AudD account and shows the title, artist and album it names, with cover art from Shazam or AudD or, for ACRCloud, from a search of your own music providers.",
         "documentation": "https://github.com/raine-works/ma-song-recognition/blob/master/docs/README.md",
         "domain": "song_recognition",
         "icon": "music-note-search",
@@ -1737,9 +1737,9 @@
         ],
         "stage": "beta",
         "type": "audio_analysis",
-        "version": "0.1.0"
+        "version": "0.2.0"
       },
-      "notes": "The first release of Song Recognition, a community provider that names the song playing on a live input with no\nmetadata of its own, such as a turntable or a line-in. Install it from the community catalog in the Marketplace.\n\n## What it recognises\n\n- Follows live sources that allow audio analysis, such as the Sendspin source, and never tracks, radio or podcasts.\n  A Sendspin source device allows it unless you turn analysis off in that device's settings, so turn it off for any\n  input whose sound you don't want sent anywhere.\n- Shows the **title, artist, album, cover art and elapsed time** on every player of the source, about 10 seconds into\n  a song.\n- Never overwrites a source's own metadata: once a source reports metadata, its audio stops being sent.\n- When a side ends, the last song stays on show until the next one is recognised or the source stops.\n\n## Settings\n\n- **Recognition service:** Shazam (the default) or ACRCloud.\n- **Shazam** needs no account. It works through the unofficial API of Shazam's app, which can change or stop working\n  without notice, and using it may be against Shazam's terms.\n- **ACRCloud** needs a project of your own: enter its host, access key and access secret. Until all three are set, the\n  provider doesn't start and says what's missing. If ACRCloud refuses the key or secret, recognition stops until you\n  change the settings.\n- ACRCloud returns no cover art, so for its matches the provider searches your own music providers once per song and\n  shows the cover of, and a link to, the track it finds.\n\n## How often it sends a sample\n\n- 10 seconds after a source starts, and 10 seconds into the sound after each gap of 2 or more quiet seconds (the\n  run-out between tracks).\n- After a match: with ACRCloud, 4 seconds after the song should end; with Shazam, which gives no song length, a minute\n  later.\n- When nothing is recognised: after 20, 40 and 60 seconds, then every 2 minutes.\n- At least 15 seconds apart for one source, and at most one request every 10 seconds across all sources. It holds\n  back when a service asks it to wait (5 minutes for a rate limit, an hour when ACRCloud's quota is used up), and\n  tries again a minute after a failed request.\n- Roughly one request per track with ACRCloud, and one a minute with Shazam.\n\n## What it sends where\n\n- Only to the service you chose: the last 10 seconds of the input's audio, mono at 16 kHz. Shazam gets a fingerprint\n  computed from it, with the time and the server's time zone, not the audio itself. ACRCloud gets the audio sample.\n- No account, location or other data goes with a sample, and nothing is stored: no audio, no results.",
+      "notes": "## What's Changed\n* fix: publish releases as the docs-sync app, so Claude writes their notes by @raine-works in https://github.com/raine-works/ma-song-recognition/pull/9\n* feat: add AudD as a recognition service by @AudD-music in https://github.com/raine-works/ma-song-recognition/pull/10\n* Release v0.2.0 by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/11\n\n## New Contributors\n* @AudD-music made their first contribution in https://github.com/raine-works/ma-song-recognition/pull/10\n\n**Full Changelog**: https://github.com/raine-works/ma-song-recognition/compare/v0.1.0...v0.2.0",
       "reason": null,
       "reason_url": null,
       "repository": "raine-works/ma-song-recognition",
@@ -1754,6 +1754,16 @@
             "shazamio-core==2.0.0"
           ],
           "tag": "v0.1.0"
+        },
+        "0.2.0": {
+          "commit": "8100766fff51e1c3a42969eba5db45819a8b3ad7",
+          "content_hash": "6ca6a546a7a6bdc967c43caa666371ba4898e3935a5583966fbe6adfc9d39ccf",
+          "folder": "song_recognition",
+          "released": "2026-12-17T00:31:45Z",
+          "requirements": [
+            "shazamio-core==2.0.0"
+          ],
+          "tag": "v0.2.0"
         }
       }
     },
