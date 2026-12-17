@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-17T00:52:03Z",
+  "generated": "2026-12-17T07:50:10Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1422,7 +1422,7 @@
       "added": "2026-11-22T20:25:41Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0f766e\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"#fff\"/></svg>\n",
-      "latest": "0.7.0",
+      "latest": "0.7.1",
       "maintainers": [
         "riqiu"
       ],
@@ -1430,7 +1430,7 @@
         "codeowners": [
           "@riqiu"
         ],
-        "description": "Radio stations from Radioplayer in 13 European countries: search them, browse them by country or add your own. Shows the artist, title and cover of the song on air from the public Radioplayer feed, checked against the station's own stream so songs that never air are not shown, and the songs each station played last; a song opens the matching tracks of your other music providers.",
+        "description": "Listen to 7,000+ European radio stations and always see the song that's really on air. Artist, title and cover from Radioplayer, checked against the station's own stream, plus recently played songs to replay from your other providers.",
         "documentation": "https://github.com/riqiu/ma-radioplayer#readme",
         "domain": "radioplayer",
         "multi_instance": false,
@@ -1442,20 +1442,12 @@
         "stage": "beta",
         "type": "music"
       },
-      "notes": "## Changed\n\n- **Only songs that really air** (#18). Radioplayer's feed also lists songs some stations never air: songs queued in their playout system, adverts and test entries. The provider now checks the feed against the station's own stream: once a stream title names a song of the feed, only the stream decides when the song changes, and a song the feed lists but the station never airs is not shown.\n- **The station's name until the stream confirms the feed** (#18). A station shows its name and logo at the start rather than a song that may not be on air. The first stream title usually confirms the feed within seconds. This is remembered for 7 days, across restarts, and a station moved to another speaker keeps the song it shows.\n- **No fake progress bar** (#18). Some stations give every song the same length (180 or 200 seconds). Those lengths are now treated as unknown: no progress bar, and the song stays until the stream names the next one.\n- **Stage: beta.** The provider is feature complete for live radio. Browsing by genre, podcasts and recommended stations are left out on purpose; the README says why.\n\n## Notes\n\n- A station whose stream titles never name a song (ids or advert markers only) shows its name for a few minutes the first time, then the feed's song with a 20-second delay, as before. That is remembered for 7 days.\n- HLS stations are unchanged.",
+      "notes": "## Changed\n\n- **New description** in the community catalog and the Marketplace. No code changes since v0.7.0.",
       "reason": null,
       "reason_url": null,
       "repository": "riqiu/ma-radioplayer",
       "status": "listed",
       "versions": {
-        "0.5.2": {
-          "commit": "e51e7bb1b026608da3dc7be476e9324887a2f8a2",
-          "content_hash": "56bb12a6882b32fa0fa2639ecf38644baa05536a71401be10b4701bf3224c09f",
-          "folder": "radioplayer",
-          "released": "2026-11-26T20:36:01Z",
-          "requirements": [],
-          "tag": "v0.5.2"
-        },
         "0.6.0": {
           "commit": "fa4840ab59646727b787a1ad65fa4f50561e3e2e",
           "content_hash": "8cbf464021568fa7dc27cfd2455dbd3dd54fad96f4dbc49d89f7fd59a33c9f43",
@@ -1487,6 +1479,14 @@
           "released": "2026-12-16T22:45:13Z",
           "requirements": [],
           "tag": "v0.7.0"
+        },
+        "0.7.1": {
+          "commit": "5ece85dab951a943e7a25c20b30f9e695b1e4488",
+          "content_hash": "88b1699344258d3de3f261dcd6e705fea2d30de980b6d7b121ea72ceff743a2e",
+          "folder": "radioplayer",
+          "released": "2026-12-17T07:07:34Z",
+          "requirements": [],
+          "tag": "v0.7.1"
         }
       }
     },

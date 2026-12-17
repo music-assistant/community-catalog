@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-17T07:49:31Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-17T07:49:42Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-17T07:49:48Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "5ece85dab951a943e7a25c20b30f9e695b1e4488",
+  "content_hash": "88b1699344258d3de3f261dcd6e705fea2d30de980b6d7b121ea72ceff743a2e",
+  "folder": "radioplayer",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0f766e\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"#fff\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@riqiu"
+    ],
+    "description": "Listen to 7,000+ European radio stations and always see the song that's really on air. Artist, title and cover from Radioplayer, checked against the station's own stream, plus recently played songs to replay from your other providers.",
+    "documentation": "https://github.com/riqiu/ma-radioplayer#readme",
+    "domain": "radioplayer",
+    "multi_instance": false,
+    "name": "Radioplayer",
+    "provides": [
+      "radio"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "music"
+  },
+  "notes": "## Changed\n\n- **New description** in the community catalog and the Marketplace. No code changes since v0.7.0.",
+  "reading": {
+    "base": "0.7.0",
+    "read": "2026-12-17T07:50:10Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-17T07:07:34Z",
+  "requirements": [],
+  "tag": "v0.7.1",
+  "version": "0.7.1"
+}
