@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-17T19:34:10Z",
+  "admission_reading": {
+    "content_hash": "97a0d1113052d3574ebdacc5c36b381a61e64df905aa1b9cb67a9e574f879c18",
+    "read": "2026-12-17T19:35:59Z",
+    "verdict": "pass",
+    "version": "1.0.0"
+  },
+  "domain": "twentyfour_six",
+  "folder": "twentyfour_six",
+  "owner_id": 200528,
+  "repository": "tikotzky/ma-provider-24six",
+  "repository_id": 1501062951
+}
