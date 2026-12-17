@@ -1,4 +1,4 @@
-"""Text from a provider in Markdown, as code that nothing in it can end."""
+"""Render external text literally in GitHub Markdown."""
 
 from __future__ import annotations
 
@@ -8,6 +8,9 @@ from urllib.parse import quote
 from registry.formats import is_repository
 
 _GITHUB_URL = "https://github.com"
+_MARKUP_OR_REFERENCE = re.compile(
+    r"[\\`*_\[\]<>~|&@#$]|:.*:|://|www\.|\bgh-\d+|\b[0-9a-f]{7,40}\b", re.IGNORECASE
+)
 
 
 def code_block(text: str, indent: str = "") -> str:
@@ -31,6 +34,18 @@ def code_span(text: str) -> str:
     line = " ".join(text.splitlines())
     fence = "`" * (_longest_backticks(line) + 1)
     return f"{fence} {line} {fence}"
+
+
+def literal_paragraph(text: str) -> str:
+    """Return a wrapping paragraph with Markdown and GitHub references shown literally."""
+    return " ".join(
+        code_span(word)
+        if _MARKUP_OR_REFERENCE.search(word)
+        or not word.strip("-")
+        or (index == 0 and re.fullmatch(r"\+|[0-9]{1,9}[.)]", word))
+        else word
+        for index, word in enumerate(text.split())
+    )
 
 
 def github_link(text: str, repository: str, path: str = "") -> str:

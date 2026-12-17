@@ -631,8 +631,9 @@ Its jobs:
      reads the release after the merge.
    * The reading is a section above the result: the verdict, the findings and the summary, the
      profile (the service, how the audio reaches the server, the account, the requirements of the
-     manifest and what the provider uses beyond them, and the hosts it contacts), and the advice;
-     every text of the model is shown as code. The second line of the pull request,
+     manifest and what the provider uses beyond them, and the hosts it contacts), and the advice.
+     The summary wraps as a paragraph, with Markdown and references shown literally. Model text
+     in the other parts is shown as code. The second line of the pull request,
      `<!-- admission-reading: pass <domain> <version> <content hash> -->` or `hold`, gives the
      verdict and the release it is about. Without a reading the section says so and how to have
      the release read: run the workflow again for the issue; the pull request then opens as a
