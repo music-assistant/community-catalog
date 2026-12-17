@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-17T08:10:24Z",
+  "generated": "2026-12-17T08:18:36Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -819,6 +819,51 @@
             "yandex-music[async]==3.2.3"
           ],
           "tag": "v3.0.14"
+        }
+      }
+    },
+    "lg_musicflow": {
+      "added": "2026-12-16T23:43:54Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"3\" fill=\"#455a64\"/><circle cx=\"12\" cy=\"15\" r=\"4\" fill=\"#ffffff\"/><circle cx=\"12\" cy=\"15\" r=\"1.6\" fill=\"#455a64\"/><circle cx=\"12\" cy=\"7\" r=\"1.8\" fill=\"#ffffff\"/></svg>\n",
+      "latest": "0.6.0",
+      "maintainers": [
+        "mightybees76"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@mightybees76"
+        ],
+        "credits": [
+          "Protocol, playback and H5 streaming work adapted from sidprax/ha-lg-musicflow (MIT)"
+        ],
+        "description": "Native local playback and control for legacy LG Music Flow speakers.",
+        "documentation": "https://github.com/mightybees76/music-assistant-lg-musicflow",
+        "domain": "lg_musicflow",
+        "multi_instance": false,
+        "name": "LG Music Flow",
+        "requirements": [
+          "cryptography>=41"
+        ],
+        "stage": "alpha",
+        "support_url": "https://github.com/mightybees76/music-assistant-lg-musicflow/issues",
+        "type": "player"
+      },
+      "notes": "**Full Changelog**: https://github.com/mightybees76/music-assistant-lg-musicflow/commits/v0.6.0",
+      "reason": null,
+      "reason_url": null,
+      "repository": "mightybees76/music-assistant-lg-musicflow",
+      "status": "listed",
+      "versions": {
+        "0.6.0": {
+          "commit": "078c4e3f36d896c2b0972c29498c44ae51921242",
+          "content_hash": "140e7cf184d8250356be20ade53728c7151478443ce5e66e7d39733b3f34a2d1",
+          "folder": "lg_musicflow",
+          "released": "2026-12-16T23:37:13Z",
+          "requirements": [
+            "cryptography>=41"
+          ],
+          "tag": "v0.6.0"
         }
       }
     },
