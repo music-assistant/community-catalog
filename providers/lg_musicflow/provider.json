@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-16T23:43:54Z",
+  "admission_reading": {
+    "content_hash": "140e7cf184d8250356be20ade53728c7151478443ce5e66e7d39733b3f34a2d1",
+    "read": "2026-12-16T23:45:51Z",
+    "verdict": "pass",
+    "version": "0.6.0"
+  },
+  "domain": "lg_musicflow",
+  "folder": "lg_musicflow",
+  "owner_id": 157887136,
+  "repository": "mightybees76/music-assistant-lg-musicflow",
+  "repository_id": 1481918946
+}
