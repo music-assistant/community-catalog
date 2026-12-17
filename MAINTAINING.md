@@ -312,6 +312,12 @@ merging it admits the move. After the merge, the team removes the provider from 
 release whose catalog index offers it; the server's CI refuses the removal before that. `moving`
 is still edited by hand, but only for a move the team agreed outside the form.
 
+A provider that the server ships again, because the team takes it into the server or takes a move
+back, is deleted from the registry instead of withdrawn: delete its folder in `providers`, take its
+domain off `moving`, and run `build`. Its domain stays in `builtin_providers`. The checks would
+otherwise fail every night against the server's own copy. A server from 2.11.1 removes a community
+copy of a provider it ships itself; an older one says that the copy is no longer in the catalog.
+
 `refresh-reserved` only adds domains. Run it against the `dev` branch and every supported stable
 branch of the server; a domain leaves the list by hand, once no supported channel ships it.
 

@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-17T22:34:22Z",
+  "generated": "2026-12-17T22:46:20Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1436,43 +1436,6 @@
           "tag": "v0.1.1"
         }
       }
-    },
-    "qqmusic": {
-      "added": "2026-11-27T18:47:29Z",
-      "blocked_versions": {},
-      "icon_svg": null,
-      "latest": null,
-      "maintainers": [],
-      "manifest": {
-        "codeowners": [
-          "@xiasi0"
-        ],
-        "credits": [
-          "[QQMusicApi](https://github.com/L-1124/QQMusicApi)"
-        ],
-        "description": "Stream QQ Music catalog, playlists, lyrics, and personalized recommendations.",
-        "documentation": "https://music-assistant.io/music-providers/qqmusic",
-        "domain": "qqmusic",
-        "multi_instance": true,
-        "name": "QQ Music",
-        "provides": [
-          "artist",
-          "album",
-          "track",
-          "playlist"
-        ],
-        "requirements": [
-          "qqmusic-api-python==0.8.2"
-        ],
-        "stage": "unmaintained",
-        "type": "music"
-      },
-      "notes": null,
-      "reason": "QQ Music is built into Music Assistant again from 2.11.0.",
-      "reason_url": "https://github.com/music-assistant/server/pull/8921",
-      "repository": "music-assistant/unmaintained-providers",
-      "status": "withdrawn",
-      "versions": {}
     },
     "raat": {
       "added": "2026-12-10T00:26:59Z",
