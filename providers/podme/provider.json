@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-17T08:49:46Z",
+  "admission_reading": {
+    "content_hash": "cf7ef715c010f858a23d28ed3d5128466d0229072a375b9871a15aa3999586de",
+    "read": "2026-12-17T08:51:37Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "podme",
+  "folder": "podme",
+  "owner_id": 4790633,
+  "repository": "fyksen/ma-provider-podme",
+  "repository_id": 1365535562
+}
