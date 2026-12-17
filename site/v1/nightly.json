@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-17T19:50:54Z",
+  "generated": "2026-12-17T22:34:22Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2016,6 +2016,51 @@
           "content_hash": "f12b6b2bda9636fa8bad852292fa68170cd5541dd5d7d985bda6fb3428d8694d",
           "folder": "test_tones",
           "released": "2026-11-15T11:21:00Z",
+          "requirements": [],
+          "tag": "v1.0.0"
+        }
+      }
+    },
+    "twentyfour_six": {
+      "added": "2026-12-17T19:34:10Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 21 25\">\n  <path fill=\"#ffb84a\" d=\"M18.019 8.249 7.173 1.126A4.777 4.777 0 0 0 .045 5.293v14.243a4.777 4.777 0 0 0 7.128 4.166l10.846-7.122a4.79 4.79 0 0 0 0-8.331M7.074 19.614a2.314 2.314 0 0 1-4.629 0V8.386h2.572a2.057 2.057 0 0 1 2.057 2.057zM4.76 7.53a2.314 2.314 0 1 1 0-4.629 2.314 2.314 0 0 1 0 4.629m7.8 8.485a2.314 2.314 0 0 1-4.629 0v-1.971a2.057 2.057 0 0 1 2.057-2.057h2.572zm-2.315-4.885a2.314 2.314 0 1 1 0-4.629 2.314 2.314 0 0 1 0 4.629m5.486 3.6a2.314 2.314 0 1 1 0-4.629 2.314 2.314 0 0 1 0 4.629\"/>\n</svg>\n",
+      "latest": "1.0.0",
+      "maintainers": [
+        "tikotzky"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@tikotzky"
+        ],
+        "description": "Stream Jewish music, podcasts and radio from 24six.app",
+        "documentation": "https://github.com/tikotzky/ma-provider-24six#readme",
+        "domain": "twentyfour_six",
+        "multi_instance": true,
+        "name": "24six",
+        "provides": [
+          "artist",
+          "album",
+          "track",
+          "playlist",
+          "radio",
+          "podcast"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "type": "music"
+      },
+      "notes": "First release of the 24six provider for Music Assistant 2.11 and newer.\n\n- Sync your 24six artists, albums, tracks, playlists and podcasts, and edit your library, favorites and playlists\n- Search and browse 24six, including categories, stories and radio stations\n- 24six home rows as recommendations, plus similar tracks and artists\n- Lyrics, where 24six has them\n- Profiles, including ones protected with a PIN\n\nThis is an unofficial provider, not made or supported by 24six. You need your own 24six account.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "tikotzky/ma-provider-24six",
+      "status": "listed",
+      "versions": {
+        "1.0.0": {
+          "commit": "29cefcc55b39728b79d36017b600b7c3282f92de",
+          "content_hash": "97a0d1113052d3574ebdacc5c36b381a61e64df905aa1b9cb67a9e574f879c18",
+          "folder": "twentyfour_six",
+          "released": "2026-12-17T19:32:56Z",
           "requirements": [],
           "tag": "v1.0.0"
         }
