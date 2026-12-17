@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-17T08:18:36Z",
+  "generated": "2026-12-17T09:50:19Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1096,7 +1096,7 @@
       "added": "2026-12-15T19:31:18Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "0.4.0",
+      "latest": "0.4.1",
       "maintainers": [
         "dwilke99"
       ],
@@ -1124,7 +1124,7 @@
         ],
         "type": "plugin"
       },
-      "notes": "Behoben: Die QR-Codes zum Mitmachen und für den Fernseher werden wieder angezeigt.\n\nNeuer Look: Spielleitung, Handy-Seite und Fernseher sehen jetzt aus wie das eingebaute Musikquiz von Music Assistant.\n\nFarben, Karten, Symbole und Avatare von Music Assistant, in Hell und Dunkel (folgt dem Gerät)\nSpielleitung: neues Spiel in fünf Schritten (Spielart, Musik, Einstellungen, Wiedergabe, Übersicht), Steuerleiste mit „Quiz starten“, „Antwort anzeigen“ und „Nächste Runde“, Karten „Erraten“ und „Rangliste“\n„Spieler einladen“ und „Fernseher“ zeigen den QR-Code mit „Link kopieren“\nHandy: Beitreten mit Namen, Zeitbalken, Auflösung mit „Richtig!“ oder „Leider falsch“, Endstand mit „Dein Spiel“\nFernseher: großer Titel, Rundenanzeige, Countdown-Ring, Rangliste mit Punkten der Runde",
+      "notes": "Musikquellen suchen: Im Schritt „Musik“ sucht das Feld jetzt wie im eingebauten Musikquiz nach Playlists, Alben und Künstlern, in der Bibliothek und bei deinen Streamingdiensten. Bisher gab es nur Playlists, die in der Bibliothek liegen, dazu Themen und Genres.\n\nAusgewählte Quellen erscheinen als Chips und lassen sich mit dem x wieder entfernen.\nDie Übersicht zeigt die Namen aller gewählten Quellen.",
       "reason": null,
       "reason_url": null,
       "repository": "dwilke99/music-assistant-quiz-plus",
@@ -1149,6 +1149,16 @@
             "segno==1.6.6"
           ],
           "tag": "v0.4.0"
+        },
+        "0.4.1": {
+          "commit": "186f47533e5a13f19830443ede0db80626150aab",
+          "content_hash": "0a8ce74ed22afee8e68ddaa104d2989d8af0c4ac1bc27b095baa184fd97583a3",
+          "folder": "music_quiz_plus",
+          "released": "2026-12-17T08:49:45Z",
+          "requirements": [
+            "segno==1.6.6"
+          ],
+          "tag": "v0.4.1"
         }
       }
     },

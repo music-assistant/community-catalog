@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-17T09:49:44Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-17T09:49:57Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-17T09:49:51Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "186f47533e5a13f19830443ede0db80626150aab",
+  "content_hash": "0a8ce74ed22afee8e68ddaa104d2989d8af0c4ac1bc27b095baa184fd97583a3",
+  "folder": "music_quiz_plus",
+  "icon_svg": null,
+  "manifest": {
+    "builtin": false,
+    "codeowners": [
+      "@dwilke99"
+    ],
+    "description": "Companion TV screen, smart song snippets and new games (guess the year, AI background questions) for the Music Quiz.",
+    "documentation": "https://github.com/dwilke99/music-assistant-quiz-plus",
+    "domain": "music_quiz_plus",
+    "icon": "television-play",
+    "multi_instance": false,
+    "name": "Musikquiz Plus",
+    "page": {
+      "icon": "mdi-television-play",
+      "label": "Musikquiz Plus",
+      "scope": "players.read"
+    },
+    "provides": [
+      "fun"
+    ],
+    "requirements": [
+      "segno==1.6.6"
+    ],
+    "type": "plugin"
+  },
+  "notes": "Musikquellen suchen: Im Schritt „Musik“ sucht das Feld jetzt wie im eingebauten Musikquiz nach Playlists, Alben und Künstlern, in der Bibliothek und bei deinen Streamingdiensten. Bisher gab es nur Playlists, die in der Bibliothek liegen, dazu Themen und Genres.\n\nAusgewählte Quellen erscheinen als Chips und lassen sich mit dem x wieder entfernen.\nDie Übersicht zeigt die Namen aller gewählten Quellen.",
+  "reading": {
+    "base": "0.4.0",
+    "read": "2026-12-17T09:50:19Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-17T08:49:45Z",
+  "requirements": [
+    "segno==1.6.6"
+  ],
+  "tag": "v0.4.1",
+  "version": "0.4.1"
+}
