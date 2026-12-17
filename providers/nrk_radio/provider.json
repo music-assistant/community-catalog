@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-17T08:50:14Z",
+  "admission_reading": {
+    "content_hash": "f9b442a27ea00df82bb49c7acd268678e76002324e93e89555e87a12b28e12c7",
+    "read": "2026-12-17T08:51:50Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "nrk_radio",
+  "folder": "nrk_radio",
+  "owner_id": 4790633,
+  "repository": "fyksen/ma-provider-nrk",
+  "repository_id": 1364232718
+}
