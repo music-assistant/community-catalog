@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-17T14:50:53Z",
+  "generated": "2026-12-17T15:08:23Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1380,6 +1380,50 @@
           "released": "2026-12-16T19:21:31Z",
           "requirements": [],
           "tag": "v0.2.0"
+        }
+      }
+    },
+    "podme": {
+      "added": "2026-12-17T08:49:46Z",
+      "blocked_versions": {},
+      "icon_svg": null,
+      "latest": "0.1.1",
+      "maintainers": [
+        "fyksen"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@fyksen"
+        ],
+        "credits": [
+          "Schibsted authentication vendored from [podme_api](https://github.com/bendikrb/podme_api) v1.4.3 by Bendik R. Brenne (MIT)"
+        ],
+        "description": "Stream podcasts from PodMe, the Nordic podcast service. Requires a PodMe account; premium titles need an active subscription.",
+        "documentation": "https://github.com/fyksen/ma-provider-podme#readme",
+        "domain": "podme",
+        "icon": "podcast",
+        "multi_instance": false,
+        "name": "PodMe",
+        "provides": [
+          "podcast"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "type": "music"
+      },
+      "notes": "Faster episode listings for long-running series.\n\n- Requests to PodMe's API are paced at 5/s instead of 2/s, and episode listings take pages of 100 instead of 50 where the endpoint allows it: a 1,900-episode series now lists in under 5 seconds instead of 20 (and is cached for two hours afterwards).\n- The \"maximum episodes per podcast\" setting already stopped fetching at the cap; with the bigger pages a capped listing is a single request.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "fyksen/ma-provider-podme",
+      "status": "listed",
+      "versions": {
+        "0.1.1": {
+          "commit": "72774d6c6d1049a3da14c6f30b96d72c802d8f6b",
+          "content_hash": "fbf9e22c723d307ed495aa273cb0b407821181838ec27e452c4ffaaae65e066b",
+          "folder": "podme",
+          "released": "2026-12-17T12:46:43Z",
+          "requirements": [],
+          "tag": "v0.1.1"
         }
       }
     },
