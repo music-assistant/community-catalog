@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-18T23:50:06Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-18T23:50:08Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-18T23:50:17Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "da0a2c2841b8d8872989109e97ae66375a1c3505",
+  "content_hash": "34ef6e36cb23896ed9087869009e7c4bfb01d5a03f20f14b0207fe3fb6a52fea",
+  "folder": "podcast_playlist",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <path d=\"M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10Z\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@MikaSturm"
+    ],
+    "description": "Maintains a library playlist of new, unfinished episodes from selected podcasts. New episodes are added automatically and finished episodes are removed.",
+    "documentation": "https://github.com/MikaSturm/music-assistant-podcast-playlist#readme",
+    "domain": "podcast_playlist",
+    "icon": "podcast",
+    "multi_instance": true,
+    "name": "Podcast Playlist",
+    "provides": [
+      "scrobble"
+    ],
+    "requirements": [],
+    "self_service": false,
+    "stage": "beta",
+    "support_url": "https://github.com/MikaSturm/music-assistant-podcast-playlist",
+    "type": "plugin"
+  },
+  "notes": "## What's Changed\n* Follow Music Assistant translation conventions and add german translation by @MikaSturm in https://github.com/MikaSturm/music-assistant-podcast-playlist/pull/1\n\n**Full Changelog**: https://github.com/MikaSturm/music-assistant-podcast-playlist/compare/2026.12.1...2026.12.2",
+  "reading": {
+    "base": "2026.12.1",
+    "read": "2026-12-18T23:50:39Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-18T23:10:17Z",
+  "requirements": [],
+  "tag": "2026.12.2",
+  "version": "2026.12.2"
+}

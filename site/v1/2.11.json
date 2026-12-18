@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-18T21:50:37Z",
+  "generated": "2026-12-18T23:50:39Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1542,7 +1542,7 @@
       "added": "2026-12-18T15:57:48Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <path d=\"M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10Z\"/>\n</svg>\n",
-      "latest": "2026.12.1",
+      "latest": "2026.12.2",
       "maintainers": [
         "MikaSturm"
       ],
@@ -1565,7 +1565,7 @@
         "support_url": "https://github.com/MikaSturm/music-assistant-podcast-playlist",
         "type": "plugin"
       },
-      "notes": "What it does:\n- Automatically adds new episodes of the podcasts you select to a playlist of your choice.\n- Removes episodes from the playlist once they are fully played.\n- Configured entirely in the Music Assistant UI: pick the target playlist and the podcasts to watch.\n\nNotes:\n- Beta stage: the plugin is functional but was only tested in Music Assistant DEV.\n- Podcasts are sourced through Music Assistant's built-in podcast providers; the plugin adds no providers of its own.\n\nReport issues at https://github.com/MikaSturm/music-assistant-podcast-playlist/issues",
+      "notes": "## What's Changed\n* Follow Music Assistant translation conventions and add german translation by @MikaSturm in https://github.com/MikaSturm/music-assistant-podcast-playlist/pull/1\n\n**Full Changelog**: https://github.com/MikaSturm/music-assistant-podcast-playlist/compare/2026.12.1...2026.12.2",
       "reason": null,
       "reason_url": null,
       "repository": "MikaSturm/music-assistant-podcast-playlist",
@@ -1578,6 +1578,14 @@
           "released": "2026-12-18T15:54:03Z",
           "requirements": [],
           "tag": "2026.12.1"
+        },
+        "2026.12.2": {
+          "commit": "da0a2c2841b8d8872989109e97ae66375a1c3505",
+          "content_hash": "34ef6e36cb23896ed9087869009e7c4bfb01d5a03f20f14b0207fe3fb6a52fea",
+          "folder": "podcast_playlist",
+          "released": "2026-12-18T23:10:17Z",
+          "requirements": [],
+          "tag": "2026.12.2"
         }
       }
     },
