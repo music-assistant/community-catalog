@@ -169,7 +169,8 @@
     "fastmcp_server",
     "kion_music",
     "msx_bridge",
-    "yandex_smarthome"
+    "yandex_smarthome",
+    "zvuk_music"
   ],
   "reserved_names": [
     "database",
