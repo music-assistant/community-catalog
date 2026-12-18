@@ -1,0 +1,50 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-18T21:50:07Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-18T21:50:13Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-18T21:50:07Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "54d4c09590bd7d84dc205c814c2ea33c0ca1ffcb",
+  "content_hash": "f3bd6f8f2a535c5390d9dd65b4720b2b9ee31fb3547d1b2280d0191ecdb1e1c1",
+  "folder": "metal_up_your_ass",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n<circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#141414\"/>\n<circle cx=\"32\" cy=\"32\" r=\"28.5\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"2.5\"/>\n<g fill=\"#f4f4f4\" stroke=\"#141414\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M24 58v-5c-4-2-6.5-6-6.5-11V12.5c0-2.5 1.9-4.5 4.3-4.5s4.3 2 4.3 4.5V29h13V16.5c0-2.4 1.9-4.3 4.2-4.3s4.2 1.9 4.2 4.3V42c0 5-2.3 8.8-6 11v5z\"/>\n<path d=\"M26.3 29.5c0-2 1.4-3.4 3.2-3.4s3.2 1.4 3.2 3.4v7h-6.4z\"/>\n<path d=\"M32.7 29.5c0-2 1.4-3.4 3.2-3.4s3.2 1.4 3.2 3.4v7h-6.4z\"/>\n<path d=\"M17.8 39.5c2-3 6-4.2 10.5-3.6l8.5 1.1c1.9.3 3 1.8 2.7 3.4-.3 1.7-1.8 2.7-3.6 2.4l-7-.9c-2.3-.3-4.2.6-5.5 2.3\"/>\n</g>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@massan71"
+    ],
+    "description": "Rock and metal radio from all over the world, from radio-browser.info: every stream is checked before it is shown or played. Highlights artist radios and groups broadcaster networks. Optionally it reads the song titles of the most played stations every 10 minutes to show your artists on air, saves the songs you hear to a playlist when your other music sources have them, and queues similar stations so the music never stops.",
+    "documentation": "https://github.com/massan71/metal-up-your-ass#readme",
+    "domain": "metal_up_your_ass",
+    "icon": "guitar-electric",
+    "multi_instance": false,
+    "name": "Metal Up Your Ass",
+    "provides": [
+      "radio"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "music"
+  },
+  "notes": "Smoother playback: the provider no longer holds the event loop of the server.\n\n- Artist radios are recognised with a lookup instead of a scan of every artist name: the whole catalog takes 22 ms instead of half a second, with the same results\n- The catalog, the networks and the artist matches are computed once per refresh, in a thread\n- Similar stations are scored about four times faster at every play start\n- Streams are checked 12 at a time instead of 24, which keeps DNS lookups from holding the server",
+  "reading": {
+    "base": "1.0.0",
+    "read": "2026-12-18T21:50:37Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-18T21:29:54Z",
+  "requirements": [],
+  "tag": "v1.0.1",
+  "version": "1.0.1"
+}
