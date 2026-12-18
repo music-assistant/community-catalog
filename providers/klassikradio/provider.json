@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-18T21:46:05Z",
+  "admission_reading": {
+    "content_hash": "55f55fb61ba8fca166ebfe31a9f2a2edce73e5132b034716c43169bbb18ab8ff",
+    "read": "2026-12-18T21:47:50Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "klassikradio",
+  "folder": "klassikradio",
+  "owner_id": 71964297,
+  "repository": "duts-ke/music-assistant-klassikradio",
+  "repository_id": 1502556523
+}
