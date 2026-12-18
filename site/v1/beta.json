@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-17T22:50:32Z",
+  "generated": "2026-12-18T10:50:04Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1096,7 +1096,7 @@
       "added": "2026-12-15T19:31:18Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "0.5.0",
+      "latest": "0.5.1",
       "maintainers": [
         "dwilke99"
       ],
@@ -1124,7 +1124,7 @@
         ],
         "type": "plugin"
       },
-      "notes": "Musikquiz Plus 0.5.0\nNeue Spielarten\n\nTitel raten: Song hören und den Titel eintippen.\nInterpret raten: Song hören und eintippen, wer singt. Bei mehreren Interpreten reicht einer.\nGemischt: Jede Runde eine andere Spielart: Titel, Interpret, Jahr, Intro-Blitz, Verfremdet und Lyrics. Fehlen einem Song Jahr oder Liedtext, nimmt die Runde eine andere Spielart.\nBeim Eintippen zählen Groß- und Kleinschreibung, Akzente, Zusätze wie „(Remastered)“ und kleine Tippfehler nicht.\n\nSiegerehrung\n\nAuf dem Fernseher steht ein Podest mit den ersten drei oder den Teams, dazu Konfetti und die weiteren Plätze.\nAuf dem Handy steht „Du hast gewonnen!“ bzw. „Dein Team hat gewonnen!“, dazu Platz, Punkte, richtige Antworten und die schnellste richtige Antwort.\nDie Spielleitung nennt den Sieger.\nAußerdem\n\nBereit für die nächste Runde: Nach der Auflösung tippt jeder auf dem Handy auf „Bereit“. Sind alle bereit, geht es weiter.\nJahr raten mit Playlists von Streamingdiensten: Songs ohne Erscheinungsjahr werden nicht mehr verworfen. Das Jahr kommt vom Album oder von MusicBrainz.\nHandy merkt sich den Namen: Beim nächsten Spiel tritt das Handy automatisch mit demselben Namen bei, ohne erneute Eingabe.\nBehoben: Waren alle bereit, während die nächste Runde noch vorbereitet wurde, blieb das Spiel stehen.\nKlarere Fehlermeldungen: bei leeren Quellen und wenn die KI-Abfrage scheitert.",
+      "notes": "Musikquiz Plus 0.5.1\nNeue Spielarten\n\nTitel raten: Song hören und den Titel eintippen.\nInterpret raten: Song hören und eintippen, wer singt. Bei mehreren Interpreten reicht einer.\nGemischt: Jede Runde eine andere Spielart: Titel, Interpret, Jahr, Intro-Blitz, Verfremdet und Lyrics. Fehlen einem Song Jahr oder Liedtext, nimmt die Runde eine andere Spielart.\nBeim Eintippen zählen Groß- und Kleinschreibung, Akzente, Zusätze wie „(Remastered)“ und kleine Tippfehler nicht.\n\nAuswahlantworten und Schwierigkeitsgrad\n\nTitel raten und Interpret raten zeigen jetzt Antwortmöglichkeiten. Die falschen Antworten kommen aus anderen Songs der gewählten Quellen.\nIn der Einrichtung gibt es einen Schwierigkeitsgrad: Leicht = 4 Möglichkeiten, Mittel = 6, Schwer = Titel und Interpret eintippen. Intro-Blitz und Verfremdet zeigen 4, 6 oder 8 Möglichkeiten.\nGibt es in den Quellen zu wenige andere Titel oder Interpreten, wird die Antwort eingetippt.\nSiegerehrung\n\nAuf dem Fernseher steht ein Podest mit den ersten drei oder den Teams, dazu Konfetti und die weiteren Plätze.\nAuf dem Handy steht „Du hast gewonnen!“ bzw. „Dein Team hat gewonnen!“, dazu Platz, Punkte, richtige Antworten und die schnellste richtige Antwort.\nDie Spielleitung nennt den Sieger.\nAußerdem\n\nBereit für die nächste Runde: Nach der Auflösung tippt jeder auf dem Handy auf „Bereit“. Sind alle bereit, geht es weiter.\nJahr raten mit Playlists von Streamingdiensten: Songs ohne Erscheinungsjahr werden nicht mehr verworfen. Das Jahr kommt vom Album oder von MusicBrainz.\nHandy merkt sich den Namen: Beim nächsten Spiel tritt das Handy automatisch mit demselben Namen bei, ohne erneute Eingabe.\nBehoben: Waren alle bereit, während die nächste Runde noch vorbereitet wurde, blieb das Spiel stehen.\nKein Aussetzer mehr bei der Auflösung: Bei Jahr raten, Hintergrundfragen, Wer singt das?, Titel und Interpret läuft der Song nach der Antwort ohne Umschalten weiter.\nKlarere Fehlermeldungen: bei leeren Quellen und wenn die KI-Abfrage scheitert.",
       "reason": null,
       "reason_url": null,
       "repository": "dwilke99/music-assistant-quiz-plus",
@@ -1169,6 +1169,16 @@
             "segno==1.6.6"
           ],
           "tag": "v0.5.0"
+        },
+        "0.5.1": {
+          "commit": "39bd450f4bfcf5945e88da36571def04cdfa1dd5",
+          "content_hash": "cc21bef88b92839dced59d5e9c8d2e92b137eaa30b393f43793c43991adeec58",
+          "folder": "music_quiz_plus",
+          "released": "2026-12-18T09:51:08Z",
+          "requirements": [
+            "segno==1.6.6"
+          ],
+          "tag": "v0.5.1"
         }
       }
     },
