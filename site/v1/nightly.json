@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-18T10:50:04Z",
+  "generated": "2026-12-18T21:14:04Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1441,6 +1441,49 @@
           "released": "2026-12-16T19:21:31Z",
           "requirements": [],
           "tag": "v0.2.0"
+        }
+      }
+    },
+    "podcast_playlist": {
+      "added": "2026-12-18T15:57:48Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <path d=\"M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10Z\"/>\n</svg>\n",
+      "latest": "2026.12.1",
+      "maintainers": [
+        "MikaSturm"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@MikaSturm"
+        ],
+        "description": "Maintains a library playlist of new, unfinished episodes from selected podcasts. New episodes are added automatically and finished episodes are removed.",
+        "documentation": "https://github.com/MikaSturm/music-assistant-podcast-playlist#readme",
+        "domain": "podcast_playlist",
+        "icon": "podcast",
+        "multi_instance": true,
+        "name": "Podcast Playlist",
+        "provides": [
+          "scrobble"
+        ],
+        "requirements": [],
+        "self_service": false,
+        "stage": "beta",
+        "support_url": "https://github.com/MikaSturm/music-assistant-podcast-playlist",
+        "type": "plugin"
+      },
+      "notes": "What it does:\n- Automatically adds new episodes of the podcasts you select to a playlist of your choice.\n- Removes episodes from the playlist once they are fully played.\n- Configured entirely in the Music Assistant UI: pick the target playlist and the podcasts to watch.\n\nNotes:\n- Beta stage: the plugin is functional but was only tested in Music Assistant DEV.\n- Podcasts are sourced through Music Assistant's built-in podcast providers; the plugin adds no providers of its own.\n\nReport issues at https://github.com/MikaSturm/music-assistant-podcast-playlist/issues",
+      "reason": null,
+      "reason_url": null,
+      "repository": "MikaSturm/music-assistant-podcast-playlist",
+      "status": "listed",
+      "versions": {
+        "2026.12.1": {
+          "commit": "efb4eea4825341ee329394b361c90d40221a0c13",
+          "content_hash": "ddafd7c79c0611dfd7dd40ce71e639114233f842e3299cb0c9981299a5c84430",
+          "folder": "podcast_playlist",
+          "released": "2026-12-18T15:54:03Z",
+          "requirements": [],
+          "tag": "2026.12.1"
         }
       }
     },
