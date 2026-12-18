@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-18T15:57:48Z",
+  "admission_reading": {
+    "content_hash": "ddafd7c79c0611dfd7dd40ce71e639114233f842e3299cb0c9981299a5c84430",
+    "read": "2026-12-18T15:59:43Z",
+    "verdict": "pass",
+    "version": "2026.12.1"
+  },
+  "domain": "podcast_playlist",
+  "folder": "podcast_playlist",
+  "owner_id": 138053868,
+  "repository": "MikaSturm/music-assistant-podcast-playlist",
+  "repository_id": 1502005712
+}
