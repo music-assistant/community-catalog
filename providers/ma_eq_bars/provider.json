@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-18T16:42:14Z",
+  "admission_reading": {
+    "content_hash": "6e67f709e77e7b7a3b72d1484f635e9b05de2bb1ac90caf0e56aca24fca29436",
+    "read": "2026-12-18T16:43:53Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "ma_eq_bars",
+  "folder": "ma_eq_bars",
+  "owner_id": 79929906,
+  "repository": "erikvaliquette/ma-eq-bars",
+  "repository_id": 1501360232
+}
