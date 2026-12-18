@@ -1,0 +1,54 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-18T21:18:36Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-18T21:19:13Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-18T21:19:00Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "1fc1cba704a2d10aded0f4a9afa320149c877e23",
+  "content_hash": "041936e3a76b846485396c8523a17c92037c3336f3e80b999814ff750f4b6db9",
+  "folder": "ma_eq_bars",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\">\n  <rect x=\"3\" y=\"12\" width=\"3\" height=\"8\" rx=\"1\" fill=\"#18bcf2\"/>\n  <rect x=\"8\" y=\"7\" width=\"3\" height=\"13\" rx=\"1\" fill=\"#18bcf2\"/>\n  <rect x=\"13\" y=\"3\" width=\"3\" height=\"17\" rx=\"1\" fill=\"#18bcf2\"/>\n  <rect x=\"18\" y=\"9\" width=\"3\" height=\"11\" rx=\"1\" fill=\"#18bcf2\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@erikvaliquette"
+    ],
+    "description": "Stream real-time spectrum band levels from any playing player to the Music Assistant web interface, rendered as classic bouncing equalizer bars. The audio is read passively from the PCM Music Assistant is already decoding for playback, so it works whatever protocol the player renders over.",
+    "documentation": "https://github.com/erikvaliquette/ma-eq-bars#readme",
+    "domain": "ma_eq_bars",
+    "multi_instance": false,
+    "name": "EQ Bars Visualizer",
+    "page": {
+      "icon": "mdi-equalizer",
+      "label": "EQ Bars",
+      "scope": "players.read"
+    },
+    "provides": [
+      "visualizer"
+    ],
+    "requirements": [],
+    "stage": "alpha",
+    "type": "plugin"
+  },
+  "notes": "## What's new\n\n- **Provider page viewer** — the plugin now ships its own visualizer page. **EQ Bars** appears in the Music Assistant sidebar and renders the bars on a canvas with a player picker; it talks to the relay over a scope-checked WebSocket sub-route, so no token is needed inside the page.\n- The raw relay endpoint (`/ma_eq_bars?player=<id>`) stays available for custom frontends.\n\nUpstream declined frontend support for community plugins, so the viewer lives inside the plugin instead of the core web interface.\n\nGenerated with [Devin](https://devin.ai)",
+  "reading": {
+    "base": null,
+    "read": "2026-12-18T21:23:58Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-18T19:30:36Z",
+  "requirements": [],
+  "tag": "v0.2.0",
+  "version": "0.2.0"
+}
