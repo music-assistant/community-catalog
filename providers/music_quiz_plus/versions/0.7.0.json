@@ -1,0 +1,64 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-19T18:49:57Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-19T18:50:10Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-19T18:50:03Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-19T18:49:57Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "f7e402c2539021a20369d8a2c02ed80a8c153235",
+  "content_hash": "a0d482dc3941cb976c23616ad7d3342862803491176282528cf78d1d72d2c315",
+  "folder": "music_quiz_plus",
+  "icon_svg": null,
+  "manifest": {
+    "builtin": false,
+    "codeowners": [
+      "@dwilke99"
+    ],
+    "description": "Companion TV screen, smart song snippets and new games (guess the year, AI background questions) for the Music Quiz.",
+    "documentation": "https://github.com/dwilke99/music-assistant-quiz-plus",
+    "domain": "music_quiz_plus",
+    "icon": "television-play",
+    "multi_instance": false,
+    "name": "Musikquiz Plus",
+    "page": {
+      "icon": "mdi-television-play",
+      "label": "Musikquiz Plus",
+      "scope": "players.read"
+    },
+    "provides": [
+      "fun"
+    ],
+    "requirements": [
+      "segno==1.6.6"
+    ],
+    "type": "plugin"
+  },
+  "notes": "Punkte wie im eingebauten Musikquiz\n\nBei richtig/falsch-Fragen zählt die Reihenfolge der richtigen Antworten. Der Erste bekommt 1000 Punkte, der Letzte einen Anteil je nach Zahl der richtigen Antworten. Bei 4 richtigen sind das 1000, 750, 500 und 250, bei 2 richtigen 1000 und 500. Falsche Antworten geben 0 Punkte.\nJahr raten: 1000 Punkte für das genaue Jahr, dann 700, 500, 300, 200 und 100 bis 10 Jahre daneben.\nLyrics: bis zu 1000 Punkte je nach richtigen Wörtern.\nIntro-Blitz: Punkte nach Reihenfolge, in der zweiten Stufe 60 %, in der dritten 30 % davon.\nSanfter Klang\n\nJeder Ausschnitt wird sanft ein- und ausgeblendet. Beim Intro-Blitz und bei Lyrics wird nur kurz am Schnitt ausgeblendet.\nBehoben\n\nVerfremdet: Der Effekt wird jetzt in einem eigenen Schritt auf den fertigen Ausschnitt gelegt. Damit hängt er nicht mehr vom Format ab, in dem der Musikdienst streamt, zum Beispiel Hi-Res bei Tidal.\nDer Knopf „Bereit für die nächste Runde“ steht auf dem Handy jetzt oben, ohne Scrollen.",
+  "reading": {
+    "base": "0.6.0",
+    "read": "2026-12-19T18:50:39Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-19T17:58:53Z",
+  "requirements": [
+    "segno==1.6.6"
+  ],
+  "tag": "v0.7.0",
+  "version": "0.7.0"
+}

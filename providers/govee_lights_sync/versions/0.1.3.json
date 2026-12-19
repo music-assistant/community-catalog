@@ -1,0 +1,58 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-19T18:49:48Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-19T18:50:03Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-19T18:49:55Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-19T18:49:48Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "0175f1cd39849e65c6e2b49cb9c934efe0028e6e",
+  "content_hash": "f871d3451766d884c22d402bd3383b4a4825be70431f0b28cecd68784dd97186",
+  "folder": "govee_lights_sync",
+  "icon_svg": "<svg fill=\"black\" xmlns=\"http://www.w3.org/2000/svg\" id=\"mdi-lightbulb-group\" viewBox=\"0 0 24 24\"><path d=\"M15 14V16A1 1 0 0 1 14 17H10A1 1 0 0 1 9 16V14A5 5 0 1 1 15 14M14 18H10V19A1 1 0 0 0 11 20H13A1 1 0 0 0 14 19M7 19V18H5V19A1 1 0 0 0 6 20H7.17A2.93 2.93 0 0 1 7 19M5 10A6.79 6.79 0 0 1 5.68 7A4 4 0 0 0 4 14.45V16A1 1 0 0 0 5 17H7V14.88A6.92 6.92 0 0 1 5 10M17 18V19A2.93 2.93 0 0 1 16.83 20H18A1 1 0 0 0 19 19V18M18.32 7A6.79 6.79 0 0 1 19 10A6.92 6.92 0 0 1 17 14.88V17H19A1 1 0 0 0 20 16V14.45A4 4 0 0 0 18.32 7Z\" /></svg>\n",
+  "manifest": {
+    "builtin": false,
+    "codeowners": [
+      "@amenne5"
+    ],
+    "depends_on": "sendspin",
+    "description": "Sync Govee lights to music over the Govee LAN API.",
+    "documentation": "https://github.com/amenne5/Govee-Music-Assistant-Sync",
+    "domain": "govee_lights_sync",
+    "icon": "lightbulb-group",
+    "multi_instance": true,
+    "name": "Govee Lights Sync",
+    "provides": [
+      "visualizer"
+    ],
+    "requirements": [],
+    "stage": "experimental",
+    "support_url": "https://github.com/amenne5/Govee-Music-Assistant-Sync/issues",
+    "type": "plugin"
+  },
+  "notes": "The settings now start with the plugin version. Each light can have an optional Name (advanced settings). Get help and Known issues now open this project's issues. The Lights setting now explains that a missing light needs LAN Control turned on in the Govee Home app.",
+  "reading": {
+    "base": "0.1.1",
+    "read": "2026-12-19T18:50:34Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-19T18:47:25Z",
+  "requirements": [],
+  "tag": "v0.1.3",
+  "version": "0.1.3"
+}

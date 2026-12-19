@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-19T11:50:44Z",
+  "generated": "2026-12-19T18:50:39Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -555,7 +555,7 @@
       "added": "2026-12-16T19:35:26Z",
       "blocked_versions": {},
       "icon_svg": "<svg fill=\"black\" xmlns=\"http://www.w3.org/2000/svg\" id=\"mdi-lightbulb-group\" viewBox=\"0 0 24 24\"><path d=\"M15 14V16A1 1 0 0 1 14 17H10A1 1 0 0 1 9 16V14A5 5 0 1 1 15 14M14 18H10V19A1 1 0 0 0 11 20H13A1 1 0 0 0 14 19M7 19V18H5V19A1 1 0 0 0 6 20H7.17A2.93 2.93 0 0 1 7 19M5 10A6.79 6.79 0 0 1 5.68 7A4 4 0 0 0 4 14.45V16A1 1 0 0 0 5 17H7V14.88A6.92 6.92 0 0 1 5 10M17 18V19A2.93 2.93 0 0 1 16.83 20H18A1 1 0 0 0 19 19V18M18.32 7A6.79 6.79 0 0 1 19 10A6.92 6.92 0 0 1 17 14.88V17H19A1 1 0 0 0 20 16V14.45A4 4 0 0 0 18.32 7Z\" /></svg>\n",
-      "latest": "0.1.1",
+      "latest": "0.1.3",
       "maintainers": [
         "amenne5"
       ],
@@ -576,9 +576,10 @@
         ],
         "requirements": [],
         "stage": "experimental",
+        "support_url": "https://github.com/amenne5/Govee-Music-Assistant-Sync/issues",
         "type": "plugin"
       },
-      "notes": "Six new effects, a different effect for each light, and a cleaner settings screen.\n\n### New\n- **Six effects that each look different:** Glow (slow color waves), Spectrum bars (one bar per segment, with peak caps that fall slowly), Pulse (kicks burst out from the middle), Comets (every kick fires a comet down the strip), Party (color blocks that swap on every kick) and Strobe (a hard flash on every beat).\n- **An effect for each light:** with two or more lights, each one can run its own effect.\n- **Simpler settings:** seven everyday settings, the rest under Advanced. Presets are gone.\n\nYour saved style carries over to the closest new effect: Smooth and Ambient become Glow, Energetic becomes Pulse, Kick and Flashing become Strobe.\n\n### Fixed\n- The plugin can be added on Music Assistant 2.11 again.\n- Lights are found when Home Assistant's Govee integration runs on the same machine.\n- A light on weak wifi that misses the startup scan is found later, without a restart.\n- Follow speaker no longer slows down Music Assistant while it analyses the audio.\n\nTested on the H61C5 with Music Assistant 2.11.",
+      "notes": "The settings now start with the plugin version. Each light can have an optional Name (advanced settings). Get help and Known issues now open this project's issues. The Lights setting now explains that a missing light needs LAN Control turned on in the Govee Home app.",
       "reason": null,
       "reason_url": null,
       "repository": "amenne5/Govee-Music-Assistant-Sync",
@@ -591,6 +592,14 @@
           "released": "2026-12-17T01:49:04Z",
           "requirements": [],
           "tag": "v0.1.1"
+        },
+        "0.1.3": {
+          "commit": "0175f1cd39849e65c6e2b49cb9c934efe0028e6e",
+          "content_hash": "f871d3451766d884c22d402bd3383b4a4825be70431f0b28cecd68784dd97186",
+          "folder": "govee_lights_sync",
+          "released": "2026-12-19T18:47:25Z",
+          "requirements": [],
+          "tag": "v0.1.3"
         }
       }
     },
@@ -1190,7 +1199,7 @@
       "added": "2026-12-15T19:31:18Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "0.6.0",
+      "latest": "0.7.0",
       "maintainers": [
         "dwilke99"
       ],
@@ -1218,22 +1227,12 @@
         ],
         "type": "plugin"
       },
-      "notes": "Titel raten und Interpret raten wie im eingebauten Musikquiz\n\nDie Einstellungen folgen jetzt dem eingebauten Musikquiz von Music Assistant:\n\nAntwortart: Multiple Choice oder Freitext.\nAntwortmöglichkeiten: 2 bis 8, frei einstellbar. Das gilt auch für Intro-Blitz und Verfremdet.\nSchwierigkeitsgrad (Einfach, Normal, Schwer) bestimmt, wie ähnlich die falschen Antworten sind:\nEinfach: andere Songs aus deiner Musik.\nNormal: zuerst andere Songs desselben Interpreten.\nSchwer: ähnliche Songs und Interpreten, die dein Musikdienst vorschlägt.\nFreitext mit Buchstaben-Hinweisen (wie „Titelenthüllung“)\n\nHandy und Fernseher zeigen Kästchen für jeden Buchstaben. Während der Antwortzeit erscheinen nach und nach Buchstaben.\nHinweisgeschwindigkeit: Langsam, Normal oder Schnell.\nFehlertoleranz: Strikt, Normal oder Nachsichtig.\nBis zu 10 Versuche pro Runde. Falsche Versuche bleiben sichtbar, und „Knapp daneben!“ zeigt, wenn nur wenig fehlt.\nWer schneller richtig liegt, bekommt mehr Punkte.\nHinweis: Nur die gezeigten Buchstaben einzutippen reicht nie.",
+      "notes": "Punkte wie im eingebauten Musikquiz\n\nBei richtig/falsch-Fragen zählt die Reihenfolge der richtigen Antworten. Der Erste bekommt 1000 Punkte, der Letzte einen Anteil je nach Zahl der richtigen Antworten. Bei 4 richtigen sind das 1000, 750, 500 und 250, bei 2 richtigen 1000 und 500. Falsche Antworten geben 0 Punkte.\nJahr raten: 1000 Punkte für das genaue Jahr, dann 700, 500, 300, 200 und 100 bis 10 Jahre daneben.\nLyrics: bis zu 1000 Punkte je nach richtigen Wörtern.\nIntro-Blitz: Punkte nach Reihenfolge, in der zweiten Stufe 60 %, in der dritten 30 % davon.\nSanfter Klang\n\nJeder Ausschnitt wird sanft ein- und ausgeblendet. Beim Intro-Blitz und bei Lyrics wird nur kurz am Schnitt ausgeblendet.\nBehoben\n\nVerfremdet: Der Effekt wird jetzt in einem eigenen Schritt auf den fertigen Ausschnitt gelegt. Damit hängt er nicht mehr vom Format ab, in dem der Musikdienst streamt, zum Beispiel Hi-Res bei Tidal.\nDer Knopf „Bereit für die nächste Runde“ steht auf dem Handy jetzt oben, ohne Scrollen.",
       "reason": null,
       "reason_url": null,
       "repository": "dwilke99/music-assistant-quiz-plus",
       "status": "listed",
       "versions": {
-        "0.4.0": {
-          "commit": "2c0af3f73fa2ab506f0b070629d1605f18fcffe1",
-          "content_hash": "1ae915091d22e8e459212711a83b9fd8ef0ea679dbdb24241306c36820de8255",
-          "folder": "music_quiz_plus",
-          "released": "2026-12-16T18:55:27Z",
-          "requirements": [
-            "segno==1.6.6"
-          ],
-          "tag": "v0.4.0"
-        },
         "0.4.1": {
           "commit": "186f47533e5a13f19830443ede0db80626150aab",
           "content_hash": "0a8ce74ed22afee8e68ddaa104d2989d8af0c4ac1bc27b095baa184fd97583a3",
@@ -1273,6 +1272,16 @@
             "segno==1.6.6"
           ],
           "tag": "v0.6.0"
+        },
+        "0.7.0": {
+          "commit": "f7e402c2539021a20369d8a2c02ed80a8c153235",
+          "content_hash": "a0d482dc3941cb976c23616ad7d3342862803491176282528cf78d1d72d2c315",
+          "folder": "music_quiz_plus",
+          "released": "2026-12-19T17:58:53Z",
+          "requirements": [
+            "segno==1.6.6"
+          ],
+          "tag": "v0.7.0"
         }
       }
     },
