@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-19T04:00:28Z",
+  "admission_reading": {
+    "content_hash": "88e95e8cd6b71509e4d42142b30d1468cfc90c9ccc9a1fb69aac6839a2ea9174",
+    "read": "2026-12-19T04:02:21Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "openradio_in",
+  "folder": "openradio_in",
+  "owner_id": 8991265,
+  "repository": "Kedharnadh/ma-provider-openradio-in",
+  "repository_id": 1499563545
+}
