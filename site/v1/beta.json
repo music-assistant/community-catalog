@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-18T23:50:39Z",
+  "generated": "2026-12-19T09:50:52Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1190,7 +1190,7 @@
       "added": "2026-12-15T19:31:18Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "0.5.1",
+      "latest": "0.6.0",
       "maintainers": [
         "dwilke99"
       ],
@@ -1218,22 +1218,12 @@
         ],
         "type": "plugin"
       },
-      "notes": "Musikquiz Plus 0.5.1\nNeue Spielarten\n\nTitel raten: Song hören und den Titel eintippen.\nInterpret raten: Song hören und eintippen, wer singt. Bei mehreren Interpreten reicht einer.\nGemischt: Jede Runde eine andere Spielart: Titel, Interpret, Jahr, Intro-Blitz, Verfremdet und Lyrics. Fehlen einem Song Jahr oder Liedtext, nimmt die Runde eine andere Spielart.\nBeim Eintippen zählen Groß- und Kleinschreibung, Akzente, Zusätze wie „(Remastered)“ und kleine Tippfehler nicht.\n\nAuswahlantworten und Schwierigkeitsgrad\n\nTitel raten und Interpret raten zeigen jetzt Antwortmöglichkeiten. Die falschen Antworten kommen aus anderen Songs der gewählten Quellen.\nIn der Einrichtung gibt es einen Schwierigkeitsgrad: Leicht = 4 Möglichkeiten, Mittel = 6, Schwer = Titel und Interpret eintippen. Intro-Blitz und Verfremdet zeigen 4, 6 oder 8 Möglichkeiten.\nGibt es in den Quellen zu wenige andere Titel oder Interpreten, wird die Antwort eingetippt.\nSiegerehrung\n\nAuf dem Fernseher steht ein Podest mit den ersten drei oder den Teams, dazu Konfetti und die weiteren Plätze.\nAuf dem Handy steht „Du hast gewonnen!“ bzw. „Dein Team hat gewonnen!“, dazu Platz, Punkte, richtige Antworten und die schnellste richtige Antwort.\nDie Spielleitung nennt den Sieger.\nAußerdem\n\nBereit für die nächste Runde: Nach der Auflösung tippt jeder auf dem Handy auf „Bereit“. Sind alle bereit, geht es weiter.\nJahr raten mit Playlists von Streamingdiensten: Songs ohne Erscheinungsjahr werden nicht mehr verworfen. Das Jahr kommt vom Album oder von MusicBrainz.\nHandy merkt sich den Namen: Beim nächsten Spiel tritt das Handy automatisch mit demselben Namen bei, ohne erneute Eingabe.\nBehoben: Waren alle bereit, während die nächste Runde noch vorbereitet wurde, blieb das Spiel stehen.\nKein Aussetzer mehr bei der Auflösung: Bei Jahr raten, Hintergrundfragen, Wer singt das?, Titel und Interpret läuft der Song nach der Antwort ohne Umschalten weiter.\nKlarere Fehlermeldungen: bei leeren Quellen und wenn die KI-Abfrage scheitert.",
+      "notes": "Titel raten und Interpret raten wie im eingebauten Musikquiz\n\nDie Einstellungen folgen jetzt dem eingebauten Musikquiz von Music Assistant:\n\nAntwortart: Multiple Choice oder Freitext.\nAntwortmöglichkeiten: 2 bis 8, frei einstellbar. Das gilt auch für Intro-Blitz und Verfremdet.\nSchwierigkeitsgrad (Einfach, Normal, Schwer) bestimmt, wie ähnlich die falschen Antworten sind:\nEinfach: andere Songs aus deiner Musik.\nNormal: zuerst andere Songs desselben Interpreten.\nSchwer: ähnliche Songs und Interpreten, die dein Musikdienst vorschlägt.\nFreitext mit Buchstaben-Hinweisen (wie „Titelenthüllung“)\n\nHandy und Fernseher zeigen Kästchen für jeden Buchstaben. Während der Antwortzeit erscheinen nach und nach Buchstaben.\nHinweisgeschwindigkeit: Langsam, Normal oder Schnell.\nFehlertoleranz: Strikt, Normal oder Nachsichtig.\nBis zu 10 Versuche pro Runde. Falsche Versuche bleiben sichtbar, und „Knapp daneben!“ zeigt, wenn nur wenig fehlt.\nWer schneller richtig liegt, bekommt mehr Punkte.\nHinweis: Nur die gezeigten Buchstaben einzutippen reicht nie.",
       "reason": null,
       "reason_url": null,
       "repository": "dwilke99/music-assistant-quiz-plus",
       "status": "listed",
       "versions": {
-        "0.3.1": {
-          "commit": "5df0fbf9787741aafdd7628443cc137892c0bb4c",
-          "content_hash": "4cdcae435212b3f7cbdd9fc04aa34a6dfbf14496b15f59507db8eb8ee401351d",
-          "folder": "music_quiz_plus",
-          "released": "2026-12-15T19:29:32Z",
-          "requirements": [
-            "segno==1.6.6"
-          ],
-          "tag": "v0.3.1"
-        },
         "0.4.0": {
           "commit": "2c0af3f73fa2ab506f0b070629d1605f18fcffe1",
           "content_hash": "1ae915091d22e8e459212711a83b9fd8ef0ea679dbdb24241306c36820de8255",
@@ -1273,6 +1263,16 @@
             "segno==1.6.6"
           ],
           "tag": "v0.5.1"
+        },
+        "0.6.0": {
+          "commit": "f67e9fafa8de0c6c14abd1d8945fe3288033cad5",
+          "content_hash": "9854bf80ced1f172cfe4c36221975dff5aef486e0086001f78935f29f7a4fd58",
+          "folder": "music_quiz_plus",
+          "released": "2026-12-19T09:39:12Z",
+          "requirements": [
+            "segno==1.6.6"
+          ],
+          "tag": "v0.6.0"
         }
       }
     },
@@ -1542,7 +1542,7 @@
       "added": "2026-12-18T15:57:48Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <path d=\"M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10Z\"/>\n</svg>\n",
-      "latest": "2026.12.2",
+      "latest": "2026.12.3",
       "maintainers": [
         "MikaSturm"
       ],
@@ -1565,7 +1565,7 @@
         "support_url": "https://github.com/MikaSturm/music-assistant-podcast-playlist",
         "type": "plugin"
       },
-      "notes": "## What's Changed\n* Follow Music Assistant translation conventions and add german translation by @MikaSturm in https://github.com/MikaSturm/music-assistant-podcast-playlist/pull/1\n\n**Full Changelog**: https://github.com/MikaSturm/music-assistant-podcast-playlist/compare/2026.12.1...2026.12.2",
+      "notes": "In addition to the instant removal - that didn't always work, finished episodes now also get removed every 15 minutes in a more reliable way.\n**Full Changelog**: https://github.com/MikaSturm/music-assistant-podcast-playlist/compare/2026.12.2...2026.12.3",
       "reason": null,
       "reason_url": null,
       "repository": "MikaSturm/music-assistant-podcast-playlist",
@@ -1586,6 +1586,14 @@
           "released": "2026-12-18T23:10:17Z",
           "requirements": [],
           "tag": "2026.12.2"
+        },
+        "2026.12.3": {
+          "commit": "5dfadfe5fbbaab5ffd5f0fb9e53aec719ed774ac",
+          "content_hash": "6b5fff3c553fb1dfc69a640f031ef0c80b8dee02a0d590617e14d52f0d19bde7",
+          "folder": "podcast_playlist",
+          "released": "2026-12-19T08:53:00Z",
+          "requirements": [],
+          "tag": "2026.12.3"
         }
       }
     },

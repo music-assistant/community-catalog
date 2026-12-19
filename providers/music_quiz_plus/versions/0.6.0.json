@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-19T09:50:14Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-19T09:50:15Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-19T09:50:15Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "f67e9fafa8de0c6c14abd1d8945fe3288033cad5",
+  "content_hash": "9854bf80ced1f172cfe4c36221975dff5aef486e0086001f78935f29f7a4fd58",
+  "folder": "music_quiz_plus",
+  "icon_svg": null,
+  "manifest": {
+    "builtin": false,
+    "codeowners": [
+      "@dwilke99"
+    ],
+    "description": "Companion TV screen, smart song snippets and new games (guess the year, AI background questions) for the Music Quiz.",
+    "documentation": "https://github.com/dwilke99/music-assistant-quiz-plus",
+    "domain": "music_quiz_plus",
+    "icon": "television-play",
+    "multi_instance": false,
+    "name": "Musikquiz Plus",
+    "page": {
+      "icon": "mdi-television-play",
+      "label": "Musikquiz Plus",
+      "scope": "players.read"
+    },
+    "provides": [
+      "fun"
+    ],
+    "requirements": [
+      "segno==1.6.6"
+    ],
+    "type": "plugin"
+  },
+  "notes": "Titel raten und Interpret raten wie im eingebauten Musikquiz\n\nDie Einstellungen folgen jetzt dem eingebauten Musikquiz von Music Assistant:\n\nAntwortart: Multiple Choice oder Freitext.\nAntwortmöglichkeiten: 2 bis 8, frei einstellbar. Das gilt auch für Intro-Blitz und Verfremdet.\nSchwierigkeitsgrad (Einfach, Normal, Schwer) bestimmt, wie ähnlich die falschen Antworten sind:\nEinfach: andere Songs aus deiner Musik.\nNormal: zuerst andere Songs desselben Interpreten.\nSchwer: ähnliche Songs und Interpreten, die dein Musikdienst vorschlägt.\nFreitext mit Buchstaben-Hinweisen (wie „Titelenthüllung“)\n\nHandy und Fernseher zeigen Kästchen für jeden Buchstaben. Während der Antwortzeit erscheinen nach und nach Buchstaben.\nHinweisgeschwindigkeit: Langsam, Normal oder Schnell.\nFehlertoleranz: Strikt, Normal oder Nachsichtig.\nBis zu 10 Versuche pro Runde. Falsche Versuche bleiben sichtbar, und „Knapp daneben!“ zeigt, wenn nur wenig fehlt.\nWer schneller richtig liegt, bekommt mehr Punkte.\nHinweis: Nur die gezeigten Buchstaben einzutippen reicht nie.",
+  "reading": {
+    "base": "0.5.1",
+    "read": "2026-12-19T09:50:48Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-19T09:39:12Z",
+  "requirements": [
+    "segno==1.6.6"
+  ],
+  "tag": "v0.6.0",
+  "version": "0.6.0"
+}

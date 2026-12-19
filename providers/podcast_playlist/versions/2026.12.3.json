@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-19T09:50:22Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-19T09:50:22Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-19T09:50:23Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "5dfadfe5fbbaab5ffd5f0fb9e53aec719ed774ac",
+  "content_hash": "6b5fff3c553fb1dfc69a640f031ef0c80b8dee02a0d590617e14d52f0d19bde7",
+  "folder": "podcast_playlist",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <path d=\"M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10Z\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@MikaSturm"
+    ],
+    "description": "Maintains a library playlist of new, unfinished episodes from selected podcasts. New episodes are added automatically and finished episodes are removed.",
+    "documentation": "https://github.com/MikaSturm/music-assistant-podcast-playlist#readme",
+    "domain": "podcast_playlist",
+    "icon": "podcast",
+    "multi_instance": true,
+    "name": "Podcast Playlist",
+    "provides": [
+      "scrobble"
+    ],
+    "requirements": [],
+    "self_service": false,
+    "stage": "beta",
+    "support_url": "https://github.com/MikaSturm/music-assistant-podcast-playlist",
+    "type": "plugin"
+  },
+  "notes": "In addition to the instant removal - that didn't always work, finished episodes now also get removed every 15 minutes in a more reliable way.\n**Full Changelog**: https://github.com/MikaSturm/music-assistant-podcast-playlist/compare/2026.12.2...2026.12.3",
+  "reading": {
+    "base": "2026.12.2",
+    "read": "2026-12-19T09:50:52Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-19T08:53:00Z",
+  "requirements": [],
+  "tag": "2026.12.3",
+  "version": "2026.12.3"
+}
