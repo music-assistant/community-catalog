@@ -5,6 +5,11 @@
       "passed": true,
       "reason": null
     },
+    "2.12": {
+      "checked": "2026-12-19T14:25:51Z",
+      "passed": true,
+      "reason": null
+    },
     "beta": {
       "checked": "2026-12-17T08:14:12Z",
       "passed": true,

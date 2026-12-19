@@ -5,6 +5,11 @@
       "passed": false,
       "reason": "load: ImportError: cannot import name 'CONF_ENTRY_OUTPUT_CODEC_DEFAULT_MP3' from 'music_assistant.constants' (/app/venv/lib/python3.14/site-packages/music_assistant/constants.py)"
     },
+    "2.12": {
+      "checked": "2026-12-19T14:32:37Z",
+      "passed": false,
+      "reason": "load: ImportError: cannot import name 'CONF_ENTRY_OUTPUT_CODEC_DEFAULT_MP3' from 'music_assistant.constants' (/app/venv/lib/python3.14/site-packages/music_assistant/constants.py)"
+    },
     "beta": {
       "checked": "2026-11-29T05:22:49Z",
       "passed": false,
