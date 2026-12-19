@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-19T10:50:04Z",
+  "generated": "2026-12-19T11:50:44Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1542,7 +1542,7 @@
       "added": "2026-12-18T15:57:48Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n  <path d=\"M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10Z\"/>\n</svg>\n",
-      "latest": "2026.12.4",
+      "latest": "2026.12.5",
       "maintainers": [
         "MikaSturm"
       ],
@@ -1565,7 +1565,7 @@
         "support_url": "https://github.com/MikaSturm/music-assistant-podcast-playlist",
         "type": "plugin"
       },
-      "notes": "Managed playlists previously got no cover art: MA's Playlist Metadata provider builds collages from artists/albums (podcast episodes have neither) and AI covers are opt-in.\nThis generates a collage from the configured podcasts' artwork and keeps it in sync, unless a cover a manually set.\n**Full Changelog**: https://github.com/MikaSturm/music-assistant-podcast-playlist/compare/2026.12.3...2026.12.4",
+      "notes": "Bugfix in automatic episode removal\n\n**Full Changelog**: https://github.com/MikaSturm/music-assistant-podcast-playlist/compare/2026.12.4...2026.12.5",
       "reason": null,
       "reason_url": null,
       "repository": "MikaSturm/music-assistant-podcast-playlist",
@@ -1602,6 +1602,14 @@
           "released": "2026-12-19T10:03:29Z",
           "requirements": [],
           "tag": "2026.12.4"
+        },
+        "2026.12.5": {
+          "commit": "aaa6a59fb19901394cfc14d2208b897ea5a3b479",
+          "content_hash": "2ddac7e17337fb497df27e32c96e729510f7bbf0ed5238bf3dd70ebd17473d57",
+          "folder": "podcast_playlist",
+          "released": "2026-12-19T10:50:54Z",
+          "requirements": [],
+          "tag": "2026.12.5"
         }
       }
     },
