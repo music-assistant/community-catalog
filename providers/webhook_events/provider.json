@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-19T06:30:09Z",
+  "admission_reading": {
+    "content_hash": "19f2506860526eabd10bbb9006c8eefc589df84fb86204177fefceff3f864504",
+    "read": "2026-12-19T06:32:03Z",
+    "verdict": "pass",
+    "version": "1.0.0"
+  },
+  "domain": "webhook_events",
+  "folder": "webhook_events",
+  "owner_id": 962105,
+  "repository": "ChristopherLMiller/ma-webhook-events",
+  "repository_id": 1495898518
+}
