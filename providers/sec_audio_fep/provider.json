@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-20T15:54:39Z",
+  "admission_reading": {
+    "content_hash": "4a796fe443b1e0719cd03d81b9a90876338f85ffa1a620edf52131b6e8b5acf6",
+    "read": "2026-12-20T15:56:24Z",
+    "verdict": "pass",
+    "version": "1.0.1"
+  },
+  "domain": "sec_audio_fep",
+  "folder": "sec_audio_fep",
+  "owner_id": 163732231,
+  "repository": "michaeltbode/music-assistant-sec-audio-fep",
+  "repository_id": 1504490271
+}
