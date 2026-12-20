@@ -1,0 +1,64 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-20T07:49:49Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-20T07:49:59Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-20T07:49:59Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-20T07:49:59Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "010a23203b893018128d6cf9622487efe23d2966",
+  "content_hash": "3ba51cfa9dc81de4cbc97ad958c0bcf41a773a822d755f965d58ae2a7f0cdb2f",
+  "folder": "music_quiz_plus",
+  "icon_svg": null,
+  "manifest": {
+    "builtin": false,
+    "codeowners": [
+      "@dwilke99"
+    ],
+    "description": "Companion TV screen, smart song snippets and new games (guess the year, AI background questions) for the Music Quiz.",
+    "documentation": "https://github.com/dwilke99/music-assistant-quiz-plus",
+    "domain": "music_quiz_plus",
+    "icon": "television-play",
+    "multi_instance": false,
+    "name": "Musikquiz Plus",
+    "page": {
+      "icon": "mdi-television-play",
+      "label": "Musikquiz Plus",
+      "scope": "players.read"
+    },
+    "provides": [
+      "fun"
+    ],
+    "requirements": [
+      "segno==1.6.6"
+    ],
+    "type": "plugin"
+  },
+  "notes": "Keine stummen Runden mehr\n\nBeim Vorbereiten prüft das Quiz bei jedem Song, ob der Musikdienst ihn gerade streamt. Songs, die nicht verfügbar sind (z. B. nicht mehr bei Tidal oder in Deutschland gesperrt), werden übersprungen.\nNach dem Start eines Ausschnitts prüft das Quiz, ob der Player wirklich spielt. Spielt er nicht, wird der Ausschnitt noch einmal gestartet.\nLässt sich ein Song trotzdem nicht abspielen, kommt direkt der nächste Song an die Reihe, statt einer Runde ohne Ton.\nGleiche Lautstärke\n\nJeder Ausschnitt wird auf dieselbe Lautheit gebracht (−14 LUFS, wie die Lautstärkenormalisierung von Music Assistant).",
+  "reading": {
+    "base": "0.7.0",
+    "read": "2026-12-20T07:50:24Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-20T06:56:34Z",
+  "requirements": [
+    "segno==1.6.6"
+  ],
+  "tag": "v0.7.1",
+  "version": "0.7.1"
+}

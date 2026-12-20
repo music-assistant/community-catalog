@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-19T18:50:39Z",
+  "generated": "2026-12-20T07:50:24Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1199,7 +1199,7 @@
       "added": "2026-12-15T19:31:18Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "0.7.0",
+      "latest": "0.7.1",
       "maintainers": [
         "dwilke99"
       ],
@@ -1227,22 +1227,12 @@
         ],
         "type": "plugin"
       },
-      "notes": "Punkte wie im eingebauten Musikquiz\n\nBei richtig/falsch-Fragen zählt die Reihenfolge der richtigen Antworten. Der Erste bekommt 1000 Punkte, der Letzte einen Anteil je nach Zahl der richtigen Antworten. Bei 4 richtigen sind das 1000, 750, 500 und 250, bei 2 richtigen 1000 und 500. Falsche Antworten geben 0 Punkte.\nJahr raten: 1000 Punkte für das genaue Jahr, dann 700, 500, 300, 200 und 100 bis 10 Jahre daneben.\nLyrics: bis zu 1000 Punkte je nach richtigen Wörtern.\nIntro-Blitz: Punkte nach Reihenfolge, in der zweiten Stufe 60 %, in der dritten 30 % davon.\nSanfter Klang\n\nJeder Ausschnitt wird sanft ein- und ausgeblendet. Beim Intro-Blitz und bei Lyrics wird nur kurz am Schnitt ausgeblendet.\nBehoben\n\nVerfremdet: Der Effekt wird jetzt in einem eigenen Schritt auf den fertigen Ausschnitt gelegt. Damit hängt er nicht mehr vom Format ab, in dem der Musikdienst streamt, zum Beispiel Hi-Res bei Tidal.\nDer Knopf „Bereit für die nächste Runde“ steht auf dem Handy jetzt oben, ohne Scrollen.",
+      "notes": "Keine stummen Runden mehr\n\nBeim Vorbereiten prüft das Quiz bei jedem Song, ob der Musikdienst ihn gerade streamt. Songs, die nicht verfügbar sind (z. B. nicht mehr bei Tidal oder in Deutschland gesperrt), werden übersprungen.\nNach dem Start eines Ausschnitts prüft das Quiz, ob der Player wirklich spielt. Spielt er nicht, wird der Ausschnitt noch einmal gestartet.\nLässt sich ein Song trotzdem nicht abspielen, kommt direkt der nächste Song an die Reihe, statt einer Runde ohne Ton.\nGleiche Lautstärke\n\nJeder Ausschnitt wird auf dieselbe Lautheit gebracht (−14 LUFS, wie die Lautstärkenormalisierung von Music Assistant).",
       "reason": null,
       "reason_url": null,
       "repository": "dwilke99/music-assistant-quiz-plus",
       "status": "listed",
       "versions": {
-        "0.4.1": {
-          "commit": "186f47533e5a13f19830443ede0db80626150aab",
-          "content_hash": "0a8ce74ed22afee8e68ddaa104d2989d8af0c4ac1bc27b095baa184fd97583a3",
-          "folder": "music_quiz_plus",
-          "released": "2026-12-17T08:49:45Z",
-          "requirements": [
-            "segno==1.6.6"
-          ],
-          "tag": "v0.4.1"
-        },
         "0.5.0": {
           "commit": "68115bad90a5c8031fc6a2c7d496e61cd57f6f72",
           "content_hash": "9626ab5d381489d14c5f425031a6b2cd90d8e142daec8ad61e23909647c60c03",
@@ -1282,6 +1272,16 @@
             "segno==1.6.6"
           ],
           "tag": "v0.7.0"
+        },
+        "0.7.1": {
+          "commit": "010a23203b893018128d6cf9622487efe23d2966",
+          "content_hash": "3ba51cfa9dc81de4cbc97ad958c0bcf41a773a822d755f965d58ae2a7f0cdb2f",
+          "folder": "music_quiz_plus",
+          "released": "2026-12-20T06:56:34Z",
+          "requirements": [
+            "segno==1.6.6"
+          ],
+          "tag": "v0.7.1"
         }
       }
     },
