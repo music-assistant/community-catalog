@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-20T12:49:46Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-20T12:49:47Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-20T12:49:44Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-20T12:49:49Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "7e760e36be44481a89794436cfd6484a59eb729b",
+  "content_hash": "397b1b2bbab1b06b9bdcdaa0545303256b07774ac8fbc76f6f64f070fb18f316",
+  "folder": "vinyl_recognizer",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\">\n    <path d=\"M1.5 6V3a1.5 1.5 0 0 1 1.5-1.5h3\"/><path d=\"M18 1.5h3A1.5 1.5 0 0 1 22.5 3v3\"/>\n    <path d=\"M22.5 18v3a1.5 1.5 0 0 1-1.5 1.5h-3\"/><path d=\"M6 22.5H3A1.5 1.5 0 0 1 1.5 21v-3\"/>\n  </g>\n  <circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"#1f2937\"/>\n  <g fill=\"none\" stroke=\"#6b7280\" stroke-width=\"0.6\"><circle cx=\"12\" cy=\"12\" r=\"6.4\"/><circle cx=\"12\" cy=\"12\" r=\"4.9\"/></g>\n  <circle cx=\"12\" cy=\"12\" r=\"2.8\" fill=\"#2563eb\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"0.7\" fill=\"#fff\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@ChrisMisker"
+    ],
+    "description": "Your records, recognized and remembered. Just put a record on and let it do its thing: it names every track (title, artist, cover, where you are in the song), works out which record is spinning, even one you never told it about, and shows the next track the moment the needle reaches it. Everything it hears is remembered on your own server, so next time the record is recognized locally, in seconds, without any online service. Nothing to set up, no account needed. Want more? Connect your Discogs collection or keep a record with one click; it's optional. New tracks are identified by Shazam (free, unofficial API) or by AudD if you prefer (paid). To find the record, the names of recognized tracks are looked up on MusicBrainz, or on Discogs with your token (never audio); track lengths come from Apple's public catalogue and silence detection.",
+    "documentation": "https://github.com/ChrisMisker/music-assistant-vinyl-recognizer#readme",
+    "domain": "vinyl_recognizer",
+    "multi_instance": false,
+    "name": "Vinyl Recognizer",
+    "page": {
+      "icon": "mdi-album",
+      "label": "Vinyl Recognizer",
+      "scope": "library.read"
+    },
+    "requirements": [
+      "scipy==1.18.1",
+      "shazamio-core==2.0.0"
+    ],
+    "stage": "beta",
+    "type": "audio_analysis"
+  },
+  "notes": "**Just put a record on. It does the rest.** This release teaches the provider to work out *which record* is spinning, also one you never told it about, and to keep your *Played* page tidy. Discogs and saving your records make it even better, but nothing has to be set up.\n\n- **It guesses the record, with or without Discogs.** Two recognized tracks in a row are enough: the provider looks up records that have them one after the other (on Discogs with your token, otherwise free on MusicBrainz) and from then on shows each next track the moment it starts, with the album and cover once one record is left. A guessed track is always confirmed by a recognition before it is learned. In a test on 182 real listening sequences, two tracks found the right album in about 7 of 10 cases with Discogs and 5 of 10 with MusicBrainz.\n- **Keep the record in one click.** While a record is guessed, *Played* shows it at the top. *This is it* confirms it, *Save as my record* keeps it under *My records* with its tracklist, and with a Discogs token *Add to Discogs…* lists its vinyl pressings: pick yours and it is added to your collection. Tracks already played move to it. Close the card with ✕ if you like; the guess goes on.\n- **Add a record without typing it.** *My records* → *Add a record* → *Fill in*: the tracklist, lengths, year and cover come from MusicBrainz (pick your edition, or type the barcode from the sleeve), or from a Discogs address of your pressing. Also when you *Edit* a saved record, e.g. to give it a cover. An edition without a cover scan gets the album's cover.\n- **Track lengths on *My records*:** the record's own, else the one measured on your turntable (≈), else the service's (?).\n- **One song, one play.** A song with a quiet moment or a quiet intro, or one that plays on past the length the service gave, is now one entry on *Played* instead of two or three. Playing it again from the start is still a new play.\n- **Better names on your records.** A title with another subtitle (\"Going Home: Theme Of The Local Hero\") still finds your record's track, artists credited with commas (\"Bing Crosby, David Bowie\") match, and a track is learned under your record's name rather than the service's (\"Another Love (Instrumental Version)\").\n- **Fixed:** a track that ran into the next without a pause was missing from *Played*. *Forget play* now also removes the play from *Played*, including one that taught nothing (a wrong name for a few seconds of applause).\n- *Link* has a search field: type part of the artist or title and pick a suggestion.\n\n**Privacy:** to guess a record, the **titles** of tracks that are on none of your records go to the Discogs search (the **artist** too, only when the titles alone find nothing), or without a token **artist and title** go to MusicBrainz, through Music Assistant's own MusicBrainz connection. Never audio; at most one search a minute and 12 an hour. *Fill in* sends what you typed or pasted, only when you press it. *Add to Discogs* is the only write to your Discogs account, only on the button. Turn guessing off with the advanced setting *Guess records that are not in your collection*.",
+  "reading": {
+    "base": "0.1.2",
+    "read": "2026-12-20T12:50:23Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-20T12:46:14Z",
+  "requirements": [
+    "scipy==1.18.1",
+    "shazamio-core==2.0.0"
+  ],
+  "tag": "v0.2.0",
+  "version": "0.2.0"
+}
