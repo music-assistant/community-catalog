@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-20T19:19:52Z",
+  "admission_reading": {
+    "content_hash": "5b8ce2db8c08f374e293c459c38ea07210d0b907bf3882cebecdf498b09c1dbd",
+    "read": "2026-12-20T19:21:36Z",
+    "verdict": "pass",
+    "version": "1.0.0"
+  },
+  "domain": "mpd_library",
+  "folder": "mpd_library",
+  "owner_id": 323124931,
+  "repository": "smurfix/mpd-library",
+  "repository_id": 1504730371
+}
