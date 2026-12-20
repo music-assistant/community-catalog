@@ -1,0 +1,54 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-20T16:50:13Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-20T16:50:23Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-20T16:50:12Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-20T16:50:17Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "aa3fdf50b8959334d86a44b471b44e84e15f0275",
+  "content_hash": "019b63ec42c36c104f594e36a1c82860eff9da250cbc03f426666c31558fe6ee",
+  "folder": "ma_eq_bars",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\">\n  <rect x=\"3\" y=\"12\" width=\"3\" height=\"8\" rx=\"1\" fill=\"#18bcf2\"/>\n  <rect x=\"8\" y=\"7\" width=\"3\" height=\"13\" rx=\"1\" fill=\"#18bcf2\"/>\n  <rect x=\"13\" y=\"3\" width=\"3\" height=\"17\" rx=\"1\" fill=\"#18bcf2\"/>\n  <rect x=\"18\" y=\"9\" width=\"3\" height=\"11\" rx=\"1\" fill=\"#18bcf2\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@erikvaliquette"
+    ],
+    "description": "Stream real-time spectrum band levels from any playing player to the Music Assistant web interface, rendered as classic bouncing equalizer bars. The audio is read passively from the PCM Music Assistant is already decoding for playback, so it works whatever protocol the player renders over.",
+    "documentation": "https://github.com/erikvaliquette/ma-eq-bars#readme",
+    "domain": "ma_eq_bars",
+    "multi_instance": false,
+    "name": "EQ Bars Visualizer",
+    "provides": [
+      "visualizer"
+    ],
+    "requirements": [],
+    "stage": "alpha",
+    "type": "plugin"
+  },
+  "notes": null,
+  "reading": {
+    "base": "0.2.0",
+    "read": "2026-12-20T16:50:48Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-20T15:52:32Z",
+  "requirements": [],
+  "tag": "v0.3.0",
+  "version": "0.3.0"
+}

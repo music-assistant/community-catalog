@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-20T12:50:24Z",
+  "generated": "2026-12-20T16:50:49Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -982,7 +982,7 @@
       "added": "2026-12-18T16:42:14Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\">\n  <rect x=\"3\" y=\"12\" width=\"3\" height=\"8\" rx=\"1\" fill=\"#18bcf2\"/>\n  <rect x=\"8\" y=\"7\" width=\"3\" height=\"13\" rx=\"1\" fill=\"#18bcf2\"/>\n  <rect x=\"13\" y=\"3\" width=\"3\" height=\"17\" rx=\"1\" fill=\"#18bcf2\"/>\n  <rect x=\"18\" y=\"9\" width=\"3\" height=\"11\" rx=\"1\" fill=\"#18bcf2\"/>\n</svg>\n",
-      "latest": "0.2.0",
+      "latest": "0.3.0",
       "maintainers": [
         "erikvaliquette"
       ],
@@ -995,11 +995,6 @@
         "domain": "ma_eq_bars",
         "multi_instance": false,
         "name": "EQ Bars Visualizer",
-        "page": {
-          "icon": "mdi-equalizer",
-          "label": "EQ Bars",
-          "scope": "players.read"
-        },
         "provides": [
           "visualizer"
         ],
@@ -1007,7 +1002,7 @@
         "stage": "alpha",
         "type": "plugin"
       },
-      "notes": "## What's new\n\n- **Provider page viewer** — the plugin now ships its own visualizer page. **EQ Bars** appears in the Music Assistant sidebar and renders the bars on a canvas with a player picker; it talks to the relay over a scope-checked WebSocket sub-route, so no token is needed inside the page.\n- The raw relay endpoint (`/ma_eq_bars?player=<id>`) stays available for custom frontends.\n\nUpstream declined frontend support for community plugins, so the viewer lives inside the plugin instead of the core web interface.\n\nGenerated with [Devin](https://devin.ai)",
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "erikvaliquette/ma-eq-bars",
@@ -1020,6 +1015,14 @@
           "released": "2026-12-18T19:30:36Z",
           "requirements": [],
           "tag": "v0.2.0"
+        },
+        "0.3.0": {
+          "commit": "aa3fdf50b8959334d86a44b471b44e84e15f0275",
+          "content_hash": "019b63ec42c36c104f594e36a1c82860eff9da250cbc03f426666c31558fe6ee",
+          "folder": "ma_eq_bars",
+          "released": "2026-12-20T15:52:32Z",
+          "requirements": [],
+          "tag": "v0.3.0"
         }
       }
     },
