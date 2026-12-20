@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-20T12:52:09Z",
+  "admission_reading": {
+    "content_hash": "037e997b229786bae1b4f0e359ca1f9fa8c8dadf8ae57e313bf9a66f05c551f0",
+    "read": "2026-12-20T12:53:47Z",
+    "verdict": "pass",
+    "version": "0.4.0"
+  },
+  "domain": "streamblend",
+  "folder": "streamblend",
+  "owner_id": 191719469,
+  "repository": "vitals5/ma-provider-streamblend",
+  "repository_id": 1503647290
+}
