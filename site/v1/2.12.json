@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-20T18:53:28Z",
+  "generated": "2026-12-20T22:30:27Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1072,6 +1072,54 @@
           "released": "2026-12-18T21:29:54Z",
           "requirements": [],
           "tag": "v1.0.1"
+        }
+      }
+    },
+    "mpd_library": {
+      "added": "2026-12-20T19:19:52Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 64 64\">\n  <rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#1f3a5f\"/>\n  <rect x=\"8\" y=\"12\" width=\"6\" height=\"40\" rx=\"1.5\" fill=\"#f2c14e\"/>\n  <rect x=\"16\" y=\"12\" width=\"6\" height=\"40\" rx=\"1.5\" fill=\"#e07a5f\"/>\n  <circle cx=\"41\" cy=\"34\" r=\"17\" fill=\"#0d1b2a\"/>\n  <circle cx=\"41\" cy=\"34\" r=\"12\" fill=\"none\" stroke=\"#3d5a80\" stroke-width=\"1\"/>\n  <circle cx=\"41\" cy=\"34\" r=\"6\" fill=\"#98c1d9\"/>\n  <circle cx=\"41\" cy=\"34\" r=\"1.5\" fill=\"#0d1b2a\"/>\n</svg>\n",
+      "latest": "1.0.0",
+      "maintainers": [
+        "smurfix",
+        "m-u-xyz"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@m-u-xyz"
+        ],
+        "description": "Play the music library and stored playlists of an MPD (Music Player Daemon) server, using the tags MPD has already read.",
+        "documentation": "https://github.com/smurfix/mpd-library#readme",
+        "domain": "mpd_library",
+        "multi_instance": true,
+        "name": "MPD Library",
+        "provides": [
+          "artist",
+          "album",
+          "track",
+          "playlist"
+        ],
+        "requirements": [
+          "python-mpd2>=3.1.1"
+        ],
+        "stage": "beta",
+        "type": "music"
+      },
+      "notes": null,
+      "reason": null,
+      "reason_url": null,
+      "repository": "smurfix/mpd-library",
+      "status": "listed",
+      "versions": {
+        "1.0.0": {
+          "commit": "a778b1d4ebed6531096bc20696b90c37829d417c",
+          "content_hash": "5b8ce2db8c08f374e293c459c38ea07210d0b907bf3882cebecdf498b09c1dbd",
+          "folder": "mpd_library",
+          "released": "2026-12-20T19:06:09Z",
+          "requirements": [
+            "python-mpd2>=3.1.1"
+          ],
+          "tag": "v1.0.0"
         }
       }
     },
