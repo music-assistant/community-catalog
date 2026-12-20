@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-20T13:54:03Z",
+  "admission_reading": {
+    "content_hash": "7c6caa8113c7a4b95fca2c21d543ad2ba32b632dc36930f1240b2a770393dfe3",
+    "read": "2026-12-20T13:55:46Z",
+    "verdict": "hold",
+    "version": "0.1.0"
+  },
+  "cleared_versions": {
+    "0.1.0": "https://github.com/music-assistant/community-catalog/issues/253"
+  },
+  "domain": "denon_avr",
+  "folder": "denon_avr",
+  "owner_id": 193326550,
+  "repository": "johnnyh1975/ma-denon-avr",
+  "repository_id": 1503146049
+}
