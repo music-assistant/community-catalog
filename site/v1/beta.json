@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-20T16:50:49Z",
+  "generated": "2026-12-20T18:53:28Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2313,7 +2313,7 @@
       "added": "2026-12-11T13:08:25Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\">\n    <path d=\"M1.5 6V3a1.5 1.5 0 0 1 1.5-1.5h3\"/><path d=\"M18 1.5h3A1.5 1.5 0 0 1 22.5 3v3\"/>\n    <path d=\"M22.5 18v3a1.5 1.5 0 0 1-1.5 1.5h-3\"/><path d=\"M6 22.5H3A1.5 1.5 0 0 1 1.5 21v-3\"/>\n  </g>\n  <circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"#1f2937\"/>\n  <g fill=\"none\" stroke=\"#6b7280\" stroke-width=\"0.6\"><circle cx=\"12\" cy=\"12\" r=\"6.4\"/><circle cx=\"12\" cy=\"12\" r=\"4.9\"/></g>\n  <circle cx=\"12\" cy=\"12\" r=\"2.8\" fill=\"#2563eb\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"0.7\" fill=\"#fff\"/>\n</svg>\n",
-      "latest": "0.2.0",
+      "latest": "0.2.1",
       "maintainers": [
         "ChrisMisker"
       ],
@@ -2338,7 +2338,7 @@
         "stage": "beta",
         "type": "audio_analysis"
       },
-      "notes": "**Just put a record on. It does the rest.** This release teaches the provider to work out *which record* is spinning, also one you never told it about, and to keep your *Played* page tidy. Discogs and saving your records make it even better, but nothing has to be set up.\n\n- **It guesses the record, with or without Discogs.** Two recognized tracks in a row are enough: the provider looks up records that have them one after the other (on Discogs with your token, otherwise free on MusicBrainz) and from then on shows each next track the moment it starts, with the album and cover once one record is left. A guessed track is always confirmed by a recognition before it is learned. In a test on 182 real listening sequences, two tracks found the right album in about 7 of 10 cases with Discogs and 5 of 10 with MusicBrainz.\n- **Keep the record in one click.** While a record is guessed, *Played* shows it at the top. *This is it* confirms it, *Save as my record* keeps it under *My records* with its tracklist, and with a Discogs token *Add to Discogs…* lists its vinyl pressings: pick yours and it is added to your collection. Tracks already played move to it. Close the card with ✕ if you like; the guess goes on.\n- **Add a record without typing it.** *My records* → *Add a record* → *Fill in*: the tracklist, lengths, year and cover come from MusicBrainz (pick your edition, or type the barcode from the sleeve), or from a Discogs address of your pressing. Also when you *Edit* a saved record, e.g. to give it a cover. An edition without a cover scan gets the album's cover.\n- **Track lengths on *My records*:** the record's own, else the one measured on your turntable (≈), else the service's (?).\n- **One song, one play.** A song with a quiet moment or a quiet intro, or one that plays on past the length the service gave, is now one entry on *Played* instead of two or three. Playing it again from the start is still a new play.\n- **Better names on your records.** A title with another subtitle (\"Going Home: Theme Of The Local Hero\") still finds your record's track, artists credited with commas (\"Bing Crosby, David Bowie\") match, and a track is learned under your record's name rather than the service's (\"Another Love (Instrumental Version)\").\n- **Fixed:** a track that ran into the next without a pause was missing from *Played*. *Forget play* now also removes the play from *Played*, including one that taught nothing (a wrong name for a few seconds of applause).\n- *Link* has a search field: type part of the artist or title and pick a suggestion.\n\n**Privacy:** to guess a record, the **titles** of tracks that are on none of your records go to the Discogs search (the **artist** too, only when the titles alone find nothing), or without a token **artist and title** go to MusicBrainz, through Music Assistant's own MusicBrainz connection. Never audio; at most one search a minute and 12 an hour. *Fill in* sends what you typed or pasted, only when you press it. *Add to Discogs* is the only write to your Discogs account, only on the button. Turn guessing off with the advanced setting *Guess records that are not in your collection*.",
+      "notes": "**24-bit line-ins are recognized.** Since Music Assistant 2.11 a line-in that plays on a player outside Sendspin reaches the provider in the format the source sends, often 24-bit (the default of a Sendspin source). Such a source got no recognition at all (the log said `unsupported PCM … 24-bit`); now it works like any other, also at 96 kHz. Playing on Sendspin players was not affected: Music Assistant hands the provider 32-bit audio there.\n\n- Nothing to set up: after the update, the next record you play is recognized.\n- At 96 kHz the sample sent to the recognition service is reduced to 48 kHz, so it is no bigger than before. Nothing else changes in what is sent, stored or logged.",
       "reason": null,
       "reason_url": null,
       "repository": "ChrisMisker/music-assistant-vinyl-recognizer",
@@ -2387,6 +2387,17 @@
             "shazamio-core==2.0.0"
           ],
           "tag": "v0.2.0"
+        },
+        "0.2.1": {
+          "commit": "6d072814b6e7c8921378f0ab3162f439cb51e6c2",
+          "content_hash": "aad98464fc0a04918ed540236bb121927ec5e6c4b8ddad01440cb45f10afa567",
+          "folder": "vinyl_recognizer",
+          "released": "2026-12-20T18:09:05Z",
+          "requirements": [
+            "scipy==1.18.1",
+            "shazamio-core==2.0.0"
+          ],
+          "tag": "v0.2.1"
         }
       }
     },
