@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-21T11:53:38Z",
+  "generated": "2026-12-21T12:06:56Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2911,6 +2911,51 @@
             "ya-dialogs-api==2.4.0"
           ],
           "tag": "v1.10.0"
+        }
+      }
+    },
+    "yandex_bridge": {
+      "added": "2026-12-19T12:46:20Z",
+      "blocked_versions": {},
+      "icon_svg": null,
+      "latest": "1.0.1",
+      "maintainers": [
+        "knovash"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@knovash"
+        ],
+        "description": "Creates MA player devices in Yandex Smart Home (УДЯ).",
+        "documentation": "https://github.com/knovash/ma-yandex-bridge",
+        "domain": "yandex_bridge",
+        "icon": "account-voice",
+        "name": "MA Yandex bridge",
+        "provides": [],
+        "requirements": [
+          "websockets>=14",
+          "asyncssh>=2"
+        ],
+        "stage": "beta",
+        "support_url": "https://t.me/yandex_bridge",
+        "type": "plugin"
+      },
+      "notes": "# Заголовок релиза\nMA Yandex Bridge v1.0.1\n\n# Тело релиза (вставить в описание)\nCommunity catalog compatibility release.\n\n- Adds MIT LICENSE.\n- Aligns the `websockets` requirement with the Music Assistant server\n  (`websockets>=14`; the server pins 17.x — the provider runs inside the\n  server venv and uses its websockets).\n\nNo functional changes.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "knovash/ma-yandex-bridge",
+      "status": "listed",
+      "versions": {
+        "1.0.1": {
+          "commit": "bf519ad41417c475fef0ddc9ade63c2afbb7370b",
+          "content_hash": "3f8933e87d607d053d7e728d8fb571ca19228fc70538656dabfba876ad948cec",
+          "folder": "yandex_bridge",
+          "released": "2026-12-19T12:45:36Z",
+          "requirements": [
+            "websockets>=14",
+            "asyncssh>=2"
+          ],
+          "tag": "v1.0.1"
         }
       }
     },
