@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-21T19:50:05Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-21T19:50:16Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-21T19:50:24Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-21T19:50:20Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "767230e20ed4ce1bf17c8dc74e7c5bb6dcf7b1a6",
+  "content_hash": "6f9f1904fa60d956e57518890f7b4288ecd460ed6b55c16c350ba9dd3ed5acc8",
+  "folder": "yandex_bridge",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@knovash"
+    ],
+    "description": "Creates MA player devices in Yandex Smart Home (УДЯ).",
+    "documentation": "https://github.com/knovash/ma-yandex-bridge",
+    "domain": "yandex_bridge",
+    "icon": "account-voice",
+    "name": "MA Yandex bridge",
+    "provides": [],
+    "requirements": [
+      "websockets>=14",
+      "asyncssh>=2"
+    ],
+    "stage": "beta",
+    "support_url": "https://t.me/yandex_bridge",
+    "type": "plugin"
+  },
+  "notes": "Scope fix for the idle-group scheduler (v1.0.2 reading follow-up).\n\nThe scheduler now dissolves ONLY universal groups that the bridge itself\ncreated (tracked in the provider config). Groups the user made themselves\nin Music Assistant are never touched, even when idle — addressing the\nreading hold of v1.0.2. Paused groups are never dissolved.",
+  "reading": {
+    "base": "1.0.1",
+    "read": "2026-12-21T19:50:59Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-21T18:58:05Z",
+  "requirements": [
+    "websockets>=14",
+    "asyncssh>=2"
+  ],
+  "tag": "v1.0.3",
+  "version": "1.0.3"
+}

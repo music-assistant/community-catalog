@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-21T12:06:56Z",
+  "generated": "2026-12-21T19:50:59Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -368,7 +368,7 @@
       "added": "2026-12-20T16:55:18Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <path fill=\"currentColor\" d=\"M4 5h16v14H4zM6 7v10h12V7zM8 9h3v3H8zm5 0h3v3h-3zM8 13h8v2H8z\"/>\n</svg>\n",
-      "latest": "0.2.0",
+      "latest": "0.2.1",
       "maintainers": [
         "howels"
       ],
@@ -386,7 +386,7 @@
         "stage": "beta",
         "type": "plugin"
       },
-      "notes": "Two panels can show album art at the same time.\n\nA second panel was using the same local address as the first, so it did not appear as its own player. A WLED matrix could also stay black. The controller dimmed the picture with its own brightness, and the picture was sent again too slowly for the panel to keep it on screen.\n\n- Each panel takes the first free local port between 8930 and 8950\n- Music Assistant connects to that port\n- The port range can be changed in the advanced settings\n- A WLED panel is set to full brightness while it shows the cover\n- The picture is sent again at least every 2.5 seconds",
+      "notes": "A panel that does not accept live mode no longer holds up playback.\n\nBuilding the fallback picture for a very large panel took about a fifth of a second on the server's main loop, so every player could stutter. That work now happens beside the server.\n\n- The fallback picture is prepared away from playback",
       "reason": null,
       "reason_url": null,
       "repository": "howels/mass-ddp-artwork",
@@ -399,6 +399,14 @@
           "released": "2026-12-20T17:34:47Z",
           "requirements": [],
           "tag": "v0.2.0"
+        },
+        "0.2.1": {
+          "commit": "1f683ca1a96d23e6bf7e3d15f0c295e4a4864600",
+          "content_hash": "11fb668b96f4c408f68a4423731d798456e84dba214c9f58a0384d469be64a9c",
+          "folder": "provider",
+          "released": "2026-12-21T19:06:07Z",
+          "requirements": [],
+          "tag": "v0.2.1"
         }
       }
     },
@@ -2918,7 +2926,7 @@
       "added": "2026-12-19T12:46:20Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "1.0.1",
+      "latest": "1.0.3",
       "maintainers": [
         "knovash"
       ],
@@ -2940,7 +2948,7 @@
         "support_url": "https://t.me/yandex_bridge",
         "type": "plugin"
       },
-      "notes": "# Заголовок релиза\nMA Yandex Bridge v1.0.1\n\n# Тело релиза (вставить в описание)\nCommunity catalog compatibility release.\n\n- Adds MIT LICENSE.\n- Aligns the `websockets` requirement with the Music Assistant server\n  (`websockets>=14`; the server pins 17.x — the provider runs inside the\n  server venv and uses its websockets).\n\nNo functional changes.",
+      "notes": "Scope fix for the idle-group scheduler (v1.0.2 reading follow-up).\n\nThe scheduler now dissolves ONLY universal groups that the bridge itself\ncreated (tracked in the provider config). Groups the user made themselves\nin Music Assistant are never touched, even when idle — addressing the\nreading hold of v1.0.2. Paused groups are never dissolved.",
       "reason": null,
       "reason_url": null,
       "repository": "knovash/ma-yandex-bridge",
@@ -2956,6 +2964,17 @@
             "asyncssh>=2"
           ],
           "tag": "v1.0.1"
+        },
+        "1.0.3": {
+          "commit": "767230e20ed4ce1bf17c8dc74e7c5bb6dcf7b1a6",
+          "content_hash": "6f9f1904fa60d956e57518890f7b4288ecd460ed6b55c16c350ba9dd3ed5acc8",
+          "folder": "yandex_bridge",
+          "released": "2026-12-21T18:58:05Z",
+          "requirements": [
+            "websockets>=14",
+            "asyncssh>=2"
+          ],
+          "tag": "v1.0.3"
         }
       }
     },

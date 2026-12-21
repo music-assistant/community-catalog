@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-21T19:49:59Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-21T19:50:07Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-21T19:50:13Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-21T19:50:09Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "1f683ca1a96d23e6bf7e3d15f0c295e4a4864600",
+  "content_hash": "11fb668b96f4c408f68a4423731d798456e84dba214c9f58a0384d469be64a9c",
+  "folder": "provider",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <path fill=\"currentColor\" d=\"M4 5h16v14H4zM6 7v10h12V7zM8 9h3v3H8zm5 0h3v3h-3zM8 13h8v2H8z\"/>\n</svg>\n",
+  "manifest": {
+    "builtin": false,
+    "codeowners": [
+      "@howels"
+    ],
+    "depends_on": "sendspin",
+    "description": "Show the album art of a Sendspin group on a DDP matrix.",
+    "domain": "ddp_artwork",
+    "icon": "image-frame",
+    "multi_instance": true,
+    "name": "DDP Artwork",
+    "stage": "beta",
+    "type": "plugin"
+  },
+  "notes": "A panel that does not accept live mode no longer holds up playback.\n\nBuilding the fallback picture for a very large panel took about a fifth of a second on the server's main loop, so every player could stutter. That work now happens beside the server.\n\n- The fallback picture is prepared away from playback",
+  "reading": {
+    "base": "0.2.0",
+    "read": "2026-12-21T19:50:49Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-21T19:06:07Z",
+  "requirements": [],
+  "tag": "v0.2.1",
+  "version": "0.2.1"
+}
