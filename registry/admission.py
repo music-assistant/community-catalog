@@ -116,6 +116,11 @@ _READING_MARKER = re.compile(
     r"<!-- admission-reading: (pass|hold) ([a-z][a-z0-9_]*) ([0-9]+\.[0-9]+\.[0-9]+) "
     r"([0-9a-f]{64}) -->"
 )
+# the next step of a submitter whose release the reading held, on the issue and in the pull request
+_AFTER_HOLD = (
+    "To have a new release checked and read, publish it, then close and reopen the submission "
+    "issue. Otherwise a registry maintainer reads this release and decides."
+)
 _READ_AFTER_MERGE = (
     "Merged without a reading, the release pipeline reads the release once it takes it, after the "
     "merge."
@@ -363,7 +368,7 @@ def propose_admission(
         content = dumps(moved.to_dict())
         github.put_file(repository, branch, RESERVED_DOMAINS_FILE, content, title, replaces=blob)
     result = check_admission(
-        registry, report, results, run_url=run_url, proposal=Proposal(Outcome.OPENED)
+        registry, report, results, run_url=run_url, proposal=Proposal(Outcome.OPENED, reading=shown)
     )[1]
     what = _proposed(report, provider, _lists_added(reserved, moved, provider.domain))
     read = "" if shown is None else f"{_reading_marker(report, shown)}\n"
@@ -884,12 +889,16 @@ def _proposal_verdict(
             if proposal.url
             else "this pull request"
         )
-        if proposal.reading is Verdict.HOLD and proposal.url:
+        if proposal.reading is Verdict.HOLD:
+            # without an address this is the body of the pull request, which shows the warning
+            # and the reading above
+            warning, found = "", ""
+            if proposal.url:
+                warning = f"{_HOLD_WARNING}\n\n"
+                found = f" [The pull request]({proposal.url}) shows what the reading found."
             verdict = (
-                f"{_CHECKS_MET}.\n\n{_HOLD_WARNING}\n\n"
-                "Rules review: Claude, an AI model, held the release. "
-                f"[The pull request]({proposal.url}) shows what the reading found. "
-                "There is nothing more for you to do."
+                f"{_CHECKS_MET}.\n\n{warning}Rules review: Claude, an AI model, held the "
+                f"release.{found} {_AFTER_HOLD}"
             )
         else:
             verdict = (
