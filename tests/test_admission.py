@@ -1436,6 +1436,26 @@ def test_the_result_names_the_verdict_of_the_reading(
     assert (warning in text) == (reading is Verdict.HOLD)
 
 
+def test_a_hold_tells_the_submitter_how_to_have_a_new_release_read(
+    files: Files, github: FakeGitHub
+) -> None:
+    """The issue comment and the pull request of a hold name the next step of the submitter."""
+    next_step = "To have a new release checked and read, publish it, then close and reopen"
+    comment = check_admission(
+        load_registry(files.root),
+        _passed(),
+        [_results("nightly", passed=True)],
+        proposal=Proposal(Outcome.OPENED, PULL, reading=Verdict.HOLD),
+    )[1]
+
+    _propose(files, github, _passed(), reading=HELD)
+
+    [pull] = github.pulls[REGISTRY]
+    for text in (comment, pull["body"]):
+        assert next_step in text
+        assert "nothing more for you to do" not in text
+
+
 def test_the_commands_carry_the_verdict_of_the_reading(
     files: Files,
     github: FakeGitHub,

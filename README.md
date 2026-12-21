@@ -79,6 +79,10 @@ maintainer reviews the provider with that reading and decides once about what it
 merged, the catalog offers that release within minutes, and servers pick it up when they next read
 the catalog, once a day. Closing the issue withdraws the submission.
 
+When the reading holds your release and you fix what it found, publish a new release, then close
+and reopen the issue: reopening runs the checks and the reading on the new release. A comment on
+the issue does not start them.
+
 ## Releasing updates
 
 After admission, you release whenever you want: publish a GitHub release, and nothing else is

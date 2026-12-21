@@ -669,7 +669,9 @@ Its jobs:
    checks could not run. What happens next follows from the outcome of propose: only a pull
    request that holds what this run checked is offered for merging, with its link and one line
    with the verdict of its reading; a closed or changed issue, a conflict on the branch or a
-   failed propose job says so instead. The job fails when the checks did not pass.
+   failed propose job says so instead. For a hold, the comment and the pull request tell the
+   submitter to publish a new release and then close and reopen the issue: the form has no field
+   for a note, and a comment starts no run. The job fails when the checks did not pass.
 
 Everything the issue, the repository or the release holds is shown as code; the repository, the
 release and the commit link to GitHub. A channel whose checks could not run shows as not checked,
