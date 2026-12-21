@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-19T12:46:20Z",
+  "admission_reading": {
+    "content_hash": "3f8933e87d607d053d7e728d8fb571ca19228fc70538656dabfba876ad948cec",
+    "read": "2026-12-19T12:48:06Z",
+    "verdict": "hold",
+    "version": "1.0.1"
+  },
+  "cleared_versions": {
+    "1.0.1": "https://github.com/music-assistant/community-catalog/issues/242"
+  },
+  "domain": "yandex_bridge",
+  "folder": "yandex_bridge",
+  "owner_id": 49132079,
+  "repository": "knovash/ma-yandex-bridge",
+  "repository_id": 1493101958
+}
