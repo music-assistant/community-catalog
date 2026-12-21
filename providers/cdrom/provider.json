@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-20T02:04:52Z",
+  "admission_reading": {
+    "content_hash": "5d5c2f8853017d2a8fd3a0868bc92970d60610d8965f9ea58e8234e2f23e9f86",
+    "read": "2026-12-20T02:06:38Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "cdrom",
+  "folder": "cdrom",
+  "owner_id": 13205733,
+  "repository": "KoolADE85/music-assistant-cdrom",
+  "repository_id": 1503872683
+}
