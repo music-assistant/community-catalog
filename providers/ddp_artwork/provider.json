@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-20T16:55:18Z",
+  "admission_reading": {
+    "content_hash": "f80e9c2f9f55a4f4d1e8614a81f4516a399b4878f48af11c58573dc1a7b91e4d",
+    "read": "2026-12-20T16:56:59Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "ddp_artwork",
+  "folder": "provider",
+  "owner_id": 7933842,
+  "repository": "howels/mass-ddp-artwork",
+  "repository_id": 1504599428
+}
