@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-21T22:39:19Z",
+  "admission_reading": {
+    "content_hash": "122b705fd81d362d79a81258b130ec5698cc1aa9746186b005151450b3d9bc74",
+    "read": "2026-12-21T22:41:16Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "mp3quran",
+  "folder": "mp3quran",
+  "owner_id": 123989080,
+  "repository": "anasyd/ma-quran-library",
+  "repository_id": 1506279906
+}
