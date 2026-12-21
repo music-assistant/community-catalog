@@ -1,22 +1,22 @@
 {
   "checks": {
     "2.11": {
-      "checked": "2026-12-21T11:22:16Z",
+      "checked": "2026-12-21T11:30:27Z",
       "passed": false,
       "reason": "dependencies: Requirements of yandex_smarthome clash with server: error: No solution found when resolving dependencies cause: Because you require ya-passport-auth[ma]==2.2.0 and ya-passport-auth==2.2.1, we can conclude that your requirements are unsatisfiable."
     },
     "2.12": {
-      "checked": "2026-12-21T11:22:34Z",
+      "checked": "2026-12-21T11:30:45Z",
       "passed": false,
       "reason": "dependencies: Requirements of yandex_smarthome clash with server: error: No solution found when resolving dependencies cause: Because you require ya-passport-auth[ma]==2.2.0 and ya-passport-auth==2.2.1, we can conclude that your requirements are unsatisfiable."
     },
     "beta": {
-      "checked": "2026-12-21T11:19:37Z",
+      "checked": "2026-12-21T11:32:32Z",
       "passed": false,
       "reason": "dependencies: Requirements of yandex_smarthome clash with server: error: No solution found when resolving dependencies cause: Because you require ya-passport-auth[ma]==2.2.0 and ya-passport-auth==2.2.1, we can conclude that your requirements are unsatisfiable."
     },
     "nightly": {
-      "checked": "2026-12-21T11:22:24Z",
+      "checked": "2026-12-21T11:30:52Z",
       "passed": false,
       "reason": "dependencies: Requirements of yandex_smarthome clash with server: error: No solution found when resolving dependencies cause: Because you require ya-passport-auth[ma]==2.2.0 and ya-passport-auth==2.2.1, we can conclude that your requirements are unsatisfiable."
     }
