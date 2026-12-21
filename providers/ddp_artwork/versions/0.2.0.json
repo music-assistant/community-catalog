@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-21T11:05:21Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-21T11:05:19Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-21T11:05:14Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-21T11:04:49Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "e057fc93b65cc5b5aed2866737647995e8d52abb",
+  "content_hash": "6958bad06371eb43710e5d7df1976a071476e060dfdc86860d7405743aa1d6c0",
+  "folder": "provider",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <path fill=\"currentColor\" d=\"M4 5h16v14H4zM6 7v10h12V7zM8 9h3v3H8zm5 0h3v3h-3zM8 13h8v2H8z\"/>\n</svg>\n",
+  "manifest": {
+    "builtin": false,
+    "codeowners": [
+      "@howels"
+    ],
+    "depends_on": "sendspin",
+    "description": "Show the album art of a Sendspin group on a DDP matrix.",
+    "domain": "ddp_artwork",
+    "icon": "image-frame",
+    "multi_instance": true,
+    "name": "DDP Artwork",
+    "stage": "beta",
+    "type": "plugin"
+  },
+  "notes": "Two panels can show album art at the same time.\n\nA second panel was using the same local address as the first, so it did not appear as its own player. A WLED matrix could also stay black. The controller dimmed the picture with its own brightness, and the picture was sent again too slowly for the panel to keep it on screen.\n\n- Each panel takes the first free local port between 8930 and 8950\n- Music Assistant connects to that port\n- The port range can be changed in the advanced settings\n- A WLED panel is set to full brightness while it shows the cover\n- The picture is sent again at least every 2.5 seconds",
+  "reading": {
+    "base": null,
+    "read": "2026-12-21T11:12:07Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-20T17:34:47Z",
+  "requirements": [],
+  "tag": "v0.2.0",
+  "version": "0.2.0"
+}

@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-21T11:05:14Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-21T11:05:12Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-21T11:05:06Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-21T11:04:43Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "4f1497588c491b4975be9e020e7a92e2669bed59",
+  "content_hash": "5d5c2f8853017d2a8fd3a0868bc92970d60610d8965f9ea58e8234e2f23e9f86",
+  "folder": "cdrom",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#9aa5b1\"/><circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"#e4e7eb\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"#fff\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@KoolADE85"
+    ],
+    "description": "Bring back that nostalgia of CDs and liner notes, using an optical drive attached to the Music Assistant server.",
+    "documentation": "https://github.com/KoolADE85/music-assistant-cdrom#readme",
+    "domain": "cdrom",
+    "multi_instance": true,
+    "name": "CD-ROM",
+    "provides": [
+      "album",
+      "track"
+    ],
+    "requirements": [],
+    "stage": "experimental",
+    "type": "music"
+  },
+  "notes": "# CD-ROM provider for Music Assistant\n\nBring back that nostalgia of CDs and liner notes, using an optical drive attached to the Music Assistant server.\n\nThis is a Music Assistant music provider that plays audio CDs using the Linux kernel's standard CD-ROM driver.\n\nWhen a disc is inserted, it becomes an album in the library: browse it, play any track, skip and seek with the usual controls. Optionally, it can begin playback automatically. If enabled, MusicBrainz is used to lookup metadata and cover art.\n\nWhen the disc is ejected, the album is removed from the library.",
+  "reading": {
+    "base": null,
+    "read": "2026-12-20T02:06:38Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-20T02:00:53Z",
+  "requirements": [],
+  "tag": "0.1.0",
+  "version": "0.1.0"
+}
