@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-21T20:00:44Z",
+  "admission_reading": {
+    "content_hash": "a83136a1c61918c75e78537c23d50d7ca344c2479b00df787ae0cf12c5b3f3eb",
+    "read": "2026-12-21T20:02:43Z",
+    "verdict": "pass",
+    "version": "1.0.0"
+  },
+  "domain": "tandem",
+  "folder": "tandem",
+  "owner_id": 25994131,
+  "repository": "jlafuenti/tandem-music-assistant",
+  "repository_id": 1506130564
+}
