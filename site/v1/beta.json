@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-20T22:30:27Z",
+  "generated": "2026-12-21T07:50:52Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2361,7 +2361,7 @@
       "added": "2026-12-11T13:08:25Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\">\n    <path d=\"M1.5 6V3a1.5 1.5 0 0 1 1.5-1.5h3\"/><path d=\"M18 1.5h3A1.5 1.5 0 0 1 22.5 3v3\"/>\n    <path d=\"M22.5 18v3a1.5 1.5 0 0 1-1.5 1.5h-3\"/><path d=\"M6 22.5H3A1.5 1.5 0 0 1 1.5 21v-3\"/>\n  </g>\n  <circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"#1f2937\"/>\n  <g fill=\"none\" stroke=\"#6b7280\" stroke-width=\"0.6\"><circle cx=\"12\" cy=\"12\" r=\"6.4\"/><circle cx=\"12\" cy=\"12\" r=\"4.9\"/></g>\n  <circle cx=\"12\" cy=\"12\" r=\"2.8\" fill=\"#2563eb\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"0.7\" fill=\"#fff\"/>\n</svg>\n",
-      "latest": "0.2.1",
+      "latest": "0.2.2",
       "maintainers": [
         "ChrisMisker"
       ],
@@ -2386,23 +2386,12 @@
         "stage": "beta",
         "type": "audio_analysis"
       },
-      "notes": "**24-bit line-ins are recognized.** Since Music Assistant 2.11 a line-in that plays on a player outside Sendspin reaches the provider in the format the source sends, often 24-bit (the default of a Sendspin source). Such a source got no recognition at all (the log said `unsupported PCM … 24-bit`); now it works like any other, also at 96 kHz. Playing on Sendspin players was not affected: Music Assistant hands the provider 32-bit audio there.\n\n- Nothing to set up: after the update, the next record you play is recognized.\n- At 96 kHz the sample sent to the recognition service is reduced to 48 kHz, so it is no bigger than before. Nothing else changes in what is sent, stored or logged.",
+      "notes": "**Quiet turntables work from the first record.** With automatic silence detection the provider learns the noise level between tracks of each source, but until it had heard enough gaps (about one record side) it used thresholds made for a louder source. On a source with a low input level (music around -40 dBFS) much of the music was taken for silence: the page said *Silence* while a record played, and tracks were not recognized. Now, until the noise level is learned, the thresholds follow the level of the music itself (25 dB below its median over the last 10 minutes), so a quiet source works from the first record on. Thanks to Silther for the report (#1).\n\n- Nothing to set up. A source at a normal level works exactly as before, and so does every source once its noise level is learned. A source that sits idle before the needle goes down still counts as silence.\n- A new log line shows when this applies: `Noise floor not learned yet and the music is quiet: …`.\n- Nothing changes in what is sent, stored or logged otherwise.",
       "reason": null,
       "reason_url": null,
       "repository": "ChrisMisker/music-assistant-vinyl-recognizer",
       "status": "listed",
       "versions": {
-        "0.1.0": {
-          "commit": "45b67b2f2ee023ce88c0a9163a7a4430e212400d",
-          "content_hash": "a52c0a58debef2cb2bd4827c8141dfa4ddcb49e94f60e2fa19d4c0f7c77ac79e",
-          "folder": "vinyl_recognizer",
-          "released": "2026-12-11T13:00:15Z",
-          "requirements": [
-            "scipy==1.18.1",
-            "shazamio-core==2.0.0"
-          ],
-          "tag": "v0.1.0"
-        },
         "0.1.1": {
           "commit": "079cdf7c304229c2028987a2096d4804dac9e5ee",
           "content_hash": "72f864aca9240d9338d32a05ec44caa0c5e7207138b0f4d5e93127633adb6bbf",
@@ -2446,6 +2435,17 @@
             "shazamio-core==2.0.0"
           ],
           "tag": "v0.2.1"
+        },
+        "0.2.2": {
+          "commit": "0f53e97d642567aadbf9de3bb62da0a413f13513",
+          "content_hash": "e9d21f84a5e402f52f4e0b4bb61f493cddede39fa168454f8f047c23a2e8e766",
+          "folder": "vinyl_recognizer",
+          "released": "2026-12-21T06:40:33Z",
+          "requirements": [
+            "scipy==1.18.1",
+            "shazamio-core==2.0.0"
+          ],
+          "tag": "v0.2.2"
         }
       }
     },
