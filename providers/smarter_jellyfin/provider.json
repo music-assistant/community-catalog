@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-21T11:33:47Z",
+  "admission_reading": {
+    "content_hash": "b90c0077ef9cf63442c955f424e2b182f5dfdd307130b09a768d622835e57511",
+    "read": "2026-12-21T11:35:44Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "smarter_jellyfin",
+  "folder": "smarter_jellyfin",
+  "owner_id": 3050013,
+  "repository": "valery-kirichenko/ma-smarter-jellyfin",
+  "repository_id": 1503389379
+}
