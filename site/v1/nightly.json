@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-21T07:50:52Z",
+  "generated": "2026-12-21T10:51:33Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -828,6 +828,47 @@
             "yandex-music[async]==3.2.3"
           ],
           "tag": "v3.0.14"
+        }
+      }
+    },
+    "klassikradio": {
+      "added": "2026-12-18T21:46:05Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n  <rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#d42a38\"/>\n  <path d=\"M26 44V18l20-5v26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n  <ellipse cx=\"21\" cy=\"44\" rx=\"7\" ry=\"5.5\" fill=\"#fff\"/>\n  <ellipse cx=\"41\" cy=\"39\" rx=\"7\" ry=\"5.5\" fill=\"#fff\"/>\n</svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "duts-ke"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@duts-ke"
+        ],
+        "description": "Stream the live stations and premium channels of Klassik Radio Plus.",
+        "documentation": "https://github.com/duts-ke/music-assistant-klassikradio#readme",
+        "domain": "klassikradio",
+        "multi_instance": false,
+        "name": "Klassik Radio Plus",
+        "provides": [
+          "radio",
+          "track"
+        ],
+        "requirements": [],
+        "stage": "alpha",
+        "type": "music"
+      },
+      "notes": "First public release, ported from a private repository.\n\n- Log in with a Klassik Radio Plus account.\n- Browse the catalogue by category, including sub categories such as Moods.\n- Search the stations you have browsed by name.\n- Play the live stations and free channels; premium channels play as a feed of songs for premium accounts.\n- Calls to the service go through a throttler, honour its requests to wait and never walk the catalogue for one action.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "duts-ke/music-assistant-klassikradio",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "45b407d8a62a1a1ec0fa63043135f5809441f2d1",
+          "content_hash": "55f55fb61ba8fca166ebfe31a9f2a2edce73e5132b034716c43169bbb18ab8ff",
+          "folder": "klassikradio",
+          "released": "2026-12-18T21:44:27Z",
+          "requirements": [],
+          "tag": "0.1.0"
         }
       }
     },
