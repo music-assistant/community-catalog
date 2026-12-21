@@ -345,7 +345,7 @@ def _message(
 def _events(message: Message) -> bytes:
     """Return a message as the events of a stream of the API, each block whole at its start."""
     content = message.model_dump(mode="json")["content"]
-    start = message.model_dump(mode="json") | {"content": [], "stop_reason": None}
+    start: dict[str, Any] = message.model_dump(mode="json") | {"content": [], "stop_reason": None}
     events: list[dict[str, Any]] = [{"type": "message_start", "message": start}]
     for index, block in enumerate(content):
         events.append({"type": "content_block_start", "index": index, "content_block": block})
