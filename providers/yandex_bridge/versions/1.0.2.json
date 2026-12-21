@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-21T14:50:17Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-21T14:50:21Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-21T14:50:21Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-21T14:50:21Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "c0b2994b95820887cb7c430791336b84446e01ad",
+  "content_hash": "184bab13860ccb0700d5d122f6da293508b73cab8c9c397880db72175a5282c5",
+  "folder": "yandex_bridge",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@knovash"
+    ],
+    "description": "Creates MA player devices in Yandex Smart Home (УДЯ).",
+    "documentation": "https://github.com/knovash/ma-yandex-bridge",
+    "domain": "yandex_bridge",
+    "icon": "account-voice",
+    "name": "MA Yandex bridge",
+    "provides": [],
+    "requirements": [
+      "websockets>=14",
+      "asyncssh>=2"
+    ],
+    "stage": "beta",
+    "support_url": "https://t.me/yandex_bridge",
+    "type": "plugin"
+  },
+  "notes": "Universal group and reliability fixes.\n\n- Joining players to a universal group now uses the controller API\n  (`cmd_set_members`) — fixes the silent «Player has no attribute\n  set_members» fallback that prevented Душ/Улица from joining a playing\n  group.\n- «Переключи сюда» on a player inside a universal group: other members\n  are excluded via the group player API (the group session is no longer\n  killed), the group queue transfers to the target player, and the\n  emptied group is dissolved. Leaving members are stopped (they used to\n  resume their own old queues and keep playing).\n- Volume-limited groups: an idle universal group is dissolved by a\n  scheduler check every minute (paused groups are never touched).\n- Tolerates an empty «stations» config without log spam.",
+  "reading": {
+    "base": "1.0.1",
+    "read": "2026-12-21T14:50:53Z",
+    "verdict": "hold"
+  },
+  "released": "2026-12-21T13:50:04Z",
+  "requirements": [
+    "websockets>=14",
+    "asyncssh>=2"
+  ],
+  "tag": "v1.0.2",
+  "version": "1.0.2"
+}
