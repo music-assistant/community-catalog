@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-21T11:00:24Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-21T10:59:53Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-21T11:01:21Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-21T11:01:06Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "dc53f672c60354ae48895698c4aa5de943242001",
+  "content_hash": "098c59ac104f59ca094396f6793a59a7dfa577be91a261a3f4a6b3f79bfd9222",
+  "folder": "webhook_events",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5h11M16.5 1.5 20 5l-3.5 3.5\"/><path d=\"M14 13h6M14 18h4\"/></g><circle cx=\"6\" cy=\"18\" r=\"4\" fill=\"currentColor\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@ChristopherLMiller"
+    ],
+    "description": "Sends playback events (track changes, play state, seeks, volume, favorites) with the player, the user and the track details and artwork they concern as JSON to the webhook URLs you add, so other apps such as a Discord rich presence can act on them. Never sends audio.",
+    "documentation": "https://github.com/ChristopherLMiller/ma-webhook-events#readme",
+    "domain": "webhook_events",
+    "multi_instance": false,
+    "name": "Webhook events",
+    "provides": [],
+    "requirements": [],
+    "stage": "alpha",
+    "type": "plugin"
+  },
+  "notes": "### Fixed\n\n- Show the Add a webhook button below the webhooks you have",
+  "reading": {
+    "base": null,
+    "read": "2026-12-21T11:02:13Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-20T16:46:32Z",
+  "requirements": [],
+  "tag": "v1.0.2",
+  "version": "1.0.2"
+}

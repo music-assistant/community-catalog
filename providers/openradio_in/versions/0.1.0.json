@@ -1,0 +1,54 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-21T10:58:02Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-21T10:57:59Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-21T10:58:27Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-21T10:58:18Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "5015aa66ceab580917d4657d7e001bb825ad96e9",
+  "content_hash": "88e95e8cd6b71509e4d42142b30d1468cfc90c9ccc9a1fb69aac6839a2ea9174",
+  "folder": "openradio_in",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@Kedharnadh"
+    ],
+    "description": "Curated Indian radio stations from OpenRadio-IN, browsable by language, state, and genre.",
+    "documentation": "https://github.com/Kedharnadh/ma-provider-openradio-in#readme",
+    "domain": "openradio_in",
+    "multi_instance": false,
+    "name": "OpenRadio IN",
+    "provides": [
+      "radio"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "music"
+  },
+  "notes": "Initial release of the OpenRadio-IN Music Assistant music provider.\n\n- Exposes the curated OpenRadio-IN Indian radio catalog as a radio source\n- Browse by language, state, genre/category, or all stations\n- Search and play station streams from the OpenRadio-IN feed",
+  "reading": {
+    "base": null,
+    "read": "2026-12-19T04:02:21Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-19T03:55:11Z",
+  "requirements": [],
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}

@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-21T10:51:33Z",
+  "generated": "2026-12-21T11:02:13Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1581,6 +1581,46 @@
         }
       }
     },
+    "openradio_in": {
+      "added": "2026-12-19T04:00:28Z",
+      "blocked_versions": {},
+      "icon_svg": null,
+      "latest": "0.1.0",
+      "maintainers": [
+        "Kedharnadh"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@Kedharnadh"
+        ],
+        "description": "Curated Indian radio stations from OpenRadio-IN, browsable by language, state, and genre.",
+        "documentation": "https://github.com/Kedharnadh/ma-provider-openradio-in#readme",
+        "domain": "openradio_in",
+        "multi_instance": false,
+        "name": "OpenRadio IN",
+        "provides": [
+          "radio"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "type": "music"
+      },
+      "notes": "Initial release of the OpenRadio-IN Music Assistant music provider.\n\n- Exposes the curated OpenRadio-IN Indian radio catalog as a radio source\n- Browse by language, state, genre/category, or all stations\n- Search and play station streams from the OpenRadio-IN feed",
+      "reason": null,
+      "reason_url": null,
+      "repository": "Kedharnadh/ma-provider-openradio-in",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "5015aa66ceab580917d4657d7e001bb825ad96e9",
+          "content_hash": "88e95e8cd6b71509e4d42142b30d1468cfc90c9ccc9a1fb69aac6839a2ea9174",
+          "folder": "openradio_in",
+          "released": "2026-12-19T03:55:11Z",
+          "requirements": [],
+          "tag": "v0.1.0"
+        }
+      }
+    },
     "pinepods": {
       "added": "2026-12-07T18:42:40Z",
       "blocked_versions": {},
@@ -2566,6 +2606,44 @@
             "segno==1.6.6"
           ],
           "tag": "v1.3.0"
+        }
+      }
+    },
+    "webhook_events": {
+      "added": "2026-12-19T06:30:09Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5h11M16.5 1.5 20 5l-3.5 3.5\"/><path d=\"M14 13h6M14 18h4\"/></g><circle cx=\"6\" cy=\"18\" r=\"4\" fill=\"currentColor\"/></svg>\n",
+      "latest": "1.0.2",
+      "maintainers": [
+        "ChristopherLMiller"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@ChristopherLMiller"
+        ],
+        "description": "Sends playback events (track changes, play state, seeks, volume, favorites) with the player, the user and the track details and artwork they concern as JSON to the webhook URLs you add, so other apps such as a Discord rich presence can act on them. Never sends audio.",
+        "documentation": "https://github.com/ChristopherLMiller/ma-webhook-events#readme",
+        "domain": "webhook_events",
+        "multi_instance": false,
+        "name": "Webhook events",
+        "provides": [],
+        "requirements": [],
+        "stage": "alpha",
+        "type": "plugin"
+      },
+      "notes": "### Fixed\n\n- Show the Add a webhook button below the webhooks you have",
+      "reason": null,
+      "reason_url": null,
+      "repository": "ChristopherLMiller/ma-webhook-events",
+      "status": "listed",
+      "versions": {
+        "1.0.2": {
+          "commit": "dc53f672c60354ae48895698c4aa5de943242001",
+          "content_hash": "098c59ac104f59ca094396f6793a59a7dfa577be91a261a3f4a6b3f79bfd9222",
+          "folder": "webhook_events",
+          "released": "2026-12-20T16:46:32Z",
+          "requirements": [],
+          "tag": "v1.0.2"
         }
       }
     },
