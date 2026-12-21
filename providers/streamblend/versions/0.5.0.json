@@ -1,0 +1,54 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-21T11:51:10Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-21T11:51:32Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-21T11:51:41Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-21T11:49:22Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "69fdb62b0013828fc0f6d94c6296717925d4c4a1",
+  "content_hash": "69aa3f192803d0679be7608dc793b076cdd55c72d0c4228083ee82b8ca5cecc9",
+  "folder": "streamblend",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n  <rect x=\"1\" y=\"1\" width=\"62\" height=\"62\" rx=\"14\" fill=\"#17283c\"/>\n  <g fill=\"none\" stroke-width=\"5\" stroke-linecap=\"round\">\n    <path d=\"M10 19h8c12 0 11 13 22 13h14\" stroke=\"#52e1bf\"/>\n    <path d=\"M10 45h8c12 0 11-13 22-13h14\" stroke=\"#ffc37b\"/>\n    <path d=\"M40 32h14\" stroke=\"#fff\"/>\n  </g>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@vitals5"
+    ],
+    "description": "Mix two to four independent queues with auto-start, ducking, linked playback, saved levels, a sleep timer and automatic output to a chosen player.",
+    "documentation": "https://github.com/vitals5/ma-provider-streamblend#readme",
+    "domain": "streamblend",
+    "multi_instance": false,
+    "name": "StreamBlend",
+    "provides": [
+      "audio_source"
+    ],
+    "requirements": [],
+    "stage": "alpha",
+    "type": "player"
+  },
+  "notes": "Start a book and background music together by selecting **StreamBlend Mix Output** on your speaker. This release also improves direct AirPlay 1 playback when Music Assistant is busy.\n\n## What changes when you upgrade\n\n- **Start input queues with the mix** is on by default. A new selection on the first speaker starts unfinished queues, including inputs you paused manually. Empty and finished queues stay silent. Turn the option off in StreamBlend settings to start each channel yourself.\n- Joining a running mix or reconnecting within the same session preserves manual pauses.\n- **AirPlay 1 (RAOP) buffer** is on by default. It helps the mix recover from short, repeated delays and can add about 400 ms of latency. You can turn it off in advanced settings.\n- When direct AirPlay playback ends, the server log reports signal duration, delivery gaps, dropped frames, clock resets and input underruns.\n\n## Compatibility\n\nTested with Music Assistant 2.11.1 and 2.12.0.dev2026121903. A Bose SoundTouch on Home Assistant OS played the mix over DLNA and direct AirPlay 1. The AirPlay session ran for over 19 minutes without a dropped frame or clock reset. Both inputs restarted after a ten-minute break. The Sendspin bridge still needs a device retest. StreamBlend remains marked alpha in Music Assistant.\n\n## Installation\n\nThe attached **StreamBlend-HAOS-Test.zip** contains a separate local Home Assistant OS test app. The regular Music Assistant app cannot import this ZIP. Existing Music Assistant DEV SERVER installations using `vitals5/ma-provider-streamblend@main` can update by restarting the app.\n\n[English guide](https://github.com/vitals5/ma-provider-streamblend/blob/v0.5.0/README.md) · [Deutsche Anleitung](https://github.com/vitals5/ma-provider-streamblend/blob/v0.5.0/README.de.md) · [All changes since 0.4.0](https://github.com/vitals5/ma-provider-streamblend/compare/v0.4.0...v0.5.0)",
+  "reading": {
+    "base": null,
+    "read": "2026-12-21T11:53:38Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-20T17:59:53Z",
+  "requirements": [],
+  "tag": "v0.5.0",
+  "version": "0.5.0"
+}

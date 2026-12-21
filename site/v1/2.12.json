@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-21T11:12:07Z",
+  "generated": "2026-12-21T11:53:38Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2333,6 +2333,61 @@
         }
       }
     },
+    "smarter_jellyfin": {
+      "added": "2026-12-21T11:33:47Z",
+      "blocked_versions": {},
+      "icon_svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- ***** BEGIN LICENSE BLOCK *****\n  - Part of the Jellyfin project (https://jellyfin.media)\n  -\n  - All copyright belongs to the Jellyfin contributors; a full list can\n  - be found in the file CONTRIBUTORS.md\n  -\n  - This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License.\n  - To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.\n- ***** END LICENSE BLOCK ***** -->\n<svg id=\"icon-solid-black\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 512 512\">\n    <defs>\n        <linearGradient id=\"linear-gradient\" x1=\"110.25\" y1=\"213.3\" x2=\"496.14\" y2=\"436.09\" gradientUnits=\"userSpaceOnUse\">\n            <stop offset=\"0\" stop-color=\"#aa5cc3\"/>\n            <stop offset=\"1\" stop-color=\"#00a4dc\"/>\n        </linearGradient>\n    </defs>\n    <g id=\"icon-solid\">\n        <path id=\"inner-shape\" d=\"M256,201.62c-20.44,0-86.23,119.29-76.2,139.43s142.48,19.92,152.4,0S276.47,201.63,256,201.62Z\" fill=\"url(#linear-gradient)\"/>\n        <path id=\"outer-shape\" d=\"M256,23.3C194.44,23.3-3.82,382.73,26.41,443.43s429.34,60,459.24,0S317.62,23.3,256,23.3ZM406.51,390.76c-19.59,39.33-281.08,39.77-300.89,0S215.71,115.48,256.06,115.48,426.1,351.42,406.51,390.76Z\" fill=\"url(#linear-gradient)\"/>\n    </g>\n</svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "valery-kirichenko"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@valery-kirichenko"
+        ],
+        "credits": [
+          "Derived from the [Music Assistant Jellyfin provider](https://github.com/music-assistant/server/tree/2.11.1/music_assistant/providers/jellyfin) by @lokiberra, @afeldman1 and contributors.",
+          "[aiojellyfin](https://github.com/Jc2k/aiojellyfin)"
+        ],
+        "description": "Play matching stereo masters while keeping your Jellyfin library, track favorites and playlists.",
+        "documentation": "https://github.com/valery-kirichenko/ma-smarter-jellyfin#configuration",
+        "domain": "smarter_jellyfin",
+        "multi_instance": true,
+        "name": "Smarter Jellyfin",
+        "provides": [
+          "artist",
+          "album",
+          "track",
+          "playlist"
+        ],
+        "requirements": [
+          "aiojellyfin==0.14.1",
+          "mutagen>=1.48.1,<2"
+        ],
+        "self_service": false,
+        "stage": "beta",
+        "support_url": "https://github.com/valery-kirichenko/ma-smarter-jellyfin/issues",
+        "type": "music"
+      },
+      "notes": "Initial release of **Smarter Jellyfin** for the Music Assistant Community Catalog.\n\n### Highlights\n- **Playback-time stereo substitution:** Plays local two-channel stereo masters (FLAC, M4A, MP3, WAV, OGG, OPUS, AIFF) in place of eligible Jellyfin tracks while preserving original Jellyfin track IDs, library entries, playlists, and track favorites.\n- **Jellyfin setup & library filtering:** Supports password and Quick Connect login, with multi-select Jellyfin music library filtering (**All music libraries** or specific libraries).\n- **Flexible substitution rules:** Configure multiple original-to-substitute folder pairs (matched by most specific prefix first) and choose which codecs are eligible for substitution (defaults to Dolby Digital Plus / E-AC-3).\n- **Smart file matching & multi-part playback:** Resolves matches via `stereo-map.json` overrides, exact or normalized filename stems, and a guarded scored fallback with duration verification—including gapless multi-part concatenation when one Atmos file corresponds to multiple stereo tracks.\n- **Loudness & gapless accuracy:** Reads stereo ReplayGain / R128 tags and resets incompatible cached loudness and measured duration when a track switches between original and stereo sources.\n- **Localization:** Includes English and Russian UI translations.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "valery-kirichenko/ma-smarter-jellyfin",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "9fc5f1c8139ff537a62768175441e424feaa93bc",
+          "content_hash": "b90c0077ef9cf63442c955f424e2b182f5dfdd307130b09a768d622835e57511",
+          "folder": "smarter_jellyfin",
+          "released": "2026-12-21T11:23:50Z",
+          "requirements": [
+            "aiojellyfin==0.14.1",
+            "mutagen>=1.48.1,<2"
+          ],
+          "tag": "v0.1.0"
+        }
+      }
+    },
     "song_recognition": {
       "added": "2026-11-30T08:20:21Z",
       "blocked_versions": {},
@@ -2384,6 +2439,46 @@
             "shazamio-core==2.0.0"
           ],
           "tag": "v0.2.0"
+        }
+      }
+    },
+    "streamblend": {
+      "added": "2026-12-20T12:52:09Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n  <rect x=\"1\" y=\"1\" width=\"62\" height=\"62\" rx=\"14\" fill=\"#17283c\"/>\n  <g fill=\"none\" stroke-width=\"5\" stroke-linecap=\"round\">\n    <path d=\"M10 19h8c12 0 11 13 22 13h14\" stroke=\"#52e1bf\"/>\n    <path d=\"M10 45h8c12 0 11-13 22-13h14\" stroke=\"#ffc37b\"/>\n    <path d=\"M40 32h14\" stroke=\"#fff\"/>\n  </g>\n</svg>\n",
+      "latest": "0.5.0",
+      "maintainers": [
+        "vitals5"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@vitals5"
+        ],
+        "description": "Mix two to four independent queues with auto-start, ducking, linked playback, saved levels, a sleep timer and automatic output to a chosen player.",
+        "documentation": "https://github.com/vitals5/ma-provider-streamblend#readme",
+        "domain": "streamblend",
+        "multi_instance": false,
+        "name": "StreamBlend",
+        "provides": [
+          "audio_source"
+        ],
+        "requirements": [],
+        "stage": "alpha",
+        "type": "player"
+      },
+      "notes": "Start a book and background music together by selecting **StreamBlend Mix Output** on your speaker. This release also improves direct AirPlay 1 playback when Music Assistant is busy.\n\n## What changes when you upgrade\n\n- **Start input queues with the mix** is on by default. A new selection on the first speaker starts unfinished queues, including inputs you paused manually. Empty and finished queues stay silent. Turn the option off in StreamBlend settings to start each channel yourself.\n- Joining a running mix or reconnecting within the same session preserves manual pauses.\n- **AirPlay 1 (RAOP) buffer** is on by default. It helps the mix recover from short, repeated delays and can add about 400 ms of latency. You can turn it off in advanced settings.\n- When direct AirPlay playback ends, the server log reports signal duration, delivery gaps, dropped frames, clock resets and input underruns.\n\n## Compatibility\n\nTested with Music Assistant 2.11.1 and 2.12.0.dev2026121903. A Bose SoundTouch on Home Assistant OS played the mix over DLNA and direct AirPlay 1. The AirPlay session ran for over 19 minutes without a dropped frame or clock reset. Both inputs restarted after a ten-minute break. The Sendspin bridge still needs a device retest. StreamBlend remains marked alpha in Music Assistant.\n\n## Installation\n\nThe attached **StreamBlend-HAOS-Test.zip** contains a separate local Home Assistant OS test app. The regular Music Assistant app cannot import this ZIP. Existing Music Assistant DEV SERVER installations using `vitals5/ma-provider-streamblend@main` can update by restarting the app.\n\n[English guide](https://github.com/vitals5/ma-provider-streamblend/blob/v0.5.0/README.md) · [Deutsche Anleitung](https://github.com/vitals5/ma-provider-streamblend/blob/v0.5.0/README.de.md) · [All changes since 0.4.0](https://github.com/vitals5/ma-provider-streamblend/compare/v0.4.0...v0.5.0)",
+      "reason": null,
+      "reason_url": null,
+      "repository": "vitals5/ma-provider-streamblend",
+      "status": "listed",
+      "versions": {
+        "0.5.0": {
+          "commit": "69fdb62b0013828fc0f6d94c6296717925d4c4a1",
+          "content_hash": "69aa3f192803d0679be7608dc793b076cdd55c72d0c4228083ee82b8ca5cecc9",
+          "folder": "streamblend",
+          "released": "2026-12-20T17:59:53Z",
+          "requirements": [],
+          "tag": "v0.5.0"
         }
       }
     },

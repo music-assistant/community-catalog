@@ -1,0 +1,69 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-21T11:50:53Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-21T11:51:15Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-21T11:51:22Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-21T11:49:10Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "9fc5f1c8139ff537a62768175441e424feaa93bc",
+  "content_hash": "b90c0077ef9cf63442c955f424e2b182f5dfdd307130b09a768d622835e57511",
+  "folder": "smarter_jellyfin",
+  "icon_svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- ***** BEGIN LICENSE BLOCK *****\n  - Part of the Jellyfin project (https://jellyfin.media)\n  -\n  - All copyright belongs to the Jellyfin contributors; a full list can\n  - be found in the file CONTRIBUTORS.md\n  -\n  - This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License.\n  - To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.\n- ***** END LICENSE BLOCK ***** -->\n<svg id=\"icon-solid-black\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 512 512\">\n    <defs>\n        <linearGradient id=\"linear-gradient\" x1=\"110.25\" y1=\"213.3\" x2=\"496.14\" y2=\"436.09\" gradientUnits=\"userSpaceOnUse\">\n            <stop offset=\"0\" stop-color=\"#aa5cc3\"/>\n            <stop offset=\"1\" stop-color=\"#00a4dc\"/>\n        </linearGradient>\n    </defs>\n    <g id=\"icon-solid\">\n        <path id=\"inner-shape\" d=\"M256,201.62c-20.44,0-86.23,119.29-76.2,139.43s142.48,19.92,152.4,0S276.47,201.63,256,201.62Z\" fill=\"url(#linear-gradient)\"/>\n        <path id=\"outer-shape\" d=\"M256,23.3C194.44,23.3-3.82,382.73,26.41,443.43s429.34,60,459.24,0S317.62,23.3,256,23.3ZM406.51,390.76c-19.59,39.33-281.08,39.77-300.89,0S215.71,115.48,256.06,115.48,426.1,351.42,406.51,390.76Z\" fill=\"url(#linear-gradient)\"/>\n    </g>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@valery-kirichenko"
+    ],
+    "credits": [
+      "Derived from the [Music Assistant Jellyfin provider](https://github.com/music-assistant/server/tree/2.11.1/music_assistant/providers/jellyfin) by @lokiberra, @afeldman1 and contributors.",
+      "[aiojellyfin](https://github.com/Jc2k/aiojellyfin)"
+    ],
+    "description": "Play matching stereo masters while keeping your Jellyfin library, track favorites and playlists.",
+    "documentation": "https://github.com/valery-kirichenko/ma-smarter-jellyfin#configuration",
+    "domain": "smarter_jellyfin",
+    "multi_instance": true,
+    "name": "Smarter Jellyfin",
+    "provides": [
+      "artist",
+      "album",
+      "track",
+      "playlist"
+    ],
+    "requirements": [
+      "aiojellyfin==0.14.1",
+      "mutagen>=1.48.1,<2"
+    ],
+    "self_service": false,
+    "stage": "beta",
+    "support_url": "https://github.com/valery-kirichenko/ma-smarter-jellyfin/issues",
+    "type": "music"
+  },
+  "notes": "Initial release of **Smarter Jellyfin** for the Music Assistant Community Catalog.\n\n### Highlights\n- **Playback-time stereo substitution:** Plays local two-channel stereo masters (FLAC, M4A, MP3, WAV, OGG, OPUS, AIFF) in place of eligible Jellyfin tracks while preserving original Jellyfin track IDs, library entries, playlists, and track favorites.\n- **Jellyfin setup & library filtering:** Supports password and Quick Connect login, with multi-select Jellyfin music library filtering (**All music libraries** or specific libraries).\n- **Flexible substitution rules:** Configure multiple original-to-substitute folder pairs (matched by most specific prefix first) and choose which codecs are eligible for substitution (defaults to Dolby Digital Plus / E-AC-3).\n- **Smart file matching & multi-part playback:** Resolves matches via `stereo-map.json` overrides, exact or normalized filename stems, and a guarded scored fallback with duration verification—including gapless multi-part concatenation when one Atmos file corresponds to multiple stereo tracks.\n- **Loudness & gapless accuracy:** Reads stereo ReplayGain / R128 tags and resets incompatible cached loudness and measured duration when a track switches between original and stereo sources.\n- **Localization:** Includes English and Russian UI translations.",
+  "reading": {
+    "base": null,
+    "read": "2026-12-21T11:35:44Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-21T11:23:50Z",
+  "requirements": [
+    "aiojellyfin==0.14.1",
+    "mutagen>=1.48.1,<2"
+  ],
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}
