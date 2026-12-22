@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-22T01:50:53Z",
+  "generated": "2026-12-22T05:50:44Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2632,7 +2632,7 @@
       "added": "2026-12-11T13:08:25Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\">\n    <path d=\"M1.5 6V3a1.5 1.5 0 0 1 1.5-1.5h3\"/><path d=\"M18 1.5h3A1.5 1.5 0 0 1 22.5 3v3\"/>\n    <path d=\"M22.5 18v3a1.5 1.5 0 0 1-1.5 1.5h-3\"/><path d=\"M6 22.5H3A1.5 1.5 0 0 1 1.5 21v-3\"/>\n  </g>\n  <circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"#1f2937\"/>\n  <g fill=\"none\" stroke=\"#6b7280\" stroke-width=\"0.6\"><circle cx=\"12\" cy=\"12\" r=\"6.4\"/><circle cx=\"12\" cy=\"12\" r=\"4.9\"/></g>\n  <circle cx=\"12\" cy=\"12\" r=\"2.8\" fill=\"#2563eb\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"0.7\" fill=\"#fff\"/>\n</svg>\n",
-      "latest": "0.2.2",
+      "latest": "0.2.3",
       "maintainers": [
         "ChrisMisker"
       ],
@@ -2657,23 +2657,12 @@
         "stage": "beta",
         "type": "audio_analysis"
       },
-      "notes": "**Quiet turntables work from the first record.** With automatic silence detection the provider learns the noise level between tracks of each source, but until it had heard enough gaps (about one record side) it used thresholds made for a louder source. On a source with a low input level (music around -40 dBFS) much of the music was taken for silence: the page said *Silence* while a record played, and tracks were not recognized. Now, until the noise level is learned, the thresholds follow the level of the music itself (25 dB below its median over the last 10 minutes), so a quiet source works from the first record on. Thanks to Silther for the report (#1).\n\n- Nothing to set up. A source at a normal level works exactly as before, and so does every source once its noise level is learned. A source that sits idle before the needle goes down still counts as silence.\n- A new log line shows when this applies: `Noise floor not learned yet and the music is quiet: …`.\n- Nothing changes in what is sent, stored or logged otherwise.",
+      "notes": "**No more stutter warning when Music Assistant starts.** Music Assistant's newest versions watch for providers that hold up its event loop, which can make playback stutter, and log a warning asking you to report it. Vinyl Recognizer triggered it once at every start: loading its code (the audio libraries and the recognition engine) took about 0.4 s on the event loop. The code is now loaded in the background, the way Music Assistant loads providers itself, so the warning is gone.\n\n- Nothing to set up, and nothing changes in recognition. It only happened while the provider started, usually before anything played.\n- Nothing changes in what is sent, stored or logged.",
       "reason": null,
       "reason_url": null,
       "repository": "ChrisMisker/music-assistant-vinyl-recognizer",
       "status": "listed",
       "versions": {
-        "0.1.1": {
-          "commit": "079cdf7c304229c2028987a2096d4804dac9e5ee",
-          "content_hash": "72f864aca9240d9338d32a05ec44caa0c5e7207138b0f4d5e93127633adb6bbf",
-          "folder": "vinyl_recognizer",
-          "released": "2026-12-13T11:44:49Z",
-          "requirements": [
-            "scipy==1.18.1",
-            "shazamio-core==2.0.0"
-          ],
-          "tag": "v0.1.1"
-        },
         "0.1.2": {
           "commit": "d0b230c42689d40c1bb418827a2010078add526e",
           "content_hash": "bc28f5e24ba17f7f0c0d74e327a484a305cec2d793e64a20c8354cd158d23f62",
@@ -2717,6 +2706,17 @@
             "shazamio-core==2.0.0"
           ],
           "tag": "v0.2.2"
+        },
+        "0.2.3": {
+          "commit": "1b311a4687fd791526e9ea4e944a75e4e3349589",
+          "content_hash": "1c203dcf99e18ed58593d2d7afefb85a291bc6703bff09fb7854c50c8f5be1be",
+          "folder": "vinyl_recognizer",
+          "released": "2026-12-22T05:44:28Z",
+          "requirements": [
+            "scipy==1.18.1",
+            "shazamio-core==2.0.0"
+          ],
+          "tag": "v0.2.3"
         }
       }
     },
