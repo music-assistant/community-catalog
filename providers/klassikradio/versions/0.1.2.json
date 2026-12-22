@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-22T01:50:22Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-22T01:50:11Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-22T01:50:09Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-22T01:50:24Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "4b930bca243b5358aa9d0e2eecdf93557ce657d9",
+  "content_hash": "077242d3933d7e3f8712e05cc50ee7686de3b6f03d444c28a0f45105d4687397",
+  "folder": "klassikradio",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n  <rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#d42a38\"/>\n  <path d=\"M26 44V18l20-5v26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n  <ellipse cx=\"21\" cy=\"44\" rx=\"7\" ry=\"5.5\" fill=\"#fff\"/>\n  <ellipse cx=\"41\" cy=\"39\" rx=\"7\" ry=\"5.5\" fill=\"#fff\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@duts-ke"
+    ],
+    "description": "Stream the live stations and premium channels of Klassik Radio Plus.",
+    "documentation": "https://github.com/duts-ke/music-assistant-klassikradio#readme",
+    "domain": "klassikradio",
+    "multi_instance": false,
+    "name": "Klassik Radio Plus",
+    "provides": [
+      "radio",
+      "track"
+    ],
+    "requirements": [],
+    "stage": "alpha",
+    "type": "music"
+  },
+  "notes": "- Show the Klassik Radio logo on category folders you have not opened yet, instead of no image. (#2, #6)\n\n**Full changelog**: https://github.com/duts-ke/music-assistant-klassikradio/compare/0.1.1...0.1.2",
+  "reading": {
+    "base": "0.1.0",
+    "read": "2026-12-22T01:50:53Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-22T01:05:44Z",
+  "requirements": [],
+  "tag": "0.1.2",
+  "version": "0.1.2"
+}
