@@ -1,0 +1,58 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-22T15:29:26Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-22T15:30:10Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-22T15:30:17Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-22T15:30:29Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "5d16e0ff49fb478718c4007e2465232de5782a2d",
+  "content_hash": "cbc890ce374deceec4bd28f92e8f955dfa939490e5ee5ef6f98a5f849b12654d",
+  "folder": "fusion",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <defs>\n    <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#0d4a73\"/>\n      <stop offset=\"1\" stop-color=\"#082c47\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#bg)\"/>\n  <!-- speaker -->\n  <path d=\"M120 170h52l70-58v226l-70-58h-52a14 14 0 0 1-14-14v-82a14 14 0 0 1 14-14z\" fill=\"#ffffff\"/>\n  <!-- sound waves -->\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"26\" stroke-linecap=\"round\">\n    <path d=\"M292 178a72 72 0 0 1 0 98\"/>\n    <path d=\"M338 132a136 136 0 0 1 0 190\"/>\n  </g>\n  <!-- sea -->\n  <g fill=\"none\" stroke=\"#3fc1d6\" stroke-width=\"24\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M84 396c28-24 56-24 86 0s58 24 86 0 58-24 86 0 58 24 86 0\"/>\n    <path d=\"M138 446c22-18 44-18 66 0s44 18 66 0 44-18 66 0\"/>\n  </g>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@tomerddd"
+    ],
+    "depends_on": "airplay",
+    "description": "Control Fusion Marine Audio stereos, a Garmin brand (Apollo MS-RA770 and family), over an NMEA 2000 network gateway on your LAN: power, zone volumes, mute, source, transport and now-playing. Audio plays through the stereo's own AirPlay receiver. Talks only to your gateway. Not affiliated with Garmin.",
+    "documentation": "https://github.com/tomerddd/fusion-ra#music-assistant-provider",
+    "domain": "fusion",
+    "mdns_discovery": [
+      "_airplay._tcp.local."
+    ],
+    "name": "Fusion Marine Audio (Garmin)",
+    "requirements": [
+      "fusion-ra==0.1.2"
+    ],
+    "stage": "beta",
+    "type": "player"
+  },
+  "notes": "First release published from GitHub Actions via PyPI Trusted Publishing (with build attestations). No code changes since 0.1.2.",
+  "reading": {
+    "base": null,
+    "read": "2026-12-22T15:38:37Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-22T01:24:47Z",
+  "requirements": [
+    "fusion-ra==0.1.2"
+  ],
+  "tag": "v0.1.3",
+  "version": "0.1.3"
+}

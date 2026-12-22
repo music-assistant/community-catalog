@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-22T15:25:56Z",
+  "generated": "2026-12-22T15:38:47Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -410,6 +410,64 @@
         }
       }
     },
+    "denon_avr": {
+      "added": "2026-12-21T11:48:29Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\"><rect x=\"24\" y=\"144\" width=\"464\" height=\"208\" rx=\"24\" fill=\"#2b2f36\"/><rect x=\"64\" y=\"196\" width=\"176\" height=\"44\" rx=\"6\" fill=\"#4fc3f7\"/><rect x=\"64\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"120\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"176\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"58\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"44\" fill=\"#3a3f48\"/><rect x=\"384\" y=\"204\" width=\"8\" height=\"26\" rx=\"4\" fill=\"#e6e9ee\"/><rect x=\"56\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/><rect x=\"400\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/></svg>\n",
+      "latest": "0.2.0",
+      "maintainers": [
+        "johnnyh1975"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@johnnyh1975"
+        ],
+        "credits": [
+          "[denonavr](https://github.com/ol-iver/denonavr) (MIT), shipped in _vendor/ with the ifaddr change of its pull request 412",
+          "[async_upnp_client](https://github.com/StevenLooman/async_upnp_client) for the media renderer of the zones"
+        ],
+        "description": "Control Denon and Marantz AV receivers: power, volume, input, sound mode and sound settings, next to AirPlay playback.",
+        "documentation": "https://github.com/johnnyh1975/ma-denon-avr#readme",
+        "domain": "denon_avr",
+        "multi_instance": false,
+        "name": "Denon & Marantz AVR",
+        "requirements": [
+          "asyncstdlib>=3.10.2",
+          "async-upnp-client>=0.49.1",
+          "attrs>=21.2.0",
+          "defusedxml>=0.7.1",
+          "ftfy>=6.1.1",
+          "httpx>=0.23.1",
+          "ifaddr>=0.2.0"
+        ],
+        "stage": "beta",
+        "support_url": "https://github.com/johnnyh1975/ma-denon-avr/issues",
+        "type": "player"
+      },
+      "notes": "Receiver settings in Music Assistant, after the example of Yamaha MusicCast.\n\n- **Receiver settings as player options** on the receiver's player: speaker preset, Cinema EQ, Center Spread, Dialog Enhancer, Neural:X, loudness management, subwoofer, LFE and Bass Sync levels, Dirac Live filter and HDMI output. The receiver reports them over telnet: turn on \"Instant updates over telnet\" to see them. A setting shows once the receiver reports it.\n- **The current decoder** (for example Dolby Atmos or Multi Ch In) shows as information on the receiver's player.\n- **Switch zones automatically** (advanced setting of the receiver's player): turn it off and the provider never switches a zone off or to another input by itself.\n- **Volume 100 is 0 dB, not +18 dB.** 0..100 now spreads over -80 dB up to the reference level. The advanced setting \"Volume at 100\" of each zone raises that up to +18 dB. The numbers in Music Assistant no longer equal the receiver's display (80 on the receiver is now 100). New announcement defaults suit the new scale; levels already set stay as they are.\n- **Grouped and switched to the TV**: as a member of another player's group, the receiver's player leaves the group when its zone goes from the network to the TV; the group plays on.\n- More robust connections: telnet opens only once a receiver is accepted (no second session for a second address); a receiver whose players are all switched off is not kept connected; a receiver at a new address is found even when nothing polled the old one; unload no longer waits for a slow SSDP search, and an SSDP error no longer stops the manual addresses; a zone is hidden only after a successful read or by the zone count the receiver reports.\n- Tests: a stand-in receiver that logs every command, and tests of the telnet connection.\n\nTested in the test suite (112 tests) against Music Assistant server e57ec8e and its dev branch. Not yet tested on a receiver: the receiver settings need telnet, so please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "johnnyh1975/ma-denon-avr",
+      "status": "listed",
+      "versions": {
+        "0.2.0": {
+          "commit": "a3e5723ac8474a8c30e24d2a2c2f185eba443b15",
+          "content_hash": "721c60337c59375b8b67059fa845f3c03cca1bb3e4e2c0cb83cfd0f2500870ea",
+          "folder": "denon_avr",
+          "released": "2026-12-21T15:14:30Z",
+          "requirements": [
+            "asyncstdlib>=3.10.2",
+            "async-upnp-client>=0.49.1",
+            "attrs>=21.2.0",
+            "defusedxml>=0.7.1",
+            "ftfy>=6.1.1",
+            "httpx>=0.23.1",
+            "ifaddr>=0.2.0"
+          ],
+          "tag": "v0.2.0"
+        }
+      }
+    },
     "dlna_receiver": {
       "added": "2026-12-14T17:24:14Z",
       "blocked_versions": {},
@@ -635,6 +693,50 @@
             "fastmcp==4.2.9"
           ],
           "tag": "v2.4.0"
+        }
+      }
+    },
+    "fusion": {
+      "added": "2026-12-21T18:24:20Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <defs>\n    <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#0d4a73\"/>\n      <stop offset=\"1\" stop-color=\"#082c47\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#bg)\"/>\n  <!-- speaker -->\n  <path d=\"M120 170h52l70-58v226l-70-58h-52a14 14 0 0 1-14-14v-82a14 14 0 0 1 14-14z\" fill=\"#ffffff\"/>\n  <!-- sound waves -->\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"26\" stroke-linecap=\"round\">\n    <path d=\"M292 178a72 72 0 0 1 0 98\"/>\n    <path d=\"M338 132a136 136 0 0 1 0 190\"/>\n  </g>\n  <!-- sea -->\n  <g fill=\"none\" stroke=\"#3fc1d6\" stroke-width=\"24\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M84 396c28-24 56-24 86 0s58 24 86 0 58-24 86 0 58 24 86 0\"/>\n    <path d=\"M138 446c22-18 44-18 66 0s44 18 66 0 44-18 66 0\"/>\n  </g>\n</svg>\n",
+      "latest": "0.1.3",
+      "maintainers": [
+        "tomerddd"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@tomerddd"
+        ],
+        "depends_on": "airplay",
+        "description": "Control Fusion Marine Audio stereos, a Garmin brand (Apollo MS-RA770 and family), over an NMEA 2000 network gateway on your LAN: power, zone volumes, mute, source, transport and now-playing. Audio plays through the stereo's own AirPlay receiver. Talks only to your gateway. Not affiliated with Garmin.",
+        "documentation": "https://github.com/tomerddd/fusion-ra#music-assistant-provider",
+        "domain": "fusion",
+        "mdns_discovery": [
+          "_airplay._tcp.local."
+        ],
+        "name": "Fusion Marine Audio (Garmin)",
+        "requirements": [
+          "fusion-ra==0.1.2"
+        ],
+        "stage": "beta",
+        "type": "player"
+      },
+      "notes": "First release published from GitHub Actions via PyPI Trusted Publishing (with build attestations). No code changes since 0.1.2.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "tomerddd/fusion-ra",
+      "status": "listed",
+      "versions": {
+        "0.1.3": {
+          "commit": "5d16e0ff49fb478718c4007e2465232de5782a2d",
+          "content_hash": "cbc890ce374deceec4bd28f92e8f955dfa939490e5ee5ef6f98a5f849b12654d",
+          "folder": "fusion",
+          "released": "2026-12-22T01:24:47Z",
+          "requirements": [
+            "fusion-ra==0.1.2"
+          ],
+          "tag": "v0.1.3"
         }
       }
     },
@@ -2548,6 +2650,47 @@
           "released": "2026-12-20T17:59:53Z",
           "requirements": [],
           "tag": "v0.5.0"
+        }
+      }
+    },
+    "tandem": {
+      "added": "2026-12-21T20:00:44Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <defs>\n    <clipPath id=\"bm\">\n      <path d=\"M 136,64 H 376 V 424 L 256,484 L 136,424 Z\"/>\n    </clipPath>\n  </defs>\n  <rect width=\"512\" height=\"512\" fill=\"#0f0f1a\" rx=\"80\"/>\n  <path d=\"M 136,64 H 376 V 424 L 256,484 L 136,424 Z\" fill=\"#16213e\"/>\n  <g clip-path=\"url(#bm)\">\n    <rect x=\"152\" y=\"100\" width=\"88\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"123\" width=\"70\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"146\" width=\"82\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"169\" width=\"64\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"192\" width=\"86\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"215\" width=\"74\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"238\" width=\"80\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"261\" width=\"68\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"284\" width=\"84\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"307\" width=\"62\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"330\" width=\"76\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"353\" width=\"58\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"376\" width=\"72\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n  </g>\n  <rect x=\"253\" y=\"64\" width=\"6\" height=\"420\" fill=\"#0f0f1a\"/>\n  <g clip-path=\"url(#bm)\">\n    <rect x=\"259\" y=\"220\" width=\"14\" height=\"90\" rx=\"7\" fill=\"#a78bfa\"/>\n    <rect x=\"279\" y=\"185\" width=\"14\" height=\"160\" rx=\"7\" fill=\"#a78bfa\"/>\n    <rect x=\"299\" y=\"215\" width=\"14\" height=\"100\" rx=\"7\" fill=\"#a78bfa\"/>\n    <rect x=\"319\" y=\"172\" width=\"14\" height=\"186\" rx=\"7\" fill=\"#a78bfa\"/>\n    <rect x=\"339\" y=\"200\" width=\"14\" height=\"130\" rx=\"7\" fill=\"#a78bfa\"/>\n    <rect x=\"359\" y=\"225\" width=\"14\" height=\"80\" rx=\"7\" fill=\"#a78bfa\"/>\n  </g>\n  <path d=\"M 136,64 H 376 V 424 L 256,484 L 136,424 Z\" fill=\"none\" stroke=\"#2a2a4a\" stroke-width=\"2.5\"/>\n</svg>\n",
+      "latest": "1.0.0",
+      "maintainers": [
+        "jlafuenti"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@jlafuenti"
+        ],
+        "description": "Listen to the audiobooks in your Tandem library, resume where you left off, and keep your place in sync with Tandem.",
+        "documentation": "https://github.com/jlafuenti/tandem-music-assistant#readme",
+        "domain": "tandem",
+        "multi_instance": true,
+        "name": "Tandem",
+        "provides": [
+          "audiobook"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "support_url": "https://github.com/jlafuenti/tandem-music-assistant/issues",
+        "type": "music"
+      },
+      "notes": "Tandem is my self-hosted ebook and audiobook app. This provider plays the audiobooks from a user's own Tandem server, resumes them at the position saved in Tandem, and writes progress back so the Tandem apps pick up where the speaker stopped. It connects only to the Tandem server the user enters, with an API key they create in Tandem. It streams the user's own files and never downloads or stores audio.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "jlafuenti/tandem-music-assistant",
+      "status": "listed",
+      "versions": {
+        "1.0.0": {
+          "commit": "985687735d967133edfb2dcfca78c3dfdef57c49",
+          "content_hash": "a83136a1c61918c75e78537c23d50d7ca344c2479b00df787ae0cf12c5b3f3eb",
+          "folder": "tandem",
+          "released": "2026-12-21T20:00:06Z",
+          "requirements": [],
+          "tag": "1.0.0"
         }
       }
     },

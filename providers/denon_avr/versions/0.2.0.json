@@ -1,0 +1,72 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-22T15:28:54Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-22T15:29:26Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-22T15:29:31Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-22T15:29:37Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "a3e5723ac8474a8c30e24d2a2c2f185eba443b15",
+  "content_hash": "721c60337c59375b8b67059fa845f3c03cca1bb3e4e2c0cb83cfd0f2500870ea",
+  "folder": "denon_avr",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\"><rect x=\"24\" y=\"144\" width=\"464\" height=\"208\" rx=\"24\" fill=\"#2b2f36\"/><rect x=\"64\" y=\"196\" width=\"176\" height=\"44\" rx=\"6\" fill=\"#4fc3f7\"/><rect x=\"64\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"120\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"176\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"58\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"44\" fill=\"#3a3f48\"/><rect x=\"384\" y=\"204\" width=\"8\" height=\"26\" rx=\"4\" fill=\"#e6e9ee\"/><rect x=\"56\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/><rect x=\"400\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@johnnyh1975"
+    ],
+    "credits": [
+      "[denonavr](https://github.com/ol-iver/denonavr) (MIT), shipped in _vendor/ with the ifaddr change of its pull request 412",
+      "[async_upnp_client](https://github.com/StevenLooman/async_upnp_client) for the media renderer of the zones"
+    ],
+    "description": "Control Denon and Marantz AV receivers: power, volume, input, sound mode and sound settings, next to AirPlay playback.",
+    "documentation": "https://github.com/johnnyh1975/ma-denon-avr#readme",
+    "domain": "denon_avr",
+    "multi_instance": false,
+    "name": "Denon & Marantz AVR",
+    "requirements": [
+      "asyncstdlib>=3.10.2",
+      "async-upnp-client>=0.49.1",
+      "attrs>=21.2.0",
+      "defusedxml>=0.7.1",
+      "ftfy>=6.1.1",
+      "httpx>=0.23.1",
+      "ifaddr>=0.2.0"
+    ],
+    "stage": "beta",
+    "support_url": "https://github.com/johnnyh1975/ma-denon-avr/issues",
+    "type": "player"
+  },
+  "notes": "Receiver settings in Music Assistant, after the example of Yamaha MusicCast.\n\n- **Receiver settings as player options** on the receiver's player: speaker preset, Cinema EQ, Center Spread, Dialog Enhancer, Neural:X, loudness management, subwoofer, LFE and Bass Sync levels, Dirac Live filter and HDMI output. The receiver reports them over telnet: turn on \"Instant updates over telnet\" to see them. A setting shows once the receiver reports it.\n- **The current decoder** (for example Dolby Atmos or Multi Ch In) shows as information on the receiver's player.\n- **Switch zones automatically** (advanced setting of the receiver's player): turn it off and the provider never switches a zone off or to another input by itself.\n- **Volume 100 is 0 dB, not +18 dB.** 0..100 now spreads over -80 dB up to the reference level. The advanced setting \"Volume at 100\" of each zone raises that up to +18 dB. The numbers in Music Assistant no longer equal the receiver's display (80 on the receiver is now 100). New announcement defaults suit the new scale; levels already set stay as they are.\n- **Grouped and switched to the TV**: as a member of another player's group, the receiver's player leaves the group when its zone goes from the network to the TV; the group plays on.\n- More robust connections: telnet opens only once a receiver is accepted (no second session for a second address); a receiver whose players are all switched off is not kept connected; a receiver at a new address is found even when nothing polled the old one; unload no longer waits for a slow SSDP search, and an SSDP error no longer stops the manual addresses; a zone is hidden only after a successful read or by the zone count the receiver reports.\n- Tests: a stand-in receiver that logs every command, and tests of the telnet connection.\n\nTested in the test suite (112 tests) against Music Assistant server e57ec8e and its dev branch. Not yet tested on a receiver: the receiver settings need telnet, so please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
+  "reading": {
+    "base": null,
+    "read": "2026-12-22T15:38:47Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-21T15:14:30Z",
+  "requirements": [
+    "asyncstdlib>=3.10.2",
+    "async-upnp-client>=0.49.1",
+    "attrs>=21.2.0",
+    "defusedxml>=0.7.1",
+    "ftfy>=6.1.1",
+    "httpx>=0.23.1",
+    "ifaddr>=0.2.0"
+  ],
+  "tag": "v0.2.0",
+  "version": "0.2.0"
+}

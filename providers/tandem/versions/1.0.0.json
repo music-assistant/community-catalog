@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-22T15:32:57Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-22T15:35:20Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-22T15:35:41Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-22T15:36:17Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "985687735d967133edfb2dcfca78c3dfdef57c49",
+  "content_hash": "a83136a1c61918c75e78537c23d50d7ca344c2479b00df787ae0cf12c5b3f3eb",
+  "folder": "tandem",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <defs>\n    <clipPath id=\"bm\">\n      <path d=\"M 136,64 H 376 V 424 L 256,484 L 136,424 Z\"/>\n    </clipPath>\n  </defs>\n  <rect width=\"512\" height=\"512\" fill=\"#0f0f1a\" rx=\"80\"/>\n  <path d=\"M 136,64 H 376 V 424 L 256,484 L 136,424 Z\" fill=\"#16213e\"/>\n  <g clip-path=\"url(#bm)\">\n    <rect x=\"152\" y=\"100\" width=\"88\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"123\" width=\"70\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"146\" width=\"82\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"169\" width=\"64\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"192\" width=\"86\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"215\" width=\"74\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"238\" width=\"80\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"261\" width=\"68\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"284\" width=\"84\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"307\" width=\"62\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"330\" width=\"76\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"353\" width=\"58\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n    <rect x=\"152\" y=\"376\" width=\"72\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>\n  </g>\n  <rect x=\"253\" y=\"64\" width=\"6\" height=\"420\" fill=\"#0f0f1a\"/>\n  <g clip-path=\"url(#bm)\">\n    <rect x=\"259\" y=\"220\" width=\"14\" height=\"90\" rx=\"7\" fill=\"#a78bfa\"/>\n    <rect x=\"279\" y=\"185\" width=\"14\" height=\"160\" rx=\"7\" fill=\"#a78bfa\"/>\n    <rect x=\"299\" y=\"215\" width=\"14\" height=\"100\" rx=\"7\" fill=\"#a78bfa\"/>\n    <rect x=\"319\" y=\"172\" width=\"14\" height=\"186\" rx=\"7\" fill=\"#a78bfa\"/>\n    <rect x=\"339\" y=\"200\" width=\"14\" height=\"130\" rx=\"7\" fill=\"#a78bfa\"/>\n    <rect x=\"359\" y=\"225\" width=\"14\" height=\"80\" rx=\"7\" fill=\"#a78bfa\"/>\n  </g>\n  <path d=\"M 136,64 H 376 V 424 L 256,484 L 136,424 Z\" fill=\"none\" stroke=\"#2a2a4a\" stroke-width=\"2.5\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@jlafuenti"
+    ],
+    "description": "Listen to the audiobooks in your Tandem library, resume where you left off, and keep your place in sync with Tandem.",
+    "documentation": "https://github.com/jlafuenti/tandem-music-assistant#readme",
+    "domain": "tandem",
+    "multi_instance": true,
+    "name": "Tandem",
+    "provides": [
+      "audiobook"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "support_url": "https://github.com/jlafuenti/tandem-music-assistant/issues",
+    "type": "music"
+  },
+  "notes": "Tandem is my self-hosted ebook and audiobook app. This provider plays the audiobooks from a user's own Tandem server, resumes them at the position saved in Tandem, and writes progress back so the Tandem apps pick up where the speaker stopped. It connects only to the Tandem server the user enters, with an API key they create in Tandem. It streams the user's own files and never downloads or stores audio.",
+  "reading": {
+    "base": null,
+    "read": "2026-12-21T20:02:43Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-21T20:00:06Z",
+  "requirements": [],
+  "tag": "1.0.0",
+  "version": "1.0.0"
+}
