@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-22T21:49:49Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-22T21:49:50Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-22T21:50:02Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-22T21:49:53Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "d7d97decb6f13240dbc064f4c5a99ae824ea407e",
+  "content_hash": "5048bfe533b6b573350f0b8f474e4fddd4c1aa04e99524549ea3551360bd6852",
+  "folder": "mp3quran",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#11675b\"/>\n<path fill=\"#ffdf94\" d=\"M32 7c-1 6-10 8-10 14a10 10 0 0 0 20 0c0-6-9-8-10-14Z\"/>\n<path fill=\"#fff\" d=\"M8 28q12 0 22 8v20Q19 49 8 49zm48 0q-12 0-22 8v20q11-7 22-7Z\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@anasyd"
+    ],
+    "description": "Browse reciters, search surahs in English or Arabic and stream recitations from MP3Quran.net.",
+    "documentation": "https://github.com/anasyd/ma-quran-library#readme",
+    "domain": "mp3quran",
+    "multi_instance": false,
+    "name": "Quran Library",
+    "provides": [
+      "artist",
+      "album",
+      "track"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "support_url": "https://github.com/anasyd/ma-quran-library/issues",
+    "type": "music"
+  },
+  "notes": "Browse a cached catalogue after restart and play matching MP3s already stored in /media/Quran or /media/quran. Includes improved transliteration search and local seeking. An initial catalogue load requires internet. The provider never downloads recordings to keep.",
+  "reading": {
+    "base": "0.1.0",
+    "read": "2026-12-22T21:50:34Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-22T21:35:35Z",
+  "requirements": [],
+  "tag": "v0.2.0",
+  "version": "0.2.0"
+}
