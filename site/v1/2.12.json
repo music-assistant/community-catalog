@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-22T06:52:06Z",
+  "generated": "2026-12-22T11:01:48Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1897,7 +1897,7 @@
       "added": "2026-12-10T00:26:59Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#37474f\"/><path fill=\"#fff\" d=\"M5 9h3l4-3.5v13L8 15H5z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" d=\"M15 9.2a4 4 0 0 1 0 5.6M17.4 7a7 7 0 0 1 0 10\"/></svg>\n",
-      "latest": "0.1.10",
+      "latest": "0.1.11",
       "maintainers": [
         "marcelveldt"
       ],
@@ -1914,7 +1914,7 @@
         "stage": "alpha",
         "type": "player"
       },
-      "notes": "- Fix a crash on some RAAT devices when playback starts after the device was quiet for a while",
+      "notes": "- Stop retrying a RAAT device that no longer answers and let another protocol of the device, such as AirPlay, take over",
       "reason": null,
       "reason_url": null,
       "repository": "marcelveldt/ma-provider-raat",
@@ -1928,13 +1928,13 @@
           "requirements": [],
           "tag": "v0.1.10"
         },
-        "0.1.6": {
-          "commit": "0ddcc2f48b9917cca5cb29b7833bd203532f39f2",
-          "content_hash": "d3f83aa209d3a58a1cd25437efcbf826b70e526f172190a8d2c40dd0a5861933",
+        "0.1.11": {
+          "commit": "60f13d21b50f7d20e48757851e20b8fb53bb8076",
+          "content_hash": "1f79c463ae0d0e04c353ae93433d236182f360d8d4ac4a047c148eb80a0d8759",
           "folder": "raat",
-          "released": "2026-12-10T11:11:39Z",
+          "released": "2026-12-22T10:51:04Z",
           "requirements": [],
-          "tag": "v0.1.6"
+          "tag": "v0.1.11"
         },
         "0.1.7": {
           "commit": "4b41f1db765c942cc37b811e1bf4c62811e64d13",
