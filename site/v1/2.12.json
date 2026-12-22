@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-22T11:01:48Z",
+  "generated": "2026-12-22T15:25:56Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1208,6 +1208,49 @@
           "released": "2026-12-18T21:29:54Z",
           "requirements": [],
           "tag": "v1.0.1"
+        }
+      }
+    },
+    "mp3quran": {
+      "added": "2026-12-21T22:39:19Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#11675b\"/>\n<path fill=\"#ffdf94\" d=\"M32 7c-1 6-10 8-10 14a10 10 0 0 0 20 0c0-6-9-8-10-14Z\"/>\n<path fill=\"#fff\" d=\"M8 28q12 0 22 8v20Q19 49 8 49zm48 0q-12 0-22 8v20q11-7 22-7Z\"/>\n</svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "anasyd"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@anasyd"
+        ],
+        "description": "Browse reciters, search surahs in English or Arabic and stream recitations from MP3Quran.net.",
+        "documentation": "https://github.com/anasyd/ma-quran-library#readme",
+        "domain": "mp3quran",
+        "multi_instance": false,
+        "name": "Quran Library",
+        "provides": [
+          "artist",
+          "album",
+          "track"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "support_url": "https://github.com/anasyd/ma-quran-library/issues",
+        "type": "music"
+      },
+      "notes": "Initial streaming provider with reciter and album browsing, chapter search by name or number and on-demand MP3 playback. Marketplace availability requires community catalog approval.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "anasyd/ma-quran-library",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "11db6206a7e1a8395ef11746777d66cbb75b8188",
+          "content_hash": "122b705fd81d362d79a81258b130ec5698cc1aa9746186b005151450b3d9bc74",
+          "folder": "mp3quran",
+          "released": "2026-12-21T22:36:26Z",
+          "requirements": [],
+          "tag": "v0.1.0"
         }
       }
     },
