@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-22T21:50:34Z",
+  "generated": "2026-12-22T22:51:19Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -700,7 +700,7 @@
       "added": "2026-12-21T18:24:20Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <defs>\n    <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#0d4a73\"/>\n      <stop offset=\"1\" stop-color=\"#082c47\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#bg)\"/>\n  <!-- speaker -->\n  <path d=\"M120 170h52l70-58v226l-70-58h-52a14 14 0 0 1-14-14v-82a14 14 0 0 1 14-14z\" fill=\"#ffffff\"/>\n  <!-- sound waves -->\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"26\" stroke-linecap=\"round\">\n    <path d=\"M292 178a72 72 0 0 1 0 98\"/>\n    <path d=\"M338 132a136 136 0 0 1 0 190\"/>\n  </g>\n  <!-- sea -->\n  <g fill=\"none\" stroke=\"#3fc1d6\" stroke-width=\"24\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M84 396c28-24 56-24 86 0s58 24 86 0 58-24 86 0 58 24 86 0\"/>\n    <path d=\"M138 446c22-18 44-18 66 0s44 18 66 0 44-18 66 0\"/>\n  </g>\n</svg>\n",
-      "latest": "0.2.0",
+      "latest": "0.2.1",
       "maintainers": [
         "tomerddd"
       ],
@@ -717,12 +717,12 @@
         ],
         "name": "Fusion Marine Audio (Garmin)",
         "requirements": [
-          "fusion-ra==0.2.0"
+          "fusion-ra==0.2.1"
         ],
         "stage": "beta",
         "type": "player"
       },
-      "notes": "### Music Assistant provider\n- **Every zone is a player.** Zone 1 stays the stereo's AirPlay player; zones 2–4 are players of\n  their own, named as the stereo names them, each with its own volume. The main zone leads a native\n  group of the other zones, and other speakers (another Fusion unit at the helm, for example) join\n  that group over AirPlay. A zone is in the group while its volume is above 0; taking it out or\n  muting it remembers its level and sets it to 0, putting it back restores it.\n- **Changed:** the main player's volume and mute are zone 1's own, no longer a master level over all\n  zones and no longer the unit-wide mute. Music Assistant's group volume moves all zones together.\n  The per-zone volume options of the main player are replaced by the zone players.\n- **Volume responds at once:** a slider shows the new level immediately and settles on the level the\n  stereo reports.\n- **Fixed:** AirPlay grouping was refused while the stereo played its AirPlay input, because\n  firmware 6.90 of the MS-RA770 reports AirPlay as source type 17 (see below).\n- **Fixed:** zones read as 0, silent and out of the group, until the stereo had reported its\n  volumes. Zone players are now unavailable until the real levels are known, and the provider keeps\n  asking for them.\n- Player ids stay the same from one start to the next: the provider keeps asking for the unit's\n  serial number for up to 3 minutes before it falls back to an id from its bus address.\n- Commands the stereo confirms late are logged instead of failing.\n\n### Library\n- `Source.kind`: what a source is, by name for AirPlay and UPnP, which firmware 6.90 of the\n  MS-RA770 reports as types 17 and 18 (canboat lists 15 and 16). `Source.type` keeps the raw code.\n- `FusionUnit.zones` counts a zone the capability report lists unless its \"Zone N Enabled\" setting\n  switches it off; a unit can take many minutes to send those settings, or never send them.\n- `UnitState.volumes_known`: whether the zone volumes are the unit's or still the defaults.\n- `YDRawTcpTransport` no longer waits for the gateway's echo by default (`confirm_tx=False`): a busy\n  YDWG-02 leaves out echoes of frames it did send, and resending on a missing echo could repeat a\n  command. Commands are confirmed by the state the unit reports.\n- Commands wait 2.5 s per attempt for the unit's confirmation (was 1.5 s); product info is asked for\n  for about 30 s (was 10 s); `FusionNetwork.request_product_info()` asks again.",
+      "notes": "### Music Assistant provider\n- The main player is named as the stereo names zone 1 (Saloon, for example), like the other zone players, instead of after the unit. A zone whose name has not arrived yet reads \"Zone N\".",
       "reason": null,
       "reason_url": null,
       "repository": "tomerddd/fusion-ra",
@@ -747,6 +747,16 @@
             "fusion-ra==0.2.0"
           ],
           "tag": "v0.2.0"
+        },
+        "0.2.1": {
+          "commit": "40624054b4d5093eae4388f4a3b867d39fca400d",
+          "content_hash": "960864cb5ec12be081128b132c6afc1b07660d845ffb95e29883a64330e12359",
+          "folder": "fusion",
+          "released": "2026-12-22T22:11:40Z",
+          "requirements": [
+            "fusion-ra==0.2.1"
+          ],
+          "tag": "v0.2.1"
         }
       }
     },

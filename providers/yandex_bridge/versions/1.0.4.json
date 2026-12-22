@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-22T22:50:25Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-22T22:50:35Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-22T22:50:43Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-22T22:50:44Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "490615d48dd259f57a4ba5711efc930e7e3702f1",
+  "content_hash": "14f5ae4a71f4669ac817f91e34375b780cd5e2592221aaf0af8427f02ae3a4a6",
+  "folder": "yandex_bridge",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@knovash"
+    ],
+    "description": "Creates MA player devices in Yandex Smart Home (УДЯ).",
+    "documentation": "https://github.com/knovash/ma-yandex-bridge",
+    "domain": "yandex_bridge",
+    "icon": "account-voice",
+    "name": "MA Yandex bridge",
+    "provides": [],
+    "requirements": [
+      "websockets>=14",
+      "asyncssh>=2"
+    ],
+    "stage": "beta",
+    "support_url": "https://t.me/yandex_bridge",
+    "type": "plugin"
+  },
+  "notes": "v1.0.4 — scheduler rework, multiroom channel UX, /requests command journal,\n\"что играет\" fixes and Settings page rework.\n\n## Fixed\n- Idle-group scheduler never dissolved anything (v1.0.3 regression): the loop\n  called `dissolve_idle_groups` without the provider instance, so every tick\n  returned early (`provider=None`).\n- \"Включи музыку\" could fail with an empty queue after a group was dissolved:\n  before removing an idle group its queue is now returned to the first member,\n  so the music source survives the dissolve.\n- Scheduler no longer kills freshly created groups: a group is dissolved only\n  after 2 consecutive idle ticks (~2 min) — protects slow AirPlay session\n  starts and short pauses (case 22.12 18:03: a group was killed on the 57th\n  second while AirPlay was re-establishing the session after a PTP failure).\n\n## Changed (owner decisions 22.12)\n- Scheduler scope: dissolves ANY idle universal group — not only groups the\n  bridge created, but also ones assembled manually in the MA UI. Paused counts\n  as not playing (the v1.0.3 pause protection is intentionally dropped).\n- Channel switching on a NON-playing player: if anything else is playing, the\n  channel command is applied to the first found playing player (or its\n  universal group) instead of the idle room — MA cannot run the same radio\n  stream twice, so the old path failed with \"already playing\".\n- Universal groups created by the bridge are named `group` + 4 random digits\n  instead of \"Player A + Player B\".\n\n## \"Что играет\" report\n- Universal group names are no longer announced — only real players (group\n  members individually / solo players).\n- Co-members of the group the asked player plays in are always announced in\n  \"еще играет\" (their label/state is taken from the group queue — a member has\n  no own queue), and the \"same track\" dedup no longer suppresses them.\n\n## /requests journal\n- Every plugin → MA command is logged (➡️ MA) with its execution result, plus\n  a second line with the REST API request: `POST /api/<endpoint> -d {payload}`.\n\n## Settings page\n- Toggles moved out of the \"Плееры MA\" block: Время-Громкость toggle sits in\n  the \"окно, мин\" row, Piper got its own row under \"Чистить очередь\",\n  Universal Group Player status moved under Cookies.\n\n## Docs\n- README: Marketplace install first; features restructured (Возможности /\n  Для root Ястанций / TODO).",
+  "reading": {
+    "base": "1.0.3",
+    "read": "2026-12-22T22:51:16Z",
+    "verdict": "hold"
+  },
+  "released": "2026-12-22T22:28:54Z",
+  "requirements": [
+    "websockets>=14",
+    "asyncssh>=2"
+  ],
+  "tag": "v1.0.4",
+  "version": "1.0.4"
+}
