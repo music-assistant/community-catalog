@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-21T18:24:20Z",
+  "admission_reading": {
+    "content_hash": "cbc890ce374deceec4bd28f92e8f955dfa939490e5ee5ef6f98a5f849b12654d",
+    "read": "2026-12-21T18:26:22Z",
+    "verdict": "pass",
+    "version": "0.1.2"
+  },
+  "domain": "fusion",
+  "folder": "fusion",
+  "owner_id": 107016533,
+  "repository": "tomerddd/fusion-ra",
+  "repository_id": 1505866719
+}
