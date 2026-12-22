@@ -49,7 +49,7 @@ if TYPE_CHECKING:
 
     from registry.github import GitHub
 
-MODEL: Final = "claude-opus-5-5"
+MODEL: Final = "claude-opus-5-6"
 EFFORT: Final = "high"
 # thinking included; an answer cut off at this limit is asked for once more, then held
 MAX_TOKENS = 64000
