@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-22T05:50:44Z",
+  "generated": "2026-12-22T06:52:06Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2408,7 +2408,7 @@
       "added": "2026-11-30T08:20:21Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#4c3a8f\"/><circle cx=\"220\" cy=\"292\" r=\"150\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#3b2f63\" stroke-width=\"5\"><circle cx=\"220\" cy=\"292\" r=\"128\"/><circle cx=\"220\" cy=\"292\" r=\"108\"/><circle cx=\"220\" cy=\"292\" r=\"88\"/></g><circle cx=\"220\" cy=\"292\" r=\"58\" fill=\"#f4f1ff\"/><circle cx=\"220\" cy=\"292\" r=\"10\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#f4f1ff\" stroke-linecap=\"round\" stroke-width=\"22\"><path d=\"M340 150a96 96 0 0 1 52 52\"/><path d=\"M356 92a156 156 0 0 1 92 92\"/></g></svg>\n",
-      "latest": "0.2.0",
+      "latest": "0.2.1",
       "maintainers": [
         "raine-works"
       ],
@@ -2428,9 +2428,9 @@
         ],
         "stage": "beta",
         "type": "audio_analysis",
-        "version": "0.2.0"
+        "version": "0.2.1"
       },
-      "notes": "## What's Changed\n* fix: publish releases as the docs-sync app, so Claude writes their notes by @raine-works in https://github.com/raine-works/ma-song-recognition/pull/9\n* feat: add AudD as a recognition service by @AudD-music in https://github.com/raine-works/ma-song-recognition/pull/10\n* Release v0.2.0 by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/11\n\n## New Contributors\n* @AudD-music made their first contribution in https://github.com/raine-works/ma-song-recognition/pull/10\n\n**Full Changelog**: https://github.com/raine-works/ma-song-recognition/compare/v0.1.0...v0.2.0",
+      "notes": "## What's Changed\n* Sync docs with master by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/12\n* chore: develop against Music Assistant 2.11.1 by @raine-works in https://github.com/raine-works/ma-song-recognition/pull/13\n* Release v0.2.1 by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/14\n\n\n**Full Changelog**: https://github.com/raine-works/ma-song-recognition/compare/v0.2.0...v0.2.1",
       "reason": null,
       "reason_url": null,
       "repository": "raine-works/ma-song-recognition",
@@ -2455,6 +2455,16 @@
             "shazamio-core==2.0.0"
           ],
           "tag": "v0.2.0"
+        },
+        "0.2.1": {
+          "commit": "08a179a102600bf706e45e8fe1169827838c1453",
+          "content_hash": "d2bbdd8b10d1d70cde91eca8405dfe00e763058a3dcda5fa1916434c61575af8",
+          "folder": "song_recognition",
+          "released": "2026-12-22T05:59:10Z",
+          "requirements": [
+            "shazamio-core==2.0.0"
+          ],
+          "tag": "v0.2.1"
         }
       }
     },
