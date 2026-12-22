@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-21T11:48:29Z",
+  "admission_reading": {
+    "content_hash": "3d9424ef300abd8f30d79e7b97eec3847f1b6c9b6a3690c80a6bd9733503c10d",
+    "read": "2026-12-21T11:50:40Z",
+    "verdict": "pass",
+    "version": "0.1.1"
+  },
+  "domain": "denon_avr",
+  "folder": "denon_avr",
+  "owner_id": 193326550,
+  "repository": "johnnyh1975/ma-denon-avr",
+  "repository_id": 1503146049
+}
