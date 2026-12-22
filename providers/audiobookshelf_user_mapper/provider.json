@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-22T20:31:19Z",
+  "admission_reading": {
+    "content_hash": "0883dbf82a07cf73121fd638919bcbfb9323e3d1d94a93d728b87d20edbed689",
+    "read": "2026-12-22T20:33:18Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "audiobookshelf_user_mapper",
+  "folder": "audiobookshelf_user_mapper",
+  "owner_id": 15576348,
+  "repository": "binyaminyblatt/ma-audiobookshelf-user-mapper",
+  "repository_id": 1507685655
+}
