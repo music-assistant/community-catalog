@@ -450,7 +450,7 @@ CI runs the same checks on the provider's checkout, in one container.
 
 `registry/reading.py` reads a release against the
 [rules](https://github.com/music-assistant/.github/blob/main/COMMUNITY_CATALOG_RULES.md) with
-one request to the Claude API (`claude-opus-5-5`): in full, or as its change since an earlier
+one request to the Claude API (`claude-opus-5-6`): in full, or as its change since an earlier
 version. The release pipeline reads every new version this way, the admission the latest release
 of a submission (see [Admission](#admission)); `read-archive` runs it by hand.
 
