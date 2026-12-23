@@ -1,0 +1,58 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-23T20:25:00Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-23T20:24:56Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-23T20:26:12Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-23T20:24:31Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "681b0462acd9fb202db61f1fb8a8dae7241e2745",
+  "content_hash": "222a67173c7a8f35b4dbf35fb37c457eb03579b0ba49783e4927bd541bfc22ee",
+  "folder": "song_recognition",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#4c3a8f\"/><circle cx=\"220\" cy=\"292\" r=\"150\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#3b2f63\" stroke-width=\"5\"><circle cx=\"220\" cy=\"292\" r=\"128\"/><circle cx=\"220\" cy=\"292\" r=\"108\"/><circle cx=\"220\" cy=\"292\" r=\"88\"/></g><circle cx=\"220\" cy=\"292\" r=\"58\" fill=\"#f4f1ff\"/><circle cx=\"220\" cy=\"292\" r=\"10\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#f4f1ff\" stroke-linecap=\"round\" stroke-width=\"22\"><path d=\"M340 150a96 96 0 0 1 52 52\"/><path d=\"M356 92a156 156 0 0 1 92 92\"/></g></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@raine-works"
+    ],
+    "description": "Names the song playing on a live input without metadata, such as a turntable: every so often it sends a 10-second audio sample of the input to Shazam, your own ACRCloud project or your own AudD account and shows the title, artist and album it names, with cover art from Shazam or AudD or, when the service gives none, from a search of your own music providers.",
+    "documentation": "https://github.com/raine-works/ma-song-recognition/blob/master/docs/README.md",
+    "domain": "song_recognition",
+    "icon": "music-note-search",
+    "multi_instance": false,
+    "name": "Song Recognition",
+    "provides": [],
+    "requirements": [
+      "shazamio-core==2.0.0"
+    ],
+    "stage": "beta",
+    "type": "audio_analysis",
+    "version": "0.2.3"
+  },
+  "notes": "## What's Changed\n* Security: patch filelock advisories by @raine-works in https://github.com/raine-works/ma-song-recognition/pull/18\n* Move Raineworks' shared workflows to their current version by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/19\n* Release v0.2.3 by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/20\n\n\n**Full Changelog**: https://github.com/raine-works/ma-song-recognition/compare/v0.2.2...v0.2.3",
+  "reading": {
+    "base": "0.2.2",
+    "read": "2026-12-23T20:28:21Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-23T20:02:49Z",
+  "requirements": [
+    "shazamio-core==2.0.0"
+  ],
+  "tag": "v0.2.3",
+  "version": "0.2.3"
+}

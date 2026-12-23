@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-23T17:50:35Z",
+  "generated": "2026-12-23T20:28:21Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -465,6 +465,71 @@
             "ifaddr>=0.2.0"
           ],
           "tag": "v0.2.0"
+        }
+      }
+    },
+    "dj_dizzychesse": {
+      "added": "2026-12-23T08:17:23Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"none\">\n  <rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#12131F\"/>\n  <circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"#1E2133\" stroke=\"#00F0FF\" stroke-width=\"2.5\"/>\n  <circle cx=\"32\" cy=\"32\" r=\"18\" stroke=\"#3B4268\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"32\" cy=\"32\" r=\"13\" stroke=\"#3B4268\" stroke-width=\"1.2\"/>\n  <circle cx=\"32\" cy=\"32\" r=\"8\" fill=\"#FF2E93\"/>\n  <circle cx=\"32\" cy=\"32\" r=\"2.4\" fill=\"#12131F\"/>\n  <path d=\"M48 16L41 35\" stroke=\"#FFD166\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n  <circle cx=\"48\" cy=\"16\" r=\"3\" fill=\"#FFD166\"/>\n</svg>\n",
+      "latest": "0.1.1",
+      "maintainers": [
+        "luzcifer"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@luzcifer"
+        ],
+        "description": "Interactive Dual-Deck Party DJ console with scratchable vinyl platters, tempo/brake control, 3-band EQ, DJ filter, soundboard pads, and live streaming to Music Assistant players.",
+        "documentation": "https://github.com/luzcifer/music-assistant-dj-dizzychesse#readme",
+        "domain": "dj_dizzychesse",
+        "menu_actions": [
+          {
+            "icon": "mdi-disc",
+            "id": "load_deck_a",
+            "label": "Load on Deck A (DJ Dizzychesse)",
+            "media_types": [
+              "track"
+            ],
+            "scope": "library.read"
+          },
+          {
+            "icon": "mdi-disc-player",
+            "id": "load_deck_b",
+            "label": "Load on Deck B (DJ Dizzychesse)",
+            "media_types": [
+              "track"
+            ],
+            "scope": "library.read"
+          }
+        ],
+        "multi_instance": false,
+        "name": "DJ Dizzychesse",
+        "page": {
+          "icon": "mdi-disc",
+          "label": "DJ Dizzychesse",
+          "scope": "library.read"
+        },
+        "provides": [
+          "audio_source"
+        ],
+        "requirements": [],
+        "stage": "alpha",
+        "type": "plugin"
+      },
+      "notes": "Use canonical Apache-2.0 LICENSE text so GitHub automatically detects the SPDX license.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "luzcifer/music-assistant-dj-dizzychesse",
+      "status": "listed",
+      "versions": {
+        "0.1.1": {
+          "commit": "7bf3e6a8fd53ba80da757760eb23b0b3654cc841",
+          "content_hash": "9bc2c0818c67ac66083de74d6ac53ae2966191ee96e5a289c8bd166938bb3202",
+          "folder": "dj_dizzychesse",
+          "released": "2026-12-23T08:15:35Z",
+          "requirements": [],
+          "tag": "v0.1.1"
         }
       }
     },
@@ -2599,7 +2664,7 @@
       "added": "2026-11-30T08:20:21Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#4c3a8f\"/><circle cx=\"220\" cy=\"292\" r=\"150\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#3b2f63\" stroke-width=\"5\"><circle cx=\"220\" cy=\"292\" r=\"128\"/><circle cx=\"220\" cy=\"292\" r=\"108\"/><circle cx=\"220\" cy=\"292\" r=\"88\"/></g><circle cx=\"220\" cy=\"292\" r=\"58\" fill=\"#f4f1ff\"/><circle cx=\"220\" cy=\"292\" r=\"10\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#f4f1ff\" stroke-linecap=\"round\" stroke-width=\"22\"><path d=\"M340 150a96 96 0 0 1 52 52\"/><path d=\"M356 92a156 156 0 0 1 92 92\"/></g></svg>\n",
-      "latest": "0.2.2",
+      "latest": "0.2.3",
       "maintainers": [
         "raine-works"
       ],
@@ -2619,9 +2684,9 @@
         ],
         "stage": "beta",
         "type": "audio_analysis",
-        "version": "0.2.2"
+        "version": "0.2.3"
       },
-      "notes": "## What's Changed\n* docs: say when a song is looked up in your own music providers by @raine-works in https://github.com/raine-works/ma-song-recognition/pull/15\n* Sync .raineworks/base.md with raine-works/agents by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/17\n* Release v0.2.2 by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/16\n\n\n**Full Changelog**: https://github.com/raine-works/ma-song-recognition/compare/v0.2.1...v0.2.2",
+      "notes": "## What's Changed\n* Security: patch filelock advisories by @raine-works in https://github.com/raine-works/ma-song-recognition/pull/18\n* Move Raineworks' shared workflows to their current version by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/19\n* Release v0.2.3 by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/20\n\n\n**Full Changelog**: https://github.com/raine-works/ma-song-recognition/compare/v0.2.2...v0.2.3",
       "reason": null,
       "reason_url": null,
       "repository": "raine-works/ma-song-recognition",
@@ -2666,6 +2731,16 @@
             "shazamio-core==2.0.0"
           ],
           "tag": "v0.2.2"
+        },
+        "0.2.3": {
+          "commit": "681b0462acd9fb202db61f1fb8a8dae7241e2745",
+          "content_hash": "222a67173c7a8f35b4dbf35fb37c457eb03579b0ba49783e4927bd541bfc22ee",
+          "folder": "song_recognition",
+          "released": "2026-12-23T20:02:49Z",
+          "requirements": [
+            "shazamio-core==2.0.0"
+          ],
+          "tag": "v0.2.3"
         }
       }
     },
