@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-19T05:56:56Z",
+  "admission_reading": {
+    "content_hash": "05c3d295a2369daebf5c8d2057d480f71bdc7228fbb6c2cb4c85cff306504952",
+    "read": "2026-12-19T05:58:36Z",
+    "verdict": "hold",
+    "version": "0.1.0"
+  },
+  "cleared_versions": {
+    "0.1.0": "https://github.com/music-assistant/community-catalog/issues/238"
+  },
+  "domain": "metrolist_player",
+  "folder": "metrolist_player",
+  "owner_id": 166468395,
+  "repository": "professordt/ma-provider-metrolist",
+  "repository_id": 1502655785
+}
