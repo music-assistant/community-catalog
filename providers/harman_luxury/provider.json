@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-23T20:10:20Z",
+  "admission_reading": {
+    "content_hash": "7f317267ab673a1f6a66b5e5e3166190a6e8e2aea06608d23fe447af7a968291",
+    "read": "2026-12-23T20:12:08Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "harman_luxury",
+  "folder": "harman_luxury",
+  "owner_id": 6389780,
+  "repository": "marcelveldt/ma-provider-harman-luxury",
+  "repository_id": 1508883529
+}
