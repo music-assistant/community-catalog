@@ -1,0 +1,60 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-23T21:17:57Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-23T21:18:39Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-23T21:17:46Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-23T21:19:38Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "387c9fd4549743510a805dbf1b2c5fad470dd47f",
+  "content_hash": "abf2aade41d8d5b86d7c75fe329d00bf4e560029972ee1145e23d5813fa69e44",
+  "folder": "provider",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\">\n  <circle cx=\"12\" cy=\"12\" r=\"10.5\" fill=\"#229ED9\" />\n  <path d=\"M17.2 7.4L5.6 11.9c-.8.3-.8.8-.1 1l3 .9 6.9-4.3c.3-.2.6-.1.4.1l-5.6 5-.2 3.1c.3 0 .5-.1.7-.3l1.6-1.5 3.3 2.4c.6.3 1 .2 1.2-.6l2.1-9.9c.2-.9-.3-1.3-.9-1.1z\" fill=\"#FFFFFF\" />\n</svg>\n",
+  "manifest": {
+    "builtin": false,
+    "codeowners": [
+      "@trudenboy"
+    ],
+    "description": "Control Music Assistant from Telegram via a long-polling bot, Bot API 10.4 live HTML Widgets, Party Mode guest access, and a Mini App remote with in-app Sendspin audio (scoped non-admin user access over Direct HTTPS or user-confirmed WebRTC Remote Access).",
+    "documentation": "https://trudenboy.github.io/ma-provider-telegram/",
+    "domain": "telegram",
+    "has_setup_flow": true,
+    "icon": "mdi-send",
+    "multi_instance": false,
+    "name": "Telegram",
+    "page": {
+      "icon": "mdi-send",
+      "label": "Telegram Connect",
+      "scope": "config.providers.write"
+    },
+    "requirements": [],
+    "stage": "stable",
+    "support_url": "https://github.com/trudenboy/ma-provider-telegram/issues",
+    "type": "plugin"
+  },
+  "notes": "## What's Changed\n* fix: require explicit consent for the hosted Telegram Mini App by @trudenboy in https://github.com/trudenboy/ma-provider-telegram/pull/11\n* chore(release): release v1.2.1 by @trudenboy in https://github.com/trudenboy/ma-provider-telegram/pull/12\n\n\n**Full Changelog**: https://github.com/trudenboy/ma-provider-telegram/compare/v1.2.0...v1.2.1",
+  "reading": {
+    "base": null,
+    "read": "2026-12-17T12:41:24Z",
+    "verdict": "hold"
+  },
+  "released": "2026-12-17T12:32:54Z",
+  "requirements": [],
+  "tag": "v1.2.1",
+  "version": "1.2.1"
+}
