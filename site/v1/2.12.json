@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-22T22:51:19Z",
+  "generated": "2026-12-23T02:51:05Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -700,7 +700,7 @@
       "added": "2026-12-21T18:24:20Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <defs>\n    <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#0d4a73\"/>\n      <stop offset=\"1\" stop-color=\"#082c47\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#bg)\"/>\n  <!-- speaker -->\n  <path d=\"M120 170h52l70-58v226l-70-58h-52a14 14 0 0 1-14-14v-82a14 14 0 0 1 14-14z\" fill=\"#ffffff\"/>\n  <!-- sound waves -->\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"26\" stroke-linecap=\"round\">\n    <path d=\"M292 178a72 72 0 0 1 0 98\"/>\n    <path d=\"M338 132a136 136 0 0 1 0 190\"/>\n  </g>\n  <!-- sea -->\n  <g fill=\"none\" stroke=\"#3fc1d6\" stroke-width=\"24\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M84 396c28-24 56-24 86 0s58 24 86 0 58-24 86 0 58 24 86 0\"/>\n    <path d=\"M138 446c22-18 44-18 66 0s44 18 66 0 44-18 66 0\"/>\n  </g>\n</svg>\n",
-      "latest": "0.2.1",
+      "latest": "0.2.2",
       "maintainers": [
         "tomerddd"
       ],
@@ -717,12 +717,12 @@
         ],
         "name": "Fusion Marine Audio (Garmin)",
         "requirements": [
-          "fusion-ra==0.2.1"
+          "fusion-ra==0.2.2"
         ],
         "stage": "beta",
         "type": "player"
       },
-      "notes": "### Music Assistant provider\n- The main player is named as the stereo names zone 1 (Saloon, for example), like the other zone players, instead of after the unit. A zone whose name has not arrived yet reads \"Zone N\".",
+      "notes": "### Music Assistant provider\n- **Auto power off:** the stereo is switched off after it has been on for a while without playing anything (15 minutes by default; \"Auto power off (minutes)\" in the main player's settings, 0 keeps it on). Playing means Music Assistant streaming to it, or the stereo reporting its media source as playing; radio and line inputs count as playing whenever the stereo is on.",
       "reason": null,
       "reason_url": null,
       "repository": "tomerddd/fusion-ra",
@@ -757,6 +757,16 @@
             "fusion-ra==0.2.1"
           ],
           "tag": "v0.2.1"
+        },
+        "0.2.2": {
+          "commit": "6a4a79d3ba7eededcaa23e70d642a9445ec9425f",
+          "content_hash": "69a1815c00e29b1c73cb2069f98d447f45b29dc867feca0e023bffd689e47335",
+          "folder": "fusion",
+          "released": "2026-12-23T02:32:50Z",
+          "requirements": [
+            "fusion-ra==0.2.2"
+          ],
+          "tag": "v0.2.2"
         }
       }
     },
