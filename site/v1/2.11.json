@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-23T20:28:21Z",
+  "generated": "2026-12-23T20:40:16Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -884,6 +884,46 @@
           "released": "2026-12-19T18:47:25Z",
           "requirements": [],
           "tag": "v0.1.3"
+        }
+      }
+    },
+    "harman_luxury": {
+      "added": "2026-12-23T20:10:20Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#26323a\"/><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"9.5\" rx=\"1.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\"/><circle cx=\"16.4\" cy=\"11.75\" r=\"2.1\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.4\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\" d=\"M6.6 10.6h4.6M6.6 13h2.6M6 18.6h1.6M16.4 18.6H18\"/></svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "marcelveldt"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@marcelveldt"
+        ],
+        "description": "Control JBL, Arcam and Lexicon receivers: power, volume, input, sound mode and sound settings, on the player that AirPlay, Google Cast or DLNA plays on.",
+        "documentation": "https://github.com/marcelveldt/ma-provider-harman-luxury#readme",
+        "domain": "harman_luxury",
+        "mdns_discovery": [
+          "_airplay._tcp.local."
+        ],
+        "multi_instance": false,
+        "name": "Harman Luxury Audio",
+        "requirements": [],
+        "stage": "alpha",
+        "type": "player"
+      },
+      "notes": "First release: control JBL, Arcam and Lexicon receivers from Music Assistant.\n\nThe provider adds the controls of the receiver to the player that AirPlay, Google Cast, DLNA or another output already gives you:\n\n- Power, volume and mute, which also follow the remote control\n- Inputs, which you can give your own name in the settings of the player\n- Sound mode and the sound settings of your model, such as bass, treble and room EQ\n- The receiver goes to its network input when music starts, and the music ends when you switch it to another input\n\nReceivers are found by themselves through AirPlay, or you add one by its IP address.\n\nTested on a JBL MA9100HP. The Arcam and Lexicon receivers and the other JBL models are built from the documents of the manufacturer and have not been tried yet. Do you have one? Please tell in an issue whether it works.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "marcelveldt/ma-provider-harman-luxury",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "37d8fc19d0172fef43a572c525debf79a59bbbbe",
+          "content_hash": "7f317267ab673a1f6a66b5e5e3166190a6e8e2aea06608d23fe447af7a968291",
+          "folder": "harman_luxury",
+          "released": "2026-12-23T20:09:50Z",
+          "requirements": [],
+          "tag": "v0.1.0"
         }
       }
     },
