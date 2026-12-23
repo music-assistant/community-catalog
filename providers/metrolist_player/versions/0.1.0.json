@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-23T21:56:59Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-23T21:56:27Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-23T21:56:58Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-23T21:57:24Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "48622f154e62e8e602038fba6ed8cfe2cb483d73",
+  "content_hash": "05c3d295a2369daebf5c8d2057d480f71bdc7228fbb6c2cb4c85cff306504952",
+  "folder": "metrolist_player",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M12 3v10.55c-.32-.13-.67-.2-1-.2A4 4 0 1 0 15 17.35V7h4V3h-7z\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@professordt"
+    ],
+    "description": "Play and control a Metrolist app instance (desktop/Android, Remote API v14.2.0+) as a Music Assistant player.",
+    "documentation": "https://github.com/professordt/ma-provider-metrolist#readme",
+    "domain": "metrolist_player",
+    "multi_instance": true,
+    "name": "Metrolist Player",
+    "requirements": [],
+    "stage": "alpha",
+    "type": "player"
+  },
+  "notes": "First public cut.\n\nPlayer provider mapping Music Assistant commands onto the Metrolist Remote API\n(play, playback_control, now_playing polling, search fallback by artist+title).\nNo volume/seek - the API (v14.2.0) has none; documented honestly in the README.\n\nSigned Professor Dom Top & Equa - equals, no masters.",
+  "reading": {
+    "base": null,
+    "read": "2026-12-19T05:58:36Z",
+    "verdict": "hold"
+  },
+  "released": "2026-12-18T23:15:38Z",
+  "requirements": [],
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}

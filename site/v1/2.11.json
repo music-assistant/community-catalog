@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-23T21:51:24Z",
+  "generated": "2026-12-23T22:02:47Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -891,7 +891,7 @@
       "added": "2026-12-23T20:10:20Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#26323a\"/><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"9.5\" rx=\"1.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\"/><circle cx=\"16.4\" cy=\"11.75\" r=\"2.1\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.4\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\" d=\"M6.6 10.6h4.6M6.6 13h2.6M6 18.6h1.6M16.4 18.6H18\"/></svg>\n",
-      "latest": "0.1.0",
+      "latest": "0.1.1",
       "maintainers": [
         "marcelveldt"
       ],
@@ -903,7 +903,8 @@
         "documentation": "https://github.com/marcelveldt/ma-provider-harman-luxury#readme",
         "domain": "harman_luxury",
         "mdns_discovery": [
-          "_airplay._tcp.local."
+          "_airplay._tcp.local.",
+          "_sues800device._tcp.local."
         ],
         "multi_instance": false,
         "name": "Harman Luxury Audio",
@@ -911,7 +912,7 @@
         "stage": "alpha",
         "type": "player"
       },
-      "notes": "First release: control JBL, Arcam and Lexicon receivers from Music Assistant.\n\nThe provider adds the controls of the receiver to the player that AirPlay, Google Cast, DLNA or another output already gives you:\n\n- Power, volume and mute, which also follow the remote control\n- Inputs, which you can give your own name in the settings of the player\n- Sound mode and the sound settings of your model, such as bass, treble and room EQ\n- The receiver goes to its network input when music starts, and the music ends when you switch it to another input\n\nReceivers are found by themselves through AirPlay, or you add one by its IP address.\n\nTested on a JBL MA9100HP. The Arcam and Lexicon receivers and the other JBL models are built from the documents of the manufacturer and have not been tried yet. Do you have one? Please tell in an issue whether it works.",
+      "notes": "JBL receivers are now also found when AirPlay is switched off on them. A receiver that you add by its IP address now stays the same player when it is found in the network later.",
       "reason": null,
       "reason_url": null,
       "repository": "marcelveldt/ma-provider-harman-luxury",
@@ -924,6 +925,14 @@
           "released": "2026-12-23T20:09:50Z",
           "requirements": [],
           "tag": "v0.1.0"
+        },
+        "0.1.1": {
+          "commit": "ce12d495d528fce9cb12df26b157d39ef0b62887",
+          "content_hash": "03dd1cbfa657aa0959551100b4fdb55535991eaec1af6979babcc34741357cb1",
+          "folder": "harman_luxury",
+          "released": "2026-12-23T21:46:20Z",
+          "requirements": [],
+          "tag": "v0.1.1"
         }
       }
     },
@@ -1445,6 +1454,43 @@
           "released": "2026-12-18T21:29:54Z",
           "requirements": [],
           "tag": "v1.0.1"
+        }
+      }
+    },
+    "metrolist_player": {
+      "added": "2026-12-19T05:56:56Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M12 3v10.55c-.32-.13-.67-.2-1-.2A4 4 0 1 0 15 17.35V7h4V3h-7z\"/></svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "professordt"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@professordt"
+        ],
+        "description": "Play and control a Metrolist app instance (desktop/Android, Remote API v14.2.0+) as a Music Assistant player.",
+        "documentation": "https://github.com/professordt/ma-provider-metrolist#readme",
+        "domain": "metrolist_player",
+        "multi_instance": true,
+        "name": "Metrolist Player",
+        "requirements": [],
+        "stage": "alpha",
+        "type": "player"
+      },
+      "notes": "First public cut.\n\nPlayer provider mapping Music Assistant commands onto the Metrolist Remote API\n(play, playback_control, now_playing polling, search fallback by artist+title).\nNo volume/seek - the API (v14.2.0) has none; documented honestly in the README.\n\nSigned Professor Dom Top & Equa - equals, no masters.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "professordt/ma-provider-metrolist",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "48622f154e62e8e602038fba6ed8cfe2cb483d73",
+          "content_hash": "05c3d295a2369daebf5c8d2057d480f71bdc7228fbb6c2cb4c85cff306504952",
+          "folder": "metrolist_player",
+          "released": "2026-12-18T23:15:38Z",
+          "requirements": [],
+          "tag": "v0.1.0"
         }
       }
     },
