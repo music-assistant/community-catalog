@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-23T08:17:23Z",
+  "admission_reading": {
+    "content_hash": "9bc2c0818c67ac66083de74d6ac53ae2966191ee96e5a289c8bd166938bb3202",
+    "read": "2026-12-23T08:19:19Z",
+    "verdict": "pass",
+    "version": "0.1.1"
+  },
+  "domain": "dj_dizzychesse",
+  "folder": "dj_dizzychesse",
+  "owner_id": 54700373,
+  "repository": "luzcifer/music-assistant-dj-dizzychesse",
+  "repository_id": 1508314028
+}
