@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-23T22:05:02Z",
+  "generated": "2026-12-23T22:29:41Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1014,6 +1014,48 @@
           "released": "2026-11-29T12:22:41Z",
           "requirements": [],
           "tag": "v0.1.0"
+        }
+      }
+    },
+    "heidi": {
+      "added": "2026-12-23T20:27:43Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#d8232a\"/><path d=\"M6 52 26 23l8 11 6-7 18 25z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"46\" cy=\"18\" r=\"3.500\" fill=\"#fff\"/><path d=\"M39.500 23.500a8.500 8.500 0 0 1 0-11M52.500 12.500a8.500 8.500 0 0 1 0 11M35.500 26.500a14 14 0 0 1 0-17M56.500 9.500a14 14 0 0 1 0 17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.800\" stroke-linecap=\"round\"/></svg>\n",
+      "latest": "1.0.0",
+      "maintainers": [
+        "massan71"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@massan71"
+        ],
+        "description": "The radio of Switzerland: live stations, news, shows and podcasts of RSI, SRF, RTS and RTR in four languages, with Radio Swiss Pop, Classic and Jazz. Start the programme on air from its beginning, or play the last six hours again. Unofficial, not affiliated with SRG SSR.",
+        "documentation": "https://github.com/massan71/heidi#readme",
+        "domain": "heidi",
+        "icon": "radio",
+        "multi_instance": false,
+        "name": "Heidi",
+        "provides": [
+          "radio",
+          "podcast"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "type": "music"
+      },
+      "notes": "First release: the radio of Switzerland in its four languages.\n\n- Live stations of RSI, SRF, RTS and RTR, with the regional versions of Radio SRF 1 and Radio Swiss Pop, Classic and Jazz\n- Play the programme on air from its start, or the last six hours of a station again\n- The song or programme on air, also while you listen to the past\n- The newest news bulletins of each language region in one folder\n- Shows and podcasts from A to Z, by topic, trending and most played, with search\n- In English, German, French and Italian",
+      "reason": null,
+      "reason_url": null,
+      "repository": "massan71/heidi",
+      "status": "listed",
+      "versions": {
+        "1.0.0": {
+          "commit": "af19763fd6b98bccedd7f42360f2a14ab2b735b8",
+          "content_hash": "5ff380eee0916b44a2e85ff25f1135eba55c585313ab1301d607a092e980319a",
+          "folder": "heidi",
+          "released": "2026-12-23T20:26:29Z",
+          "requirements": [],
+          "tag": "v1.0.0"
         }
       }
     },
