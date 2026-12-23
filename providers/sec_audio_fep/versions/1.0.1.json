@@ -1,0 +1,50 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-23T22:04:33Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-23T22:04:36Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-23T22:04:40Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-23T22:04:41Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "cbfb692b2ad3bb261a9e39f914165f9950c606f5",
+  "content_hash": "4a796fe443b1e0719cd03d81b9a90876338f85ffa1a620edf52131b6e8b5acf6",
+  "folder": "sec_audio_fep",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@michaeltbode"
+    ],
+    "description": "Streams Music Assistant audio to fixed player targets through a mutually authenticated HTTPS gateway.",
+    "documentation": "https://github.com/michaeltbode/music-assistant-sec-audio-fep",
+    "domain": "sec_audio_fep",
+    "multi_instance": false,
+    "name": "Secure Audio FE-P",
+    "requirements": [],
+    "type": "player"
+  },
+  "notes": "Correct Apache License 2.0 metadata recognition for Music Assistant Community Catalog admission.",
+  "reading": {
+    "base": null,
+    "read": "2026-12-20T15:56:24Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-20T15:53:29Z",
+  "requirements": [],
+  "tag": "v1.0.1",
+  "version": "1.0.1"
+}

@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-23T22:02:47Z",
+  "generated": "2026-12-23T22:05:02Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -229,6 +229,44 @@
             "scipy==1.18.1"
           ],
           "tag": "v0.13.1"
+        }
+      }
+    },
+    "audiobookshelf_user_mapper": {
+      "added": "2026-12-22T20:31:19Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg viewBox=\"0 0 1237.26 1237.26\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"absGold\" gradientUnits=\"userSpaceOnUse\" x1=\"617.37\" x2=\"617.37\" y1=\"20.7\" y2=\"1216.56\">\n      <stop offset=\".32\" stop-color=\"#cd9d49\"/>\n      <stop offset=\".99\" stop-color=\"#875d27\"/>\n    </linearGradient>\n  </defs>\n  <circle cx=\"618.63\" cy=\"618.63\" fill=\"#fff\" r=\"618.63\"/>\n  <circle cx=\"617.37\" cy=\"618.63\" fill=\"url(#absGold)\" r=\"597.93\"/>\n  <g fill=\"#fff\">\n    <rect x=\"330\" y=\"250\" width=\"90\" height=\"390\" rx=\"28\"/>\n    <rect x=\"460\" y=\"250\" width=\"90\" height=\"390\" rx=\"28\"/>\n    <rect x=\"590\" y=\"250\" width=\"90\" height=\"390\" rx=\"28\"/>\n    <rect x=\"290\" y=\"665\" width=\"430\" height=\"52\" rx=\"26\"/>\n  </g>\n  <g fill=\"#fff\">\n    <circle cx=\"845\" cy=\"435\" r=\"78\"/>\n    <path d=\"M715 680c0-72 58-120 130-120s130 48 130 120v30H715v-30z\"/>\n    <circle cx=\"670\" cy=\"830\" r=\"62\" opacity=\".92\"/>\n    <path d=\"M568 1010c0-56 45-94 102-94s102 38 102 94v24H568v-24z\" opacity=\".92\"/>\n    <circle cx=\"875\" cy=\"830\" r=\"62\" opacity=\".92\"/>\n    <path d=\"M773 1010c0-56 45-94 102-94s102 38 102 94v24H773v-24z\" opacity=\".92\"/>\n  </g>\n</svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "binyaminyblatt"
+      ],
+      "manifest": {
+        "builtin": false,
+        "codeowners": [
+          "@binyaminyblatt"
+        ],
+        "description": "Maps Music Assistant users to Audiobookshelf users, automatically minting per-user API keys and provisioning isolated Audiobookshelf music sources.",
+        "documentation": "https://github.com/binyaminyblatt/ma-audiobookshelf-user-mapper",
+        "domain": "audiobookshelf_user_mapper",
+        "multi_instance": false,
+        "name": "Audiobookshelf User Mapper",
+        "requirements": [],
+        "stage": "beta",
+        "type": "plugin"
+      },
+      "notes": null,
+      "reason": null,
+      "reason_url": null,
+      "repository": "binyaminyblatt/ma-audiobookshelf-user-mapper",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "2ad209a9860ed140545fa5180908efc37b76b9c2",
+          "content_hash": "0883dbf82a07cf73121fd638919bcbfb9323e3d1d94a93d728b87d20edbed689",
+          "folder": "audiobookshelf_user_mapper",
+          "released": "2026-12-22T20:27:20Z",
+          "requirements": [],
+          "tag": "v0.1.0"
         }
       }
     },
@@ -2553,6 +2591,42 @@
           "released": "2026-11-28T16:38:40Z",
           "requirements": [],
           "tag": "v0.2.0"
+        }
+      }
+    },
+    "sec_audio_fep": {
+      "added": "2026-12-20T15:54:39Z",
+      "blocked_versions": {},
+      "icon_svg": null,
+      "latest": "1.0.1",
+      "maintainers": [
+        "michaeltbode"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@michaeltbode"
+        ],
+        "description": "Streams Music Assistant audio to fixed player targets through a mutually authenticated HTTPS gateway.",
+        "documentation": "https://github.com/michaeltbode/music-assistant-sec-audio-fep",
+        "domain": "sec_audio_fep",
+        "multi_instance": false,
+        "name": "Secure Audio FE-P",
+        "requirements": [],
+        "type": "player"
+      },
+      "notes": "Correct Apache License 2.0 metadata recognition for Music Assistant Community Catalog admission.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "michaeltbode/music-assistant-sec-audio-fep",
+      "status": "listed",
+      "versions": {
+        "1.0.1": {
+          "commit": "cbfb692b2ad3bb261a9e39f914165f9950c606f5",
+          "content_hash": "4a796fe443b1e0719cd03d81b9a90876338f85ffa1a620edf52131b6e8b5acf6",
+          "folder": "sec_audio_fep",
+          "released": "2026-12-20T15:53:29Z",
+          "requirements": [],
+          "tag": "v1.0.1"
         }
       }
     },

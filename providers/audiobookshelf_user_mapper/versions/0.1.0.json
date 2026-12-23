@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-23T22:04:27Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-23T22:04:31Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-23T22:04:33Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-23T22:04:36Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "2ad209a9860ed140545fa5180908efc37b76b9c2",
+  "content_hash": "0883dbf82a07cf73121fd638919bcbfb9323e3d1d94a93d728b87d20edbed689",
+  "folder": "audiobookshelf_user_mapper",
+  "icon_svg": "<svg viewBox=\"0 0 1237.26 1237.26\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"absGold\" gradientUnits=\"userSpaceOnUse\" x1=\"617.37\" x2=\"617.37\" y1=\"20.7\" y2=\"1216.56\">\n      <stop offset=\".32\" stop-color=\"#cd9d49\"/>\n      <stop offset=\".99\" stop-color=\"#875d27\"/>\n    </linearGradient>\n  </defs>\n  <circle cx=\"618.63\" cy=\"618.63\" fill=\"#fff\" r=\"618.63\"/>\n  <circle cx=\"617.37\" cy=\"618.63\" fill=\"url(#absGold)\" r=\"597.93\"/>\n  <g fill=\"#fff\">\n    <rect x=\"330\" y=\"250\" width=\"90\" height=\"390\" rx=\"28\"/>\n    <rect x=\"460\" y=\"250\" width=\"90\" height=\"390\" rx=\"28\"/>\n    <rect x=\"590\" y=\"250\" width=\"90\" height=\"390\" rx=\"28\"/>\n    <rect x=\"290\" y=\"665\" width=\"430\" height=\"52\" rx=\"26\"/>\n  </g>\n  <g fill=\"#fff\">\n    <circle cx=\"845\" cy=\"435\" r=\"78\"/>\n    <path d=\"M715 680c0-72 58-120 130-120s130 48 130 120v30H715v-30z\"/>\n    <circle cx=\"670\" cy=\"830\" r=\"62\" opacity=\".92\"/>\n    <path d=\"M568 1010c0-56 45-94 102-94s102 38 102 94v24H568v-24z\" opacity=\".92\"/>\n    <circle cx=\"875\" cy=\"830\" r=\"62\" opacity=\".92\"/>\n    <path d=\"M773 1010c0-56 45-94 102-94s102 38 102 94v24H773v-24z\" opacity=\".92\"/>\n  </g>\n</svg>\n",
+  "manifest": {
+    "builtin": false,
+    "codeowners": [
+      "@binyaminyblatt"
+    ],
+    "description": "Maps Music Assistant users to Audiobookshelf users, automatically minting per-user API keys and provisioning isolated Audiobookshelf music sources.",
+    "documentation": "https://github.com/binyaminyblatt/ma-audiobookshelf-user-mapper",
+    "domain": "audiobookshelf_user_mapper",
+    "multi_instance": false,
+    "name": "Audiobookshelf User Mapper",
+    "requirements": [],
+    "stage": "beta",
+    "type": "plugin"
+  },
+  "notes": null,
+  "reading": {
+    "base": null,
+    "read": "2026-12-22T20:33:18Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-22T20:27:20Z",
+  "requirements": [],
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}
