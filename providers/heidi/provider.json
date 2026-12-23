@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-23T20:27:43Z",
+  "admission_reading": {
+    "content_hash": "5ff380eee0916b44a2e85ff25f1135eba55c585313ab1301d607a092e980319a",
+    "read": "2026-12-23T20:29:37Z",
+    "verdict": "pass",
+    "version": "1.0.0"
+  },
+  "domain": "heidi",
+  "folder": "heidi",
+  "owner_id": 88458712,
+  "repository": "massan71/heidi",
+  "repository_id": 1509198890
+}
