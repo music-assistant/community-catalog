@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-23T15:50:47Z",
+  "generated": "2026-12-23T17:50:35Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2599,7 +2599,7 @@
       "added": "2026-11-30T08:20:21Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#4c3a8f\"/><circle cx=\"220\" cy=\"292\" r=\"150\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#3b2f63\" stroke-width=\"5\"><circle cx=\"220\" cy=\"292\" r=\"128\"/><circle cx=\"220\" cy=\"292\" r=\"108\"/><circle cx=\"220\" cy=\"292\" r=\"88\"/></g><circle cx=\"220\" cy=\"292\" r=\"58\" fill=\"#f4f1ff\"/><circle cx=\"220\" cy=\"292\" r=\"10\" fill=\"#1c1533\"/><g fill=\"none\" stroke=\"#f4f1ff\" stroke-linecap=\"round\" stroke-width=\"22\"><path d=\"M340 150a96 96 0 0 1 52 52\"/><path d=\"M356 92a156 156 0 0 1 92 92\"/></g></svg>\n",
-      "latest": "0.2.1",
+      "latest": "0.2.2",
       "maintainers": [
         "raine-works"
       ],
@@ -2607,7 +2607,7 @@
         "codeowners": [
           "@raine-works"
         ],
-        "description": "Names the song playing on a live input without metadata, such as a turntable: every so often it sends a 10-second audio sample of the input to Shazam, your own ACRCloud project or your own AudD account and shows the title, artist and album it names, with cover art from Shazam or AudD or, for ACRCloud, from a search of your own music providers.",
+        "description": "Names the song playing on a live input without metadata, such as a turntable: every so often it sends a 10-second audio sample of the input to Shazam, your own ACRCloud project or your own AudD account and shows the title, artist and album it names, with cover art from Shazam or AudD or, when the service gives none, from a search of your own music providers.",
         "documentation": "https://github.com/raine-works/ma-song-recognition/blob/master/docs/README.md",
         "domain": "song_recognition",
         "icon": "music-note-search",
@@ -2619,9 +2619,9 @@
         ],
         "stage": "beta",
         "type": "audio_analysis",
-        "version": "0.2.1"
+        "version": "0.2.2"
       },
-      "notes": "## What's Changed\n* Sync docs with master by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/12\n* chore: develop against Music Assistant 2.11.1 by @raine-works in https://github.com/raine-works/ma-song-recognition/pull/13\n* Release v0.2.1 by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/14\n\n\n**Full Changelog**: https://github.com/raine-works/ma-song-recognition/compare/v0.2.0...v0.2.1",
+      "notes": "## What's Changed\n* docs: say when a song is looked up in your own music providers by @raine-works in https://github.com/raine-works/ma-song-recognition/pull/15\n* Sync .raineworks/base.md with raine-works/agents by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/17\n* Release v0.2.2 by @raineworks-doc-sync[bot] in https://github.com/raine-works/ma-song-recognition/pull/16\n\n\n**Full Changelog**: https://github.com/raine-works/ma-song-recognition/compare/v0.2.1...v0.2.2",
       "reason": null,
       "reason_url": null,
       "repository": "raine-works/ma-song-recognition",
@@ -2656,6 +2656,16 @@
             "shazamio-core==2.0.0"
           ],
           "tag": "v0.2.1"
+        },
+        "0.2.2": {
+          "commit": "0deaca7630ecfc069f4dec0ee385109a7d0b4bdf",
+          "content_hash": "524a008c7f2f07abd8392e6fa8bcafeee210aa8985fda5733bb98818bafb51de",
+          "folder": "song_recognition",
+          "released": "2026-12-23T16:51:37Z",
+          "requirements": [
+            "shazamio-core==2.0.0"
+          ],
+          "tag": "v0.2.2"
         }
       }
     },
