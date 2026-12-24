@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-24T00:53:24Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-24T00:53:25Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-24T00:53:36Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-24T00:53:37Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "70b5038363438736c7bfd889502ebe330b08aa6a",
+  "content_hash": "6beac2d6e4a75bb9a8d222abe7f46ff2613043e8b3d28027f6a5cbe1d40ca1b4",
+  "folder": "harman_luxury",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#26323a\"/><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"9.5\" rx=\"1.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\"/><circle cx=\"16.4\" cy=\"11.75\" r=\"2.1\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.4\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\" d=\"M6.6 10.6h4.6M6.6 13h2.6M6 18.6h1.6M16.4 18.6H18\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@marcelveldt"
+    ],
+    "description": "Control JBL, Arcam and Lexicon receivers: power, volume, input, sound mode and sound settings, on the player that AirPlay, Google Cast or DLNA plays on.",
+    "documentation": "https://github.com/marcelveldt/ma-provider-harman-luxury#readme",
+    "domain": "harman_luxury",
+    "mdns_discovery": [
+      "_airplay._tcp.local.",
+      "_sues800device._tcp.local."
+    ],
+    "multi_instance": false,
+    "name": "Harman Luxury Audio",
+    "requirements": [],
+    "stage": "alpha",
+    "type": "player"
+  },
+  "notes": "You can now hide the inputs you do not use, in the settings of the player.",
+  "reading": {
+    "base": "0.1.1",
+    "read": "2026-12-24T00:54:04Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-24T00:28:07Z",
+  "requirements": [],
+  "tag": "v0.2.0",
+  "version": "0.2.0"
+}

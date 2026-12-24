@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-23T22:42:42Z",
+  "generated": "2026-12-24T00:54:04Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -929,7 +929,7 @@
       "added": "2026-12-23T20:10:20Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#26323a\"/><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"9.5\" rx=\"1.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\"/><circle cx=\"16.4\" cy=\"11.75\" r=\"2.1\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.4\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\" d=\"M6.6 10.6h4.6M6.6 13h2.6M6 18.6h1.6M16.4 18.6H18\"/></svg>\n",
-      "latest": "0.1.1",
+      "latest": "0.2.0",
       "maintainers": [
         "marcelveldt"
       ],
@@ -950,7 +950,7 @@
         "stage": "alpha",
         "type": "player"
       },
-      "notes": "JBL receivers are now also found when AirPlay is switched off on them. A receiver that you add by its IP address now stays the same player when it is found in the network later.",
+      "notes": "You can now hide the inputs you do not use, in the settings of the player.",
       "reason": null,
       "reason_url": null,
       "repository": "marcelveldt/ma-provider-harman-luxury",
@@ -971,6 +971,14 @@
           "released": "2026-12-23T21:46:20Z",
           "requirements": [],
           "tag": "v0.1.1"
+        },
+        "0.2.0": {
+          "commit": "70b5038363438736c7bfd889502ebe330b08aa6a",
+          "content_hash": "6beac2d6e4a75bb9a8d222abe7f46ff2613043e8b3d28027f6a5cbe1d40ca1b4",
+          "folder": "harman_luxury",
+          "released": "2026-12-24T00:28:07Z",
+          "requirements": [],
+          "tag": "v0.2.0"
         }
       }
     },
