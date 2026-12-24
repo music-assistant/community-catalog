@@ -9,6 +9,9 @@
   "domain": "library_enrichment",
   "folder": "library_enrichment",
   "owner_id": 1387940,
+  "reason": "Refreshes the whole library in the background, past Music Assistant's own pacing of shared metadata services",
+  "reason_url": "https://github.com/music-assistant/community-catalog/pull/291",
   "repository": "jthrilly/music-assistant-library-enrichment",
-  "repository_id": 1509891619
+  "repository_id": 1509891619,
+  "status": "withdrawn"
 }
