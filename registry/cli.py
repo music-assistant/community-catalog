@@ -524,16 +524,24 @@ def _propose_admission(args: argparse.Namespace) -> None:
             )
 
 
-def _merge_admissions(args: argparse.Namespace) -> None:
+def _merge_admissions(args: argparse.Namespace) -> int:
     """Merge the pull requests of submissions that waited six hours and that nobody stopped."""
-    for url, why in merge_admissions(
+    results = merge_admissions(
         load_registry(args.root),
         repository=args.repository,
         author=args.author,
         github=GitHub(_token()),
         now=now(),
-    ):
-        print(f"{url}: {'merged' if why is None else f'not merged: {why}'}")
+    )
+    for result in results:
+        if result.failed:
+            print(f"{result.url}: failed: {result.why}")
+        else:
+            print(
+                f"{result.url}: {'merged' if result.why is None else f'not merged: {result.why}'}"
+            )
+    # a request that failed for one pull request fails the run, after the others had their turn
+    return 1 if any(result.failed for result in results) else 0
 
 
 def _set_status(args: argparse.Namespace) -> None:

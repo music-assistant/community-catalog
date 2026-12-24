@@ -247,7 +247,7 @@ The commands of the release pipeline, which the workflows run:
 | `prepare-admission --repository <owner/name> --issue <number>` | The admission checks of a submission that need GitHub: reads the issue through the API, finds the provider in the latest release, writes the `provider.json` it leads to and the version file of that release into the checkout, and the report and the plan into the work folder. An issue that is no valid submission gets a report with the refusal. Needs `GITHUB_TOKEN`. |
 | `check-admission <folder> [--comment <file>] [--run-url <url>] [--proposal <result>] [--outcome <outcome>] [--pull-request <url>] [--others <urls>] [--reading <verdict>] [--automatic true]` | Prints the result of the admission checks with the check results of the latest release, and writes it as the comment for the issue. What happens next follows from the result of the propose job and its outcome. Exits with 1 when the checks did not pass. |
 | `propose-admission <folder> --repository <owner/name> --issue <number> --author <account> --run-url <url> [--output <file>]` | Opens the pull request of a submission whose checks passed, leaves standing the open one that holds the same, or closes it (see [Admission](#admission)). Adds its outcome (`opened`, `stands`, `not-passed`, `closed`, `changed` or `conflict`), the address of its pull request, those of other submissions of the domain, the verdict of the reading it shows and whether it is merged by itself to the outputs file of the job. Needs `GITHUB_TOKEN` of the app. |
-| `merge-admissions --repository <owner/name> --author <account>` | Merges every pull request of a submission that is marked to be merged by itself and that nobody stopped, after checking every condition again (see [Admission by itself](#admission-by-itself)), and prints what became of each. Needs `GITHUB_TOKEN` of the app. |
+| `merge-admissions --repository <owner/name> --author <account>` | Merges every pull request of a submission that is marked to be merged by itself and that nobody stopped, after checking every condition again (see [Admission by itself](#admission-by-itself)), and prints what became of each. Exits with 1 when a request to GitHub failed for one, after the others had their turn. Needs `GITHUB_TOKEN` of the app. |
 | `post-admission-comment <file> --repository <owner/name> --issue <number>` | Writes the comment on the issue, or updates the one an earlier run wrote. Needs `GITHUB_TOKEN`. |
 | `check-changes <file>` | Fails when a pull request adds or changes a version file or a refusal; the file lists the changed paths, separated by NUL characters. |
 
@@ -656,9 +656,12 @@ Its jobs:
    * When the reading passed the release, which passed the checks on every channel that is not
      frozen, and it is no move, and no other pull request, open or closed and of any issue,
      proposes the domain, the third line
-     `<!-- automatic-admission: <digest of the issue> <channels> -->` marks the pull request to be
-     merged by itself, and the pull request and the result say so (see
-     [Admission by itself](#admission-by-itself)).
+     `<!-- automatic-admission: <digest of the issue> <commit> <channels> -->` marks the pull
+     request to be merged by itself, with the commit the bot made its branch point to, and the
+     pull request and the result say so (see [Admission by itself](#admission-by-itself)). Such a
+     pull request stands only while the run would write the same line for it; otherwise it is
+     closed and replaced, and the new one, which has an earlier pull request of the domain, waits
+     for a person.
    * Nothing is written to the branch while another pull request (of a person, say) uses it:
      the outcome is a conflict, which the result names.
    * Otherwise, and when the issue is closed, the open pull request of the issue is closed with
@@ -703,22 +706,24 @@ the contents and pull requests of this repository, and to reading its issues and
 a pull request whose third line marks it to be merged by itself once it is six hours old, when
 everything holds again right before:
 
-- its second line shows a pass, and its `provider.json` holds that reading and no
-  `cleared_versions`;
+- its second line shows a pass, and the `provider.json` of the commit in its third line, the one
+  the bot made, holds that reading and no `cleared_versions`, and `main` can take it;
 - its third line names every channel of `channels.json` that is not frozen: a channel added
   since was not checked;
-- it only adds the `provider.json`, which `main` can take, and every commit on it is the bot's;
-- it targets `main`, is no draft and has no label, no review and no comment of anyone but the bot;
-- the check "Lint, types, tests and validation" of GitHub Actions passed on its head;
+- the check "Lint, types, tests and validation" of GitHub Actions passed on that commit;
 - no other pull request, open or closed and of any issue, proposes the domain: a registry
   maintainer rejects a submission by closing its issue or pull request, so one submitted again,
   or replaced by a run with another result, waits for a person;
-- the issue is open, labelled `submission` and holds the text that was checked.
+- the issue is open, labelled `submission` and holds the text that was checked;
+- read last, the pull request as it is then has no review and no comment of anyone but the bot,
+  targets `main`, is no draft, has no label, and its branch still points to that commit: a push
+  to it leaves it to a person.
 
-The squash merge pins the commit that was checked: a pull request that a run of the admission
-closed or replaced meanwhile is not merged, the run fails and the next one looks again. After the
-merge the bot comments that it admitted the provider and why; when that comment fails, the merge
-stands and the run fails, so it shows. The merge starts the release pipeline as any other does.
+The squash merge pins that commit, so a pull request that changed meanwhile is not merged. A
+request to GitHub that fails for one pull request is named in the output and fails the run, after
+the others had their turn. After the merge the bot comments that it admitted the provider and
+why; when that comment fails, the merge stands and the run fails, so it shows. The merge starts the
+release pipeline as any other does.
 
 A registry maintainer stops it with a comment, a review, a label or by making it a draft; then it
 waits for a person as any other admission does. A comment or a review stops it for good, a label

@@ -38,8 +38,7 @@ MAX_ARCHIVE_SIZE = 100 * 1024 * 1024
 # bytes apiece as JSON (\uXXXX), so a full page stays below the largest answer read
 ISSUES_PER_PAGE = 25
 COMMENTS_PER_PAGE = 25
-# the pull requests read per request, and the files, commits and reviews of one; the most GitHub
-# answers
+# the pull requests read per request, and the reviews of one; the most GitHub answers
 PULL_REQUESTS_PER_PAGE = 100
 # far more than any answer of the API the registry asks for
 _MAX_ANSWER_SIZE = 10 * 1024 * 1024
@@ -392,29 +391,21 @@ class GitHub:
         url = f"{API_URL}/repos/{repository}/pulls/{number}"
         self._json(self._request(url, json.dumps(fields).encode(), method="PATCH"))
 
-    def pull_request_files(self, repository: str, number: int) -> dict[str, str]:
+    def pull_request(self, repository: str, number: int) -> PullRequest:
         """
-        Return the files a pull request changes, by path, each with how: added, modified, removed.
+        Return what the registry reads of a pull request, as it is now.
 
         :param repository: The repository, as owner/name.
         :param number: The number of the pull request.
-        :raises GitHubError: GitHub refused a request, or answered a file that cannot be read.
+        :raises GitHubError: GitHub refused the request, or answered a pull request that cannot be
+            read.
         """
-        url = f"{API_URL}/repos/{repository}/pulls/{number}/files"
-        return dict(self._pages(url, PULL_REQUESTS_PER_PAGE, _changed_file))
-
-    def pull_request_authors(self, repository: str, number: int) -> list[str | None]:
-        """
-        Return the accounts that authored the commits of a pull request, oldest first.
-
-        A commit GitHub matches to no account is None.
-
-        :param repository: The repository, as owner/name.
-        :param number: The number of the pull request.
-        :raises GitHubError: GitHub refused a request, or answered a commit that cannot be read.
-        """
-        url = f"{API_URL}/repos/{repository}/pulls/{number}/commits"
-        return self._pages(url, PULL_REQUESTS_PER_PAGE, _commit_author)
+        found = self._json(self._request(f"{API_URL}/repos/{repository}/pulls/{number}"))
+        try:
+            return _pull_request(found)
+        except (KeyError, TypeError) as err:
+            msg = f"GitHub answered a pull request that cannot be read: {err!r}"
+            raise GitHubError(msg) from err
 
     def reviewers(self, repository: str, number: int) -> list[str]:
         """
@@ -620,9 +611,9 @@ class GitHub:
         message: str,
         *,
         replaces: str | None = None,
-    ) -> None:
+    ) -> str:
         """
-        Commit a file to a branch.
+        Commit a file to a branch, and return the SHA of the commit, which the branch points to.
 
         :param repository: The repository, as owner/name.
         :param branch: The name of the branch.
@@ -631,7 +622,7 @@ class GitHub:
         :param message: The commit message.
         :param replaces: The blob SHA of the file it replaces; None for a file that does not
             exist on the branch yet.
-        :raises GitHubError: GitHub refused the request.
+        :raises GitHubError: GitHub refused the request, or answered no commit.
         """
         data = {
             "message": message,
@@ -643,7 +634,12 @@ class GitHub:
         url = f"{API_URL}/repos/{repository}/contents/{urllib.parse.quote(path)}"
         # GitHub answers 200 for a file it updated and 201 for one it created
         expected = 201 if replaces is None else 200
-        self._json(self._request(url, json.dumps(data).encode(), method="PUT"), expected=expected)
+        answer = self._json(self._request(url, json.dumps(data).encode(), method="PUT"), expected)
+        commit = answer.get("commit")
+        if not isinstance(commit, dict) or not isinstance(sha := commit.get("sha"), str):
+            msg = f"{url} answered no commit"
+            raise GitHubError(msg)
+        return sha
 
     def create_issue(
         self, repository: str, title: str, body: str, labels: list[str]
@@ -921,29 +917,6 @@ def _pull_request(pull: dict[str, Any]) -> PullRequest:
         labels=[_text(label["name"]) for label in pull["labels"]],
         created=_text(pull["created_at"]),
     )
-
-
-def _changed_file(file: dict[str, Any]) -> tuple[str, str]:
-    """
-    Return the path of a file a pull request changes, and how, as the API answers it.
-
-    :param file: The file in the answer.
-    :raises KeyError: A field is missing.
-    :raises TypeError: A field is of another type.
-    """
-    return _text(file["filename"]), _text(file["status"])
-
-
-def _commit_author(commit: dict[str, Any]) -> str | None:
-    """
-    Return the account that authored a commit as the API answers it, None when GitHub knows none.
-
-    :param commit: The commit in the answer.
-    :raises KeyError: A field is missing.
-    :raises TypeError: A field is of another type.
-    """
-    author = commit["author"]
-    return None if author is None else _text(author["login"])
 
 
 def _reviewer(review: dict[str, Any]) -> str:

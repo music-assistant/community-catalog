@@ -87,6 +87,17 @@ class Proposal:
     automatic: bool = False
 
 
+@dataclass(frozen=True, slots=True)
+class MergeResult:
+    """What merge_admissions did with the pull request of a submission."""
+
+    url: str
+    # why it was not merged, None for one that was; for a failed one, the request that failed
+    why: str | None
+    # whether a request to GitHub about it failed, which fails the run
+    failed: bool = False
+
+
 # what the comment with the result on the issue starts with, to find it again
 COMMENT_MARKER = "<!-- admission-checks -->"
 # well below the 65536 characters GitHub allows in a comment or the body of a pull request
@@ -128,8 +139,11 @@ _READING_MARKER = re.compile(
     r"([0-9a-f]{64}) -->"
 )
 # the third line of a pull request that is merged by itself: the digest of the text of the issue
-# that was checked, and the channels the release passed on
-_AUTOMATIC_MARKER = re.compile(r"<!-- automatic-admission: ([0-9a-f]{64}) ([a-z0-9. ]+) -->")
+# that was checked, the commit the bot made its branch point to, and the channels the release
+# passed on
+_AUTOMATIC_MARKER = re.compile(
+    r"<!-- automatic-admission: ([0-9a-f]{64}) ([0-9a-f]{40}) ([a-z0-9. ]+) -->"
+)
 # the comment of the bot on a pull request it merges by itself, which says why
 _MERGED_MARKER = "<!-- admission-merged -->"
 _MERGED = (
@@ -303,7 +317,7 @@ def propose_admission(  # noqa: PLR0915 - the steps of a proposal, in the order 
     one is made. A pull request is proposed only while the issue is open, labelled and holds the
     text that was checked, and never on a branch another pull request uses. A branch of the
     issue that no open pull request uses is deleted first. A pull request that merge_admissions
-    may merge by itself says so.
+    may merge by itself says so, and stands only while this run would say the same of it.
 
     :param registry: The registry of main.
     :param report: The admission checks of the prepare step, None when they did not run.
@@ -359,21 +373,20 @@ def propose_admission(  # noqa: PLR0915 - the steps of a proposal, in the order 
     if taken := [pull for pull in pulls if pull.branch == branch and pull not in ours]:
         return Proposal(Outcome.CONFLICT, taken[0].url, others)
     marker = proposal_marker(provider, report)
-    standing = _standing(ours, branch, marker, reading)
+    standing = _unless_stale(
+        registry, github, repository, report, results, _standing(ours, branch, marker, reading)
+    )
     for pull in ours:
         if pull is not standing:
-            _close(github, repository, pull, _replaced(pull, marker, issue=issue, run_url=run_url))
+            why = _replaced(pull, marker, reading, issue=issue, run_url=run_url)
+            _close(github, repository, pull, why)
     if standing is not None:
-        # once the issue changed or another pull request proposed the domain, a person decides
-        line = _automatic_line(standing.body)
         return Proposal(
             Outcome.STANDS,
             standing.url,
             others,
             pull_request_reading(standing.body),
-            automatic=line is not None
-            and line[1] == report.issue_digest
-            and not _other_proposals(github, repository, provider.domain, standing.number),
+            automatic=_automatic_line(standing.body) is not None,
         )
     if (base := github.branch_commit(repository, BASE_BRANCH)) is None:
         msg = f"{repository} has no branch {BASE_BRANCH}"
@@ -389,11 +402,15 @@ def propose_admission(  # noqa: PLR0915 - the steps of a proposal, in the order 
     title = f"Admit {provider.domain}" + (", moved from the server" if report.moving else "")
     path = f"{PROVIDERS_FOLDER}/{provider.domain}/{PROVIDER_FILE}"
     github.set_branch(repository, branch, base)
-    github.put_file(repository, branch, path, dumps(proposed.to_dict()), title)
+    head = github.put_file(repository, branch, path, dumps(proposed.to_dict()), title)
     if moved != reserved:
         content = dumps(moved.to_dict())
-        github.put_file(repository, branch, RESERVED_DOMAINS_FILE, content, title, replaces=blob)
-    automatic = _automatic_marker(registry, github, repository, report, results, shown)
+        head = github.put_file(
+            repository, branch, RESERVED_DOMAINS_FILE, content, title, replaces=blob
+        )
+    automatic = _automatic_marker(
+        registry, github, repository, report, results, shown, commit=head, number=None
+    )
     result = check_admission(
         registry,
         report,
@@ -494,21 +511,22 @@ def earlier_reading(github: GitHub, repository: str, report: AdmissionReport) ->
 
 def merge_admissions(
     registry: Registry, *, repository: str, author: str, github: GitHub, now: datetime
-) -> list[tuple[str, str | None]]:
+) -> list[MergeResult]:
     """
     Merge every pull request of a submission marked to be merged by itself that nobody stopped.
 
-    The bot marks such a pull request in its text. It is merged once it waited QUIET_TIME, when
-    everything holds again right before: the reading passed its release, which passed the
-    checks on every channel main tests; it only adds the provider.json, with that reading, which
-    main can take, and every commit on it is the bot's; it targets main, is no draft and has no
-    label, review or comment of anyone else; the check main requires passed on its head; no other
-    pull request, open or closed and of any issue, proposes its domain; and its issue is open,
-    labelled and holds the text that was checked. It is merged only while its branch points to
-    the commit that was checked, and then gets a comment that says why.
+    The bot marks such a pull request in its text, with the commit it made its branch point to.
+    It is merged once it waited QUIET_TIME, when everything holds again right before: the
+    reading passed its release, which passed the checks on every channel main tests; the
+    provider.json of that commit holds that reading and main can take it; the check main
+    requires passed on that commit; no other pull request, open or closed and of any issue,
+    proposes its domain; its issue is open, labelled and holds the text that was checked; and,
+    read last, it has no review or comment of anyone else, targets main, is no draft, has no
+    label and its branch still points to that commit. It is merged only at that commit, and
+    then gets a comment that says why.
 
-    Returns the address of every pull request of a submission, with why it was not merged; None
-    for one that was.
+    Returns what became of every pull request of a submission. A request to GitHub that fails
+    for one is in its result, and the others are merged all the same.
 
     :param registry: The registry of main, for its channels, providers and reserved domains.
     :param repository: The repository of the registry, as owner/name.
@@ -516,25 +534,32 @@ def merge_admissions(
     :param github: A client whose token may merge into main without a review, comment on pull
         requests, and read them, the issues and the checks.
     :param now: The current moment.
-    :raises GitHubError: GitHub refused a request.
+    :raises GitHubError: GitHub refused to list the pull requests.
     """
     pulls = [
         pull for pull in github.pull_requests(repository) if pull.head_repository == repository
     ]
-    done: list[tuple[str, str | None]] = []
+    results: list[MergeResult] = []
     for pull in pulls:
         if pull.author != author or _branch_issue(pull.branch) is None:
             continue
-        why = _why_not_merged(
-            registry, pull, repository=repository, author=author, github=github, now=now
-        )
-        if why is None:
-            github.merge_pull_request(repository, pull.number, pull.head)
-            github.set_comment(
-                repository, pull.number, _MERGED, marker=_MERGED_MARKER, author=author
+        try:
+            why = _why_not_merged(
+                registry, pull, repository=repository, author=author, github=github, now=now
             )
-        done.append((pull.url, why))
-    return done
+            if why is None:
+                # the commit the bot made, which was checked and its branch still points to
+                line = _automatic_line(pull.body)
+                assert line is not None
+                github.merge_pull_request(repository, pull.number, line[2])
+                github.set_comment(
+                    repository, pull.number, _MERGED, marker=_MERGED_MARKER, author=author
+                )
+        except GitHubError as err:
+            results.append(MergeResult(pull.url, str(err), failed=True))
+        else:
+            results.append(MergeResult(pull.url, why))
+    return results
 
 
 def _prepare(
@@ -849,32 +874,20 @@ def _why_not_merged(  # noqa: PLR0911 - one return per condition
     reading, automatic = _reading_line(pull.body), _automatic_line(pull.body)
     if reading is None or automatic is None or reading.groups()[:2] != (Verdict.PASS, domain):
         return "its text does not say that it is merged by itself"
+    commit = automatic[2]
     # dates in the one format of the registry compare as text
     if pull.created > format_date(now - QUIET_TIME):
         return "it opened less than six hours ago"
-    if pull.draft or pull.labels or pull.base != BASE_BRANCH:
-        return "it is a draft, has a label or targets another branch than main"
     tested = sorted(channel for channel, config in registry.channels.items() if not config.frozen)
-    if missing := [channel for channel in tested if channel not in automatic[2].split(" ")]:
+    if missing := [channel for channel in tested if channel not in automatic[3].split(" ")]:
         return f"its release was not checked on {', '.join(missing)}"
     if others := _other_proposals(github, repository, domain, pull.number):
         return f"#{others[0]} proposes its domain too"
-    path = f"{PROVIDERS_FOLDER}/{domain}/{PROVIDER_FILE}"
-    if github.pull_request_files(repository, pull.number) != {path: "added"}:
-        return f"it does more than add {path}"
-    if set(github.pull_request_authors(repository, pull.number)) != {author}:
-        return "a commit on it is not the bot's"
-    if problem := _admitted_problem(registry, github, repository, pull.head, reading):
+    if problem := _admitted_problem(registry, github, repository, commit, reading):
         return problem
-    conclusions = github.check_conclusions(repository, pull.head, REQUIRED_CHECK, ACTIONS_APP_ID)
+    conclusions = github.check_conclusions(repository, commit, REQUIRED_CHECK, ACTIONS_APP_ID)
     if not conclusions or any(conclusion != "success" for conclusion in conclusions):
         return f"the check {REQUIRED_CHECK} did not pass on its head"
-    # what a registry maintainer stops it with, read last
-    if reviewers := github.reviewers(repository, pull.number):
-        return f"{reviewers[0]} reviewed it"
-    comments = github.comments(repository, pull.number)
-    if commenters := [comment.author for comment in comments if comment.author != author]:
-        return f"{commenters[0]} commented on it"
     submission = github.issue(repository, issue)
     if (
         not submission.open
@@ -883,11 +896,22 @@ def _why_not_merged(  # noqa: PLR0911 - one return per condition
         or issue_digest(submission.body) != automatic[1]
     ):
         return f"#{issue} is closed, lost its label or changed since it was checked"
+    # what a registry maintainer stops it with, read last
+    if reviewers := github.reviewers(repository, pull.number):
+        return f"{reviewers[0]} reviewed it"
+    comments = github.comments(repository, pull.number)
+    if commenters := [comment.author for comment in comments if comment.author != author]:
+        return f"{commenters[0]} commented on it"
+    current = github.pull_request(repository, pull.number)
+    if current.draft or current.labels or current.base != BASE_BRANCH:
+        return "it is a draft, has a label or targets another branch than main"
+    if current.head != commit:
+        return "its branch no longer points to the commit the bot made"
     return None
 
 
 def _admitted_problem(
-    registry: Registry, github: GitHub, repository: str, head: str, reading: re.Match[str]
+    registry: Registry, github: GitHub, repository: str, commit: str, reading: re.Match[str]
 ) -> str | None:
     """
     Return why the provider.json of a pull request is not admitted by itself, None when it is.
@@ -898,12 +922,12 @@ def _admitted_problem(
     :param registry: The registry of main.
     :param github: The GitHub client.
     :param repository: The repository of the registry, as owner/name.
-    :param head: The commit the branch of the pull request points to.
+    :param commit: The commit the bot made the branch of the pull request point to.
     :param reading: The reading line of the pull request, of a pass.
     :raises GitHubError: GitHub refused a request.
     """
     domain, version, content_hash = reading.groups()[1:]
-    found = github.file(repository, f"{PROVIDERS_FOLDER}/{domain}/{PROVIDER_FILE}", head)
+    found = github.file(repository, f"{PROVIDERS_FOLDER}/{domain}/{PROVIDER_FILE}", commit)
     try:
         provider = None if found is None else parse_model(found[0], ProviderFile)
     except ValueError:
@@ -988,16 +1012,23 @@ def _standing(
     return standing
 
 
-def _replaced(pull: PullRequest, marker: str, *, issue: int, run_url: str) -> str:
+def _replaced(
+    pull: PullRequest, marker: str, reading: Reading | None, *, issue: int, run_url: str
+) -> str:
     """
     Return why a pull request of the bot for an issue is closed before a new one is made.
 
     :param pull: The pull request.
     :param marker: The first line of the proposal of the run, as proposal_marker gives it.
+    :param reading: The reading of the release in the run; None when it did not run.
     :param issue: The number of the issue.
     :param run_url: The address of the workflow run.
     """
-    if pull.body.split("\n", 1)[0] == marker:
+    if (
+        pull.body.split("\n", 1)[0] == marker
+        and reading is not None
+        and pull_request_reading(pull.body) is not reading.verdict
+    ):
         return (
             f"Closed: [this run]({run_url}) read the release of #{issue}, and a pull request with "
             "that reading takes the place of this one."
@@ -1301,6 +1332,9 @@ def _automatic_marker(
     report: AdmissionReport,
     results: list[ChannelResults],
     verdict: Verdict | None,
+    *,
+    commit: str,
+    number: int | None,
 ) -> str | None:
     """
     Return the third line of a pull request that is merged by itself, None for one that is not.
@@ -1315,6 +1349,8 @@ def _automatic_marker(
     :param report: The report of the run, with the release it checked.
     :param results: The results of the check step, as read_results returns them.
     :param verdict: The verdict of the reading the pull request shows; None when it shows none.
+    :param commit: The commit the bot made the branch of the pull request point to.
+    :param number: The pull request, once it is open; None before.
     :raises GitHubError: GitHub refused a request.
     """
     by_channel = _by_channel(report, results)
@@ -1324,10 +1360,42 @@ def _automatic_marker(
         or report.moving
         or report.domain is None
         or not all(by_channel.get(channel, (False, None))[0] for channel in tested)
-        or _other_proposals(github, repository, report.domain, None)
+        or _other_proposals(github, repository, report.domain, number)
     ):
         return None
-    return f"<!-- automatic-admission: {report.issue_digest} {' '.join(tested)} -->"
+    return f"<!-- automatic-admission: {report.issue_digest} {commit} {' '.join(tested)} -->"
+
+
+def _unless_stale(
+    registry: Registry,
+    github: GitHub,
+    repository: str,
+    report: AdmissionReport,
+    results: list[ChannelResults],
+    pull: PullRequest | None,
+) -> PullRequest | None:
+    """
+    Return the pull request that stands for a run, None when its third line went stale.
+
+    Its third line is stale when this run would not write that line for it. One without a third
+    line, which is not merged by itself, says nothing that can go stale.
+
+    :param registry: The registry of main, for its channels.
+    :param github: A client that may read the pull requests of the registry.
+    :param repository: The repository of the registry, as owner/name.
+    :param report: The report of the run, with the release it checked.
+    :param results: The results of the check step, as read_results returns them.
+    :param pull: The pull request that holds the provider.json and release of the run; None
+        for none.
+    :raises GitHubError: GitHub refused a request.
+    """
+    if pull is None or (line := _automatic_line(pull.body)) is None:
+        return pull
+    verdict = pull_request_reading(pull.body)
+    expected = _automatic_marker(
+        registry, github, repository, report, results, verdict, commit=line[2], number=pull.number
+    )
+    return pull if line[0] == expected else None
 
 
 def _automatic_line(body: str) -> re.Match[str] | None:

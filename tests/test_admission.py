@@ -21,6 +21,7 @@ from registry.admission import (
     REQUIRED_CHECK,
     RULES_URL,
     SERVER_PROVIDERS,
+    MergeResult,
     Outcome,
     Proposal,
     admission_comment,
@@ -38,7 +39,7 @@ from registry.cli import main
 from registry.edit import CommandError
 from registry.files import load_model
 from registry.formats import format_date, is_date
-from registry.github import GitHub, GitHubError
+from registry.github import GitHub
 from registry.markdown import code_block, code_span
 from registry.models import (
     AdmissionReport,
@@ -1966,6 +1967,7 @@ STOP = (
 STOPPED = "it is a draft, has a label or targets another branch than main"
 ISSUE_CHANGED = f"#{ISSUE} is closed, lost its label or changed since it was checked"
 FAILED_CHECK = f"the check {REQUIRED_CHECK} did not pass on its head"
+PUSHED = "its branch no longer points to the commit the bot made"
 NOT_ADMITTED = "its provider.json does not hold the reading that passed"
 
 
@@ -1992,14 +1994,15 @@ def _propose_everywhere(
     report: AdmissionReport,
     results: list[ChannelResults] | None = None,
     reading: Reading | None = PASSED,
+    issue: int = ISSUE,
 ) -> Proposal:
-    """Run the propose step for the issue, by default for a release that passed everywhere."""
+    """Run the propose step for an issue, by default for a release that passed everywhere."""
     return propose_admission(
         load_registry(files.root),
         report,
         _everywhere(report.domain or DOMAIN) if results is None else results,
         repository=REGISTRY,
-        issue=ISSUE,
+        issue=issue,
         author=BOT_LOGIN,
         run_url=RUN_URL,
         github=GitHub("a-token", github),
@@ -2007,25 +2010,30 @@ def _propose_everywhere(
     )
 
 
-def _offered(files: Files, github: FakeGitHub) -> _Offer:
+def _offered(files: Files, github: FakeGitHub, issue: int = ISSUE, domain: str = DOMAIN) -> _Offer:
     """
     Propose a submission whose pull request is merged by itself.
 
     The release passed on every channel and the reading passed it; the check main requires passed
     on the head of the pull request.
+
+    :param files: The registry.
+    :param github: The GitHub.
+    :param issue: The issue of the submission, which is added for another one than ISSUE.
+    :param domain: The domain of the provider.
     """
-    assert _propose_everywhere(files, github, _passed()).automatic
-    [pull] = github.pulls[REGISTRY]
-    head = pull["head"]["sha"]
-    github.contents[REGISTRY, head, PROVIDER_PATH] = github.files[
-        REGISTRY, pull["head"]["ref"], PROVIDER_PATH
-    ]
-    offer = _Offer(files, github, pull)
+    report = _passed(issue)
+    if issue != ISSUE:
+        github.issue(REGISTRY, issue, body())
+    assert report.provider is not None
+    report.domain = report.provider.domain = report.provider.folder = domain
+    assert _propose_everywhere(files, github, report, issue=issue).automatic
+    offer = _Offer(files, github, github.pulls[REGISTRY][-1])
     _checked(offer, "success")
     return offer
 
 
-def _merge(files: Files, github: Transport) -> list[tuple[str, str | None]]:
+def _merge(files: Files, github: Transport) -> list[MergeResult]:
     """Run the job that merges the admissions nobody stopped."""
     return merge_admissions(
         load_registry(files.root),
@@ -2051,9 +2059,11 @@ def _checked(offer: _Offer, conclusion: str | None, app: int = ACTIONS_APP_ID) -
 
 def _head_provider(offer: _Offer, **changes: Any) -> None:
     """Change keys of the provider.json at the head of the pull request."""
-    key = (REGISTRY, offer.pull["head"]["sha"], PROVIDER_PATH)
-    content = json.loads(offer.github.contents[key])
-    offer.github.contents[key] = json.dumps({**content, **changes}).encode()
+    pull = offer.pull
+    content = json.loads(offer.github.files[REGISTRY, pull["head"]["ref"], PROVIDER_PATH])
+    offer.github.contents[REGISTRY, pull["head"]["sha"], PROVIDER_PATH] = json.dumps(
+        {**content, **changes}
+    ).encode()
 
 
 def _new_channel(offer: _Offer) -> None:
@@ -2083,9 +2093,11 @@ def test_propose_says_an_admission_without_doubt_is_merged_by_itself(
     assert pull["body"].split("\n")[:4] == [
         proposal_marker(report.provider, report),
         f"<!-- admission-reading: pass {DOMAIN} 1.0.0 {CONTENT_HASH} -->",
-        f"<!-- automatic-admission: {report.issue_digest} beta nightly -->",
+        f"<!-- automatic-admission: {report.issue_digest} {pull['head']['sha']} beta nightly -->",
         f"Closes #{ISSUE}",
     ]
+    # the commit is the one the bot made, which its branch points to
+    assert pull["head"]["sha"] == github.heads[REGISTRY, pull["head"]["ref"]]
     assert pull_request_reading(pull["body"]) is Verdict.PASS
     assert f"{AUTOMATIC}this pull request {STOP}" in pull["body"]
     assert "decides by merging" not in pull["body"]
@@ -2136,29 +2148,63 @@ def test_propose_leaves_any_other_admission_to_a_maintainer(
     assert "merged by itself" not in body
 
 
-@pytest.mark.parametrize(
-    ("change", "why"),
-    [
-        (lambda github: github.issue(REGISTRY, ISSUE, body() + "\n"), ISSUE_CHANGED),
-        (lambda github: _proposed_before(github, 8, "closed"), "#101 proposes its domain too"),
-    ],
-    ids=["issue edited", "another proposal"],
-)
-def test_a_standing_pull_request_says_whether_it_is_merged_by_itself(
-    files: Files, github: FakeGitHub, change: Callable[[FakeGitHub], object], why: str
+def test_a_standing_pull_request_says_that_it_is_merged_by_itself(
+    files: Files, github: FakeGitHub
 ) -> None:
-    """A run that checked the same says so on the issue, until the issue or the domain changed."""
+    """A run that checked the same and would write the same third line leaves it, and says so."""
     pull = _offered(files, github).pull
+    start = len(github.requests)
 
     standing = _propose_everywhere(files, github, _passed(), reading=None)
 
     assert standing == Proposal(Outcome.STANDS, pull["html_url"], [], Verdict.PASS, automatic=True)
-    change(github)
+    assert all(request.get_method() == "GET" for request in github.requests[start:])
+
+
+def test_a_pull_request_without_the_third_line_stands(files: Files, github: FakeGitHub) -> None:
+    """One that is not merged by itself says nothing that can go stale, so it is not replaced."""
+    failed = [_results("nightly", passed=True), _results("beta", passed=False)]
+    first = _propose_everywhere(files, github, _passed(), failed)
+
+    standing = _propose_everywhere(files, github, _passed(), reading=None)
+
+    assert standing == Proposal(Outcome.STANDS, first.url, [], Verdict.PASS, automatic=False)
+
+
+@pytest.mark.parametrize(
+    ("change", "results"),
+    [
+        (None, [_results("nightly", passed=True), _results("beta", passed=False)]),
+        (lambda github: github.issue(REGISTRY, ISSUE, body() + "\n"), None),
+        (lambda github: _proposed_before(github, 8, "closed"), None),
+    ],
+    ids=["a channel failed", "issue edited", "another proposal"],
+)
+def test_a_stale_third_line_is_replaced(
+    files: Files,
+    github: FakeGitHub,
+    change: Callable[[FakeGitHub], object] | None,
+    results: list[ChannelResults] | None,
+) -> None:
+    """A run that would not write its third line replaces it; a person decides on the new one."""
+    pull = _offered(files, github).pull
+    if change is not None:
+        change(github)
     report = _passed()
     report.issue_digest = issue_digest(github.issue_answers[REGISTRY, ISSUE]["body"])
-    standing = _propose_everywhere(files, github, report, reading=None)
-    assert (standing.outcome, standing.automatic) == (Outcome.STANDS, False)
-    assert _merge(files, github) == [(pull["html_url"], why)]
+
+    proposal = _propose_everywhere(files, github, report, results, reading=None)
+
+    assert (proposal.outcome, proposal.automatic) == (Outcome.OPENED, False)
+    assert pull["state"] == "closed"
+    assert github.comments[REGISTRY, pull["number"]][-1]["body"] == (
+        f"Closed: [this run]({RUN_URL}) checked #{ISSUE} again, with another result."
+    )
+    new = github.pulls[REGISTRY][-1]
+    assert (new["state"], new["html_url"]) == ("open", proposal.url)
+    assert "<!-- automatic-admission" not in new["body"]
+    assert pull_request_reading(new["body"]) is Verdict.PASS
+    assert _consistent(github, new)
 
 
 @pytest.mark.parametrize(
@@ -2182,9 +2228,8 @@ def test_another_proposal_of_the_domain_leaves_it_to_a_person(
     github = _github()
     offer = _offered(files, github)
     other = _proposed_before(github, issue, state)
-    assert _merge(files, github)[0] == (
-        offer.pull["html_url"],
-        f"#{other['number']} proposes its domain too",
+    assert _merge(files, github)[0] == MergeResult(
+        offer.pull["html_url"], f"#{other['number']} proposes its domain too"
     )
     assert "merged" not in offer.pull
     assert not github.comments.get((REGISTRY, offer.pull["number"]))
@@ -2196,7 +2241,7 @@ def test_an_admission_nobody_stopped_is_merged_by_itself(files: Files, github: F
     github.pull(REGISTRY, "fix-the-docs", "x", user={"login": "a-maintainer"})
     start = len(github.requests)
 
-    assert _merge(files, github) == [(pull["html_url"], None)]
+    assert _merge(files, github) == [MergeResult(pull["html_url"], None)]
 
     assert pull["merged"] is True
     [comment] = github.comments[REGISTRY, pull["number"]]
@@ -2227,7 +2272,7 @@ def test_an_admission_waits_six_hours(
     pull = _offered(files, github).pull
     pull["created_at"] = format_date(NOW - age)
 
-    assert _merge(files, github) == [(pull["html_url"], why)]
+    assert _merge(files, github) == [MergeResult(pull["html_url"], why)]
 
     assert pull.get("merged", False) is (why is None)
 
@@ -2260,17 +2305,8 @@ def test_an_admission_waits_six_hours(
         ),
         # passed on every channel main tests
         (_new_channel, "its release was not checked on 2.12"),
-        # only adds the provider.json, and nobody else pushed
-        (
-            lambda offer: offer.github.files.update(
-                {(REGISTRY, offer.pull["head"]["ref"], "reserved_domains.json"): b"{}"}
-            ),
-            f"it does more than add {PROVIDER_PATH}",
-        ),
-        (
-            lambda offer: offer.github.commits[REGISTRY, offer.pull["head"]["ref"]].append("x"),
-            "a commit on it is not the bot's",
-        ),
+        # its branch points to the commit the bot made
+        (lambda offer: offer.pull["head"].update(sha="5" * 40), PUSHED),
         # nobody stopped it
         (lambda offer: offer.pull.update(draft=True), STOPPED),
         (lambda offer: offer.pull.update(labels=[{"name": "wait"}]), STOPPED),
@@ -2312,8 +2348,7 @@ def test_an_admission_waits_six_hours(
         "file holds a hold",
         "cleared",
         "a new channel",
-        "a second file",
-        "a commit of another",
+        "pushed",
         "draft",
         "label",
         "another base",
@@ -2336,10 +2371,28 @@ def test_an_admission_that_does_not_qualify_is_not_merged(
     change(offer)
     start = len(github.requests)
 
-    assert _merge(files, github)[0] == (offer.pull["html_url"], why)
+    assert _merge(files, github)[0] == MergeResult(offer.pull["html_url"], why)
 
     assert "merged" not in offer.pull
     assert all(request.get_method() == "GET" for request in github.requests[start:])
+
+
+@pytest.mark.parametrize("change", [{"labels": [{"name": "wait"}]}, {"draft": True}])
+def test_the_pull_request_is_read_again_right_before_the_merge(
+    files: Files, github: FakeGitHub, change: dict[str, Any]
+) -> None:
+    """A label or a draft that comes while the job checks it still stops it."""
+    pull = _offered(files, github).pull
+
+    def transport(request: Request) -> tuple[int, BinaryIO]:
+        # a registry maintainer stops it after the job listed it and read its comments
+        if f"/issues/{pull['number']}/comments" in request.full_url:
+            pull.update(change)
+        return github(request)
+
+    assert _merge(files, transport) == [MergeResult(pull["html_url"], STOPPED)]
+
+    assert "merged" not in pull
 
 
 @pytest.mark.parametrize(
@@ -2362,9 +2415,10 @@ def test_a_pull_request_that_changes_while_it_is_checked_is_not_merged(
             change(pull)
         return github(request)
 
-    with pytest.raises(GitHubError, match=status):
-        _merge(files, transport)
+    [result] = _merge(files, transport)
 
+    assert result.failed
+    assert f"/pulls/{pull['number']}/merge answered {status}" in (result.why or "")
     assert "merged" not in pull
     assert not github.comments.get((REGISTRY, pull["number"]))
 
@@ -2380,10 +2434,43 @@ def test_a_comment_that_fails_after_the_merge_fails_the_run(
             return 502, io.BytesIO(b'{"message": "Bad Gateway"}')
         return github(request)
 
-    with pytest.raises(GitHubError, match="502"):
-        _merge(files, transport)
+    [result] = _merge(files, transport)
 
+    assert result.failed
+    assert f"/issues/{pull['number']}/comments answered 502" in (result.why or "")
     assert pull["merged"] is True
+
+
+def test_a_pull_request_that_fails_leaves_the_others_their_turn(
+    files: Files,
+    github: FakeGitHub,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A request that fails for one pull request is reported, the next is merged, the run fails."""
+    first = _offered(files, github).pull
+    second = _offered(files, github, issue=9, domain="other_music").pull
+
+    def transport(request: Request) -> tuple[int, BinaryIO]:
+        if f"/pulls/{first['number']}/reviews" in request.full_url:
+            return 502, io.BytesIO(b'{"message": "Bad Gateway"}')
+        return github(request)
+
+    monkeypatch.setenv("GITHUB_TOKEN", "a-token")
+    monkeypatch.setattr("registry.cli.GitHub", lambda token: GitHub(token, transport))
+
+    code = main(["--root", str(files.root), "merge-admissions", "--repository", REGISTRY,
+                 "--author", BOT_LOGIN])  # fmt: skip
+
+    assert "merged" not in first
+    assert second.get("merged") is True
+    reviews = f"https://api.github.com/repos/{REGISTRY}/pulls/{first['number']}/reviews"
+    answer = """b'{"message": "Bad Gateway"}'"""
+    assert capsys.readouterr().out.splitlines() == [
+        f"{first['html_url']}: failed: {reviews}?per_page=100&page=1 answered 502: {answer}",
+        f"{second['html_url']}: merged",
+    ]
+    assert code == 1
 
 
 def test_the_commands_carry_that_it_is_merged_by_itself(
@@ -2416,9 +2503,6 @@ def test_the_commands_carry_that_it_is_merged_by_itself(
     assert f"{AUTOMATIC}[the pull request that adds it]({pull['html_url']}) {STOP}" in (
         capsys.readouterr().out
     )
-    github.contents[REGISTRY, pull["head"]["sha"], PROVIDER_PATH] = github.files[
-        REGISTRY, pull["head"]["ref"], PROVIDER_PATH
-    ]
     _checked(_Offer(files, github, pull), "success")
     github.pull(REGISTRY, "admit/other_music-9", "x")
 
