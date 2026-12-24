@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-24T17:57:03Z",
+  "admission_reading": {
+    "content_hash": "9f10042b272b8b6664a4baecf6735615a71f3e74e5bff27b030eb52ba8374562",
+    "read": "2026-12-24T17:58:40Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "marshall_multiroom",
+  "folder": "marshall_multiroom",
+  "owner_id": 46873222,
+  "repository": "manos2400/marshall-music-assistant",
+  "repository_id": 1510443750
+}
