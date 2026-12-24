@@ -18,6 +18,7 @@ from registry.admission import (
     Proposal,
     admission_comment,
     check_admission,
+    merge_admissions,
     prepare_admission,
     propose_admission,
 )
@@ -469,6 +470,7 @@ def _check_admission(args: argparse.Namespace) -> int:
             args.pull_request or None,
             args.others.split(),
             Verdict(args.reading) if args.reading else None,
+            automatic=args.automatic == "true",
         )
         if args.proposal == "success" and args.outcome
         else None,
@@ -518,7 +520,28 @@ def _propose_admission(args: argparse.Namespace) -> None:
             output.write(
                 f"outcome={proposal.outcome}\nurl={proposal.url or ''}\n"
                 f"others={' '.join(proposal.others)}\nreading={proposal.reading or ''}\n"
+                f"automatic={'true' if proposal.automatic else ''}\n"
             )
+
+
+def _merge_admissions(args: argparse.Namespace) -> int:
+    """Merge the pull requests of submissions that waited six hours and that nobody stopped."""
+    results = merge_admissions(
+        load_registry(args.root),
+        repository=args.repository,
+        author=args.author,
+        github=GitHub(_token()),
+        now=now(),
+    )
+    for result in results:
+        if result.failed:
+            print(f"{result.url}: failed: {result.why}")
+        else:
+            print(
+                f"{result.url}: {'merged' if result.why is None else f'not merged: {result.why}'}"
+            )
+    # a request that failed for one pull request fails the run, after the others had their turn
+    return 1 if any(result.failed for result in results) else 0
 
 
 def _set_status(args: argparse.Namespace) -> None:
@@ -812,6 +835,12 @@ def _parser() -> argparse.ArgumentParser:  # noqa: PLR0915 - a statement per arg
         default="",
         help="the verdict of the reading the pull request shows; empty for none",
     )
+    command.add_argument(
+        "--automatic",
+        choices=["", "true"],
+        default="",
+        help="true when the pull request is merged by itself; empty otherwise",
+    )
     command.set_defaults(run=_check_admission)
 
     command = commands.add_parser("read-admission", help=_read_admission.__doc__, parents=[work])
@@ -838,9 +867,18 @@ def _parser() -> argparse.ArgumentParser:  # noqa: PLR0915 - a statement per arg
     command.add_argument(
         "--output",
         type=Path,
-        help="a file to add the outputs of the job to: outcome, url, others, reading",
+        help="a file to add the outputs of the job to: outcome, url, others, reading, automatic",
     )
     command.set_defaults(run=_propose_admission)
+
+    command = commands.add_parser("merge-admissions", help=_merge_admissions.__doc__)
+    command.add_argument(
+        "--repository", required=True, help="the repository of the registry, as owner/name"
+    )
+    command.add_argument(
+        "--author", required=True, help="the account of the token, which opened the pull requests"
+    )
+    command.set_defaults(run=_merge_admissions)
 
     command = commands.add_parser("set-status", help=_set_status.__doc__)
     command.add_argument("domain")

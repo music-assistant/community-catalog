@@ -3,7 +3,8 @@ name: Admission
 # The admission checks of a provider submitted with the issue form "Submit a provider", reported
 # in one comment on the issue. When they pass, Claude reads the release against the catalog rules,
 # and the bot opens the pull request that adds the provider with that reading at the top; a
-# registry maintainer decides by merging it, and closing the issue closes that pull request. The
+# registry maintainer decides by merging it, unless the workflow Merge admissions merges it by
+# itself (see MAINTAINING.md), and closing the issue closes that pull request. The
 # issue is read through the API as data, provider code runs in the server images without any
 # token, the reading runs without the key of the app, and only the job that opens or closes the
 # pull request holds that key.
@@ -195,6 +196,7 @@ jobs:
       url: ${{ steps.propose.outputs.url }}
       others: ${{ steps.propose.outputs.others }}
       reading: ${{ steps.propose.outputs.reading }}
+      automatic: ${{ steps.propose.outputs.automatic }}
     steps:
       - id: token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -288,6 +290,7 @@ jobs:
       - name: Print the result
         shell: bash
         env:
+          AUTOMATIC: ${{ needs.propose.outputs.automatic }}
           OTHERS: ${{ needs.propose.outputs.others }}
           OUTCOME: ${{ needs.propose.outputs.outcome }}
           PROPOSAL: ${{ needs.propose.result }}
@@ -298,7 +301,7 @@ jobs:
           uv run --no-dev python -m registry check-admission results
           --comment "$RUNNER_TEMP/comment.md" --run-url "$RUN_URL"
           --proposal "$PROPOSAL" --outcome "$OUTCOME" --pull-request "$PULL_REQUEST"
-          --others "$OTHERS" --reading "$READING"
+          --others "$OTHERS" --reading "$READING" --automatic "$AUTOMATIC"
           | tee -a "$GITHUB_STEP_SUMMARY"
       # also when not every check passed
       - name: Write the result as a comment on the issue
