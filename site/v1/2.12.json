@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-24T22:50:56Z",
+  "generated": "2026-12-24T23:48:11Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1130,6 +1130,51 @@
           "released": "2026-12-04T14:11:45Z",
           "requirements": [],
           "tag": "v0.2.0"
+        }
+      }
+    },
+    "jriver_server": {
+      "added": "2026-12-24T23:26:55Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1B3A5C\"/><path fill=\"#38BDF8\" d=\"M18 18h8v22c0 6.6-4.5 11-11 11h-3v-7h2.5c2.2 0 3.5-1.4 3.5-4V18z\"/><path fill=\"#F8FAFC\" d=\"M31 18h14.5c6.1 0 10.5 3.8 10.5 9.5 0 4.2-2.4 7.4-6.2 8.7L56 49h-8.6l-5.3-11.5H39V49h-8V18zm8 13.5h5.8c2.1 0 3.4-1.3 3.4-3.3s-1.3-3.2-3.4-3.2H39v6.5z\"/></svg>",
+      "latest": "0.1.0",
+      "maintainers": [
+        "sjhilton1978"
+      ],
+      "manifest": {
+        "builtin": false,
+        "codeowners": [
+          "@sjhilton1978"
+        ],
+        "description": "Stream music and playlists from your JRiver Media Center library via MCWS.",
+        "documentation": "https://github.com/sjhilton1978/music-assistant-jriver#readme",
+        "domain": "jriver_server",
+        "multi_instance": true,
+        "name": "JRiver Media Center Server",
+        "provides": [
+          "artist",
+          "album",
+          "track",
+          "playlist"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "support_url": "https://github.com/sjhilton1978/music-assistant-jriver/issues",
+        "type": "music"
+      },
+      "notes": "Initial release of the native JRiver Media Center Server music provider (`jriver_server`) for Music Assistant.\n\n### Highlights\n- Full audio library sync (artists, albums, tracks, genres, release years, and R128/ReplayGain loudness)\n- Bit-perfect HTTP streaming of original files (`FLAC`, `DSF`, `WAV`, `AIFF`, `ALAC`, `AAC`, `MP3`, `WMA`, `WavPack`, etc.) with byte-range seeking\n- Audio playlists (create, add, remove, reorder for writable accounts) and optional read-only JRiver Smartlists\n- Catalog search, on-demand lyrics, and native JRiver Audio Views browsing\n- Server-side cover art proxying via `File/GetImage` without exposing credentials to clients\n- Optional completed play reporting back to JRiver via `File/Played`",
+      "reason": null,
+      "reason_url": null,
+      "repository": "sjhilton1978/music-assistant-jriver",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "104a88197d3ef3416dd513f810b1e8de073ea487",
+          "content_hash": "e5960a1b1edb39fa12b98a1f0add20a0bdb9398501889a127e47a061d55bf7aa",
+          "folder": "providers/jriver_server",
+          "released": "2026-12-24T23:18:12Z",
+          "requirements": [],
+          "tag": "jriver_server-v0.1.0"
         }
       }
     },
