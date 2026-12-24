@@ -1,0 +1,60 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-24T20:28:35Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-24T20:28:51Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-24T20:28:43Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-24T20:29:48Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "6d3b7bd294f750585b315debcdb7af500f5cd4b5",
+  "content_hash": "9f10042b272b8b6664a4baecf6735615a71f3e74e5bff27b030eb52ba8374562",
+  "folder": "marshall_multiroom",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@manos2400"
+    ],
+    "description": "Control the power, volume, sources and equalizer of Marshall Multi-Room speakers.",
+    "documentation": "https://github.com/manos2400/marshall-music-assistant#readme",
+    "domain": "marshall_multiroom",
+    "icon": "speaker-wireless",
+    "multi_instance": false,
+    "name": "Marshall Multi-Room",
+    "requirements": [
+      "async-upnp-client>=0.49.1,<0.50"
+    ],
+    "stage": "alpha",
+    "support_url": "https://github.com/manos2400/marshall-music-assistant/issues",
+    "type": "player",
+    "upnp_discovery": [
+      "urn:schemas-frontier-silicon-com:undok:fsapi:1"
+    ]
+  },
+  "notes": "First release: control the power, volume, sources and equalizer of Marshall Multi-Room speakers from Music Assistant, and pause and resume what they play by themselves.",
+  "reading": {
+    "base": null,
+    "read": "2026-12-24T17:58:40Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-24T17:53:44Z",
+  "requirements": [
+    "async-upnp-client>=0.49.1,<0.50"
+  ],
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}

@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-24T18:16:31Z",
+  "generated": "2026-12-24T20:35:48Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1564,6 +1564,52 @@
           "released": "2026-12-20T15:52:32Z",
           "requirements": [],
           "tag": "v0.3.0"
+        }
+      }
+    },
+    "marshall_multiroom": {
+      "added": "2026-12-24T17:57:03Z",
+      "blocked_versions": {},
+      "icon_svg": null,
+      "latest": "0.1.0",
+      "maintainers": [
+        "manos2400"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@manos2400"
+        ],
+        "description": "Control the power, volume, sources and equalizer of Marshall Multi-Room speakers.",
+        "documentation": "https://github.com/manos2400/marshall-music-assistant#readme",
+        "domain": "marshall_multiroom",
+        "icon": "speaker-wireless",
+        "multi_instance": false,
+        "name": "Marshall Multi-Room",
+        "requirements": [
+          "async-upnp-client>=0.49.1,<0.50"
+        ],
+        "stage": "alpha",
+        "support_url": "https://github.com/manos2400/marshall-music-assistant/issues",
+        "type": "player",
+        "upnp_discovery": [
+          "urn:schemas-frontier-silicon-com:undok:fsapi:1"
+        ]
+      },
+      "notes": "First release: control the power, volume, sources and equalizer of Marshall Multi-Room speakers from Music Assistant, and pause and resume what they play by themselves.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "manos2400/marshall-music-assistant",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "6d3b7bd294f750585b315debcdb7af500f5cd4b5",
+          "content_hash": "9f10042b272b8b6664a4baecf6735615a71f3e74e5bff27b030eb52ba8374562",
+          "folder": "marshall_multiroom",
+          "released": "2026-12-24T17:53:44Z",
+          "requirements": [
+            "async-upnp-client>=0.49.1,<0.50"
+          ],
+          "tag": "v0.1.0"
         }
       }
     },
