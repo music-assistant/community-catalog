@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-24T14:41:19Z",
+  "admission_reading": {
+    "content_hash": "aa7e60ffc99b18c3148b497ffa54251ad9d27cce272c5cfaa01afb61d770e0a5",
+    "read": "2026-12-24T14:43:12Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "audiomuse_files",
+  "folder": "audiomuse_files",
+  "owner_id": 219367587,
+  "repository": "benwmerritt/ma-provider-audiomuse-files",
+  "repository_id": 1510093479
+}
