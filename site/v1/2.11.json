@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-24T14:50:45Z",
+  "generated": "2026-12-24T17:39:48Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -803,7 +803,7 @@
       "added": "2026-12-21T18:24:20Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <defs>\n    <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#0d4a73\"/>\n      <stop offset=\"1\" stop-color=\"#082c47\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#bg)\"/>\n  <!-- speaker -->\n  <path d=\"M120 170h52l70-58v226l-70-58h-52a14 14 0 0 1-14-14v-82a14 14 0 0 1 14-14z\" fill=\"#ffffff\"/>\n  <!-- sound waves -->\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"26\" stroke-linecap=\"round\">\n    <path d=\"M292 178a72 72 0 0 1 0 98\"/>\n    <path d=\"M338 132a136 136 0 0 1 0 190\"/>\n  </g>\n  <!-- sea -->\n  <g fill=\"none\" stroke=\"#3fc1d6\" stroke-width=\"24\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M84 396c28-24 56-24 86 0s58 24 86 0 58-24 86 0 58 24 86 0\"/>\n    <path d=\"M138 446c22-18 44-18 66 0s44 18 66 0 44-18 66 0\"/>\n  </g>\n</svg>\n",
-      "latest": "0.2.2",
+      "latest": "0.2.3",
       "maintainers": [
         "tomerddd"
       ],
@@ -820,12 +820,12 @@
         ],
         "name": "Fusion Marine Audio (Garmin)",
         "requirements": [
-          "fusion-ra==0.2.2"
+          "fusion-ra==0.2.3"
         ],
         "stage": "beta",
         "type": "player"
       },
-      "notes": "### Music Assistant provider\n- **Auto power off:** the stereo is switched off after it has been on for a while without playing anything (15 minutes by default; \"Auto power off (minutes)\" in the main player's settings, 0 keeps it on). Playing means Music Assistant streaming to it, or the stereo reporting its media source as playing; radio and line inputs count as playing whenever the stereo is on.",
+      "notes": "### Music Assistant provider\n- **Auto power off for joined stereos:** another Fusion stereo that joined the group over AirPlay or DLNA (the helm's, say) leaves the group once it has played nothing for the auto power off time, on a timer of its own. It has no power control from here, so leaving the group is its \"off\".",
       "reason": null,
       "reason_url": null,
       "repository": "tomerddd/fusion-ra",
@@ -870,6 +870,16 @@
             "fusion-ra==0.2.2"
           ],
           "tag": "v0.2.2"
+        },
+        "0.2.3": {
+          "commit": "77dda36e76e3cbfef7b3c34cb3e6a65cf3ad4aa6",
+          "content_hash": "6e14d261335e07bb50dd254dc4bacaf640c88dfb957ab61e881b9f4f49b71e86",
+          "folder": "fusion",
+          "released": "2026-12-24T17:01:03Z",
+          "requirements": [
+            "fusion-ra==0.2.3"
+          ],
+          "tag": "v0.2.3"
         }
       }
     },
@@ -1361,6 +1371,49 @@
             "cryptography>=41"
           ],
           "tag": "v0.6.1"
+        }
+      }
+    },
+    "library_enrichment": {
+      "added": "2026-12-24T10:39:50Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n<rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#10564f\"/>\n<path d=\"M14 19v28m9-36v40m9-25v21m9-16v13m9-18v21\" stroke=\"#a7ebd0\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path fill=\"#ffda89\" d=\"m44 5 3.4 9.6L57 18l-9.6 3.4L44 31l-3.4-9.6L31 18l9.6-3.4z\"/>\n</svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "jthrilly"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@jthrilly"
+        ],
+        "description": "Refresh metadata across all library sources after sync. Optionally fill missing track genres from corroborated Last.fm tags.",
+        "documentation": "https://github.com/jthrilly/music-assistant-library-enrichment#readme",
+        "domain": "library_enrichment",
+        "multi_instance": false,
+        "name": "Library Enrichment",
+        "page": {
+          "icon": "mdi-music-box-multiple-outline",
+          "label": "Library enrichment",
+          "scope": "system.manage"
+        },
+        "requirements": [],
+        "stage": "alpha",
+        "support_url": "https://github.com/jthrilly/music-assistant-library-enrichment/issues",
+        "type": "plugin"
+      },
+      "notes": "Library Enrichment is an alpha plugin that refreshes metadata across your Music Assistant library.\n\n- Checks imported artists, albums, tracks, playlists, audiobooks and podcasts after library sync and hourly.\n- Uses Music Assistant’s own metadata providers and freshness rules. Processes up to 100 items per batch by default and queues genre mapping when needed.\n- Shows progress, unresolved tracks and retries in the Library enrichment dashboard.\n\nLast.fm is optional and off by default. If you supply a key and enable online metadata, the plugin sends artist and track details to Last.fm and may look up the album. Automatic genre additions require a separate opt-in.\n\nStart with the normal refresh. A forced refresh can replace existing metadata. Removing the plugin leaves saved library changes in place.\n\nTested with Music Assistant 2.11.1 and a development server. The automated tests simulate Last.fm responses. See the [setup guide](https://github.com/jthrilly/music-assistant-library-enrichment#readme) and [report issues here](https://github.com/jthrilly/music-assistant-library-enrichment/issues).",
+      "reason": null,
+      "reason_url": null,
+      "repository": "jthrilly/music-assistant-library-enrichment",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "ab051e94ca25f9de7e9f40bae3b72a3b8f17312e",
+          "content_hash": "b007a6153a5b546be70a452a771b9b5987dc83d6516d14df0c0de94f6f28d7e8",
+          "folder": "library_enrichment",
+          "released": "2026-12-24T10:38:32Z",
+          "requirements": [],
+          "tag": "v0.1.0"
         }
       }
     },
@@ -3503,7 +3556,7 @@
       "added": "2026-12-15T17:05:43Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 1.563c-.959 0-2 .45-3.134 1.453C5.734 4.017 4.605 5.49 3.506 7.32c-1.088 1.816-1.814 3.515-2.109 4.974-.294 1.462-.134 2.553.36 3.321.536.83 1.51 1.542 2.948 2.05 1.433.504 3.24.773 5.295.773l.759-.013c1.742-.059 3.282-.32 4.536-.76 1.438-.508 2.412-1.22 2.947-2.05.495-.768.655-1.859.36-3.321-.294-1.46-1.02-3.158-2.109-4.974-1.098-1.83-2.227-3.303-3.36-4.304C12.002 2.013 10.96 1.562 10 1.562Z\" stroke=\"#7A55FF\" stroke-width=\"2.5\"/></svg>\n",
-      "latest": "1.10.0",
+      "latest": null,
       "maintainers": [
         "trudenboy"
       ],
@@ -3528,25 +3581,12 @@
         "stage": "experimental",
         "type": "plugin"
       },
-      "notes": "## What's Changed\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/133\n* fix: log silently swallowed errors and document dedicated HTTP sessions by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/135\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/137\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/138\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/139\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/143\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/145\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/147\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/149\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/151\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/153\n* chore(deps): switch ya-passport-auth to 2.2.1 without [ma] extra by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/158\n* fix: adapt Yandex Alice to MA 2.11 plugin_engines API and clean up BLE001 by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/160\n* chore: sync workflow wrappers from ma-provider-tools by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/161\n* chore: remove orphaned ma-server submodule gitlink by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/162\n* chore: release 1.10.0 by @trudenboy in https://github.com/trudenboy/ma-provider-yandex-alice/pull/163\n\n\n**Full Changelog**: https://github.com/trudenboy/ma-provider-yandex-alice/compare/v1.9.0...v1.10.0",
+      "notes": null,
       "reason": null,
       "reason_url": null,
       "repository": "trudenboy/ma-provider-yandex-alice",
       "status": "listed",
-      "versions": {
-        "1.10.0": {
-          "commit": "d77e5a98e4816ca997d9a86b71906c5b0de8a223",
-          "content_hash": "2154e0a27277a696e7c1408839a56392f14ef7b7af03c6f317ec887d58be8647",
-          "folder": "provider",
-          "released": "2026-12-15T10:38:56Z",
-          "requirements": [
-            "ya-passport-auth==2.2.1",
-            "segno==1.6.6",
-            "ya-dialogs-api==2.4.0"
-          ],
-          "tag": "v1.10.0"
-        }
-      }
+      "versions": {}
     },
     "yandex_bridge": {
       "added": "2026-12-19T12:46:20Z",

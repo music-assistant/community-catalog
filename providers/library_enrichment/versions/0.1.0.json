@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-24T17:30:20Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-24T17:32:25Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-24T17:30:40Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-24T17:32:11Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "ab051e94ca25f9de7e9f40bae3b72a3b8f17312e",
+  "content_hash": "b007a6153a5b546be70a452a771b9b5987dc83d6516d14df0c0de94f6f28d7e8",
+  "folder": "library_enrichment",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n<rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#10564f\"/>\n<path d=\"M14 19v28m9-36v40m9-25v21m9-16v13m9-18v21\" stroke=\"#a7ebd0\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path fill=\"#ffda89\" d=\"m44 5 3.4 9.6L57 18l-9.6 3.4L44 31l-3.4-9.6L31 18l9.6-3.4z\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@jthrilly"
+    ],
+    "description": "Refresh metadata across all library sources after sync. Optionally fill missing track genres from corroborated Last.fm tags.",
+    "documentation": "https://github.com/jthrilly/music-assistant-library-enrichment#readme",
+    "domain": "library_enrichment",
+    "multi_instance": false,
+    "name": "Library Enrichment",
+    "page": {
+      "icon": "mdi-music-box-multiple-outline",
+      "label": "Library enrichment",
+      "scope": "system.manage"
+    },
+    "requirements": [],
+    "stage": "alpha",
+    "support_url": "https://github.com/jthrilly/music-assistant-library-enrichment/issues",
+    "type": "plugin"
+  },
+  "notes": "Library Enrichment is an alpha plugin that refreshes metadata across your Music Assistant library.\n\n- Checks imported artists, albums, tracks, playlists, audiobooks and podcasts after library sync and hourly.\n- Uses Music Assistant’s own metadata providers and freshness rules. Processes up to 100 items per batch by default and queues genre mapping when needed.\n- Shows progress, unresolved tracks and retries in the Library enrichment dashboard.\n\nLast.fm is optional and off by default. If you supply a key and enable online metadata, the plugin sends artist and track details to Last.fm and may look up the album. Automatic genre additions require a separate opt-in.\n\nStart with the normal refresh. A forced refresh can replace existing metadata. Removing the plugin leaves saved library changes in place.\n\nTested with Music Assistant 2.11.1 and a development server. The automated tests simulate Last.fm responses. See the [setup guide](https://github.com/jthrilly/music-assistant-library-enrichment#readme) and [report issues here](https://github.com/jthrilly/music-assistant-library-enrichment/issues).",
+  "reading": {
+    "base": null,
+    "read": "2026-12-24T10:41:34Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-24T10:38:32Z",
+  "requirements": [],
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}
