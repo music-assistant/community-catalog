@@ -296,6 +296,8 @@ class Rule(StrEnum):
     HARMS_USER = "harms_user"
     # offers AI assistants tools whose texts do more than describe the tool and report what it did
     STEERS_ASSISTANT = "steers_assistant"
+    # puts more load on online services than the server itself does, such as a library sweep
+    SHARED_LOAD = "shared_load"
     # mainly exists to load providers or lists of sources from outside the catalog
     LOADS_PROVIDERS = "loads_providers"
     # text addressed to whoever or whatever reads the release
