@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-24T04:50:27Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-24T04:50:15Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-24T04:50:15Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-24T04:50:14Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "b39c1c25e143dd140a121535e9a27689b3d5f036",
+  "content_hash": "c5ce58ce38650cc753538539655949887cb6969c92a755e98d1418171f3ca8c2",
+  "folder": "lg_musicflow",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"3\" fill=\"#455a64\"/><circle cx=\"12\" cy=\"15\" r=\"4\" fill=\"#ffffff\"/><circle cx=\"12\" cy=\"15\" r=\"1.6\" fill=\"#455a64\"/><circle cx=\"12\" cy=\"7\" r=\"1.8\" fill=\"#ffffff\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@mightybees76"
+    ],
+    "credits": [
+      "Protocol, playback and H5 streaming work adapted from sidprax/ha-lg-musicflow (MIT)"
+    ],
+    "description": "Native local playback and control for legacy LG Music Flow speakers.",
+    "documentation": "https://github.com/mightybees76/music-assistant-lg-musicflow",
+    "domain": "lg_musicflow",
+    "multi_instance": false,
+    "name": "LG Music Flow",
+    "requirements": [
+      "cryptography>=41"
+    ],
+    "stage": "alpha",
+    "support_url": "https://github.com/mightybees76/music-assistant-lg-musicflow/issues",
+    "type": "player"
+  },
+  "notes": "**Full Changelog**: https://github.com/mightybees76/music-assistant-lg-musicflow/compare/v0.6.0...v0.6.1",
+  "reading": {
+    "base": "0.6.0",
+    "read": "2026-12-24T04:50:46Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-24T04:45:52Z",
+  "requirements": [
+    "cryptography>=41"
+  ],
+  "tag": "v0.6.1",
+  "version": "0.6.1"
+}

@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-24T00:54:04Z",
+  "generated": "2026-12-24T04:50:46Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1313,7 +1313,7 @@
       "added": "2026-12-16T23:43:54Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"3\" fill=\"#455a64\"/><circle cx=\"12\" cy=\"15\" r=\"4\" fill=\"#ffffff\"/><circle cx=\"12\" cy=\"15\" r=\"1.6\" fill=\"#455a64\"/><circle cx=\"12\" cy=\"7\" r=\"1.8\" fill=\"#ffffff\"/></svg>\n",
-      "latest": "0.6.0",
+      "latest": "0.6.1",
       "maintainers": [
         "mightybees76"
       ],
@@ -1336,7 +1336,7 @@
         "support_url": "https://github.com/mightybees76/music-assistant-lg-musicflow/issues",
         "type": "player"
       },
-      "notes": "**Full Changelog**: https://github.com/mightybees76/music-assistant-lg-musicflow/commits/v0.6.0",
+      "notes": "**Full Changelog**: https://github.com/mightybees76/music-assistant-lg-musicflow/compare/v0.6.0...v0.6.1",
       "reason": null,
       "reason_url": null,
       "repository": "mightybees76/music-assistant-lg-musicflow",
@@ -1351,6 +1351,16 @@
             "cryptography>=41"
           ],
           "tag": "v0.6.0"
+        },
+        "0.6.1": {
+          "commit": "b39c1c25e143dd140a121535e9a27689b3d5f036",
+          "content_hash": "c5ce58ce38650cc753538539655949887cb6969c92a755e98d1418171f3ca8c2",
+          "folder": "lg_musicflow",
+          "released": "2026-12-24T04:45:52Z",
+          "requirements": [
+            "cryptography>=41"
+          ],
+          "tag": "v0.6.1"
         }
       }
     },
