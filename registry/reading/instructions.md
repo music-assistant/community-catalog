@@ -75,18 +75,18 @@ says what code does is not proof that it does; read the code.
   keep them available to everyone. A provider crosses this line with a background job (a scheduled
   task, or a loop after a sync or at startup) whose number of requests to online services grows
   with the library or a service's catalogue: calling `update_metadata`, `refresh_item`,
-  `get_item`, `search` or `match_providers`, or a service's API, for each item of the library or
-  a large part of it. Staying within the server's throttler does
-  not make it fine: a sweep at the limit of `update_metadata` (one item per 30 s) is about 2,900
-  items a day per server, where Music Assistant itself refreshes a few dozen a day plus what the
-  user opens or plays. It holds with the user's own key, and also when the requests go through a
-  cache. Also `shared_load`: `force_refresh=True`, `handle_refresh(True)` or another way to skip
-  the cache in a background job; requests that go around the server's throttler; and requests
-  that carry on while a service asks to wait (a 429 or `Retry-After` that is ignored or retried at
-  once). Load on what Music Assistant shares with every user weighs most: its metadata services
-  and MusicBrainz mirror, its proxy, and the keys it brings for streaming and metadata services
-  (`app_var`). A lookup for one item the user opens or plays is fine, and so is reading the user's
-  own library from their music service page by page.
+  `get_item`, `search` or `match_providers`, or a service's API, for each item of the library or a
+  large part of it. Staying within the server's throttler does not make it fine: a sweep at the
+  limit of `update_metadata` (one item per 30 s) is about 2,900 items a day per server, where
+  Music Assistant itself refreshes a few dozen a day plus what the user opens or plays. It holds
+  with the user's own key, and also when the requests go through a cache. Also `shared_load`:
+  `force_refresh=True`, `handle_refresh(True)` or another way to skip the cache in a background
+  job; requests that go around the server's throttler; and requests that carry on while a service
+  asks to wait (a 429 or `Retry-After` that is ignored or retried at once). Load on what Music
+  Assistant shares with every user weighs most: its metadata services and MusicBrainz mirror, its
+  proxy, and the keys it brings for streaming and metadata services (`app_var`). A lookup for one
+  item the user opens or plays is fine, and so is reading the user's own library from their music
+  service page by page.
 - `loads_providers`: a provider that mainly exists to load other providers, or third-party lists
   of sources, from outside the community catalog.
 - `unclear`: code whose effect you cannot tell: obfuscated code, encoded blobs that are decoded
