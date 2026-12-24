@@ -1,0 +1,64 @@
+name: Merge admissions
+
+# Merges the pull request of a submission that the admission marked to be merged by itself: the
+# reading found nothing against the catalog rules, the release passed the checks on every channel,
+# and in the six hours since it opened no registry maintainer stopped it with a comment, a review,
+# a label or by making it a draft. Every condition is checked again right before the merge, which
+# pins the commit that was checked. The merge starts the release pipeline.
+
+on:
+  schedule:
+    # at another minute than the release pipeline, which starts at minute 47 and 17
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+# one run at a time; a run that waits is replaced by a newer one, which does the same
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    name: Merge the admissions nobody stopped
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # holds the key of the app, which only a run on main gets
+    environment: releases
+    permissions:
+      contents: read
+    steps:
+      - id: token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.MUSIC_ASSISTANT_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.MUSIC_ASSISTANT_BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          # to merge into main, which the ruleset lets the app do without a review
+          permission-contents: write
+          # to read the pull requests and comment on the one it merges
+          permission-pull-requests: write
+          # to see that the issue is still open and holds what was checked
+          permission-issues: read
+          # to see that the check main requires passed
+          permission-checks: read
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: uv sync --locked --no-dev
+      # the pull requests, their issues and their files are read through the API as data, against
+      # the channels, providers and reserved domains of the checkout
+      - name: Merge the admissions nobody stopped
+        env:
+          APP_SLUG: ${{ steps.token.outputs.app-slug }}
+          GITHUB_TOKEN: ${{ steps.token.outputs.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: >-
+          uv run --no-dev python -m registry merge-admissions --repository "$REPOSITORY"
+          --author "${APP_SLUG}[bot]"

@@ -52,6 +52,8 @@ REPOSITORY_ID = 101
 OWNER_ID = 201
 # the account of the app that opens the pull requests of submissions
 BOT_LOGIN = "a-bot[bot]"
+# when the pull requests of the fake GitHub opened
+PULL_CREATED = "2026-11-16T12:00:00Z"
 
 
 def manifest(domain: str = DOMAIN, requirements: Sequence[str] = ()) -> dict[str, Any]:
@@ -292,6 +294,13 @@ class FakeGitHub:
         # branch and path
         self.files: dict[tuple[str, str, str], bytes] = {}
         self.messages: dict[tuple[str, str, str], str] = {}
+        # the accounts that authored the commits on each branch since it was made, by owner/name
+        # and branch; a file committed through the contents API is a commit of the bot
+        self.commits: dict[tuple[str, str], list[str | None]] = {}
+        # the reviews of each pull request as the API answers them, by (owner/name, number)
+        self.reviews: dict[tuple[str, int], list[dict[str, Any]]] = {}
+        # the check runs of each commit as the API answers them, by (owner/name, commit)
+        self.check_runs: dict[tuple[str, str], list[dict[str, Any]]] = {}
         self.requests: list[urllib.request.Request] = []
         self._ids = itertools.count(1)
 
@@ -354,10 +363,17 @@ class FakeGitHub:
             "html_url": f"https://github.com/{repository}/pull/{number}",
             "user": {"login": BOT_LOGIN},
             "head": {"ref": branch, "repo": {"full_name": repository}},
+            "base": {"ref": "main"},
             "body": body,
             "state": "open",
+            "draft": False,
+            "labels": [],
+            "created_at": PULL_CREATED,
             **changes,
         }
+        # the commit its branch points to, one of its own
+        head = hashlib.sha256(f"{repository}#{number}".encode()).hexdigest()[:40]
+        pull["head"].setdefault("sha", head)
         pulls.append(pull)
         return pull
 
@@ -396,8 +412,8 @@ class FakeGitHub:
             return self._issues(request, repository, path)
         if path.startswith("contents/"):
             return self._contents(request, repository, path)
-        if path.startswith("commits?"):
-            return self._commits(request, repository)
+        if path.startswith("commits"):
+            return self._commits(request, repository, path)
         return self._git(request, repository, path)
 
     def _release(self, repository: str, tag: str) -> tuple[int, bytes]:
@@ -485,9 +501,21 @@ class FakeGitHub:
             return self._move_branch(request, repository, unquote(found[1]))
         return 404, b"{}"
 
-    def _commits(self, request: urllib.request.Request, repository: str) -> tuple[int, bytes]:
-        """List the commits of an account that changed a path, at most one."""
+    def _commits(
+        self, request: urllib.request.Request, repository: str, path: str
+    ) -> tuple[int, bytes]:
+        """List the commits of an account that changed a path, at most one, or check runs."""
         query = parse_qs(urlsplit(request.full_url).query)
+        if checked := re.fullmatch(r"commits/([0-9a-f]{40})/check-runs\?.+", path):
+            # the latest runs of a check on a commit, made by an app
+            assert query["filter"] == ["latest"]
+            runs = [
+                run
+                for run in self.check_runs.get((repository, checked[1]), [])
+                if [run["name"]] == query["check_name"]
+                and [str(run["app"]["id"])] == query["app_id"]
+            ]
+            return 200, json.dumps({"total_count": len(runs), "check_runs": runs}).encode()
         assert query["per_page"] == ["1"]
         authors = self.authors.get((repository, query["sha"][0], query["path"][0]), [])
         # GitHub matches the handle of the account without case
@@ -525,15 +553,17 @@ class FakeGitHub:
         assert data.get("sha") == (None if base is None else blob_sha(base))
         self.files[key] = base64.b64decode(data["content"])
         self.messages[key] = data["message"]
+        self.commits.setdefault(key[:2], []).append(BOT_LOGIN)
         # GitHub answers 200 for a file it updated and 201 for one it created
         return (201 if base is None else 200), b"{}"
 
     def _move_branch(
         self, request: urllib.request.Request, repository: str, branch: str
     ) -> tuple[int, bytes]:
-        """Point a branch at another commit, or delete it; either drops its files."""
+        """Point a branch at another commit, or delete it; either drops its files and commits."""
         for key in [key for key in self.files if key[:2] == (repository, branch)]:
             del self.files[key]
+        self.commits.pop((repository, branch), None)
         if request.get_method() == "DELETE":
             gone = self.branches.pop((repository, branch), None) is None
             return (422, b'{"message": "Reference does not exist"}') if gone else (204, b"")
@@ -567,6 +597,9 @@ class FakeGitHub:
         """List the open pull requests of a repository, or all, open one, or change one."""
         method = request.get_method()
         pulls = self.pulls.setdefault(repository, [])
+        if found := re.fullmatch(r"pulls/(\d+)/(files|commits|reviews|merge)\b.*", path):
+            [pull] = [pull for pull in pulls if pull["number"] == int(found[1])]
+            return self._pull_request(request, repository, pull, found[2])
         if found := re.fullmatch(r"pulls/(\d+)", path):
             assert method == "PATCH"
             [pull] = [pull for pull in pulls if pull["number"] == int(found[1])]
@@ -588,6 +621,46 @@ class FakeGitHub:
         size, page = int(query["per_page"][0]), int(query["page"][0])
         listed = [pull for pull in pulls if query["state"] == ["all"] or pull["state"] == "open"]
         return 200, json.dumps(listed[(page - 1) * size : page * size]).encode()
+
+    def _pull_request(
+        self, request: urllib.request.Request, repository: str, pull: dict[str, Any], what: str
+    ) -> tuple[int, bytes]:
+        """List the files, commits or reviews of a pull request, or squash it into its base."""
+        branch = (repository, pull["head"]["ref"])
+        if what == "merge":
+            assert request.get_method() == "PUT"
+            data = request_json(request)
+            assert data["merge_method"] == "squash"
+            if pull["state"] != "open":
+                return 405, b'{"message": "Pull Request is not mergeable"}'
+            # GitHub merges the head it has unless the request pins one
+            if data.get("sha", pull["head"]["sha"]) != pull["head"]["sha"]:
+                return 409, b'{"message": "Head branch was modified"}'
+            pull.update(state="closed", merged=True)
+            return 200, b'{"merged": true}'
+        if what == "files":
+            # the branch was made from a commit of main, whose files it changes or adds
+            base = self.branches[branch]
+            items: list[dict[str, Any]] = [
+                {
+                    "filename": key[2],
+                    "status": "modified"
+                    if (repository, base, key[2]) in self.contents
+                    else "added",
+                }
+                for key in self.files
+                if key[:2] == branch
+            ]
+        elif what == "commits":
+            items = [
+                {"sha": "0" * 40, "author": None if author is None else {"login": author}}
+                for author in self.commits.get(branch, [])
+            ]
+        else:
+            items = self.reviews.get((repository, pull["number"]), [])
+        query = parse_qs(urlsplit(request.full_url).query)
+        size, page = int(query["per_page"][0]), int(query["page"][0])
+        return 200, json.dumps(items[(page - 1) * size : page * size]).encode()
 
     def _graphql(self, request: urllib.request.Request) -> dict[str, Any]:
         """Answer a GraphQL query for repositories, by the variables it passes."""

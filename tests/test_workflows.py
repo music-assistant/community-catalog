@@ -63,6 +63,7 @@ def _load(path: Path) -> dict[Any, Any]:
 CLOSE_ISSUES: dict[str, Any] = _load(ROOT / ".github" / "workflows" / "close-issues.yml")
 ADMISSION: dict[str, Any] = _load(ROOT / ".github" / "workflows" / "admission.yml")
 RELEASES: dict[str, Any] = _load(ROOT / ".github" / "workflows" / "releases.yml")
+MERGE_ADMISSIONS: dict[str, Any] = _load(ROOT / ".github" / "workflows" / "merge-admissions.yml")
 JOBS = [
     pytest.param(_load(path), job, id=f"{path.name}:{job}")
     for path in WORKFLOWS
@@ -723,6 +724,57 @@ def test_one_propose_job_runs_per_issue() -> None:
         "cancel-in-progress": False,
     }
     assert [job for job, definition in jobs.items() if "concurrency" in definition] == ["propose"]
+
+
+def test_the_result_says_whether_the_admission_is_merged_by_itself() -> None:
+    """Propose tells the result job whether its pull request is merged by itself."""
+    jobs = ADMISSION["jobs"]
+    result = _step(_steps(jobs["result"]), run="registry check-admission")
+
+    assert jobs["propose"]["outputs"]["automatic"] == "${{ steps.propose.outputs.automatic }}"
+    assert result["env"]["AUTOMATIC"] == "${{ needs.propose.outputs.automatic }}"
+    assert '--automatic "$AUTOMATIC"' in result["run"]
+
+
+def test_admissions_are_merged_every_hour_apart_from_the_release_pipeline() -> None:
+    """The merge runs hourly and by hand, at a minute no run of the release pipeline starts at."""
+    triggers = _on(MERGE_ADMISSIONS)
+    pipeline = {entry["cron"].split()[0] for entry in _on(RELEASES)["schedule"]}
+
+    assert set(triggers) == {"schedule", "workflow_dispatch"}
+    [schedule] = triggers["schedule"]
+    minute, *rest = schedule["cron"].split()
+    assert rest == ["*", "*", "*", "*"]
+    assert minute.isdigit()
+    assert minute not in pipeline
+    assert MERGE_ADMISSIONS["concurrency"] == {
+        "group": "${{ github.workflow }}",
+        "cancel-in-progress": False,
+    }
+
+
+def test_merging_admissions_holds_only_what_the_merge_needs() -> None:
+    """Only main runs it, from its checkout; the token of the app merges, comments and reads."""
+    job = MERGE_ADMISSIONS["jobs"]["merge"]
+    steps = _steps(job)
+    [token] = _app_tokens(job)
+    command = _step(steps, run="registry merge-admissions")
+
+    assert MERGE_ADMISSIONS["permissions"] == {}
+    assert _effective(MERGE_ADMISSIONS, "merge") == {"contents": "read"}
+    assert job["if"] == "github.ref == 'refs/heads/main'"
+    assert job["environment"] == "releases"
+    assert {key: value for key, value in token["with"].items() if key.startswith("permission")} == {
+        "permission-checks": "read",
+        "permission-contents": "write",
+        "permission-issues": "read",
+        "permission-pull-requests": "write",
+    }
+    assert token["id"] == "token"
+    assert command["env"]["GITHUB_TOKEN"] == "${{ steps.token.outputs.token }}"  # noqa: S105
+    assert '--author "${APP_SLUG}[bot]"' in command["run"]
+    checkout = _step(steps, uses="actions/checkout@")
+    assert checkout["with"] == {"persist-credentials": False}
 
 
 def test_admission_reports_also_after_a_failure() -> None:

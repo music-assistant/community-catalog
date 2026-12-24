@@ -74,10 +74,12 @@ your version and keep their settings.
 
 The result of the checks appears as a comment on your issue. When a check fails, fix it, then
 edit the issue, or close and reopen it after a new release. When every check passes, Claude, an
-AI model, reads your release against the rules and describes what it does, and a registry
-maintainer reviews the provider with that reading and decides once about what it does. Once
-merged, the catalog offers that release within minutes, and servers pick it up when they next read
-the catalog, once a day. Closing the issue withdraws the submission.
+AI model, reads your release against the rules and describes what it does. When the reading finds
+nothing against the rules and the release passed the checks on every channel, the provider is
+admitted by itself six hours later, unless a registry maintainer stops it to have a look;
+otherwise a registry maintainer reviews the provider with that reading and decides once about what
+it does. Once merged, the catalog offers that release within minutes, and servers pick it up when
+they next read the catalog, once a day. Closing the issue withdraws the submission.
 
 When the reading holds your release and you fix what it found, publish a new release, then close
 and reopen the issue: reopening runs the checks and the reading on the new release. A comment on

@@ -1,3 +1,4 @@
-# Every change needs the review of a registry maintainer: an admission, a block, and above all
-# the code and the workflows, which run with the tokens of the registry.
+# Every change needs the review of a registry maintainer: an admission (but one the workflow
+# Merge admissions merges by itself, see MAINTAINING.md), a block, and above all the code and the
+# workflows, which run with the tokens of the registry.
 * @music-assistant/core

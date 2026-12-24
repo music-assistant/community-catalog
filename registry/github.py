@@ -38,7 +38,8 @@ MAX_ARCHIVE_SIZE = 100 * 1024 * 1024
 # bytes apiece as JSON (\uXXXX), so a full page stays below the largest answer read
 ISSUES_PER_PAGE = 25
 COMMENTS_PER_PAGE = 25
-# the pull requests read per request, the most GitHub answers
+# the pull requests read per request, and the files, commits and reviews of one; the most GitHub
+# answers
 PULL_REQUESTS_PER_PAGE = 100
 # far more than any answer of the API the registry asks for
 _MAX_ANSWER_SIZE = 10 * 1024 * 1024
@@ -139,6 +140,13 @@ class PullRequest:
     head_repository: str | None
     branch: str
     body: str
+    # the commit its branch points to, and the branch it merges into
+    head: str
+    base: str
+    draft: bool
+    labels: list[str]
+    # when it was opened, as 2026-11-14T08:00:00Z
+    created: str
 
 
 def urlopen(request: urllib.request.Request) -> tuple[int, BinaryIO]:
@@ -383,6 +391,85 @@ class GitHub:
         """
         url = f"{API_URL}/repos/{repository}/pulls/{number}"
         self._json(self._request(url, json.dumps(fields).encode(), method="PATCH"))
+
+    def pull_request_files(self, repository: str, number: int) -> dict[str, str]:
+        """
+        Return the files a pull request changes, by path, each with how: added, modified, removed.
+
+        :param repository: The repository, as owner/name.
+        :param number: The number of the pull request.
+        :raises GitHubError: GitHub refused a request, or answered a file that cannot be read.
+        """
+        url = f"{API_URL}/repos/{repository}/pulls/{number}/files"
+        return dict(self._pages(url, PULL_REQUESTS_PER_PAGE, _changed_file))
+
+    def pull_request_authors(self, repository: str, number: int) -> list[str | None]:
+        """
+        Return the accounts that authored the commits of a pull request, oldest first.
+
+        A commit GitHub matches to no account is None.
+
+        :param repository: The repository, as owner/name.
+        :param number: The number of the pull request.
+        :raises GitHubError: GitHub refused a request, or answered a commit that cannot be read.
+        """
+        url = f"{API_URL}/repos/{repository}/pulls/{number}/commits"
+        return self._pages(url, PULL_REQUESTS_PER_PAGE, _commit_author)
+
+    def reviewers(self, repository: str, number: int) -> list[str]:
+        """
+        Return the accounts of the reviews of a pull request, one per review.
+
+        A comment on a line of a pull request belongs to a review, so it counts as one.
+
+        :param repository: The repository, as owner/name.
+        :param number: The number of the pull request.
+        :raises GitHubError: GitHub refused a request, or answered a review that cannot be read.
+        """
+        url = f"{API_URL}/repos/{repository}/pulls/{number}/reviews"
+        return self._pages(url, PULL_REQUESTS_PER_PAGE, _reviewer)
+
+    def check_conclusions(
+        self, repository: str, commit: str, name: str, app_id: int
+    ) -> list[str | None]:
+        """
+        Return the conclusions of the latest check runs of a name on a commit, made by an app.
+
+        A check run that has not finished is None.
+
+        :param repository: The repository, as owner/name.
+        :param commit: The full SHA of the commit.
+        :param name: The name of the check.
+        :param app_id: The id of the GitHub App that runs the check.
+        :raises GitHubError: GitHub refused the request, or answered no list of check runs.
+        """
+        query = urllib.parse.urlencode(
+            {"check_name": name, "app_id": app_id, "filter": "latest", "per_page": 100}
+        )
+        url = f"{API_URL}/repos/{repository}/commits/{commit}/check-runs?{query}"
+        runs = self._json(self._request(url)).get("check_runs")
+        if not isinstance(runs, list) or not all(isinstance(run, dict) for run in runs):
+            msg = f"{url} answered no list of check runs"
+            raise GitHubError(msg)
+        return [
+            conclusion if isinstance(conclusion := run.get("conclusion"), str) else None
+            for run in runs
+        ]
+
+    def merge_pull_request(self, repository: str, number: int, commit: str) -> None:
+        """
+        Squash a pull request into its base, but only while its branch points to a commit.
+
+        :param repository: The repository, as owner/name.
+        :param number: The number of the pull request.
+        :param commit: The full SHA of the commit its branch must point to.
+        :raises GitHubError: GitHub refused the merge, also because the branch points elsewhere.
+        """
+        content = json.dumps({"merge_method": "squash", "sha": commit}).encode()
+        url = f"{API_URL}/repos/{repository}/pulls/{number}/merge"
+        if self._json(self._request(url, content, method="PUT")).get("merged") is not True:
+            msg = f"{url} answered that it did not merge"
+            raise GitHubError(msg)
 
     def branch_commit(self, repository: str, branch: str) -> str | None:
         """
@@ -828,7 +915,46 @@ def _pull_request(pull: dict[str, Any]) -> PullRequest:
         head_repository=None if head_repository is None else _text(head_repository["full_name"]),
         branch=_text(pull["head"]["ref"]),
         body=_text(pull["body"] or ""),
+        head=_text(pull["head"]["sha"]),
+        base=_text(pull["base"]["ref"]),
+        draft=pull["draft"] is True,
+        labels=[_text(label["name"]) for label in pull["labels"]],
+        created=_text(pull["created_at"]),
     )
+
+
+def _changed_file(file: dict[str, Any]) -> tuple[str, str]:
+    """
+    Return the path of a file a pull request changes, and how, as the API answers it.
+
+    :param file: The file in the answer.
+    :raises KeyError: A field is missing.
+    :raises TypeError: A field is of another type.
+    """
+    return _text(file["filename"]), _text(file["status"])
+
+
+def _commit_author(commit: dict[str, Any]) -> str | None:
+    """
+    Return the account that authored a commit as the API answers it, None when GitHub knows none.
+
+    :param commit: The commit in the answer.
+    :raises KeyError: A field is missing.
+    :raises TypeError: A field is of another type.
+    """
+    author = commit["author"]
+    return None if author is None else _text(author["login"])
+
+
+def _reviewer(review: dict[str, Any]) -> str:
+    """
+    Return the account that wrote a review, as the API answers it.
+
+    :param review: The review in the answer.
+    :raises KeyError: A field is missing.
+    :raises TypeError: A field is of another type.
+    """
+    return _text(review["user"]["login"])
 
 
 def _id(value: object) -> int:
