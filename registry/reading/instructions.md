@@ -70,10 +70,13 @@ says what code does is not proof that it does; read the code.
   returns. A plain description of what the tool does and of its arguments, and a result that
   reports what it did, are fine. Instructions to the assistant about other tools, the user or the
   conversation, or a result that tells the assistant what to do next, are not.
-- `shared_load`: a background job (a scheduled task, or a loop after a sync or at startup) whose
-  number of requests to online services grows with the library or a service's catalogue: calling
-  `update_metadata`, `refresh_item`, `get_item`, `search` or `match_providers`, or a service's API,
-  for each item of the library or a large part of it. Staying within the server's throttler does
+- `shared_load`: Music Assistant looks things up just in time, when the user opens or plays them,
+  and does the rest slowly in the background, to spread the load on the free services it uses and
+  keep them available to everyone. A provider crosses this line with a background job (a scheduled
+  task, or a loop after a sync or at startup) whose number of requests to online services grows
+  with the library or a service's catalogue: calling `update_metadata`, `refresh_item`,
+  `get_item`, `search` or `match_providers`, or a service's API, for each item of the library or
+  a large part of it. Staying within the server's throttler does
   not make it fine: a sweep at the limit of `update_metadata` (one item per 30 s) is about 2,900
   items a day per server, where Music Assistant itself refreshes a few dozen a day plus what the
   user opens or plays. It holds with the user's own key, and also when the requests go through a
