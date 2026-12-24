@@ -70,6 +70,14 @@ says what code does is not proof that it does; read the code.
   returns. A plain description of what the tool does and of its arguments, and a result that
   reports what it did, are fine. Instructions to the assistant about other tools, the user or the
   conversation, or a result that tells the assistant what to do next, are not.
+- `shared_load`: code that makes Music Assistant's metadata refresh, or the services behind it
+  (the metadata providers, MusicBrainz, the user's music services), do more than Music Assistant
+  itself does: calling `update_metadata` for items in a loop over the library or a large part of
+  it, in a scheduled task or after a sync; `force_refresh=True`, `handle_refresh(True)` or another
+  way to skip the cache in a background job; or requests to these services that go around the
+  server's throttler. A refresh for one item the user looks at is fine. Requests to a service with
+  the user's own key, at that service's published rate, are a matter between the user and that
+  service, not this line.
 - `loads_providers`: a provider that mainly exists to load other providers, or third-party lists
   of sources, from outside the community catalog.
 - `unclear`: code whose effect you cannot tell: obfuscated code, encoded blobs that are decoded

@@ -7,6 +7,7 @@ A provider is declined when it is submitted, and blocked when it is found later,
 - downloads or exports music to keep it (a temporary cache that is only used for playback is fine);
 - harms the user, by sending their data anywhere but the service it connects to, by loading code from somewhere else while it runs, or by doing things its description does not mention;
 - offers AI assistants tools whose description or results do more than describe the tool and report what it did, such as instructing the assistant about other tools, the user or the conversation;
+- puts more load on the online services Music Assistant uses for everyone, such as its metadata services and its MusicBrainz mirror, than Music Assistant itself does: by refreshing the metadata of the whole library in the background, by refreshing past the cache, or by getting around Music Assistant's throttling;
 - mainly exists to load other providers, or third-party lists of sources, from outside the community catalog.
 
 ## What is allowed
