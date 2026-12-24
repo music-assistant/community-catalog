@@ -1,0 +1,58 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-24T22:50:25Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-24T22:50:26Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-24T22:50:28Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-24T22:50:23Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "209918c0c72b4db1fadef51dc131b0cfc8b79a38",
+  "content_hash": "579a45df09f273083955aecc887a4147ba33b94320d669fa36222a2715ac65f6",
+  "folder": "fusion",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <defs>\n    <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#0d4a73\"/>\n      <stop offset=\"1\" stop-color=\"#082c47\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#bg)\"/>\n  <!-- speaker -->\n  <path d=\"M120 170h52l70-58v226l-70-58h-52a14 14 0 0 1-14-14v-82a14 14 0 0 1 14-14z\" fill=\"#ffffff\"/>\n  <!-- sound waves -->\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"26\" stroke-linecap=\"round\">\n    <path d=\"M292 178a72 72 0 0 1 0 98\"/>\n    <path d=\"M338 132a136 136 0 0 1 0 190\"/>\n  </g>\n  <!-- sea -->\n  <g fill=\"none\" stroke=\"#3fc1d6\" stroke-width=\"24\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M84 396c28-24 56-24 86 0s58 24 86 0 58-24 86 0 58 24 86 0\"/>\n    <path d=\"M138 446c22-18 44-18 66 0s44 18 66 0 44-18 66 0\"/>\n  </g>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@tomerddd"
+    ],
+    "depends_on": "airplay",
+    "description": "Control Fusion Marine Audio stereos, a Garmin brand (Apollo MS-RA770 and family), over an NMEA 2000 network gateway on your LAN. Each zone of the stereo is a player of its own with its own volume, grouped with the main zone, and other speakers can join that group over AirPlay. Power, source, transport and now-playing for the stereo's own sources. Audio plays through the stereo's own AirPlay receiver. Talks only to your gateway. Not affiliated with Garmin.",
+    "documentation": "https://github.com/tomerddd/fusion-ra#music-assistant-provider",
+    "domain": "fusion",
+    "mdns_discovery": [
+      "_airplay._tcp.local."
+    ],
+    "name": "Fusion Marine Audio (Garmin)",
+    "requirements": [
+      "fusion-ra==0.2.4"
+    ],
+    "stage": "beta",
+    "type": "player"
+  },
+  "notes": "### Music Assistant provider\n- **Zones switch off and on.** A zone reads as off when the stereo is off or its level is 0, instead\n  of always on. Switching a zone off remembers its level and sets it to 0; switching it on restores\n  the level, and switches the stereo on if it is off (its other zones with a level come back too:\n  the stereo has one power switch).\n- **Fixed:** switching the stereo off from Music Assistant while it played in several zones silenced\n  a zone, moved the music to that zone's queue and left the stereo on (\"does not support group\n  commands\"). The zones no longer take over from the main zone when it goes off.\n- **Fixed:** a zone could come back silent after the stereo was switched off and on, because\n  ungrouping at power off set it to 0. Zones keep their levels through off and on.",
+  "reading": {
+    "base": "0.2.3",
+    "read": "2026-12-24T22:50:56Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-24T22:31:16Z",
+  "requirements": [
+    "fusion-ra==0.2.4"
+  ],
+  "tag": "v0.2.4",
+  "version": "0.2.4"
+}

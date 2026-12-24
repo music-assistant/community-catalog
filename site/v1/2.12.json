@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-24T20:35:48Z",
+  "generated": "2026-12-24T22:50:56Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -803,7 +803,7 @@
       "added": "2026-12-21T18:24:20Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <defs>\n    <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#0d4a73\"/>\n      <stop offset=\"1\" stop-color=\"#082c47\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#bg)\"/>\n  <!-- speaker -->\n  <path d=\"M120 170h52l70-58v226l-70-58h-52a14 14 0 0 1-14-14v-82a14 14 0 0 1 14-14z\" fill=\"#ffffff\"/>\n  <!-- sound waves -->\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"26\" stroke-linecap=\"round\">\n    <path d=\"M292 178a72 72 0 0 1 0 98\"/>\n    <path d=\"M338 132a136 136 0 0 1 0 190\"/>\n  </g>\n  <!-- sea -->\n  <g fill=\"none\" stroke=\"#3fc1d6\" stroke-width=\"24\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M84 396c28-24 56-24 86 0s58 24 86 0 58-24 86 0 58 24 86 0\"/>\n    <path d=\"M138 446c22-18 44-18 66 0s44 18 66 0 44-18 66 0\"/>\n  </g>\n</svg>\n",
-      "latest": "0.2.3",
+      "latest": "0.2.4",
       "maintainers": [
         "tomerddd"
       ],
@@ -820,27 +820,17 @@
         ],
         "name": "Fusion Marine Audio (Garmin)",
         "requirements": [
-          "fusion-ra==0.2.3"
+          "fusion-ra==0.2.4"
         ],
         "stage": "beta",
         "type": "player"
       },
-      "notes": "### Music Assistant provider\n- **Auto power off for joined stereos:** another Fusion stereo that joined the group over AirPlay or DLNA (the helm's, say) leaves the group once it has played nothing for the auto power off time, on a timer of its own. It has no power control from here, so leaving the group is its \"off\".",
+      "notes": "### Music Assistant provider\n- **Zones switch off and on.** A zone reads as off when the stereo is off or its level is 0, instead\n  of always on. Switching a zone off remembers its level and sets it to 0; switching it on restores\n  the level, and switches the stereo on if it is off (its other zones with a level come back too:\n  the stereo has one power switch).\n- **Fixed:** switching the stereo off from Music Assistant while it played in several zones silenced\n  a zone, moved the music to that zone's queue and left the stereo on (\"does not support group\n  commands\"). The zones no longer take over from the main zone when it goes off.\n- **Fixed:** a zone could come back silent after the stereo was switched off and on, because\n  ungrouping at power off set it to 0. Zones keep their levels through off and on.",
       "reason": null,
       "reason_url": null,
       "repository": "tomerddd/fusion-ra",
       "status": "listed",
       "versions": {
-        "0.1.3": {
-          "commit": "5d16e0ff49fb478718c4007e2465232de5782a2d",
-          "content_hash": "cbc890ce374deceec4bd28f92e8f955dfa939490e5ee5ef6f98a5f849b12654d",
-          "folder": "fusion",
-          "released": "2026-12-22T01:24:47Z",
-          "requirements": [
-            "fusion-ra==0.1.2"
-          ],
-          "tag": "v0.1.3"
-        },
         "0.2.0": {
           "commit": "e61e00c359280d31b6ef2b217f621bedb1363e9c",
           "content_hash": "47a04f966b399974b416adb90ae0b7430fb863dec4652d3ea9eab58be454387c",
@@ -880,6 +870,16 @@
             "fusion-ra==0.2.3"
           ],
           "tag": "v0.2.3"
+        },
+        "0.2.4": {
+          "commit": "209918c0c72b4db1fadef51dc131b0cfc8b79a38",
+          "content_hash": "579a45df09f273083955aecc887a4147ba33b94320d669fa36222a2715ac65f6",
+          "folder": "fusion",
+          "released": "2026-12-24T22:31:16Z",
+          "requirements": [
+            "fusion-ra==0.2.4"
+          ],
+          "tag": "v0.2.4"
         }
       }
     },
