@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-24T10:39:50Z",
+  "admission_reading": {
+    "content_hash": "b007a6153a5b546be70a452a771b9b5987dc83d6516d14df0c0de94f6f28d7e8",
+    "read": "2026-12-24T10:41:34Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "library_enrichment",
+  "folder": "library_enrichment",
+  "owner_id": 1387940,
+  "repository": "jthrilly/music-assistant-library-enrichment",
+  "repository_id": 1509891619
+}
