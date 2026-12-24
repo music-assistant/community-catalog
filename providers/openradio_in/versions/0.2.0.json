@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-24T11:50:21Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-24T11:50:25Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-24T11:50:28Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-24T11:50:29Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "c11d24a7056ddb780e89ab788acf2f247038d442",
+  "content_hash": "79d9b063b3b8d2e34b020eb74d2ff90a9d917243b67ea5588628fc65fbbe4774",
+  "folder": "openradio_in",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <defs>\n    <clipPath id=\"tile\">\n      <rect width=\"24\" height=\"24\" rx=\"5\"/>\n    </clipPath>\n  </defs>\n  <g clip-path=\"url(#tile)\">\n    <rect width=\"24\" height=\"24\" fill=\"#ff9933\"/>\n    <rect y=\"19\" width=\"24\" height=\"5\" fill=\"#138808\"/>\n    <g fill=\"none\" stroke=\"#1f2933\" stroke-width=\"1.7\" stroke-linecap=\"round\">\n      <path d=\"M9.17 7.17A4 4 0 0 0 9.17 12.83\"/>\n      <path d=\"M14.83 7.17A4 4 0 0 1 14.83 12.83\"/>\n      <path d=\"M7.05 5.05A7 7 0 0 0 7.05 14.95\"/>\n      <path d=\"M16.95 5.05A7 7 0 0 1 16.95 14.95\"/>\n      <path d=\"M12 12v6M9.5 18h5\"/>\n    </g>\n    <circle cx=\"12\" cy=\"10\" r=\"1.8\" fill=\"#1f2933\"/>\n  </g>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@Kedharnadh"
+    ],
+    "description": "Curated Indian radio stations from OpenRadio-IN, browsable by language, state, and genre.",
+    "documentation": "https://github.com/Kedharnadh/ma-provider-openradio-in#readme",
+    "domain": "openradio_in",
+    "icon": "radio",
+    "multi_instance": false,
+    "name": "OpenRadio IN",
+    "provides": [
+      "radio"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "music"
+  },
+  "notes": "Add a provider icon for the Music Assistant Marketplace and fix language-based station browsing.\n\n- Add \\icon.svg\\, \\icon_dark.svg\\, and \\icon_monochrome.svg\\ plus an MDI \\icon\\ fallback in the manifest\n- Split comma-separated language values so multi-language stations appear under every language they broadcast in (37 language folders from the live catalog)\n- Populate \\metadata.languages\\ on radio items\n- Update tests and README",
+  "reading": {
+    "base": "0.1.0",
+    "read": "2026-12-24T11:50:51Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-24T11:07:56Z",
+  "requirements": [],
+  "tag": "v0.2.0",
+  "version": "0.2.0"
+}
