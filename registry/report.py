@@ -76,8 +76,8 @@ RULES = {
         "and report what it did"
     ),
     Rule.SHARED_LOAD: (
-        "put more load on the online services Music Assistant uses for everyone than Music "
-        "Assistant itself does"
+        "put more load on online services than Music Assistant itself does, such as a "
+        "background job whose requests grow with the library"
     ),
     Rule.LOADS_PROVIDERS: (
         "mainly exist to load other providers, or lists of sources, from outside the community "
