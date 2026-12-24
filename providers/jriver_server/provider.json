@@ -1,0 +1,15 @@
+{
+  "added": "2026-12-24T23:26:55Z",
+  "admission_reading": {
+    "content_hash": "e5960a1b1edb39fa12b98a1f0add20a0bdb9398501889a127e47a061d55bf7aa",
+    "read": "2026-12-24T23:28:44Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "jriver_server",
+  "folder": "providers/jriver_server",
+  "owner_id": 71912154,
+  "repository": "sjhilton1978/music-assistant-jriver",
+  "repository_id": 1510714885,
+  "tag_prefix": "jriver_server-"
+}
