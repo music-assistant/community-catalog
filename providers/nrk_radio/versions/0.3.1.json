@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-25T17:49:55Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-25T17:49:50Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-25T17:49:56Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-25T17:50:01Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "bf0701b10bfb48cae2268ae6d7342c1ae24e1c00",
+  "content_hash": "47a6539ea2984869deb0ab22ab5c077cf7216a358040dca1d82822ed01fd2c95",
+  "folder": "nrk_radio",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@fyksen"
+    ],
+    "description": "Stream podcasts from NRK, and optionally sync favourites and listening progress from your NRK account.",
+    "documentation": "https://github.com/fyksen/ma-provider-nrk#readme",
+    "domain": "nrk_radio",
+    "icon": "podcast",
+    "multi_instance": true,
+    "name": "NRK Radio",
+    "provides": [
+      "podcast"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "music"
+  },
+  "notes": "Two fixes for households running more than one NRK account, and the listening progress in episode listings. 🎄\n\n## Fixed: accounts mixing each other's sessions\n\nNRK's session endpoint answers with auth cookies of its own, and on Music Assistant's shared HTTP session the cookie jar carried them from one account's calls into the next account's. Adding a second account would verify as the first: the new instance stored the first user's name and id with the second user's cookie, and synced the first user's favourites and progress instead.\n\n- Every account now gets a private HTTP session whose empty cookie jar keeps other accounts' cookies out.\n- An identity stored from a contaminated verification **corrects itself on the next load** — the session proves whose account it is, and the stored id and name follow it. No reconfiguration needed.\n- The setup flow now names the common paste mistakes (several values pasted together, or the row next to the cookie) instead of reporting them as a rejected cookie.\n\n## Added: episode listings show the account's listening progress\n\nEpisode listings now mark episodes as played, and show how far the account got, from NRK's own listening history — the way NRK's apps show them. Each instance reads its own account's progress, so a household's instances each reflect their user's history. Music Assistant's own play history still applies on top, per user, wherever it is newer.\n\n## Per-user listings and plays\n\nA podcast that both accounts follow is served by one account's instance, so its listing shows that account's marks. To keep the whole experience per person, make each instance visible only to its own user (**Settings → Music sources → the instance → owner and private sharing**) — each user's listings, plays and resume points then follow their own account. The README documents all of this, including that NRK keeps one login per browser and how to keep several accounts signed in side by side.\n\nSee [CHANGELOG.md](https://github.com/fyksen/ma-provider-nrk/blob/main/CHANGELOG.md) for the full changelog, and the [README](https://github.com/fyksen/ma-provider-nrk#readme) for setup instructions.\n\nGod jul fortsatt! 🎅",
+  "reading": {
+    "base": "0.3.0",
+    "read": "2026-12-25T17:50:37Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-25T17:48:12Z",
+  "requirements": [],
+  "tag": "v0.3.1",
+  "version": "0.3.1"
+}
