@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-25T09:06:19Z",
+  "admission_reading": {
+    "content_hash": "5dc7b85dc33aadb54ef701534ab450c61688f6438948c96d7cac87232ef760ae",
+    "read": "2026-12-25T09:08:16Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "swipe_remote",
+  "folder": "swipe_remote",
+  "owner_id": 47187931,
+  "repository": "Blacksoul87/ma-swipe-remote",
+  "repository_id": 1511156746
+}
