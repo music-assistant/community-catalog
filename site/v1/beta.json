@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-25T13:11:37Z",
+  "generated": "2026-12-25T13:25:45Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -3305,6 +3305,53 @@
           "released": "2026-12-20T17:59:53Z",
           "requirements": [],
           "tag": "v0.5.0"
+        }
+      }
+    },
+    "swipe_remote": {
+      "added": "2026-12-25T09:06:19Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"#03a9f4\" d=\"M10 9a1 1 0 0 1 1-1 1 1 0 0 1 1 1v4.47l1.21.13 4.94 2.19c.53.24.85.77.85 1.35v4.36c-.03.82-.68 1.47-1.5 1.5H11c-.38 0-.74-.15-1-.43l-4.9-4.2.74-.77c.19-.21.46-.32.74-.32h.22L10 19V9m1-4a4 4 0 0 1 4 4c0 1.5-.8 2.77-2 3.46v-1.22c.61-.55 1-1.35 1-2.24a3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .89.39 1.69 1 2.24v1.22C7.8 11.77 7 10.5 7 9a4 4 0 0 1 4-4M11 1l3 3h-2v0H10V4H8l3-3z\"/></svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "Blacksoul87"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@Blacksoul87"
+        ],
+        "description": "A touch remote page: swipe up or down on the cover to change the volume of any player or group.",
+        "documentation": "https://github.com/Blacksoul87/ma-swipe-remote",
+        "domain": "swipe_remote",
+        "icon": "mdi-gesture-swipe-vertical",
+        "multi_instance": false,
+        "name": "Swipe Remote",
+        "page": {
+          "icon": "mdi-gesture-swipe-vertical",
+          "label": "Swipe remote",
+          "scope": "players.control"
+        },
+        "provides": [
+          "fun"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "support_url": "https://github.com/Blacksoul87/ma-swipe-remote/issues",
+        "type": "plugin"
+      },
+      "notes": "First release of Swipe Remote: a touch remote page for Music Assistant. Swipe up or down on the cover to change the volume of any player or group; play/pause, previous, next and mute. Requires Music Assistant 2.11 or newer.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "Blacksoul87/ma-swipe-remote",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "f65c07a0adbd9b0e98d17d9851c6e2b9de35227b",
+          "content_hash": "5dc7b85dc33aadb54ef701534ab450c61688f6438948c96d7cac87232ef760ae",
+          "folder": "swipe_remote",
+          "released": "2026-12-25T09:05:21Z",
+          "requirements": [],
+          "tag": "0.1.0"
         }
       }
     },
