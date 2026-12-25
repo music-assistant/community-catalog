@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-25T05:33:28Z",
+  "generated": "2026-12-25T08:50:24Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -452,7 +452,7 @@
       "added": "2026-12-21T11:48:29Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\"><rect x=\"24\" y=\"144\" width=\"464\" height=\"208\" rx=\"24\" fill=\"#2b2f36\"/><rect x=\"64\" y=\"196\" width=\"176\" height=\"44\" rx=\"6\" fill=\"#4fc3f7\"/><rect x=\"64\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"120\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"176\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"58\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"44\" fill=\"#3a3f48\"/><rect x=\"384\" y=\"204\" width=\"8\" height=\"26\" rx=\"4\" fill=\"#e6e9ee\"/><rect x=\"56\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/><rect x=\"400\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/></svg>\n",
-      "latest": "0.2.0",
+      "latest": "0.2.1",
       "maintainers": [
         "johnnyh1975"
       ],
@@ -482,7 +482,7 @@
         "support_url": "https://github.com/johnnyh1975/ma-denon-avr/issues",
         "type": "player"
       },
-      "notes": "Receiver settings in Music Assistant, after the example of Yamaha MusicCast.\n\n- **Receiver settings as player options** on the receiver's player: speaker preset, Cinema EQ, Center Spread, Dialog Enhancer, Neural:X, loudness management, subwoofer, LFE and Bass Sync levels, Dirac Live filter and HDMI output. The receiver reports them over telnet: turn on \"Instant updates over telnet\" to see them. A setting shows once the receiver reports it.\n- **The current decoder** (for example Dolby Atmos or Multi Ch In) shows as information on the receiver's player.\n- **Switch zones automatically** (advanced setting of the receiver's player): turn it off and the provider never switches a zone off or to another input by itself.\n- **Volume 100 is 0 dB, not +18 dB.** 0..100 now spreads over -80 dB up to the reference level. The advanced setting \"Volume at 100\" of each zone raises that up to +18 dB. The numbers in Music Assistant no longer equal the receiver's display (80 on the receiver is now 100). New announcement defaults suit the new scale; levels already set stay as they are.\n- **Grouped and switched to the TV**: as a member of another player's group, the receiver's player leaves the group when its zone goes from the network to the TV; the group plays on.\n- More robust connections: telnet opens only once a receiver is accepted (no second session for a second address); a receiver whose players are all switched off is not kept connected; a receiver at a new address is found even when nothing polled the old one; unload no longer waits for a slow SSDP search, and an SSDP error no longer stops the manual addresses; a zone is hidden only after a successful read or by the zone count the receiver reports.\n- Tests: a stand-in receiver that logs every command, and tests of the telnet connection.\n\nTested in the test suite (112 tests) against Music Assistant server e57ec8e and its dev branch. Not yet tested on a receiver: the receiver settings need telnet, so please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
+      "notes": "Fixes for announcements, the input for playback and music in Zone 2 and Zone 3.\n\n**Changed default**\n- **Zone 2 and Zone 3 stream in FLAC** (\"Lossless, compressed\") instead of WAV. Several devices with HEOS end an endless WAV stream after 2 GiB, two to three hours of music. The sound is the same. A quality you picked yourself stays; to go back, set \"Playback quality\" of the zone to \"Lossless, uncompressed\".\n\n**Announcements**\n- After an announcement on the receiver's player, music that Zone 2 or Zone 3 played by itself goes on. It used to end.\n- After an announcement while the receiver was on the TV or another input, the receiver goes back to that input. It used to stay on AirPlay.\n- An announcement to a zone on the turntable or the TV starts at once instead of after 10 seconds.\n- A grouped zone is no longer switched off and on again during a long announcement.\n\n**Playback**\n- \"Music plays in\" and \"Input for playback\" also work when the zone is already on, for example on the TV or the turntable. They used to work only from standby.\n- Zone 3 takes over from Zone 2 cleanly (and the other way round), also when the zones are set to do nothing.\n- With telnet on, the end of a stream in Zone 2 or Zone 3 is noticed as fast as without it.\n- Music in a zone stops when its player is switched off or the provider reloads, instead of playing on with nothing to stop it.\n- Network inputs are recognised when they were renamed on the receiver, and \"NET/USB\" counts as one.\n\n**Volume and connection**\n- Volume up and down no longer stick at some levels in Zone 2 and Zone 3.\n- A host name under \"Receivers by IP address\" now works for playback in Zone 2 and Zone 3 too.\n- A receiver that is still booting is asked again instead of showing up as a new player.\n- A receiver that is offline slows down other players less.\n\nTested in the test suite (135 tests, with Music Assistant's own announcement and queue code) against Music Assistant server e57ec8e and its dev branch. Not yet tested on a receiver, so please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
       "reason": null,
       "reason_url": null,
       "repository": "johnnyh1975/ma-denon-avr",
@@ -503,6 +503,22 @@
             "ifaddr>=0.2.0"
           ],
           "tag": "v0.2.0"
+        },
+        "0.2.1": {
+          "commit": "8434e070d8ddb498cb0e8d19a4f664d8a86d9cd9",
+          "content_hash": "92b3bd46777ab6634b275906525ec2f0a90ba1ec0a2f8a14f3038bfd2e6859c6",
+          "folder": "denon_avr",
+          "released": "2026-12-25T08:26:46Z",
+          "requirements": [
+            "asyncstdlib>=3.10.2",
+            "async-upnp-client>=0.49.1",
+            "attrs>=21.2.0",
+            "defusedxml>=0.7.1",
+            "ftfy>=6.1.1",
+            "httpx>=0.23.1",
+            "ifaddr>=0.2.0"
+          ],
+          "tag": "v0.2.1"
         }
       }
     },

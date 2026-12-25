@@ -1,0 +1,72 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-25T08:49:50Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-25T08:49:55Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-25T08:49:46Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-25T08:49:45Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "8434e070d8ddb498cb0e8d19a4f664d8a86d9cd9",
+  "content_hash": "92b3bd46777ab6634b275906525ec2f0a90ba1ec0a2f8a14f3038bfd2e6859c6",
+  "folder": "denon_avr",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\"><rect x=\"24\" y=\"144\" width=\"464\" height=\"208\" rx=\"24\" fill=\"#2b2f36\"/><rect x=\"64\" y=\"196\" width=\"176\" height=\"44\" rx=\"6\" fill=\"#4fc3f7\"/><rect x=\"64\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"120\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"176\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"58\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"44\" fill=\"#3a3f48\"/><rect x=\"384\" y=\"204\" width=\"8\" height=\"26\" rx=\"4\" fill=\"#e6e9ee\"/><rect x=\"56\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/><rect x=\"400\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@johnnyh1975"
+    ],
+    "credits": [
+      "[denonavr](https://github.com/ol-iver/denonavr) (MIT), shipped in _vendor/ with the ifaddr change of its pull request 412",
+      "[async_upnp_client](https://github.com/StevenLooman/async_upnp_client) for the media renderer of the zones"
+    ],
+    "description": "Control Denon and Marantz AV receivers: power, volume, input, sound mode and sound settings, next to AirPlay playback.",
+    "documentation": "https://github.com/johnnyh1975/ma-denon-avr#readme",
+    "domain": "denon_avr",
+    "multi_instance": false,
+    "name": "Denon & Marantz AVR",
+    "requirements": [
+      "asyncstdlib>=3.10.2",
+      "async-upnp-client>=0.49.1",
+      "attrs>=21.2.0",
+      "defusedxml>=0.7.1",
+      "ftfy>=6.1.1",
+      "httpx>=0.23.1",
+      "ifaddr>=0.2.0"
+    ],
+    "stage": "beta",
+    "support_url": "https://github.com/johnnyh1975/ma-denon-avr/issues",
+    "type": "player"
+  },
+  "notes": "Fixes for announcements, the input for playback and music in Zone 2 and Zone 3.\n\n**Changed default**\n- **Zone 2 and Zone 3 stream in FLAC** (\"Lossless, compressed\") instead of WAV. Several devices with HEOS end an endless WAV stream after 2 GiB, two to three hours of music. The sound is the same. A quality you picked yourself stays; to go back, set \"Playback quality\" of the zone to \"Lossless, uncompressed\".\n\n**Announcements**\n- After an announcement on the receiver's player, music that Zone 2 or Zone 3 played by itself goes on. It used to end.\n- After an announcement while the receiver was on the TV or another input, the receiver goes back to that input. It used to stay on AirPlay.\n- An announcement to a zone on the turntable or the TV starts at once instead of after 10 seconds.\n- A grouped zone is no longer switched off and on again during a long announcement.\n\n**Playback**\n- \"Music plays in\" and \"Input for playback\" also work when the zone is already on, for example on the TV or the turntable. They used to work only from standby.\n- Zone 3 takes over from Zone 2 cleanly (and the other way round), also when the zones are set to do nothing.\n- With telnet on, the end of a stream in Zone 2 or Zone 3 is noticed as fast as without it.\n- Music in a zone stops when its player is switched off or the provider reloads, instead of playing on with nothing to stop it.\n- Network inputs are recognised when they were renamed on the receiver, and \"NET/USB\" counts as one.\n\n**Volume and connection**\n- Volume up and down no longer stick at some levels in Zone 2 and Zone 3.\n- A host name under \"Receivers by IP address\" now works for playback in Zone 2 and Zone 3 too.\n- A receiver that is still booting is asked again instead of showing up as a new player.\n- A receiver that is offline slows down other players less.\n\nTested in the test suite (135 tests, with Music Assistant's own announcement and queue code) against Music Assistant server e57ec8e and its dev branch. Not yet tested on a receiver, so please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
+  "reading": {
+    "base": "0.2.0",
+    "read": "2026-12-25T08:50:24Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-25T08:26:46Z",
+  "requirements": [
+    "asyncstdlib>=3.10.2",
+    "async-upnp-client>=0.49.1",
+    "attrs>=21.2.0",
+    "defusedxml>=0.7.1",
+    "ftfy>=6.1.1",
+    "httpx>=0.23.1",
+    "ifaddr>=0.2.0"
+  ],
+  "tag": "v0.2.1",
+  "version": "0.2.1"
+}
