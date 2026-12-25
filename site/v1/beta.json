@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-25T10:53:09Z",
+  "generated": "2026-12-25T13:11:37Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -399,6 +399,67 @@
           "released": "2026-12-20T02:00:53Z",
           "requirements": [],
           "tag": "0.1.0"
+        }
+      }
+    },
+    "creative_tonie": {
+      "added": "2026-12-25T04:31:03Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#03a9f4\"/><path fill=\"#fff\" d=\"M7 6h3v2h4V6h3v2h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h1z\"/></svg>\n",
+      "latest": "0.2.0",
+      "maintainers": [
+        "redeye86"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@redeye86"
+        ],
+        "credits": [
+          "Tonie Cloud endpoints after [tonie-api](https://github.com/Wilhelmsson177/tonie-api)"
+        ],
+        "description": "Put tracks of your own music files on official Creative Tonies (Toniebox) through your mytonies account and the unofficial Tonie Cloud interface the mytonies app uses; not meant for TeddyCloud. Only tracks of your own music files are uploaded, never audio of a streaming service. Its page shows your library and the chapters of a tonie side by side: add, rename, remove and reorder them, then save. \"Add to Creative Tonie\" in the menu of an album, artist, playlist or track adds its tracks to the draft of the tonie used last. New tracks can play up to 15 % faster without changing the pitch, so a little more fits on a tonie.",
+        "documentation": "https://github.com/redeye86/ma-creative-tonie#readme",
+        "domain": "creative_tonie",
+        "has_setup_flow": true,
+        "icon": "mdi-toy-brick",
+        "menu_actions": [
+          {
+            "icon": "mdi-toy-brick-plus",
+            "id": "add",
+            "label": "Add to Creative Tonie",
+            "media_types": [
+              "album",
+              "artist",
+              "playlist",
+              "track"
+            ],
+            "scope": "library.write"
+          }
+        ],
+        "multi_instance": false,
+        "name": "Creative Tonie",
+        "page": {
+          "icon": "mdi-toy-brick",
+          "label": "Creative Tonies",
+          "scope": "library.write"
+        },
+        "requirements": [],
+        "stage": "alpha",
+        "type": "plugin"
+      },
+      "notes": "From Music Assistant 2.12 on, the page \"Creative Tonies\" opens inside the app and follows its theme, and \"Add to Creative Tonie\" in the menu of an album, artist, playlist or track opens the page at the tonie it added to. Older versions keep working as before: the page opens in a tab of its own.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "redeye86/ma-creative-tonie",
+      "status": "listed",
+      "versions": {
+        "0.2.0": {
+          "commit": "8e43167591f503e1da9c24d2d7e250d375373119",
+          "content_hash": "8243f8f5e4672bb34985cab18be9ebed0f61be88c0440b3194bc282ce417fcdd",
+          "folder": "creative_tonie",
+          "released": "2026-12-25T04:27:51Z",
+          "requirements": [],
+          "tag": "v0.2.0"
         }
       }
     },
