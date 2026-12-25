@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-25T10:52:18Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-25T10:52:20Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-25T10:52:22Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-25T10:52:36Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "cfe7fa401b902e317b080d76dc1e849f2fceebda",
+  "content_hash": "266e67736c349ff5aca9717dde7b4bf0190d0e08aec38020087b17174385e001",
+  "folder": "marshall_multiroom",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\">\n  <rect x=\"6\" y=\"14\" width=\"116\" height=\"100\" rx=\"13\" fill=\"#c9a24b\"/>\n  <rect x=\"9\" y=\"17\" width=\"110\" height=\"94\" rx=\"10.5\" fill=\"#1b1a19\"/>\n  <rect x=\"16\" y=\"24\" width=\"96\" height=\"17\" rx=\"3\" fill=\"#d9b45f\"/>\n  <g fill=\"#1b1a19\">\n    <circle cx=\"28\" cy=\"32.5\" r=\"5\"/>\n    <circle cx=\"44\" cy=\"32.5\" r=\"5\"/>\n    <circle cx=\"60\" cy=\"32.5\" r=\"5\"/>\n    <rect x=\"94\" y=\"28\" width=\"10\" height=\"9\" rx=\"2\"/>\n  </g>\n  <path d=\"M28 32.5V28.8M44 32.5l2.6-2.6M60 32.5l-2.6-2.6\" stroke=\"#f3e3b8\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <circle cx=\"84\" cy=\"32.5\" r=\"2.6\" fill=\"#d8412f\"/>\n  <rect x=\"16\" y=\"46\" width=\"96\" height=\"58\" rx=\"4\" fill=\"#c9a24b\"/>\n  <rect x=\"18\" y=\"48\" width=\"92\" height=\"54\" rx=\"2.5\" fill=\"#24211e\"/>\n  <g fill=\"none\" stroke=\"#5d554a\" stroke-width=\"1.7\" stroke-dasharray=\"2.2 1.8\">\n    <path d=\"M20 52H108 M20 56H108 M20 60H108 M20 64H108 M20 68H108 M20 72H108 M20 76H108 M20 80H108 M20 84H108 M20 88H108 M20 92H108 M20 96H108 M20 100H108\"/>\n    <path d=\"M22 54H108 M22 58H108 M22 62H108 M22 66H108 M22 70H108 M22 74H108 M22 78H108 M22 82H108 M22 86H108 M22 90H108 M22 94H108 M22 98H108\"/>\n  </g>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@manos2400"
+    ],
+    "description": "Control Marshall Multi-Room speakers: power, volume, sources, equalizer, and their built-in internet radio with its presets.",
+    "documentation": "https://github.com/manos2400/marshall-music-assistant#readme",
+    "domain": "marshall_multiroom",
+    "icon": "speaker-wireless",
+    "mdns_discovery": [
+      "_zound._tcp.local."
+    ],
+    "multi_instance": false,
+    "name": "Marshall Multi-Room",
+    "page": {
+      "icon": "mdi-radio",
+      "label": "Marshall radio",
+      "scope": "players.control"
+    },
+    "requirements": [],
+    "stage": "alpha",
+    "support_url": "https://github.com/manos2400/marshall-music-assistant/issues",
+    "type": "player"
+  },
+  "notes": "- **Speakers are found automatically.** v0.1.0 missed speakers such as the Acton Multi-Room unless you entered their IP address.\n- **Your saved stations** are in the source list of the speaker, in the order of the Marshall app and the knob.\n- **New page \"Marshall radio\"** in the main menu: browse and search the speaker's own radio stations, play them, and save the one that plays to a preset.\n- The provider has an icon.",
+  "reading": {
+    "base": "0.1.0",
+    "read": "2026-12-25T10:53:06Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-25T10:21:13Z",
+  "requirements": [],
+  "tag": "v0.1.1",
+  "version": "0.1.1"
+}
