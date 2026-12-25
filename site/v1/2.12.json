@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-24T23:48:11Z",
+  "generated": "2026-12-25T00:01:51Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1130,6 +1130,45 @@
           "released": "2026-12-04T14:11:45Z",
           "requirements": [],
           "tag": "v0.2.0"
+        }
+      }
+    },
+    "jriver_player": {
+      "added": "2026-12-24T23:25:37Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1B3A5C\"/><path fill=\"#38BDF8\" d=\"M18 18h8v22c0 6.6-4.5 11-11 11h-3v-7h2.5c2.2 0 3.5-1.4 3.5-4V18z\"/><path fill=\"#F8FAFC\" d=\"M31 18h14.5c6.1 0 10.5 3.8 10.5 9.5 0 4.2-2.4 7.4-6.2 8.7L56 49h-8.6l-5.3-11.5H39V49h-8V18zm8 13.5h5.8c2.1 0 3.4-1.3 3.4-3.3s-1.3-3.2-3.4-3.2H39v6.5z\"/></svg>\n",
+      "latest": "0.1.0",
+      "maintainers": [
+        "sjhilton1978"
+      ],
+      "manifest": {
+        "builtin": false,
+        "codeowners": [
+          "@sjhilton1978"
+        ],
+        "description": "Control JRiver Media Center playback zones natively via MCWS, with multi-zone support, gapless queueing, linked-zone grouping, and DSP controls.",
+        "documentation": "https://github.com/sjhilton1978/music-assistant-jriver#readme",
+        "domain": "jriver_player",
+        "multi_instance": true,
+        "name": "JRiver Media Center Player",
+        "requirements": [],
+        "stage": "beta",
+        "support_url": "https://github.com/sjhilton1978/music-assistant-jriver/issues",
+        "type": "player"
+      },
+      "notes": "Initial release of the native JRiver Media Center Player provider (`jriver_player`) for Music Assistant.\n\n### Highlights\n- Multi-zone playback control via MCWS v1 (play, pause, stop, seek, next/previous, volume, mute)\n- Gapless queueing (`enqueue_next_media`) with lossless WAV and MP3 delivery\n- Native linked-zone multi-room sync (`SET_MEMBERS`)\n- DSP Studio preset selection (`SELECT_SOUND_MODE`) and Loudness, Adaptive Volume, and Audio Output Device options (`OPTIONS`)\n- Live track metadata and cover art display in JRiver Playing Now / Theater View\n- Supports unauthenticated LAN servers, Basic Auth + Token refresh, and Access Key auth",
+      "reason": null,
+      "reason_url": null,
+      "repository": "sjhilton1978/music-assistant-jriver",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "104a88197d3ef3416dd513f810b1e8de073ea487",
+          "content_hash": "8dba51514c391b1f59ae50570e1b3759ee72acfe538b263ffabafb7a14941fb9",
+          "folder": "providers/jriver_player",
+          "released": "2026-12-24T23:18:11Z",
+          "requirements": [],
+          "tag": "jriver_player-v0.1.0"
         }
       }
     },
