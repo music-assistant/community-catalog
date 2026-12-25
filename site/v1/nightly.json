@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-25T13:25:45Z",
+  "generated": "2026-12-25T14:50:46Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2350,7 +2350,7 @@
       "added": "2026-12-17T08:50:14Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "0.2.0",
+      "latest": "0.3.0",
       "maintainers": [
         "fyksen"
       ],
@@ -2362,7 +2362,7 @@
         "documentation": "https://github.com/fyksen/ma-provider-nrk#readme",
         "domain": "nrk_radio",
         "icon": "podcast",
-        "multi_instance": false,
+        "multi_instance": true,
         "name": "NRK Radio",
         "provides": [
           "podcast"
@@ -2371,7 +2371,7 @@
         "stage": "beta",
         "type": "music"
       },
-      "notes": "Connect your NRK account with a one-time browser login, and Music Assistant and NRK keep each other up to date — favourites, listening progress and all. 🎄\n\nNo username or password is asked for or stored: NRK's own app logs in through a browser, and so does this provider. You paste the session cookie of a browser that is logged in to <https://radio.nrk.no>, and the account stays entirely optional — without it, the open catalogue, search and playback work exactly as before.\n\n## What the account adds\n\n- **Favourites sync both ways.** Your NRK Radio favourites become the provider's library, and favouriting a podcast in Music Assistant adds it on NRK's side, and the other way around.\n- **Pick up where you left off.** Listening progress from the NRK app imports as resume positions, so an episode started on your phone continues in Music Assistant.\n- **Progress reports back to NRK.** Your NRK history stays current when you listen through Music Assistant.\n\nThe cookie is stored encrypted by Music Assistant and is sent only to NRK.\n\n## Session health\n\n- The session is verified when the provider loads and every six hours after that.\n- When NRK ends the session, the provider shows up as needing attention in Music Assistant's settings and account sync stops — while the open catalogue and playback keep working. Account calls fail fast instead of retrying a cookie that is known to be rejected.\n- A **Check NRK login** button in the provider's settings verifies a pasted cookie immediately, handy right after pasting a fresh one.\n- A broken or unreachable endpoint is never mistaken for an expired cookie: network errors, timeouts and server-side failures are logged and retried on the next check.\n- A working session clears the flag again, both through the check and automatically on the reload that follows a settings change.\n\n## Getting the cookie\n\n- `scripts/firefox_cookies.py` reads the session cookies straight from the local Firefox profile — no browser automation, so Cloudflare's checks are not involved.\n- `scripts/login.py` opens a browser, waits for you to log in and prints the full Cookie header to paste.\n\nSee [CHANGELOG.md](https://github.com/fyksen/ma-provider-nrk/blob/main/CHANGELOG.md) for the full changelog, and the [README](https://github.com/fyksen/ma-provider-nrk#readme) for setup instructions.\n\nMerry Christmas — god jul! 🎅",
+      "notes": "One provider instance per NRK account — the same pattern Music Assistant's Spotify provider uses. Add NRK Radio once per person, and everyone's favourites, resume positions and listening progress stay their own.\n\n## How it works\n\n- **Adding the provider now asks whether to sign in with an NRK account.** The pasted session cookie is checked with NRK before the instance is created, so a typo never leaves a broken setup behind.\n- **Each instance is named after the NRK user it is signed in as** — for example *NRK Radio [Fredrik]* — and keeps that account's favourites, resume positions and progress reporting.\n- **The provider's settings show who the instance is signed in as** instead of the cookie. The cookie is managed by the (re)configure flow, which is also how an expired one is replaced.\n- **A cookie stored by 0.2.0 keeps working**: on the first load after upgrading it moves to its new place on its own, with nothing to re-enter.\n\n## Which account a play is logged to\n\nPlayback progress is reported to every account that has the played podcast in its favourites, and to no others — when only one account follows a podcast, that account's history is updated whoever plays it.\n\nWhen several accounts follow the same podcast, Music Assistant can route plays per person instead: restrict each user's music sources to their own NRK instance in their user settings, and a play is logged once, to the account of the user who pressed play. Resume positions are then read from that account first too. Music Assistant's own play history is always per user, so resume positions inside Music Assistant stay per person either way.\n\nSee [CHANGELOG.md](https://github.com/fyksen/ma-provider-nrk/blob/main/CHANGELOG.md) for the full changelog, and the [README](https://github.com/fyksen/ma-provider-nrk#readme) for setup instructions.\n\nGod jul fortsatt! 🎄",
       "reason": null,
       "reason_url": null,
       "repository": "fyksen/ma-provider-nrk",
@@ -2400,6 +2400,14 @@
           "released": "2026-12-24T13:52:08Z",
           "requirements": [],
           "tag": "v0.2.0"
+        },
+        "0.3.0": {
+          "commit": "ab3605fbbec90da2055a7843b25a55e8e7a4c42e",
+          "content_hash": "2eefe1433ec97078a012cb09f5d06a0078e53eb816eeb21ddfcd9a469771fd59",
+          "folder": "nrk_radio",
+          "released": "2026-12-25T14:39:55Z",
+          "requirements": [],
+          "tag": "v0.3.0"
         }
       }
     },
