@@ -1,24 +1,24 @@
 {
   "checks": {
     "2.11": {
-      "checked": "2026-12-24T23:53:55Z",
+      "checked": "2026-12-25T05:25:16Z",
       "passed": true,
       "reason": null
     },
     "2.12": {
-      "checked": "2026-12-24T23:54:18Z",
+      "checked": "2026-12-25T05:25:36Z",
       "passed": true,
       "reason": null
     },
     "beta": {
-      "checked": "2026-12-24T23:54:23Z",
+      "checked": "2026-12-25T05:26:08Z",
       "passed": true,
       "reason": null
     },
     "nightly": {
-      "checked": "2026-12-24T23:54:41Z",
-      "passed": true,
-      "reason": null
+      "checked": "2026-12-25T05:25:38Z",
+      "passed": false,
+      "reason": "load: ModuleNotFoundError: No module named 'music_assistant.providers.musicbrainz.listenbrainz'"
     }
   },
   "commit": "62b23075e5dd53fd687daa4cdac75f3f27b6dfc2",
