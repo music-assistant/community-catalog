@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-25T04:31:03Z",
+  "admission_reading": {
+    "content_hash": "8243f8f5e4672bb34985cab18be9ebed0f61be88c0440b3194bc282ce417fcdd",
+    "read": "2026-12-25T04:32:58Z",
+    "verdict": "pass",
+    "version": "0.2.0"
+  },
+  "domain": "creative_tonie",
+  "folder": "creative_tonie",
+  "owner_id": 3612865,
+  "repository": "redeye86/ma-creative-tonie",
+  "repository_id": 1510935229
+}
