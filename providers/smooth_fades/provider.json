@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-26T09:46:02Z",
+  "admission_reading": {
+    "content_hash": "9be2d605e8fa998882e38e8f2e5e82c8b3c48d6687b7a63c6714e38970f5717c",
+    "read": "2026-12-26T09:48:02Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "smooth_fades",
+  "folder": "smooth_fades",
+  "owner_id": 540786,
+  "repository": "marcus-drake/music-assistant-smooth-fades",
+  "repository_id": 1512281854
+}
