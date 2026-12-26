@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-25T17:50:40Z",
+  "generated": "2026-12-26T09:50:15Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1539,7 +1539,7 @@
       "added": "2026-12-24T10:39:50Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n<rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#10564f\"/>\n<path d=\"M14 19v28m9-36v40m9-25v21m9-16v13m9-18v21\" stroke=\"#a7ebd0\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path fill=\"#ffda89\" d=\"m44 5 3.4 9.6L57 18l-9.6 3.4L44 31l-3.4-9.6L31 18l9.6-3.4z\"/>\n</svg>\n",
-      "latest": "0.1.0",
+      "latest": "0.1.2",
       "maintainers": [
         "jthrilly"
       ],
@@ -1547,7 +1547,7 @@
         "codeowners": [
           "@jthrilly"
         ],
-        "description": "Refresh metadata across all library sources after sync. Optionally fill missing track genres from corroborated Last.fm tags.",
+        "description": "Check genre coverage across your local library and review tracks with missing mappings. Read-only, with no background tasks or online lookups.",
         "documentation": "https://github.com/jthrilly/music-assistant-library-enrichment#readme",
         "domain": "library_enrichment",
         "multi_instance": false,
@@ -1562,7 +1562,7 @@
         "support_url": "https://github.com/jthrilly/music-assistant-library-enrichment/issues",
         "type": "plugin"
       },
-      "notes": "Library Enrichment is an alpha plugin that refreshes metadata across your Music Assistant library.\n\n- Checks imported artists, albums, tracks, playlists, audiobooks and podcasts after library sync and hourly.\n- Uses Music Assistant’s own metadata providers and freshness rules. Processes up to 100 items per batch by default and queues genre mapping when needed.\n- Shows progress, unresolved tracks and retries in the Library enrichment dashboard.\n\nLast.fm is optional and off by default. If you supply a key and enable online metadata, the plugin sends artist and track details to Last.fm and may look up the album. Automatic genre additions require a separate opt-in.\n\nStart with the normal refresh. A forced refresh can replace existing metadata. Removing the plugin leaves saved library changes in place.\n\nTested with Music Assistant 2.11.1 and a development server. The automated tests simulate Last.fm responses. See the [setup guide](https://github.com/jthrilly/music-assistant-library-enrichment#readme) and [report issues here](https://github.com/jthrilly/music-assistant-library-enrichment/issues).",
+      "notes": "Library Enrichment is now a read-only report. Music Assistant controls all online metadata lookups and genre scans.\n\n- Open Library enrichment in the sidebar to see direct track genre coverage, album-only coverage and tracks without either mapping.\n- Review tracks without a track mapping in groups of 50. Album genres and exclusion indicators help with manual review.\n- See counts across all six library media types, with each imported item counted once across sources.\n\nThis update removes the background worker, sync and hourly triggers, retry processing, all forced refresh controls and Last.fm. The plugin runs local read-only queries only when the page is requested. No API key is needed.\n\nUpdate in place. The old Enrich library metadata task disappears by design. Saved library mappings remain intact and the old queue is left unused.\n\nTested on Music Assistant 2.11.1 and 2.11.2, including a separate upgrade rehearsal from v0.1.0 on 2.11.2.",
       "reason": "Refreshes the whole library in the background, past Music Assistant's own pacing of shared metadata services",
       "reason_url": "https://github.com/music-assistant/community-catalog/pull/291",
       "repository": "jthrilly/music-assistant-library-enrichment",
@@ -1575,6 +1575,14 @@
           "released": "2026-12-24T10:38:32Z",
           "requirements": [],
           "tag": "v0.1.0"
+        },
+        "0.1.2": {
+          "commit": "9f29202f83e831f2602462445f0f4d76acc1ba2a",
+          "content_hash": "b4897a4fd0d8bf1cd864e63bcb7d3abb35fe49df83510ce6f83498b712285b72",
+          "folder": "library_enrichment",
+          "released": "2026-12-26T09:39:20Z",
+          "requirements": [],
+          "tag": "v0.1.2"
         }
       }
     },

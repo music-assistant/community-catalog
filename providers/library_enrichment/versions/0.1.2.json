@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-26T09:49:39Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-26T09:49:32Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-26T09:49:49Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-26T09:49:28Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "9f29202f83e831f2602462445f0f4d76acc1ba2a",
+  "content_hash": "b4897a4fd0d8bf1cd864e63bcb7d3abb35fe49df83510ce6f83498b712285b72",
+  "folder": "library_enrichment",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n<rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#10564f\"/>\n<path d=\"M14 19v28m9-36v40m9-25v21m9-16v13m9-18v21\" stroke=\"#a7ebd0\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path fill=\"#ffda89\" d=\"m44 5 3.4 9.6L57 18l-9.6 3.4L44 31l-3.4-9.6L31 18l9.6-3.4z\"/>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@jthrilly"
+    ],
+    "description": "Check genre coverage across your local library and review tracks with missing mappings. Read-only, with no background tasks or online lookups.",
+    "documentation": "https://github.com/jthrilly/music-assistant-library-enrichment#readme",
+    "domain": "library_enrichment",
+    "multi_instance": false,
+    "name": "Library Enrichment",
+    "page": {
+      "icon": "mdi-music-box-multiple-outline",
+      "label": "Library enrichment",
+      "scope": "system.manage"
+    },
+    "requirements": [],
+    "stage": "alpha",
+    "support_url": "https://github.com/jthrilly/music-assistant-library-enrichment/issues",
+    "type": "plugin"
+  },
+  "notes": "Library Enrichment is now a read-only report. Music Assistant controls all online metadata lookups and genre scans.\n\n- Open Library enrichment in the sidebar to see direct track genre coverage, album-only coverage and tracks without either mapping.\n- Review tracks without a track mapping in groups of 50. Album genres and exclusion indicators help with manual review.\n- See counts across all six library media types, with each imported item counted once across sources.\n\nThis update removes the background worker, sync and hourly triggers, retry processing, all forced refresh controls and Last.fm. The plugin runs local read-only queries only when the page is requested. No API key is needed.\n\nUpdate in place. The old Enrich library metadata task disappears by design. Saved library mappings remain intact and the old queue is left unused.\n\nTested on Music Assistant 2.11.1 and 2.11.2, including a separate upgrade rehearsal from v0.1.0 on 2.11.2.",
+  "reading": {
+    "base": "0.1.0",
+    "read": "2026-12-26T09:50:14Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-26T09:39:20Z",
+  "requirements": [],
+  "tag": "v0.1.2",
+  "version": "0.1.2"
+}
