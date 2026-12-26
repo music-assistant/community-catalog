@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-26T11:28:27Z",
+  "generated": "2026-12-26T12:58:06Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1537,7 +1537,9 @@
     },
     "library_enrichment": {
       "added": "2026-12-24T10:39:50Z",
-      "blocked_versions": {},
+      "blocked_versions": {
+        "0.1.0": "Refreshes the whole library in the background, past Music Assistant's own pacing of shared metadata services; 0.1.2 replaces it with a read-only report"
+      },
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n<rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#10564f\"/>\n<path d=\"M14 19v28m9-36v40m9-25v21m9-16v13m9-18v21\" stroke=\"#a7ebd0\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path fill=\"#ffda89\" d=\"m44 5 3.4 9.6L57 18l-9.6 3.4L44 31l-3.4-9.6L31 18l9.6-3.4z\"/>\n</svg>\n",
       "latest": "0.1.2",
       "maintainers": [
@@ -1563,19 +1565,11 @@
         "type": "plugin"
       },
       "notes": "Library Enrichment is now a read-only report. Music Assistant controls all online metadata lookups and genre scans.\n\n- Open Library enrichment in the sidebar to see direct track genre coverage, album-only coverage and tracks without either mapping.\n- Review tracks without a track mapping in groups of 50. Album genres and exclusion indicators help with manual review.\n- See counts across all six library media types, with each imported item counted once across sources.\n\nThis update removes the background worker, sync and hourly triggers, retry processing, all forced refresh controls and Last.fm. The plugin runs local read-only queries only when the page is requested. No API key is needed.\n\nUpdate in place. The old Enrich library metadata task disappears by design. Saved library mappings remain intact and the old queue is left unused.\n\nTested on Music Assistant 2.11.1 and 2.11.2, including a separate upgrade rehearsal from v0.1.0 on 2.11.2.",
-      "reason": "Refreshes the whole library in the background, past Music Assistant's own pacing of shared metadata services",
-      "reason_url": "https://github.com/music-assistant/community-catalog/pull/291",
+      "reason": null,
+      "reason_url": null,
       "repository": "jthrilly/music-assistant-library-enrichment",
-      "status": "withdrawn",
+      "status": "listed",
       "versions": {
-        "0.1.0": {
-          "commit": "ab051e94ca25f9de7e9f40bae3b72a3b8f17312e",
-          "content_hash": "b007a6153a5b546be70a452a771b9b5987dc83d6516d14df0c0de94f6f28d7e8",
-          "folder": "library_enrichment",
-          "released": "2026-12-24T10:38:32Z",
-          "requirements": [],
-          "tag": "v0.1.0"
-        },
         "0.1.2": {
           "commit": "9f29202f83e831f2602462445f0f4d76acc1ba2a",
           "content_hash": "b4897a4fd0d8bf1cd864e63bcb7d3abb35fe49df83510ce6f83498b712285b72",

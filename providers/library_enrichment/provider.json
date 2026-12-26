@@ -6,12 +6,15 @@
     "verdict": "pass",
     "version": "0.1.0"
   },
+  "blocked_versions": {
+    "0.1.0": "Refreshes the whole library in the background, past Music Assistant's own pacing of shared metadata services; 0.1.2 replaces it with a read-only report"
+  },
+  "cleared_versions": {
+    "0.1.2": "https://github.com/music-assistant/community-catalog/issues/311"
+  },
   "domain": "library_enrichment",
   "folder": "library_enrichment",
   "owner_id": 1387940,
-  "reason": "Refreshes the whole library in the background, past Music Assistant's own pacing of shared metadata services",
-  "reason_url": "https://github.com/music-assistant/community-catalog/pull/291",
   "repository": "jthrilly/music-assistant-library-enrichment",
-  "repository_id": 1509891619,
-  "status": "withdrawn"
+  "repository_id": 1509891619
 }
