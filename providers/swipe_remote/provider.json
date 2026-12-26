@@ -9,6 +9,9 @@
   "domain": "swipe_remote",
   "folder": "swipe_remote",
   "owner_id": 47187931,
+  "reason": "Removed at its maintainer's request; its repository no longer exists.",
+  "reason_url": "https://github.com/music-assistant/community-catalog/issues/307",
   "repository": "Blacksoul87/ma-swipe-remote",
-  "repository_id": 1511156746
+  "repository_id": 1511156746,
+  "status": "withdrawn"
 }
