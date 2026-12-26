@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-26T09:50:15Z",
+  "generated": "2026-12-26T11:28:27Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -3364,10 +3364,10 @@
         "type": "plugin"
       },
       "notes": "Fix: swiping on the cover now works on phones and tablets (iOS/Android), using touch events instead of pointer capture. Errors are shown on the page when it runs in a tab of its own. Internal: lint, type and spelling fixes.",
-      "reason": null,
-      "reason_url": null,
+      "reason": "Removed at its maintainer's request; its repository no longer exists.",
+      "reason_url": "https://github.com/music-assistant/community-catalog/issues/307",
       "repository": "Blacksoul87/ma-swipe-remote",
-      "status": "listed",
+      "status": "withdrawn",
       "versions": {
         "0.1.0": {
           "commit": "f65c07a0adbd9b0e98d17d9851c6e2b9de35227b",
