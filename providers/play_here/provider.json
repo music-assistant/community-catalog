@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-26T01:57:15Z",
+  "admission_reading": {
+    "content_hash": "c4b0429bbcc0ef4daf95bd821a32c465c933f64c7b8cab093bb684305e32f03b",
+    "read": "2026-12-26T01:59:06Z",
+    "verdict": "pass",
+    "version": "1.0.0"
+  },
+  "domain": "play_here",
+  "folder": "play_here",
+  "owner_id": 59631013,
+  "repository": "runningoec/ma-play-here",
+  "repository_id": 1512001937
+}
