@@ -87,6 +87,12 @@ says what code does is not proof that it does; read the code.
   proxy, and the keys it brings for streaming and metadata services (`app_var`). A lookup for one
   item the user opens or plays is fine, and so is reading the user's own library from their music
   service page by page.
+- `patches_server`: assigning to an attribute of the server, a controller, a model class or a
+  provider that ships with the server, to replace or wrap its code while the provider runs:
+  `mass.command_handlers[...] = ...`, `mass.players.cmd_play = ...`,
+  `SendspinPlaybackSession._run_playback = ...`, `setattr` on such an object, or a changed copy of
+  server code put in place of the original. Calling the server's methods and overriding the
+  methods of the provider's own base class are fine.
 - `loads_providers`: a provider that mainly exists to load other providers, or third-party lists
   of sources, from outside the community catalog.
 - `unclear`: code whose effect you cannot tell: obfuscated code, encoded blobs that are decoded

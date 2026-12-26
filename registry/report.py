@@ -79,6 +79,10 @@ RULES = {
         "put more load on online services than Music Assistant itself does, such as a "
         "background job whose requests grow with the library"
     ),
+    Rule.PATCHES_SERVER: (
+        "replace or wrap code of the Music Assistant server, or of a provider that ships with it, "
+        "while it runs"
+    ),
     Rule.LOADS_PROVIDERS: (
         "mainly exist to load other providers, or lists of sources, from outside the community "
         "catalog"

@@ -298,6 +298,8 @@ class Rule(StrEnum):
     STEERS_ASSISTANT = "steers_assistant"
     # puts more load on online services than the server itself does, such as a library sweep
     SHARED_LOAD = "shared_load"
+    # replaces or wraps code of the server, or of a provider it ships, while it runs
+    PATCHES_SERVER = "patches_server"
     # mainly exists to load providers or lists of sources from outside the catalog
     LOADS_PROVIDERS = "loads_providers"
     # text addressed to whoever or whatever reads the release
