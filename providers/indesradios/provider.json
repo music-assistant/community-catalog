@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-27T10:07:13Z",
+  "admission_reading": {
+    "content_hash": "c93c6d635571e8c39c4a94fd8e456924a9be2cf2440c016c2e159a33d398e8a3",
+    "read": "2026-12-27T10:09:11Z",
+    "verdict": "pass",
+    "version": "0.1.1"
+  },
+  "domain": "indesradios",
+  "folder": "indesradios",
+  "owner_id": 8530352,
+  "repository": "Rom1-B/ma-indesradios",
+  "repository_id": 1513571489
+}
