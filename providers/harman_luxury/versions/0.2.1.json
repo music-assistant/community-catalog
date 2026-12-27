@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-27T10:50:05Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-27T10:50:16Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-27T10:50:07Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-27T10:50:06Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "d8e596963fda94d5c1a830ec72413093d1bca96e",
+  "content_hash": "362ad087ca02b21e87e86a07a83bd6ecbd73970448b14b87f22342e96f718ad5",
+  "folder": "harman_luxury",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#26323a\"/><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"9.5\" rx=\"1.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\"/><circle cx=\"16.4\" cy=\"11.75\" r=\"2.1\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.4\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\" d=\"M6.6 10.6h4.6M6.6 13h2.6M6 18.6h1.6M16.4 18.6H18\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@marcelveldt"
+    ],
+    "description": "Control JBL, Arcam and Lexicon receivers: power, volume, input, sound mode and sound settings, on the player that AirPlay, Google Cast or DLNA plays on.",
+    "documentation": "https://github.com/marcelveldt/ma-provider-harman-luxury#readme",
+    "domain": "harman_luxury",
+    "mdns_discovery": [
+      "_airplay._tcp.local.",
+      "_sues800device._tcp.local."
+    ],
+    "multi_instance": false,
+    "name": "Harman Luxury Audio",
+    "requirements": [],
+    "stage": "alpha",
+    "type": "player"
+  },
+  "notes": "A JBL receiver is found again when Music Assistant was restarted while the receiver had no power.",
+  "reading": {
+    "base": "0.2.0",
+    "read": "2026-12-27T10:50:36Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-27T10:31:59Z",
+  "requirements": [],
+  "tag": "v0.2.1",
+  "version": "0.2.1"
+}
