@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-27T10:50:36Z",
+  "generated": "2026-12-27T11:32:53Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1183,6 +1183,46 @@
           "released": "2026-12-23T22:30:05Z",
           "requirements": [],
           "tag": "v1.0.1"
+        }
+      }
+    },
+    "indesradios": {
+      "added": "2026-12-27T10:07:13Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#e4003a\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M8.5 13.5a5 5 0 0 1 0-7M15.500 6.500a5 5 0 0 1 0 7M6 16a8.500 8.500 0 0 1 0-12M18 4a8.500 8.500 0 0 1 0 12\"/><path d=\"M12 11.500V20\"/></g><circle cx=\"12\" cy=\"10\" r=\"2\" fill=\"#fff\"/></svg>\n",
+      "latest": "0.1.1",
+      "maintainers": [
+        "Rom1-B"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@Rom1-B"
+        ],
+        "description": "Listen to OÜI FM and other independent French radios of Les Indés Radios, web radios included, with the song on air and its cover. The stream addresses come from Radio Browser, a public community directory.",
+        "documentation": "https://github.com/Rom1-B/ma-indesradios#readme",
+        "domain": "indesradios",
+        "multi_instance": false,
+        "name": "Les Indés Radios",
+        "provides": [
+          "radio"
+        ],
+        "requirements": [],
+        "stage": "alpha",
+        "type": "music"
+      },
+      "notes": "**Full Changelog**: https://github.com/Rom1-B/ma-indesradios/compare/v0.1.0...v0.1.1",
+      "reason": null,
+      "reason_url": null,
+      "repository": "Rom1-B/ma-indesradios",
+      "status": "listed",
+      "versions": {
+        "0.1.1": {
+          "commit": "92c8eb165779a30467530fc231bfd495d95c61b2",
+          "content_hash": "c93c6d635571e8c39c4a94fd8e456924a9be2cf2440c016c2e159a33d398e8a3",
+          "folder": "indesradios",
+          "released": "2026-12-27T10:05:06Z",
+          "requirements": [],
+          "tag": "v0.1.1"
         }
       }
     },

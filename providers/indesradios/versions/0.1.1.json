@@ -1,0 +1,54 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-27T11:24:45Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-27T11:24:12Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-27T11:24:40Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-27T11:24:42Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "92c8eb165779a30467530fc231bfd495d95c61b2",
+  "content_hash": "c93c6d635571e8c39c4a94fd8e456924a9be2cf2440c016c2e159a33d398e8a3",
+  "folder": "indesradios",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#e4003a\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M8.5 13.5a5 5 0 0 1 0-7M15.500 6.500a5 5 0 0 1 0 7M6 16a8.500 8.500 0 0 1 0-12M18 4a8.500 8.500 0 0 1 0 12\"/><path d=\"M12 11.500V20\"/></g><circle cx=\"12\" cy=\"10\" r=\"2\" fill=\"#fff\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@Rom1-B"
+    ],
+    "description": "Listen to OÜI FM and other independent French radios of Les Indés Radios, web radios included, with the song on air and its cover. The stream addresses come from Radio Browser, a public community directory.",
+    "documentation": "https://github.com/Rom1-B/ma-indesradios#readme",
+    "domain": "indesradios",
+    "multi_instance": false,
+    "name": "Les Indés Radios",
+    "provides": [
+      "radio"
+    ],
+    "requirements": [],
+    "stage": "alpha",
+    "type": "music"
+  },
+  "notes": "**Full Changelog**: https://github.com/Rom1-B/ma-indesradios/compare/v0.1.0...v0.1.1",
+  "reading": {
+    "base": null,
+    "read": "2026-12-27T10:09:11Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-27T10:05:06Z",
+  "requirements": [],
+  "tag": "v0.1.1",
+  "version": "0.1.1"
+}
