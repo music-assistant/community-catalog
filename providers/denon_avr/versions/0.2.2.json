@@ -1,0 +1,72 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-27T07:50:09Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-27T07:50:07Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-27T07:50:14Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-27T07:50:14Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "a817aabd1a2ff084172862d14dba0b1cfcf13877",
+  "content_hash": "af68448afb9297ff11ae3fbb59a9c98fc259c1e10aa9be5604fc20a0273b1474",
+  "folder": "denon_avr",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\"><rect x=\"24\" y=\"144\" width=\"464\" height=\"208\" rx=\"24\" fill=\"#2b2f36\"/><rect x=\"64\" y=\"196\" width=\"176\" height=\"44\" rx=\"6\" fill=\"#4fc3f7\"/><rect x=\"64\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"120\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"176\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"58\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"44\" fill=\"#3a3f48\"/><rect x=\"384\" y=\"204\" width=\"8\" height=\"26\" rx=\"4\" fill=\"#e6e9ee\"/><rect x=\"56\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/><rect x=\"400\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@johnnyh1975"
+    ],
+    "credits": [
+      "[denonavr](https://github.com/ol-iver/denonavr) (MIT), shipped in _vendor/ with the ifaddr change of its pull request 412",
+      "[async_upnp_client](https://github.com/StevenLooman/async_upnp_client) for the media renderer of the zones"
+    ],
+    "description": "Control Denon and Marantz AV receivers: power, volume, input, sound mode and sound settings, next to AirPlay playback.",
+    "documentation": "https://github.com/johnnyh1975/ma-denon-avr#readme",
+    "domain": "denon_avr",
+    "multi_instance": false,
+    "name": "Denon & Marantz AVR",
+    "requirements": [
+      "asyncstdlib>=3.10.2",
+      "async-upnp-client>=0.49.1",
+      "attrs>=21.2.0",
+      "defusedxml>=0.7.1",
+      "ftfy>=6.1.1",
+      "httpx>=0.23.1",
+      "ifaddr>=0.2.0"
+    ],
+    "stage": "beta",
+    "support_url": "https://github.com/johnnyh1975/ma-denon-avr/issues",
+    "type": "player"
+  },
+  "notes": "A small update for Zone 2 and Zone 3 on receivers with HEOS.\n\n- **\"Lossless, uncompressed\" no longer has to stop after two to three hours.** Several devices with HEOS end an endless WAV stream after 2 GiB. Music Assistant now has a way around that, and Zone 2 and Zone 3 of a receiver with HEOS use it. It needs a Music Assistant server newer than 2.11.2 and 2.12.0b2; on older servers nothing changes.\n- The default stays \"Lossless, compressed\" (FLAC), which is not affected and sounds the same.\n\nIf you come from 0.2.0, see also the [notes of 0.2.1](https://github.com/johnnyh1975/ma-denon-avr/releases/tag/v0.2.1): it fixes announcements, the input for playback and the volume buttons of the zones, and changes the default to FLAC.\n\nTested in the test suite (136 tests) against Music Assistant server e57ec8e and its dev branch. Not yet tested on a receiver by us; the way around the limit was tried on an AVR-X3600H in Music Assistant's own HEOS provider. Please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
+  "reading": {
+    "base": "0.2.1",
+    "read": "2026-12-27T07:50:38Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-27T07:42:32Z",
+  "requirements": [
+    "asyncstdlib>=3.10.2",
+    "async-upnp-client>=0.49.1",
+    "attrs>=21.2.0",
+    "defusedxml>=0.7.1",
+    "ftfy>=6.1.1",
+    "httpx>=0.23.1",
+    "ifaddr>=0.2.0"
+  ],
+  "tag": "v0.2.2",
+  "version": "0.2.2"
+}
