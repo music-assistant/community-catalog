@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-27T10:00:04Z",
+  "admission_reading": {
+    "content_hash": "02b401e4d019f61165212fbf4cf9f003ce36a90fab6ff1c3d3dc6b10ae2d298d",
+    "read": "2026-12-27T10:02:08Z",
+    "verdict": "hold",
+    "version": "0.1.0"
+  },
+  "cleared_versions": {
+    "0.1.0": "https://github.com/music-assistant/community-catalog/issues/319"
+  },
+  "domain": "indesradios",
+  "folder": "indesradios",
+  "owner_id": 8530352,
+  "repository": "Rom1-B/ma-indesradios",
+  "repository_id": 1513571489
+}
