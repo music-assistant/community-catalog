@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-27T11:32:53Z",
+  "generated": "2026-12-27T13:52:35Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2731,7 +2731,7 @@
       "added": "2026-12-10T00:26:59Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#37474f\"/><path fill=\"#fff\" d=\"M5 9h3l4-3.5v13L8 15H5z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" d=\"M15 9.2a4 4 0 0 1 0 5.6M17.4 7a7 7 0 0 1 0 10\"/></svg>\n",
-      "latest": "0.1.11",
+      "latest": "0.1.12",
       "maintainers": [
         "marcelveldt"
       ],
@@ -2748,7 +2748,7 @@
         "stage": "alpha",
         "type": "player"
       },
-      "notes": "- Stop retrying a RAAT device that no longer answers and let another protocol of the device, such as AirPlay, take over",
+      "notes": "- A record player on a line-in, or a radio station, is heard sooner on a Sendspin group that a RAAT device plays in: the device asks only for the time it needs instead of always a full second",
       "reason": null,
       "reason_url": null,
       "repository": "marcelveldt/ma-provider-raat",
@@ -2770,13 +2770,13 @@
           "requirements": [],
           "tag": "v0.1.11"
         },
-        "0.1.7": {
-          "commit": "4b41f1db765c942cc37b811e1bf4c62811e64d13",
-          "content_hash": "352e27c5bf6f24aaf599df21fddc2c1da1e9ab832fce8551257e25ee1e0274a7",
+        "0.1.12": {
+          "commit": "a3087bfe8405ac802b6b652081fabf8001fb71d9",
+          "content_hash": "c292b8ab258c02ac6a65871bce5e99d29b8af3a60052c3beb3c901da5c397c24",
           "folder": "raat",
-          "released": "2026-12-11T13:45:29Z",
+          "released": "2026-12-27T13:39:11Z",
           "requirements": [],
-          "tag": "v0.1.7"
+          "tag": "v0.1.12"
         },
         "0.1.8": {
           "commit": "9889cf0b260fc9fbea95e93b7d71c9b583666822",

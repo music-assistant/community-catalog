@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-27T13:46:15Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-27T13:48:16Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-27T13:45:50Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-27T13:46:42Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "a3087bfe8405ac802b6b652081fabf8001fb71d9",
+  "content_hash": "c292b8ab258c02ac6a65871bce5e99d29b8af3a60052c3beb3c901da5c397c24",
+  "folder": "raat",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#37474f\"/><path fill=\"#fff\" d=\"M5 9h3l4-3.5v13L8 15H5z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" d=\"M15 9.2a4 4 0 0 1 0 5.6M17.4 7a7 7 0 0 1 0 10\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@marcelveldt"
+    ],
+    "description": "Experimental: plays to devices that support RAAT, alone or in sync with other speakers. Based on reverse engineering of the protocol and not endorsed by Roon. A firmware update that adds extra security to a device can stop it from working.",
+    "documentation": "https://github.com/marcelveldt/ma-provider-raat#readme",
+    "domain": "raat",
+    "multi_instance": false,
+    "name": "RAAT",
+    "requirements": [],
+    "stage": "alpha",
+    "type": "player"
+  },
+  "notes": "- A record player on a line-in, or a radio station, is heard sooner on a Sendspin group that a RAAT device plays in: the device asks only for the time it needs instead of always a full second",
+  "reading": {
+    "base": "0.1.11",
+    "read": "2026-12-27T13:52:35Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-27T13:39:11Z",
+  "requirements": [],
+  "tag": "v0.1.12",
+  "version": "0.1.12"
+}
