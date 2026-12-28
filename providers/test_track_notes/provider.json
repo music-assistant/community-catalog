@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-28T02:10:08Z",
+  "admission_reading": {
+    "content_hash": "b6d40b30b76428531366181a63f1ae0083a34b7fde0b5d1e48822167318f051d",
+    "read": "2026-12-28T02:11:48Z",
+    "verdict": "hold",
+    "version": "0.1.0"
+  },
+  "cleared_versions": {
+    "0.1.0": "https://github.com/music-assistant/community-catalog/issues/325"
+  },
+  "domain": "test_track_notes",
+  "folder": "test_track_notes",
+  "owner_id": 53345292,
+  "repository": "EpicMount/ma-test-track-notes",
+  "repository_id": 1514433772
+}
