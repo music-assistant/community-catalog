@@ -1,0 +1,71 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-28T23:50:36Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-28T23:50:33Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-28T23:50:37Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-28T23:50:31Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "431280de05c8d7ccd97e02d50acb32e0eb5b057c",
+  "content_hash": "e4a42c2aa16692494e76acdf13a8eb6835c25ca4efbc55054778b6ae431e303e",
+  "folder": "test_track_notes",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#1f3a4d\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M5.5 14v-2a6.5 6.5 0 0 1 13 0v2\"/><rect x=\"4.5\" y=\"13\" width=\"3.4\" height=\"5.5\" rx=\"1.4\" fill=\"#f2a541\"/><rect x=\"16.1\" y=\"13\" width=\"3.4\" height=\"5.5\" rx=\"1.4\" fill=\"#f2a541\"/><path stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\" d=\"M10.3 14.5v2.5M12 13v5.5M13.7 14.5v2.5\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@EpicMount"
+    ],
+    "description": "Turn a Headphonesty article about test tracks into a playlist, with notes on what to listen for in each song. Reads the article you give it, sends its text to the AI engine you picked, finds lossless copies of the songs in your own music sources and plays them. When you ask, it also saves songs to a playlist at your streaming service. Not affiliated with Headphonesty.",
+    "documentation": "https://github.com/EpicMount/ma-test-track-notes#readme",
+    "domain": "test_track_notes",
+    "icon": "mdi-headphones",
+    "menu_actions": [
+      {
+        "icon": "mdi-ear-hearing",
+        "id": "listening_notes",
+        "label": "What to listen for",
+        "media_types": [
+          "track"
+        ],
+        "scope": "library.read"
+      }
+    ],
+    "multi_instance": false,
+    "name": "Test Track Notes",
+    "page": {
+      "icon": "mdi-headphones",
+      "label": "Test Track Notes",
+      "scope": "library.read"
+    },
+    "provides": [
+      "fun"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "plugin"
+  },
+  "notes": "- **Choose the playlist** that songs are saved to: any playlist of yours at a connected streaming service, or a new one named after the article.\n- **YouTube Music and Apple Music** can be saved to as well. Music Assistant can not make a playlist there, so make one first.\n- **Headroom** in the audio chain estimates how close the song comes to clipping after volume levelling, EQ and other DSP, and warns when it may clip.\n\n![Saving to a playlist](https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/save.png)\n\n![The audio chain with the headroom](https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/chain.png)\n\nThe songs and covers in the pictures are made up.",
+  "reading": {
+    "base": "0.3.0",
+    "read": "2026-12-28T23:51:06Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-28T23:04:07Z",
+  "requirements": [],
+  "tag": "v0.4.0",
+  "version": "0.4.0"
+}

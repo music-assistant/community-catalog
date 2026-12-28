@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-28T22:52:15Z",
+  "generated": "2026-12-28T23:51:06Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -405,8 +405,8 @@
     "creative_tonie": {
       "added": "2026-12-25T04:31:03Z",
       "blocked_versions": {},
-      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#03a9f4\"/><path fill=\"#fff\" d=\"M7 6h3v2h4V6h3v2h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h1z\"/></svg>\n",
-      "latest": "0.2.0",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#03a9f4\"/><path fill=\"#fff\" fill-rule=\"evenodd\" transform=\"translate(3.36 3.5) scale(.72)\" d=\"M5.3 7.1 6.5 3.4a.6.6 0 0 1 1.1-.1L9.8 6h3.6l3-4.2a.6.6 0 0 1 1.1.1l1.6 5.3A3 3 0 0 1 21 10v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-9a3 3 0 0 1 2.3-2.9zM12 8.6 7.9 12.7h2.8v3.6h2.6v-3.6h2.8zM7.5 17.6v1.8h9v-1.8z\"/></svg>\n",
+      "latest": "0.3.0",
       "maintainers": [
         "redeye86"
       ],
@@ -421,10 +421,10 @@
         "documentation": "https://github.com/redeye86/ma-creative-tonie#readme",
         "domain": "creative_tonie",
         "has_setup_flow": true,
-        "icon": "mdi-toy-brick",
+        "icon": "mdi-upload-box",
         "menu_actions": [
           {
-            "icon": "mdi-toy-brick-plus",
+            "icon": "mdi-upload-box",
             "id": "add",
             "label": "Add to Creative Tonie",
             "media_types": [
@@ -439,15 +439,15 @@
         "multi_instance": false,
         "name": "Creative Tonie",
         "page": {
-          "icon": "mdi-toy-brick",
+          "icon": "mdi-upload-box",
           "label": "Creative Tonies",
           "scope": "library.write"
         },
         "requirements": [],
-        "stage": "alpha",
+        "stage": "beta",
         "type": "plugin"
       },
-      "notes": "From Music Assistant 2.12 on, the page \"Creative Tonies\" opens inside the app and follows its theme, and \"Add to Creative Tonie\" in the menu of an album, artist, playlist or track opens the page at the tonie it added to. Older versions keep working as before: the page opens in a tab of its own.",
+      "notes": "Creative Tonie is now in beta. Notifications no longer cover the Save button: they appear above it on a desktop and at the top of the screen on a phone. The provider also has a new icon.",
       "reason": null,
       "reason_url": null,
       "repository": "redeye86/ma-creative-tonie",
@@ -460,6 +460,14 @@
           "released": "2026-12-25T04:27:51Z",
           "requirements": [],
           "tag": "v0.2.0"
+        },
+        "0.3.0": {
+          "commit": "fb6b3bac63fcd9efc03b601cdf9ac5e011e779eb",
+          "content_hash": "c70ffe3ae72ac61198e50cb5a3bd6f48e5a7c03ec78f0901b149773df09c6c96",
+          "folder": "creative_tonie",
+          "released": "2026-12-28T23:44:29Z",
+          "requirements": [],
+          "tag": "v0.3.0"
         }
       }
     },
@@ -3666,7 +3674,7 @@
       "added": "2026-12-28T02:18:27Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#1f3a4d\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M5.5 14v-2a6.5 6.5 0 0 1 13 0v2\"/><rect x=\"4.5\" y=\"13\" width=\"3.4\" height=\"5.5\" rx=\"1.4\" fill=\"#f2a541\"/><rect x=\"16.1\" y=\"13\" width=\"3.4\" height=\"5.5\" rx=\"1.4\" fill=\"#f2a541\"/><path stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\" d=\"M10.3 14.5v2.5M12 13v5.5M13.7 14.5v2.5\"/></svg>\n",
-      "latest": "0.3.0",
+      "latest": "0.4.0",
       "maintainers": [
         "EpicMount"
       ],
@@ -3703,7 +3711,7 @@
         "stage": "beta",
         "type": "plugin"
       },
-      "notes": "- **See the audio chain** of the song that plays: the source and its format, volume levelling, crossfade, the EQ or other DSP with its preset and bands, and what the player is sent. It tells whether the result is bit-perfect, and what changed it when it is not. Click the format beside the song to open it.\n- When volume levelling is turned on but leaves a song as it is, the page tells that too.\n- The volume is shown as a number.\n\nThe plugin only shows the chain. It changes nothing about the sound.\n\n![The audio chain of a song](https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/chain.png)\n\nThe song and cover in the picture are made up.",
+      "notes": "- **Choose the playlist** that songs are saved to: any playlist of yours at a connected streaming service, or a new one named after the article.\n- **YouTube Music and Apple Music** can be saved to as well. Music Assistant can not make a playlist there, so make one first.\n- **Headroom** in the audio chain estimates how close the song comes to clipping after volume levelling, EQ and other DSP, and warns when it may clip.\n\n![Saving to a playlist](https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/save.png)\n\n![The audio chain with the headroom](https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/chain.png)\n\nThe songs and covers in the pictures are made up.",
       "reason": null,
       "reason_url": null,
       "repository": "EpicMount/ma-test-track-notes",
@@ -3732,6 +3740,14 @@
           "released": "2026-12-28T22:22:15Z",
           "requirements": [],
           "tag": "v0.3.0"
+        },
+        "0.4.0": {
+          "commit": "431280de05c8d7ccd97e02d50acb32e0eb5b057c",
+          "content_hash": "e4a42c2aa16692494e76acdf13a8eb6835c25ca4efbc55054778b6ae431e303e",
+          "folder": "test_track_notes",
+          "released": "2026-12-28T23:04:07Z",
+          "requirements": [],
+          "tag": "v0.4.0"
         }
       }
     },

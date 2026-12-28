@@ -1,0 +1,75 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-28T23:50:30Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-28T23:50:27Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-28T23:50:29Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-28T23:50:25Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "fb6b3bac63fcd9efc03b601cdf9ac5e011e779eb",
+  "content_hash": "c70ffe3ae72ac61198e50cb5a3bd6f48e5a7c03ec78f0901b149773df09c6c96",
+  "folder": "creative_tonie",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#03a9f4\"/><path fill=\"#fff\" fill-rule=\"evenodd\" transform=\"translate(3.36 3.5) scale(.72)\" d=\"M5.3 7.1 6.5 3.4a.6.6 0 0 1 1.1-.1L9.8 6h3.6l3-4.2a.6.6 0 0 1 1.1.1l1.6 5.3A3 3 0 0 1 21 10v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-9a3 3 0 0 1 2.3-2.9zM12 8.6 7.9 12.7h2.8v3.6h2.6v-3.6h2.8zM7.5 17.6v1.8h9v-1.8z\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@redeye86"
+    ],
+    "credits": [
+      "Tonie Cloud endpoints after [tonie-api](https://github.com/Wilhelmsson177/tonie-api)"
+    ],
+    "description": "Put tracks of your own music files on official Creative Tonies (Toniebox) through your mytonies account and the unofficial Tonie Cloud interface the mytonies app uses; not meant for TeddyCloud. Only tracks of your own music files are uploaded, never audio of a streaming service. Its page shows your library and the chapters of a tonie side by side: add, rename, remove and reorder them, then save. \"Add to Creative Tonie\" in the menu of an album, artist, playlist or track adds its tracks to the draft of the tonie used last. New tracks can play up to 15 % faster without changing the pitch, so a little more fits on a tonie.",
+    "documentation": "https://github.com/redeye86/ma-creative-tonie#readme",
+    "domain": "creative_tonie",
+    "has_setup_flow": true,
+    "icon": "mdi-upload-box",
+    "menu_actions": [
+      {
+        "icon": "mdi-upload-box",
+        "id": "add",
+        "label": "Add to Creative Tonie",
+        "media_types": [
+          "album",
+          "artist",
+          "playlist",
+          "track"
+        ],
+        "scope": "library.write"
+      }
+    ],
+    "multi_instance": false,
+    "name": "Creative Tonie",
+    "page": {
+      "icon": "mdi-upload-box",
+      "label": "Creative Tonies",
+      "scope": "library.write"
+    },
+    "requirements": [],
+    "stage": "beta",
+    "type": "plugin"
+  },
+  "notes": "Creative Tonie is now in beta. Notifications no longer cover the Save button: they appear above it on a desktop and at the top of the screen on a phone. The provider also has a new icon.",
+  "reading": {
+    "base": "0.2.0",
+    "read": "2026-12-28T23:50:59Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-28T23:44:29Z",
+  "requirements": [],
+  "tag": "v0.3.0",
+  "version": "0.3.0"
+}
