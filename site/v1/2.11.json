@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-28T20:51:00Z",
+  "generated": "2026-12-28T22:52:15Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -3666,7 +3666,7 @@
       "added": "2026-12-28T02:18:27Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#1f3a4d\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M5.5 14v-2a6.5 6.5 0 0 1 13 0v2\"/><rect x=\"4.5\" y=\"13\" width=\"3.4\" height=\"5.5\" rx=\"1.4\" fill=\"#f2a541\"/><rect x=\"16.1\" y=\"13\" width=\"3.4\" height=\"5.5\" rx=\"1.4\" fill=\"#f2a541\"/><path stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\" d=\"M10.3 14.5v2.5M12 13v5.5M13.7 14.5v2.5\"/></svg>\n",
-      "latest": "0.2.0",
+      "latest": "0.3.0",
       "maintainers": [
         "EpicMount"
       ],
@@ -3703,7 +3703,7 @@
         "stage": "beta",
         "type": "plugin"
       },
-      "notes": "![A song playing, with its note in large text](https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/playing.png)\n\n<img src=\"https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/start.png\" alt=\"The start page\" width=\"68%\"> <img src=\"https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/phone.png\" alt=\"The page on a phone\" width=\"27%\">\n\n*The songs, covers and notes in the pictures are made up.*\n- New design: the note of the song that plays is shown large, in the colour of what to listen for.\n- Transport controls for the chosen player, and times in a note that play the song from there.\n- Only lossless copies are used, unless you allow others in the settings.\n- Save the song that plays, or all songs, to a playlist at your streaming service.\n- Pick the AI for each article, and write down how each song sounded.\n\nFor articles made with version 0.1, choose Look for songs again once, to replace lossy copies.",
+      "notes": "- **See the audio chain** of the song that plays: the source and its format, volume levelling, crossfade, the EQ or other DSP with its preset and bands, and what the player is sent. It tells whether the result is bit-perfect, and what changed it when it is not. Click the format beside the song to open it.\n- When volume levelling is turned on but leaves a song as it is, the page tells that too.\n- The volume is shown as a number.\n\nThe plugin only shows the chain. It changes nothing about the sound.\n\n![The audio chain of a song](https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/chain.png)\n\nThe song and cover in the picture are made up.",
       "reason": null,
       "reason_url": null,
       "repository": "EpicMount/ma-test-track-notes",
@@ -3724,6 +3724,14 @@
           "released": "2026-12-28T17:52:39Z",
           "requirements": [],
           "tag": "v0.2.0"
+        },
+        "0.3.0": {
+          "commit": "7c81effe41f13a032e893dd4353014105ed8fc18",
+          "content_hash": "4291ad103e17ce8f357a71e59971218b8f5b1f8f8a2123d4d6b72cbb03312c57",
+          "folder": "test_track_notes",
+          "released": "2026-12-28T22:22:15Z",
+          "requirements": [],
+          "tag": "v0.3.0"
         }
       }
     },
