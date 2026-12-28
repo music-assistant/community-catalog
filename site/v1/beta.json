@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-28T09:01:48Z",
+  "generated": "2026-12-28T15:50:59Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2615,7 +2615,7 @@
       "added": "2026-12-07T18:42:40Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#125740\"/><path d=\"M32 7 20 25h6L15 40h12v9h10v-9h12L38 25h6Z\" fill=\"#fff\"/></svg>\n",
-      "latest": "0.2.0",
+      "latest": "1.0.0",
       "maintainers": [
         "brdweb"
       ],
@@ -2633,11 +2633,11 @@
           "playlist"
         ],
         "requirements": [],
-        "stage": "beta",
+        "stage": "stable",
         "support_url": "https://github.com/brdweb/ma-provider-pinepods/issues",
         "type": "music"
       },
-      "notes": "PinePods playlists now appear on Music Assistant's Playlists page:\n\n- Each PinePods playlist syncs to the library as a playlist of podcast episodes and plays as a whole.\n- Playlists are read-only here: PinePods fills them by its own rules. Music Assistant refreshes their contents about every 15 minutes.\n- Every playlist of the account is listed, including system playlists that are currently empty. A playlist uses the artwork of its first episode.\n- The provider's own **Playlists** browse folder now shows the same playlists.\n\nThe provider also moves from alpha to beta.",
+      "notes": "## v1.0.0 — Stable Release\n\nPromotes the PinePods Music Assistant provider from `beta` to `stable` and completes core parity with PinePods and Music Assistant.\n\n### What's New\n- **Episode transcripts**: Implements `get_podcast_episode_transcript` and sets `metadata.has_transcript`. Supports Podcasting 2.0 feed transcripts (preferring timed formats via PinePods' `mime_type`/`type` metadata) proxied through `POST /api/data/fetch_transcript`, as well as PinePods AI-generated and uploaded transcripts via `pinepods-internal://` URLs. Successful fetches are cached via Music Assistant's cache.\n- **Episode chapters & people**: Enriches `get_podcast_episode()` with `metadata.chapters` (feed, inline, and PinePods embedded/AI chapters via `parse_chapters_from_json`, respecting `toc: false`) and deduplicated `metadata.performers` (via `parse_podcast_persons`).\n- **Two-way podcast favorites**: Populates `Podcast.favorite` from PinePods `isfavorite` (leaving non-favorites as `None` so Music Assistant does not treat them as dislikes), advertises `ProviderFeature.FAVORITE_PODCASTS_EDIT`, and syncs changes back via `PUT /api/data/podcast/toggle_favorite`.\n- **Single-episode mark-unplayed & zero-duration completion**: Explicit unplay reports (`not is_playing and not fully_played and position == 0`) call `POST /api/data/mark_episode_uncompleted`; zero-duration episodes now mark `finished=True` on completion.\n- **Show metadata**: Populates `metadata.genres` from PinePods `categories`, `metadata.explicit` from `explicit`, and validated HTTP(S) `metadata.links` (`LinkType.WEBSITE`) from `websiteurl`.\n- **Playlist search**: Extends `search()` to match PinePods smart playlists by name and description when `MediaType.PLAYLIST` is requested, without running episode search unnecessarily.\n- **HTTP method support**: Adds keyword-only `method` parameter to `PinePodsClient.request()` to support `PUT` requests.\n\n### Compatibility\n- Music Assistant **2.11** and **2.12** (manifest stage promoted to `stable`).\n- PinePods **0.9.3** or later (newer builds post-0.9.3 also add `music_assistant` stat attribution, `progress_updated_at` timestamps, uploaded transcripts, and embedded/AI chapters).\n\n### Roadmap\nSee the **Planned for future releases** section in [README.md](https://github.com/brdweb/ma-provider-pinepods#planned-for-future-releases) for upcoming enhancements awaiting upstream PinePods and Music Assistant releases (`on_played_batch` / MA PR #9493, Listening Notes ↔ bookmarks, audio-only streaming for downloaded video episodes, context-menu actions, and additional Browse folders).",
       "reason": null,
       "reason_url": null,
       "repository": "brdweb/ma-provider-pinepods",
@@ -2666,6 +2666,14 @@
           "released": "2026-12-16T19:21:31Z",
           "requirements": [],
           "tag": "v0.2.0"
+        },
+        "1.0.0": {
+          "commit": "75890c8226481ad0600b5db34c7c5b1d9748a19b",
+          "content_hash": "02c6fa76bc3c693fc78df6c2f8a077c425bb87cecf188c51e43a8384b27fd33b",
+          "folder": "pinepods",
+          "released": "2026-12-28T15:29:00Z",
+          "requirements": [],
+          "tag": "v1.0.0"
         }
       }
     },
