@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-28T08:59:36Z",
+  "generated": "2026-12-28T09:01:48Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -1665,6 +1665,43 @@
           "released": "2026-12-26T09:39:20Z",
           "requirements": [],
           "tag": "v0.1.2"
+        }
+      }
+    },
+    "likes_to_favorites": {
+      "added": "2026-12-27T23:43:46Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#b3365b\"/><path d=\"M12 19.2l-1.100-1C6.900 14.600 4.300 12.200 4.300 9.200A4.100 4.100 0 0 1 8.500 5c1.350 0 2.650.630 3.500 1.620A4.700 4.700 0 0 1 15.500 5a4.100 4.100 0 0 1 4.200 4.200c0 3-2.600 5.400-6.600 9z\" fill=\"#fff\"/></svg>\n",
+      "latest": "1.0.0",
+      "maintainers": [
+        "runningoec"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@runningoec"
+        ],
+        "description": "Keeps Spotify likes and Music Assistant favorites in step. Songs you like on Spotify get a heart in Music Assistant after every library sync. If you turn it on, taking a heart off also unlikes the song on Spotify.",
+        "documentation": "https://github.com/runningoec/ma-likes-to-favorites#readme",
+        "domain": "likes_to_favorites",
+        "multi_instance": false,
+        "name": "Likes to favorites",
+        "requirements": [],
+        "stage": "beta",
+        "type": "plugin"
+      },
+      "notes": "First release.\n\n- The songs you like on Spotify get a heart in Music Assistant: the ones you have already, and each new one after the next library sync.\n- A heart you take off stays off, and a dislike stays a dislike.\n- **Taking a heart off unlikes the song** (off until you turn it on): the song is also removed from your liked songs on Spotify, about 10 seconds later. When more than 25 hearts go at once, Spotify is left alone.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "runningoec/ma-likes-to-favorites",
+      "status": "listed",
+      "versions": {
+        "1.0.0": {
+          "commit": "e934f323a585a71c040504890876c83e0e16c91b",
+          "content_hash": "96024cf73b1082944c13161f9e348b9f2bec2523478906d359db043e018a9e49",
+          "folder": "likes_to_favorites",
+          "released": "2026-12-27T23:42:19Z",
+          "requirements": [],
+          "tag": "v1.0.0"
         }
       }
     },
