@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-28T02:18:27Z",
+  "admission_reading": {
+    "content_hash": "2a0828076f8c648cd8e9a93fffb6dc0da3530eb45d645984b95d7aeaae049df4",
+    "read": "2026-12-28T02:20:15Z",
+    "verdict": "pass",
+    "version": "0.1.1"
+  },
+  "domain": "test_track_notes",
+  "folder": "test_track_notes",
+  "owner_id": 53345292,
+  "repository": "EpicMount/ma-test-track-notes",
+  "repository_id": 1514433772
+}
