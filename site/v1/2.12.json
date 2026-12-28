@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-28T07:50:43Z",
+  "generated": "2026-12-28T08:59:36Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -3598,6 +3598,63 @@
           "released": "2026-11-15T11:21:00Z",
           "requirements": [],
           "tag": "v1.0.0"
+        }
+      }
+    },
+    "test_track_notes": {
+      "added": "2026-12-28T02:18:27Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#1f3a4d\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M5.5 14v-2a6.5 6.5 0 0 1 13 0v2\"/><rect x=\"4.5\" y=\"13\" width=\"3.4\" height=\"5.5\" rx=\"1.4\" fill=\"#f2a541\"/><rect x=\"16.1\" y=\"13\" width=\"3.4\" height=\"5.5\" rx=\"1.4\" fill=\"#f2a541\"/><path stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\" d=\"M10.3 14.5v2.5M12 13v5.5M13.7 14.5v2.5\"/></svg>\n",
+      "latest": "0.1.1",
+      "maintainers": [
+        "EpicMount"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@EpicMount"
+        ],
+        "description": "Turn a Headphonesty article about test tracks into a playlist, with notes on what to listen for in each song. Reads the article you give it, sends its text to the AI engine you picked and finds the songs in your own music sources. Not affiliated with Headphonesty.",
+        "documentation": "https://github.com/EpicMount/ma-test-track-notes#readme",
+        "domain": "test_track_notes",
+        "icon": "mdi-headphones",
+        "menu_actions": [
+          {
+            "icon": "mdi-ear-hearing",
+            "id": "listening_notes",
+            "label": "What to listen for",
+            "media_types": [
+              "track"
+            ],
+            "scope": "library.read"
+          }
+        ],
+        "multi_instance": false,
+        "name": "Test Track Notes",
+        "page": {
+          "icon": "mdi-headphones",
+          "label": "Test Track Notes",
+          "scope": "library.read"
+        },
+        "provides": [
+          "fun"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "type": "plugin"
+      },
+      "notes": "Fixes from the community catalog review.\n\n- When the AI asks to wait or keeps failing, the plugin stops sending it the rest of the article, and refuses new articles until the wait is over. Songs found before that are kept, with a warning.\n- Finding the note of the song that plays no longer holds up the server, and is done once per song.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "EpicMount/ma-test-track-notes",
+      "status": "listed",
+      "versions": {
+        "0.1.1": {
+          "commit": "9f2c2bd46e01e34ff0fa273cfee20cfbd1015fb9",
+          "content_hash": "2a0828076f8c648cd8e9a93fffb6dc0da3530eb45d645984b95d7aeaae049df4",
+          "folder": "test_track_notes",
+          "released": "2026-12-28T02:17:01Z",
+          "requirements": [],
+          "tag": "v0.1.1"
         }
       }
     },
