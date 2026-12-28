@@ -1,0 +1,71 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-28T18:50:49Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-28T18:50:51Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-28T18:50:51Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-28T18:50:55Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "59a1392d3e5904ae2aede0ad76331fffc50cebd3",
+  "content_hash": "df5a4df3c619dd0aca6e72f3450a558c57855054e5df865ae505b1d5de86daa1",
+  "folder": "test_track_notes",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#1f3a4d\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M5.5 14v-2a6.5 6.5 0 0 1 13 0v2\"/><rect x=\"4.5\" y=\"13\" width=\"3.4\" height=\"5.5\" rx=\"1.4\" fill=\"#f2a541\"/><rect x=\"16.1\" y=\"13\" width=\"3.4\" height=\"5.5\" rx=\"1.4\" fill=\"#f2a541\"/><path stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\" d=\"M10.3 14.5v2.5M12 13v5.5M13.7 14.5v2.5\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@EpicMount"
+    ],
+    "description": "Turn a Headphonesty article about test tracks into a playlist, with notes on what to listen for in each song. Reads the article you give it, sends its text to the AI engine you picked, finds lossless copies of the songs in your own music sources and plays them. When you ask, it also saves songs to a playlist at your streaming service. Not affiliated with Headphonesty.",
+    "documentation": "https://github.com/EpicMount/ma-test-track-notes#readme",
+    "domain": "test_track_notes",
+    "icon": "mdi-headphones",
+    "menu_actions": [
+      {
+        "icon": "mdi-ear-hearing",
+        "id": "listening_notes",
+        "label": "What to listen for",
+        "media_types": [
+          "track"
+        ],
+        "scope": "library.read"
+      }
+    ],
+    "multi_instance": false,
+    "name": "Test Track Notes",
+    "page": {
+      "icon": "mdi-headphones",
+      "label": "Test Track Notes",
+      "scope": "library.read"
+    },
+    "provides": [
+      "fun"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "plugin"
+  },
+  "notes": "![A song playing, with its note in large text](https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/playing.png)\n\n<img src=\"https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/start.png\" alt=\"The start page\" width=\"68%\"> <img src=\"https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/phone.png\" alt=\"The page on a phone\" width=\"27%\">\n\n*The songs, covers and notes in the pictures are made up.*\n- New design: the note of the song that plays is shown large, in the colour of what to listen for.\n- Transport controls for the chosen player, and times in a note that play the song from there.\n- Only lossless copies are used, unless you allow others in the settings.\n- Save the song that plays, or all songs, to a playlist at your streaming service.\n- Pick the AI for each article, and write down how each song sounded.\n\nFor articles made with version 0.1, choose Look for songs again once, to replace lossy copies.",
+  "reading": {
+    "base": "0.1.1",
+    "read": "2026-12-28T18:51:27Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-28T17:52:39Z",
+  "requirements": [],
+  "tag": "v0.2.0",
+  "version": "0.2.0"
+}
