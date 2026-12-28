@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-28T02:50:28Z",
+  "generated": "2026-12-28T07:00:46Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -3845,7 +3845,7 @@
       "added": "2026-12-19T06:30:09Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5h11M16.5 1.5 20 5l-3.5 3.5\"/><path d=\"M14 13h6M14 18h4\"/></g><circle cx=\"6\" cy=\"18\" r=\"4\" fill=\"currentColor\"/></svg>\n",
-      "latest": "1.0.2",
+      "latest": "1.1.0",
       "maintainers": [
         "ChristopherLMiller"
       ],
@@ -3853,7 +3853,7 @@
         "codeowners": [
           "@ChristopherLMiller"
         ],
-        "description": "Sends playback events (track changes, play state, seeks, volume, favorites) with the player, the user and the track details and artwork they concern as JSON to the webhook URLs you add, so other apps such as a Discord rich presence can act on them. Never sends audio.",
+        "description": "Sends playback events (track changes, play state, seeks, volume, favorites) and artists added to the library, with the player, the user and the track details and artwork they concern as JSON to the webhook URLs you add, so other apps such as a Discord rich presence can act on them. Never sends audio.",
         "documentation": "https://github.com/ChristopherLMiller/ma-webhook-events#readme",
         "domain": "webhook_events",
         "multi_instance": false,
@@ -3863,7 +3863,7 @@
         "stage": "alpha",
         "type": "plugin"
       },
-      "notes": "### Fixed\n\n- Show the Add a webhook button below the webhooks you have",
+      "notes": "### New\n\n- Send an event when an artist is added to the library",
       "reason": null,
       "reason_url": null,
       "repository": "ChristopherLMiller/ma-webhook-events",
@@ -3876,6 +3876,14 @@
           "released": "2026-12-20T16:46:32Z",
           "requirements": [],
           "tag": "v1.0.2"
+        },
+        "1.1.0": {
+          "commit": "a8c5af37ff3939199c3a1e661e1762e8ae543df5",
+          "content_hash": "3e05f6287c994533a12d9456dd54e5c3e0659427ba3607e17cfcec41478b1e16",
+          "folder": "webhook_events",
+          "released": "2026-12-28T06:05:30Z",
+          "requirements": [],
+          "tag": "v1.1.0"
         }
       }
     },

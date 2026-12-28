@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-28T07:00:05Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-28T07:00:16Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-28T07:00:03Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-28T07:00:04Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "a8c5af37ff3939199c3a1e661e1762e8ae543df5",
+  "content_hash": "3e05f6287c994533a12d9456dd54e5c3e0659427ba3607e17cfcec41478b1e16",
+  "folder": "webhook_events",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5h11M16.5 1.5 20 5l-3.5 3.5\"/><path d=\"M14 13h6M14 18h4\"/></g><circle cx=\"6\" cy=\"18\" r=\"4\" fill=\"currentColor\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@ChristopherLMiller"
+    ],
+    "description": "Sends playback events (track changes, play state, seeks, volume, favorites) and artists added to the library, with the player, the user and the track details and artwork they concern as JSON to the webhook URLs you add, so other apps such as a Discord rich presence can act on them. Never sends audio.",
+    "documentation": "https://github.com/ChristopherLMiller/ma-webhook-events#readme",
+    "domain": "webhook_events",
+    "multi_instance": false,
+    "name": "Webhook events",
+    "provides": [],
+    "requirements": [],
+    "stage": "alpha",
+    "type": "plugin"
+  },
+  "notes": "### New\n\n- Send an event when an artist is added to the library",
+  "reading": {
+    "base": "1.0.2",
+    "read": "2026-12-28T07:00:46Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-28T06:05:30Z",
+  "requirements": [],
+  "tag": "v1.1.0",
+  "version": "1.1.0"
+}
