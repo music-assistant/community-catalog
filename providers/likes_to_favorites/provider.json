@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-27T23:43:46Z",
+  "admission_reading": {
+    "content_hash": "96024cf73b1082944c13161f9e348b9f2bec2523478906d359db043e018a9e49",
+    "read": "2026-12-27T23:45:34Z",
+    "verdict": "pass",
+    "version": "1.0.0"
+  },
+  "domain": "likes_to_favorites",
+  "folder": "likes_to_favorites",
+  "owner_id": 59631013,
+  "repository": "runningoec/ma-likes-to-favorites",
+  "repository_id": 1514387335
+}
