@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-29T04:46:10Z",
+  "admission_reading": {
+    "content_hash": "f99f30b402785ca8a5d8046d44daa8e18c3cc7a6ba6533efe590850e60dd343e",
+    "read": "2026-12-29T04:48:17Z",
+    "verdict": "pass",
+    "version": "1.0.0"
+  },
+  "domain": "animated_lyrics",
+  "folder": "animated_lyrics",
+  "owner_id": 172421342,
+  "repository": "klim-hh/ma-animated-lyrics",
+  "repository_id": 1515889642
+}
