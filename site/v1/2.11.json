@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-29T07:50:53Z",
+  "generated": "2026-12-29T11:50:22Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -147,6 +147,55 @@
             "aioamazondevices==18.2.1",
             "meteorjson==3.13.0"
           ],
+          "tag": "v1.0.0"
+        }
+      }
+    },
+    "animated_lyrics": {
+      "added": "2026-12-29T04:46:10Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#0a0b10\"/><path fill=\"#8d93b3\" d=\"M14 14h22v6H14zM30 46h20v6H30z\"/><path fill=\"#ff6b1a\" d=\"M9 25.500l45-3.500 1 17-45 3.500z\"/><path fill=\"#1a0c04\" d=\"M16 31l14-1.100.3 5-14 1.100zM34 29.600l14-1.100.3 5-14 1.100z\"/></svg>\n",
+      "latest": "1.0.0",
+      "maintainers": [
+        "klim-hh"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@klim-hh"
+        ],
+        "credits": [
+          "Fonts [Outfit](https://github.com/Outfitio/Outfit-Fonts), [Archivo](https://github.com/Omnibus-Type/Archivo) [Bodoni Moda](https://github.com/indestructible-type/Bodoni) and [Space Grotesk](https://github.com/floriankarsten/space-grotesk) (SIL Open Font License)",
+          "[Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache 2.0)"
+        ],
+        "description": "Shows the lyrics of the playing song full screen, animated word by word in 44 styles. Needs a lyrics source with timestamps, such as LRCLIB.",
+        "documentation": "https://github.com/klim-hh/ma-animated-lyrics#readme",
+        "domain": "animated_lyrics",
+        "multi_instance": false,
+        "name": "Animated Lyrics",
+        "page": {
+          "icon": "mdi-text-box-outline",
+          "label": "Animated Lyrics",
+          "scope": "queues.read"
+        },
+        "provides": [
+          "visualizer"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "type": "plugin"
+      },
+      "notes": "First release.\n\n- Lyrics of the playing song, full screen and animated word by word\n- 44 effects in four groups, 12 of them in 3D\n- An old computer that opens a program for almost every line\n- Colors from the album cover, or vivid, neon, orange and paper\n- Eight fonts, or another one for every line\n- For desktop and phone, in English and German\n\nNeeds Music Assistant 2.11 or newer and a source of lyrics with timestamps, such as LRCLIB.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "klim-hh/ma-animated-lyrics",
+      "status": "listed",
+      "versions": {
+        "1.0.0": {
+          "commit": "846e83fe6db6c944fd97f288033fafe0481664d8",
+          "content_hash": "f99f30b402785ca8a5d8046d44daa8e18c3cc7a6ba6533efe590850e60dd343e",
+          "folder": "animated_lyrics",
+          "released": "2026-12-29T04:43:58Z",
+          "requirements": [],
           "tag": "v1.0.0"
         }
       }
