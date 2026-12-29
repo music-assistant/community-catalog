@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-29T06:59:46Z",
+  "admission_reading": {
+    "content_hash": "3da79ecc2582706998bfd282ac3ae00bbb0c901c767be7b11b136b53bf6807cb",
+    "read": "2026-12-29T07:01:43Z",
+    "verdict": "pass",
+    "version": "0.1.1"
+  },
+  "domain": "music_screen",
+  "folder": "music_screen",
+  "owner_id": 240803645,
+  "repository": "discocandyproductions/music-screen",
+  "repository_id": 1515055122
+}
