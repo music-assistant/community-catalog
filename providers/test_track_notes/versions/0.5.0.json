@@ -1,0 +1,71 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-29T14:50:32Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-29T14:50:25Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-29T14:50:30Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-29T14:50:35Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "7c888b14e41ecb8ac684413c56e6c0121cc98894",
+  "content_hash": "c119fde73eb619f4b25b7102363152bd384c37c54b5c52491fd341d942fd4326",
+  "folder": "test_track_notes",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#1f3a4d\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M5.5 14v-2a6.5 6.5 0 0 1 13 0v2\"/><rect x=\"4.5\" y=\"13\" width=\"3.4\" height=\"5.5\" rx=\"1.4\" fill=\"#f2a541\"/><rect x=\"16.1\" y=\"13\" width=\"3.4\" height=\"5.5\" rx=\"1.4\" fill=\"#f2a541\"/><path stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\" d=\"M10.3 14.5v2.5M12 13v5.5M13.7 14.5v2.5\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@EpicMount"
+    ],
+    "description": "Turn any article that names songs, such as a list of test tracks or a hi-fi review, into a playlist, with notes on what to listen for in each song. Reads the web page or text you give it, sends its text to the AI engine you picked, finds lossless copies of the songs in your own music sources and plays them. When you ask, it also saves songs to a playlist at your streaming service.",
+    "documentation": "https://github.com/EpicMount/ma-test-track-notes#readme",
+    "domain": "test_track_notes",
+    "icon": "mdi-headphones",
+    "menu_actions": [
+      {
+        "icon": "mdi-ear-hearing",
+        "id": "listening_notes",
+        "label": "What to listen for",
+        "media_types": [
+          "track"
+        ],
+        "scope": "library.read"
+      }
+    ],
+    "multi_instance": false,
+    "name": "Test Track Notes",
+    "page": {
+      "icon": "mdi-headphones",
+      "label": "Test Track Notes",
+      "scope": "library.read"
+    },
+    "provides": [
+      "fun"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "plugin"
+  },
+  "notes": "- **Any site.** Paste the address of any article, not only from Headphonesty, or the text itself in the same box.\n- **Any kind of text.** Songs are now found in reviews, columns and forum threads too, also when they are only named in a sentence or below \"also listen to\".\n- **Pages of links.** When a page links to more lists on its site, pick one to make its playlist.\n- **Credit to the writer.** The page with the songs names the author and the site, and links to the original article.\n\nSome sites do not let a server read their pages. The plugin then asks you to paste the text.\n\n![The start page](https://raw.githubusercontent.com/EpicMount/ma-test-track-notes/main/docs/images/start.png)",
+  "reading": {
+    "base": "0.4.0",
+    "read": "2026-12-29T14:51:16Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-29T14:08:06Z",
+  "requirements": [],
+  "tag": "v0.5.0",
+  "version": "0.5.0"
+}
