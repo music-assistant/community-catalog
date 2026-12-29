@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-29T22:11:15Z",
+  "admission_reading": {
+    "content_hash": "addc3435c5f9d66edd0dc98c4eac79e511f10873d5752fdbbaa78765fb30cb15",
+    "read": "2026-12-29T22:13:06Z",
+    "verdict": "hold",
+    "version": "0.1.1"
+  },
+  "cleared_versions": {
+    "0.1.1": "https://github.com/music-assistant/community-catalog/issues/338"
+  },
+  "domain": "ytcast",
+  "folder": "ytcast",
+  "owner_id": 42065266,
+  "repository": "VariableVic/ma-provider-ytcast",
+  "repository_id": 1517220675
+}
