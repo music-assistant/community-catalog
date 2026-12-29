@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-29T10:50:55Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-29T10:51:01Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-29T10:50:59Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-29T10:50:54Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "2b30bd9fb0e5cd978f2cb30badc975c524b38b27",
+  "content_hash": "b9e0dded3220bcdd50674d8890ceaa5d8d2a090d390b012f890101a2cae96454",
+  "folder": "yandex_bridge",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@knovash"
+    ],
+    "description": "Creates MA player devices in Yandex Smart Home (УДЯ).",
+    "documentation": "https://github.com/knovash/ma-yandex-bridge",
+    "domain": "yandex_bridge",
+    "icon": "account-voice",
+    "name": "MA Yandex bridge",
+    "provides": [],
+    "requirements": [
+      "websockets>=14",
+      "asyncssh>=2"
+    ],
+    "stage": "beta",
+    "support_url": "https://t.me/yandex_bridge",
+    "type": "plugin"
+  },
+  "notes": "# Release body v1.1.0\n\nv1.1.0 — Tasker widget overhaul (refresh JSON v2, Tasker pause/stop semantics,\njump_track), music_off autoplay fix, Tasker IP auto-learning, README install guide.\n\n## Tasker widgets — refresh JSON v2\n- PLAYERS_PLAY/STOP entries are now \"Room - Player - Volume - What's playing\"\n  (radio/artist/track via the player queue). Lines are cropped to\n  `tasker_playlist_crop` (default 50 chars).\n- MA groups (auto-named `groupNNNN`) are excluded from the refresh JSON.\n- SYNCS is `true` for players playing inside a universal group (not only sync\n  slaves) — via `universal_group_playing_for`.\n- PLAYLIST is a symmetric window around the playing track: `tasker_playlist_lines`\n  up + playing + down (default 3; port of sa_client Utils.linesFromList; the\n  window shifts at the playlist edges staying full), long titles cropped.\n- New /tasker settings: tasker_delay (1.5s — collect the refresh JSON AFTER MA\n  applied the command), tasker_playlist_lines (3), tasker_playlist_crop (50),\n  tasker_getplaylist_lines (10 — separate ±N window for explicit get_playlist).\n\n## Tasker integration\n- Every widget action (play/pause/toggle_music/next/prev/volume/grouping/\n  favorites/spotify/say...) pings Tasker on :1821 with the FULL refresh JSON —\n  widgets update straight from the ping body; /cmd responses are not delayed\n  (background task), the ping carries its own delay.\n- Grouping (set_members/create_group, including voice-initiated) sends the ping.\n- pause is added to the Tasker notify list (was missing — widgets never\n  learned about pauses).\n- Tasker IP is learned from every get_refresh_json request (request.remote):\n  :1821 pings follow DHCP address changes, the configured tasker_ip is the\n  fallback, and the learned IP is recognized as the \"tasker\" source in the\n  actions journal (no more ⚪ unknown-source rows for widget commands).\n\n## Tasker pause/stop semantics (owner request 28.12)\n- play/pause/stop coming FROM Tasker follow the УДЯ on=true/on=false logic:\n  play → music_on v3 (time-volume, join playing group, playlist/favorites),\n  pause/stop → music_off (leave the universal group + stop).\n- Commands from stations and BT remotes keep the plain pause/stop semantics.\n- /cmd?action=stop now works (was \"ERROR unknown action\").\n\n## Added\n- jump_track action: `/cmd?action=jump_track&player=…&index=N` jumps to the\n  Nth queue position (1-based, matching get_playlist rows) and fires the\n  Tasker refresh.\n- README: Tasker widgets installation guide — TaskerNet project link\n  (music_assistant) + the project file tasker/music_assistant.prj.xml.\n\n## Fixed\n- music_off with one remaining universal-group member: the group queue is\n  transferred to the remaining player WITH auto-play — it kept the queue\n  loaded but paused and went silent after the group dissolve (case 28.12\n  06:54, HomePod1/Гостиная).\n- /tasker page: PLAYLIST symmetric window + crop settings added; MA groups\n  (groupNNNN) excluded from PLAYERS_PLAY/STOP (case 28.12: \"group5052\").\n\n## Tasker project variables renamed (no logic changes)\nSERVER2→SERVER_BRIDGE, SERVER→SERVER_LMS, SERVER_IP→SERVER_LMS_IP,\nSERVER2_IP→SERVER_BRIDGE_IP, TOKENMA→TOKEN_MA (%SERVERS untouched).\nAfter importing the project: run \"Settings default\" / \"Set IP\" once —\nthe renamed globals start empty. Legacy %TASKERIP/%PLAYLISTLINES and the\n`taskerip=`/`value=` request parameters are ignored by the bridge now.",
+  "reading": {
+    "base": "1.0.3",
+    "read": "2026-12-29T10:51:18Z",
+    "verdict": "hold"
+  },
+  "released": "2026-12-29T10:16:02Z",
+  "requirements": [
+    "websockets>=14",
+    "asyncssh>=2"
+  ],
+  "tag": "v1.1.0",
+  "version": "1.1.0"
+}
