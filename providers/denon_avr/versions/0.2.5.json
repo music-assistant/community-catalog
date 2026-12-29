@@ -1,0 +1,72 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-29T05:51:13Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-29T05:51:11Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-29T05:51:06Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-29T05:51:03Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "aefa307289bc794b41bcf9e47cfad2f1eeacb5c6",
+  "content_hash": "415fde90e35ae5f65787a1137fcd05065ebc6c71b3ca053b0bc03288a97726f3",
+  "folder": "denon_avr",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\"><rect x=\"24\" y=\"144\" width=\"464\" height=\"208\" rx=\"24\" fill=\"#2b2f36\"/><rect x=\"64\" y=\"196\" width=\"176\" height=\"44\" rx=\"6\" fill=\"#4fc3f7\"/><rect x=\"64\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"120\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"176\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"58\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"44\" fill=\"#3a3f48\"/><rect x=\"384\" y=\"204\" width=\"8\" height=\"26\" rx=\"4\" fill=\"#e6e9ee\"/><rect x=\"56\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/><rect x=\"400\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@johnnyh1975"
+    ],
+    "credits": [
+      "[denonavr](https://github.com/ol-iver/denonavr) (MIT), shipped in _vendor/ with the ifaddr change of its pull request 412",
+      "[async_upnp_client](https://github.com/StevenLooman/async_upnp_client) for the media renderer of the zones"
+    ],
+    "description": "Control Denon and Marantz AV receivers: power, volume, input, sound mode and sound settings, next to AirPlay playback.",
+    "documentation": "https://github.com/johnnyh1975/ma-denon-avr#readme",
+    "domain": "denon_avr",
+    "multi_instance": false,
+    "name": "Denon & Marantz AVR",
+    "requirements": [
+      "asyncstdlib>=3.10.2",
+      "async-upnp-client>=0.49.1",
+      "attrs>=21.2.0",
+      "defusedxml>=0.7.1",
+      "ftfy>=6.1.1",
+      "httpx>=0.23.1",
+      "ifaddr>=0.2.0"
+    ],
+    "stage": "beta",
+    "support_url": "https://github.com/johnnyh1975/ma-denon-avr/issues",
+    "type": "player"
+  },
+  "notes": "Less load on receivers, after more tests with an AVR-1912:\n\n- **A failed start in Zone 2 or Zone 3 is cleaned up.** When the receiver does not play the stream it was given, the provider now tells its media renderer to stop, instead of leaving the stream open there.\n- **Fewer requests to receivers from before the AVR-X series.** The regular update reads each status page only once for all zones, and no longer reads what the display shows. With two zones on the network input that is four requests every 10 seconds instead of seven.\n- **The main zone stays on when Zone 2 or Zone 3 needs it.** Since 0.2.4 the provider puts the main zone back when an older receiver switches it on along with the music of another zone. If the music ends because of that, the provider now notices and leaves the main zone on, until Music Assistant is restarted.\n\nFor all receivers:\n\n- **Titles with special characters no longer make the provider look for the media renderer again** every 10 seconds while Zone 2 or Zone 3 plays. Some receivers return such titles in an encoding of their own.\n\nTested in the test suite against Music Assistant server e57ec8e and its dev branch, with the answers of an AVR-1912. Not yet tested on a receiver, so please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
+  "reading": {
+    "base": "0.2.4",
+    "read": "2026-12-29T05:51:40Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-29T05:35:11Z",
+  "requirements": [
+    "asyncstdlib>=3.10.2",
+    "async-upnp-client>=0.49.1",
+    "attrs>=21.2.0",
+    "defusedxml>=0.7.1",
+    "ftfy>=6.1.1",
+    "httpx>=0.23.1",
+    "ifaddr>=0.2.0"
+  ],
+  "tag": "v0.2.5",
+  "version": "0.2.5"
+}

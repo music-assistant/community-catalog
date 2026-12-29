@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-28T23:51:06Z",
+  "generated": "2026-12-29T05:51:40Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -521,7 +521,7 @@
       "added": "2026-12-21T11:48:29Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\"><rect x=\"24\" y=\"144\" width=\"464\" height=\"208\" rx=\"24\" fill=\"#2b2f36\"/><rect x=\"64\" y=\"196\" width=\"176\" height=\"44\" rx=\"6\" fill=\"#4fc3f7\"/><rect x=\"64\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"120\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"176\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"58\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"44\" fill=\"#3a3f48\"/><rect x=\"384\" y=\"204\" width=\"8\" height=\"26\" rx=\"4\" fill=\"#e6e9ee\"/><rect x=\"56\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/><rect x=\"400\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/></svg>\n",
-      "latest": "0.2.4",
+      "latest": "0.2.5",
       "maintainers": [
         "johnnyh1975"
       ],
@@ -551,28 +551,12 @@
         "support_url": "https://github.com/johnnyh1975/ma-denon-avr/issues",
         "type": "player"
       },
-      "notes": "For receivers from before the AVR-X series, after a report from an AVR-1912:\n\n- **Commands no longer fail with \"'NoneType' object has no attribute 'startswith'\"**, and the state of the zones is read again, when the receiver's display is empty on its network input.\n- **Music in Zone 2 or Zone 3 starts when the whole receiver is off.** Older receivers run their media renderer only while a zone is on, so it is now given up to 40 seconds to start.\n- **The main zone goes back when the receiver switches it on together with music for Zone 2 or Zone 3**, unless you group it or switch it on in Music Assistant. It needs *Switch zones automatically* (on by default).\n\nFor all receivers:\n\n- A receiver that did not answer while Music Assistant started is tried again after 30 seconds, instead of five minutes.\n\nTested in the test suite against Music Assistant server e57ec8e and its dev branch, with the answers of an AVR-1912. Not yet tested on a receiver, so please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
+      "notes": "Less load on receivers, after more tests with an AVR-1912:\n\n- **A failed start in Zone 2 or Zone 3 is cleaned up.** When the receiver does not play the stream it was given, the provider now tells its media renderer to stop, instead of leaving the stream open there.\n- **Fewer requests to receivers from before the AVR-X series.** The regular update reads each status page only once for all zones, and no longer reads what the display shows. With two zones on the network input that is four requests every 10 seconds instead of seven.\n- **The main zone stays on when Zone 2 or Zone 3 needs it.** Since 0.2.4 the provider puts the main zone back when an older receiver switches it on along with the music of another zone. If the music ends because of that, the provider now notices and leaves the main zone on, until Music Assistant is restarted.\n\nFor all receivers:\n\n- **Titles with special characters no longer make the provider look for the media renderer again** every 10 seconds while Zone 2 or Zone 3 plays. Some receivers return such titles in an encoding of their own.\n\nTested in the test suite against Music Assistant server e57ec8e and its dev branch, with the answers of an AVR-1912. Not yet tested on a receiver, so please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
       "reason": null,
       "reason_url": null,
       "repository": "johnnyh1975/ma-denon-avr",
       "status": "listed",
       "versions": {
-        "0.2.0": {
-          "commit": "a3e5723ac8474a8c30e24d2a2c2f185eba443b15",
-          "content_hash": "721c60337c59375b8b67059fa845f3c03cca1bb3e4e2c0cb83cfd0f2500870ea",
-          "folder": "denon_avr",
-          "released": "2026-12-21T15:14:30Z",
-          "requirements": [
-            "asyncstdlib>=3.10.2",
-            "async-upnp-client>=0.49.1",
-            "attrs>=21.2.0",
-            "defusedxml>=0.7.1",
-            "ftfy>=6.1.1",
-            "httpx>=0.23.1",
-            "ifaddr>=0.2.0"
-          ],
-          "tag": "v0.2.0"
-        },
         "0.2.1": {
           "commit": "8434e070d8ddb498cb0e8d19a4f664d8a86d9cd9",
           "content_hash": "92b3bd46777ab6634b275906525ec2f0a90ba1ec0a2f8a14f3038bfd2e6859c6",
@@ -636,6 +620,22 @@
             "ifaddr>=0.2.0"
           ],
           "tag": "v0.2.4"
+        },
+        "0.2.5": {
+          "commit": "aefa307289bc794b41bcf9e47cfad2f1eeacb5c6",
+          "content_hash": "415fde90e35ae5f65787a1137fcd05065ebc6c71b3ca053b0bc03288a97726f3",
+          "folder": "denon_avr",
+          "released": "2026-12-29T05:35:11Z",
+          "requirements": [
+            "asyncstdlib>=3.10.2",
+            "async-upnp-client>=0.49.1",
+            "attrs>=21.2.0",
+            "defusedxml>=0.7.1",
+            "ftfy>=6.1.1",
+            "httpx>=0.23.1",
+            "ifaddr>=0.2.0"
+          ],
+          "tag": "v0.2.5"
         }
       }
     },
