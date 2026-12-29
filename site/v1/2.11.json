@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2026-12-29T14:51:16Z",
+  "generated": "2026-12-29T15:50:30Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -363,7 +363,7 @@
       "added": "2026-12-29T00:30:20Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n  <g transform=\"rotate(35 32 32)\">\n    <g fill=\"none\" stroke=\"#DC2626\" stroke-linecap=\"round\">\n      <path d=\"M 14.5 18.5 A 13 13 0 0 0 14.5 34.5\" stroke-width=\"2.4\"/>\n      <path d=\"M 10 21 A 18 18 0 0 0 10 32\" stroke-width=\"2.2\" stroke-opacity=\"0.65\"/>\n      <path d=\"M 49.5 18.5 A 13 13 0 0 1 49.5 34.5\" stroke-width=\"2.4\"/>\n      <path d=\"M 54 21 A 18 18 0 0 1 54 32\" stroke-width=\"2.2\" stroke-opacity=\"0.65\"/>\n    </g>\n    <rect x=\"28.5\" y=\"14\" width=\"7\" height=\"43\" rx=\"3.5\" fill=\"#9A5B2C\" stroke=\"#5C3214\" stroke-width=\"1.6\"/>\n    <rect x=\"25.5\" y=\"15\" width=\"13\" height=\"22\" rx=\"4\" fill=\"#C81E1E\" stroke=\"#7F1D1D\" stroke-width=\"1.5\"/>\n    <rect x=\"27\" y=\"38\" width=\"10\" height=\"4\" rx=\"2\" fill=\"#C81E1E\" stroke=\"#7F1D1D\" stroke-width=\"1.4\"/>\n    <g>\n      <circle cx=\"32\" cy=\"12.5\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"28\" y1=\"12.5\" x2=\"36\" y2=\"12.5\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"32\" cy=\"12.5\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n    <g>\n      <circle cx=\"23\" cy=\"21\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"19\" y1=\"21\" x2=\"27\" y2=\"21\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"23\" cy=\"21\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n    <g>\n      <circle cx=\"41\" cy=\"21\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"37\" y1=\"21\" x2=\"45\" y2=\"21\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"41\" cy=\"21\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n    <g>\n      <circle cx=\"23\" cy=\"32.5\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"19\" y1=\"32.5\" x2=\"27\" y2=\"32.5\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"23\" cy=\"32.5\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n    <g>\n      <circle cx=\"41\" cy=\"32.5\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"37\" y1=\"32.5\" x2=\"45\" y2=\"32.5\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"41\" cy=\"32.5\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n  </g>\n</svg>\n",
-      "latest": "0.0.2",
+      "latest": "0.0.5",
       "maintainers": [
         "StaleLoafOfBread"
       ],
@@ -371,7 +371,7 @@
         "codeowners": [
           "@StaleLoafOfBread"
         ],
-        "description": "Add BPM-synced sleigh bells, sound effects, and key-matched synth layers to any song.",
+        "description": "Add BPM-synced sleigh bells, thunderstorm, and custom SFX overlays. Requires player Flow Mode and an Audio Analysis provider (or Default BPM).",
         "documentation": "https://github.com/StaleLoafOfBread/ma-beat-sfx#readme",
         "domain": "beat_sfx",
         "multi_instance": false,
@@ -384,7 +384,7 @@
         "support_url": "https://github.com/StaleLoafOfBread/ma-beat-sfx/issues",
         "type": "music"
       },
-      "notes": "**Full Changelog**: https://github.com/StaleLoafOfBread/ma-beat-sfx/compare/v0.0.1...v0.0.2",
+      "notes": "- **Disarm FFmpeg `silenceremove` over its 20 ms RMS window**: Replaced the 0.5 ms start pulse (-57.5 dB over 20 ms RMS) with a clickless, raised-cosine tapered 16 ms 20 kHz pulse (-35.2 dB over 20 ms RMS) so `silenceremove=start_periods=1:start_threshold=-40dB` never drops leading silence and deadlocks `amix` (silencing both the overlay and main music).\n- **Grace period for new overlay sessions during `IDLE` → `PLAYING` startup**: Added a 5 s startup grace window (`SESSION_IDLE_GRACE_SEC`) and active-state tracking on `OverlayStreamSession` so `_close_orphaned_sessions()` no longer closes a newly opened HTTP overlay stream while a restarting queue is momentarily `IDLE`. Sessions still close immediately when the overlay is disabled, packs are switched, or a playing queue returns to `IDLE`.\n- **Tests**: Added 20 ms RMS, tapered-edge, active-flag, and idle-startup grace tests in `tests/test_scheduler.py` and `tests/test_provider.py`.",
       "reason": null,
       "reason_url": null,
       "repository": "StaleLoafOfBread/ma-beat-sfx",
@@ -397,6 +397,14 @@
           "released": "2026-12-29T12:46:13Z",
           "requirements": [],
           "tag": "v0.0.2"
+        },
+        "0.0.5": {
+          "commit": "f5d2bcb261231ee581cd5140f62c0313664a6568",
+          "content_hash": "8ef476ec554da76ff63785c2e4f6bb6291683161794044ac0767381a1e3c6e0f",
+          "folder": "beat_sfx",
+          "released": "2026-12-29T15:40:17Z",
+          "requirements": [],
+          "tag": "v0.0.5"
         }
       }
     },
