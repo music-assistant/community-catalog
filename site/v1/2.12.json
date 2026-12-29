@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-29T05:51:40Z",
+  "generated": "2026-12-29T07:50:53Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2780,7 +2780,7 @@
       "added": "2026-12-17T08:49:46Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "0.1.1",
+      "latest": "0.2.0",
       "maintainers": [
         "fyksen"
       ],
@@ -2795,7 +2795,7 @@
         "documentation": "https://github.com/fyksen/ma-provider-podme#readme",
         "domain": "podme",
         "icon": "podcast",
-        "multi_instance": false,
+        "multi_instance": true,
         "name": "PodMe",
         "provides": [
           "podcast"
@@ -2804,7 +2804,7 @@
         "stage": "beta",
         "type": "music"
       },
-      "notes": "Faster episode listings for long-running series.\n\n- Requests to PodMe's API are paced at 5/s instead of 2/s, and episode listings take pages of 100 instead of 50 where the endpoint allows it: a 1,900-episode series now lists in under 5 seconds instead of 20 (and is cached for two hours afterwards).\n- The \"maximum episodes per podcast\" setting already stopped fetching at the cap; with the bigger pages a capped listing is a single request.",
+      "notes": "One provider instance per PodMe account, and the account's played state and progress read and written correctly. 🎄\n\n## Multiple PodMe accounts\n\nAdd the provider once per account — the same pattern Music Assistant's Spotify provider uses. Each instance is named after its account (PodMe's account API exposes no display name, so the e-mail's local part stands in), signs in through a private HTTP session so accounts can never mix each other's cookies, and shows whose account it holds in its settings. To keep the whole experience per person, make each instance visible only to its own Music Assistant user; the README documents the setup.\n\nA rejected sign-in now flags the instance as needing attention instead of failing with a raw error; a scheduled check notices a revoked one within six hours, and a **Check PodMe login** button verifies a fresh one at once.\n\n## Fixed: played state and progress\n\n- **Finished episodes now show as played.** Listings read the finished flag (`hasCompleted`) — the field they used (`hasPlayed`) stays false even on episodes played to the end.\n- **Playback resumes from PodMe's own position.** The resume point is read live for the episode about to play, so progress made in PodMe's apps counts; before, playback restarted from zero.\n- **Reporting back actually works.** Finished episodes went to an endpoint the service answers with 404; the real one is `…/completed`. Listening positions are now reported too, through the same player-update call PodMe's own app makes — including the play-action integer the service requires, which upstream `podme-api` never found. Both directions failed silently before.\n- **Fresher listings.** Episode listings re-read the account's progress at most every 15 minutes (was 2 hours), and a play through Music Assistant is reflected in them at once.\n\nEverything was verified against the live service, including a full write round-trip on a finished episode and position updates that were restored afterwards.\n\nSee [CHANGELOG.md](https://github.com/fyksen/ma-provider-podme/blob/main/CHANGELOG.md) for the full changelog, and the [README](https://github.com/fyksen/ma-provider-podme#readme) for setup instructions.\n\nGod jul fortsatt! 🎅",
       "reason": null,
       "reason_url": null,
       "repository": "fyksen/ma-provider-podme",
@@ -2817,6 +2817,14 @@
           "released": "2026-12-17T12:46:43Z",
           "requirements": [],
           "tag": "v0.1.1"
+        },
+        "0.2.0": {
+          "commit": "42bdfed3d390bf2279b9370e7595eded8b6b403b",
+          "content_hash": "74b66c16c65d90747f9f51d06464bf4eabd3cf2c501260b57ec4f678a3b6b0cf",
+          "folder": "podme",
+          "released": "2026-12-29T07:06:52Z",
+          "requirements": [],
+          "tag": "v0.2.0"
         }
       }
     },
