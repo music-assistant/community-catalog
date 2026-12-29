@@ -1,0 +1,8 @@
+{
+  "commit": "60e921fa059270c6f12775bf0f3a59bb4f4d1057",
+  "reason": "its content is not the content that was read at its admission: content hash c64db3f0de69caf385c4194e987b912644155156c4383dad55b507f4f5f788ad, not c500a389cfe6c3a0cebc954587163857db10db30bb2fb9e36e6d95344c54e2cd",
+  "refused": "2026-12-29T09:38:28Z",
+  "released": "2026-12-29T00:32:31Z",
+  "tag": "v0.0.1",
+  "version": "0.0.1"
+}
