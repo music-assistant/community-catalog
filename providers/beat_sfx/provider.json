@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-29T00:30:20Z",
+  "admission_reading": {
+    "content_hash": "c500a389cfe6c3a0cebc954587163857db10db30bb2fb9e36e6d95344c54e2cd",
+    "read": "2026-12-29T00:32:11Z",
+    "verdict": "pass",
+    "version": "0.0.1"
+  },
+  "domain": "beat_sfx",
+  "folder": "beat_sfx",
+  "owner_id": 45444205,
+  "repository": "StaleLoafOfBread/ma-beat-sfx",
+  "repository_id": 1515399411
+}
