@@ -442,9 +442,9 @@ committed or reported. Otherwise apply and report run as in a full run:
   the new versions, and also those an earlier run left for later;
 - the report tests no channel for a provider whose newest version the run did not check (a
   backport it took is not the newest, and a pre-release is so only for the failures of
-  pre-releases), nor when it did not check a version that counts in its place on a channel. Of such
-  a provider it tells what the run refused or read, and a repository that is not the admitted one,
-  as a full run does, but settles only a hold the team cleared or blocked (see
+  pre-releases). Of such a provider it tells what the run refused or read, and a repository that is
+  not the admitted one, as a full run does, but settles only a hold the team cleared or blocked, and
+  what a version for older servers settles when the run did check that one (see
   [Release issues](#release-issues)). The issues about channels and about versions that wait for
   their reading are kept up to date as in a full run.
 
@@ -832,9 +832,10 @@ or a refusal that is no pre-release) passed on a channel that is tested, and:
 
 The newest version can be for newer servers than the one of a channel. On that channel, the highest
 version that is for it counts in its place, when it was released after the newest version: its
-maintainer still looks after the older servers, so a failure of it is told, and the newest version
-settles no hold or refusal of it. Without such a version nothing is expected there, as on a channel
-that is not tested, so a failure of an older version is settled.
+maintainer still looks after the older servers, so a failure of it is told. That version then
+settles the failures of the versions up to it in the same way, with its own checks and reading, and
+the newest version does not. Without such a version nothing is expected there, as on a channel that
+is not tested, so a failure of an older version is settled.
 
 A pre-release that passes settles no failure of an ordinary version, and one that fails keeps
 none from being settled. A failure of a pre-release is settled in the same way by the newest

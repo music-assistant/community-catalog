@@ -507,14 +507,14 @@ class NewestVersion(StrictModel):
 
     # None when there is no such version
     version: str | None
-    # the channels tested in this run, without those it is too new for, and those it passed on
+    # the channels tested in this run that it counts on, and those of them it passed on
     tested: list[str]
     passed: list[str]
     # whether the version passed the reading
     reading_passed: bool
-    # by channel it is too new for: a lower version for that channel that was released after it,
-    # which takes its place in tested and passed there
-    instead: dict[str, str] = field(default_factory=dict)
+    # the lower versions released after it that count on channels it is too new for, lowest first;
+    # each settles the failures of the versions up to it
+    older: list[NewestVersion] = field(default_factory=list)
 
 
 @dataclass
