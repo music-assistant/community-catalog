@@ -699,7 +699,7 @@ def test_the_refused_release_of_a_pre_release_is_told(files: Files) -> None:
 
     [failure] = report.failures
     assert failure.key == "refused 2.0.0"
-    assert "are offered the pre-release as it was read and checked" in failure.text
+    assert failure.text.endswith("Nothing changes for servers that get pre-releases.")
     files.version("2.2.0", reading=PASSED)
     assert is_settled(_report(files), "refused 2.0.0")
 

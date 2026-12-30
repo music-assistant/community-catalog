@@ -638,16 +638,13 @@ def _check_failure(provider: Provider, channel: str, result: VersionResult) -> F
 def _refusal(provider: Provider, version: str) -> Failure:
     """Return the failure of a release that was refused in this run."""
     release = provider.refused[version]
-    offered = (
-        "Servers that get pre-releases are offered the pre-release as it was read and checked. "
-        "This release is not offered to any other server"
-        if version in provider.versions
-        else "This release is not offered to any server"
-    )
     text = (
         f"Release {code_span(release.tag)} (commit `{release.commit}`) could not become a "
-        f"version:\n\n{code_block(release.reason)}\n{offered} and is not tried again."
+        f"version:\n\n{code_block(release.reason)}\nThis release is not offered to any server "
+        "and is not tried again."
     )
+    if version in provider.versions:
+        text += " Nothing changes for servers that get pre-releases."
     return Failure(key=f"refused {version}", heading=f"Release {version} was refused", text=text)
 
 
