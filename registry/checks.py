@@ -258,6 +258,11 @@ def check_manifest(manifest: Mapping[str, Any], domain: str) -> list[str]:
         problems.append(
             f"manifest.requirements: one is longer than {MAX_REQUIREMENT_LENGTH} characters"
         )
+    needed = manifest.get("min_server_version", "0.0")
+    if not isinstance(needed, str) or not formats.is_minor_version(needed):
+        problems.append(
+            f'manifest.min_server_version: {needed!r} is not MAJOR.MINOR as text, such as "2.12"'
+        )
     size = len(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")).encode())
     if size > MAX_MANIFEST_SIZE:
         problems.append(f"manifest: {size} bytes as JSON, more than {MAX_MANIFEST_SIZE}")
@@ -273,6 +278,8 @@ def _check_result_problems(
         problems.append(f"checks: {channel!r} is not a channel in channels.json")
     if result.passed and result.reason is not None:
         problems.append(f"checks.{channel}: a version that passed has no reason")
+    if result.passed and result.too_new:
+        problems.append(f"checks.{channel}: a version that passed is not too new")
     if not result.passed and not (result.reason or "").strip():
         problems.append(f"checks.{channel}: a version that did not pass needs a reason")
     elif result.reason is not None and not formats.is_reason(result.reason):

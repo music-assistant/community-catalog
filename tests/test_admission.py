@@ -175,6 +175,14 @@ def _results(
     )
 
 
+def _too_new(channel: str) -> ChannelResults:
+    """Return the results file of a channel whose server the release is too new for."""
+    results = _results(channel, passed=False)
+    results.results[0].reason = "needs Music Assistant 2.12 or newer"
+    results.results[0].too_new = True
+    return results
+
+
 def _passed(issue: int = ISSUE, repository: str = REPOSITORY) -> AdmissionReport:
     """Return the report of a submission that passes every check of the prepare step."""
     candidate = ProviderFile(
@@ -373,6 +381,26 @@ def test_the_release_must_pass_on_a_channel(files: Files, github: FakeGitHub) ->
     assert "The technical admission requirements were not met." in failed_text
     assert "Fix what failed, then edit this issue" in failed_text
     assert "close and reopen it after you publish a new release" in failed_text
+
+
+def test_a_channel_the_release_is_not_for_is_no_failure(files: Files, github: FakeGitHub) -> None:
+    """It shows which server the release asks for; the release must still pass somewhere."""
+    report = _prepare(files, github)
+    registry = load_registry(files.root)
+    not_for = "- ⚪ Not for the beta channel: ` needs Music Assistant 2.12 or newer `\n"
+
+    passed, text = check_admission(
+        registry, report, [_results("nightly", passed=True), _too_new("beta")]
+    )
+    nowhere, nowhere_text = check_admission(
+        registry, report, [_too_new("nightly"), _too_new("beta")]
+    )
+
+    assert passed
+    assert not_for in text
+    assert "❌" not in text
+    assert not nowhere
+    assert not_for in nowhere_text
 
 
 def test_a_channel_whose_checks_could_not_run_is_no_failure(
@@ -1957,8 +1985,8 @@ def test_propose_writes_the_outputs_of_its_job(
 NOW = datetime(2026, 11, 17, 12, 0, tzinfo=UTC)
 PROVIDER_PATH = f"providers/{DOMAIN}/provider.json"
 AUTOMATIC = (
-    "The release met the technical admission requirements and passed on every channel, and the "
-    f"reading found nothing against the [rules of the community catalog]({RULES_URL}), so "
+    "The release met the technical admission requirements and passed on every channel it is for, "
+    f"and the reading found nothing against the [rules of the community catalog]({RULES_URL}), so "
 )
 STOP = (
     "is merged by itself six hours after it opened, unless a registry maintainer stops it with a "
@@ -2107,6 +2135,33 @@ def test_propose_says_an_admission_without_doubt_is_merged_by_itself(
     assert f"{AUTOMATIC}[the pull request that adds it]({url}) {STOP}" in comment[1]
 
 
+def test_a_channel_the_release_is_not_for_leaves_it_merged_by_itself(
+    files: Files, github: FakeGitHub
+) -> None:
+    """The third line names that channel too, so the merge does not miss it."""
+    proposal = _propose_everywhere(
+        files, github, _passed(), [_results("nightly", passed=True), _too_new("beta")]
+    )
+
+    assert proposal.automatic
+    pull = github.pulls[REGISTRY][-1]
+    assert pull["body"].split("\n")[2].endswith(f" {pull['head']['sha']} beta nightly -->")
+    _checked(_Offer(files, github, pull), "success")
+    assert _merge(files, github) == [MergeResult(pull["html_url"], None)]
+
+
+def test_a_release_that_is_for_no_channel_gets_no_pull_request(
+    files: Files, github: FakeGitHub
+) -> None:
+    """A release every server is too old for passed nowhere, so it is not proposed."""
+    proposal = _propose_everywhere(
+        files, github, _passed(), [_too_new("nightly"), _too_new("beta")]
+    )
+
+    assert proposal == Proposal(Outcome.NOT_PASSED)
+    assert github.pulls.get(REGISTRY, []) == []
+
+
 @pytest.mark.parametrize(
     ("setup", "results", "reading"),
     [
@@ -2248,8 +2303,8 @@ def test_an_admission_nobody_stopped_is_merged_by_itself(files: Files, github: F
     assert comment["body"] == (
         "<!-- admission-merged -->\nAdmitted automatically: the reading found nothing against "
         f"the [rules of the community catalog]({RULES_URL}) in the release, which passed the "
-        "checks on every channel, and no registry maintainer stopped this pull request in the six "
-        "hours after it opened."
+        "checks on every channel it is for, and no registry maintainer stopped this pull request "
+        "in the six hours after it opened."
     )
     writes = [request for request in github.requests[start:] if request.get_method() != "GET"]
     api = f"https://api.github.com/repos/{REGISTRY}"
