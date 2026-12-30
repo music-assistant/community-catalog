@@ -44,6 +44,7 @@ def add_version(
     released: str | None = None,
     reading: AdmissionReading | None = None,
     notes: str | None = None,
+    prerelease: bool = False,
 ) -> VersionFile:
     """
     Write the version file of a release, from its provider folder or its GitHub archive.
@@ -58,6 +59,7 @@ def add_version(
     :param reading: A reading of this content in full, which the version file records as its
         reading; None for a version that is not read yet.
     :param notes: The notes of the release; None without notes.
+    :param prerelease: Whether the release is a pre-release.
     :raises CommandError: There is no such provider, the version exists already, the source
         holds what a server would not install, or other content than the reading read.
     :raises InvalidRegistryError: The version file would not be valid.
@@ -95,6 +97,7 @@ def add_version(
         reading=None
         if reading is None
         else VersionReading(verdict=reading.verdict, read=reading.read),
+        prerelease=prerelease,
     )
     write_version(registry, domain, file)
     return file

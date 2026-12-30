@@ -185,7 +185,7 @@ def _refresh_reserved(args: argparse.Namespace) -> None:
 
 
 def _fetch(args: argparse.Namespace) -> None:
-    """Write a version file for the newest release of every provider, and download the archives."""
+    """Write version files for the newest releases of every provider, and download the archives."""
     report = fetch(load_registry(args.root), GitHub(_token()), args.work, light=args.light)
     if args.output is not None:
         with args.output.open("a", encoding="utf-8") as output:

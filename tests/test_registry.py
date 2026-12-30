@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from registry.models import Verdict, VersionFile, VersionReading
+from registry.models import RefusedRelease, Verdict, VersionFile, VersionReading
 from registry.registry import InvalidRegistryError, load_registry
 from tests.conftest import (
     CONTENT_HASH,
@@ -443,6 +443,25 @@ def test_a_version_file_without_a_reading_has_no_reading_key() -> None:
 
     assert "reading" not in unread.to_dict()
     assert read.to_dict()["reading"] == {"verdict": "pass", "read": READ, "base": None}
+
+
+def test_only_a_pre_release_has_the_key() -> None:
+    """The version file and the refusal of an ordinary release are written without the key."""
+    for model, content in ((VersionFile, version_file()), (RefusedRelease, _refused())):
+        assert "prerelease" not in model.from_dict(content).to_dict()
+        prerelease = model.from_dict({**content, "prerelease": True})
+        assert prerelease.to_dict()["prerelease"] is True
+
+
+def test_a_pre_release_may_have_a_refused_release(files: Files) -> None:
+    """The ordinary release of a pre-release may be refused while its version file stays."""
+    files.provider()
+    files.version("2.0.0", prerelease=True)
+    files.write(f"providers/{DOMAIN}/refused/2.0.0.json", _refused())
+
+    provider = load_registry(files.root).providers[DOMAIN]
+
+    assert (set(provider.versions), set(provider.refused)) == ({"2.0.0"}, {"2.0.0"})
 
 
 def test_the_base_of_a_reading_needs_a_version_file(files: Files) -> None:

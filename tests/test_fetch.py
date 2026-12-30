@@ -5,6 +5,7 @@ from __future__ import annotations
 import http.client
 import json
 import os
+from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -71,13 +72,12 @@ def _planned(files: Files) -> dict[str, list[tuple[str, str]]]:
 
 
 def test_only_the_newest_release_becomes_a_version(files: Files, github: FakeGitHub) -> None:
-    """Of several new releases only the newest is taken; drafts and pre-releases are ignored."""
+    """Of several new releases only the newest is taken; drafts are ignored."""
     files.provider()
     github.repository(
         REPOSITORY,
         [
             release("v3.0.0", COMMIT_3, "2026-11-06T00:00:00Z", draft=True),
-            release("v2.0.0", COMMIT_3, "2026-11-05T00:00:00Z", prerelease=True),
             release("v1.2.0", COMMIT_2, "2026-11-03T00:00:00Z"),
             release("v1.1.0", COMMIT_1, "2026-11-02T00:00:00Z"),
         ],
@@ -165,6 +165,131 @@ def test_the_most_recently_published_release_counts(files: Files, github: FakeGi
     _fetch(files, github)
 
     assert set(load_registry(files.root).providers[DOMAIN].versions) == {"1.5.0", "2.0.0"}
+
+
+def test_the_newest_pre_release_above_the_newest_release_is_taken(
+    files: Files, github: FakeGitHub
+) -> None:
+    """It is taken next to the newest release; one that is older or of a lower version is not."""
+    files.provider()
+    github.repository(
+        REPOSITORY,
+        [
+            release("v1.1.0", COMMIT_4, "2026-11-06T00:00:00Z", prerelease=True),
+            release("v1.3.0", COMMIT_3, "2026-11-05T00:00:00Z", prerelease=True),
+            release("v1.4.0", COMMIT_4, "2026-11-04T00:00:00Z", prerelease=True),
+            release("v1.2.0", COMMIT_2, "2026-11-03T00:00:00Z"),
+        ],
+    )
+    for commit in (COMMIT_2, COMMIT_3, COMMIT_4):
+        github.archives[REPOSITORY, commit] = provider_archive()
+
+    report = _fetch(files, github)
+
+    versions = load_registry(files.root).providers[DOMAIN].versions
+    assert {version: file.prerelease for version, file in versions.items()} == {
+        "1.2.0": False,
+        "1.3.0": True,
+    }
+    assert [entry.version for entry in report.taken] == ["1.2.0", "1.3.0"]
+    assert _planned(files)["nightly"] == [(DOMAIN, "1.2.0"), (DOMAIN, "1.3.0")]
+    assert _to_read(files) == ["1.2.0", "1.3.0"]
+
+
+def test_a_pre_release_that_became_a_release_is_promoted(files: Files, github: FakeGitHub) -> None:
+    """
+    It becomes an ordinary version with its new text, and keeps its checks and its reading.
+
+    So does one published before the newest release; a light run records it and checks nothing.
+    """
+    files.provider()
+    both = {"nightly": True, "beta": True}
+    files.version("1.2.0", commit=COMMIT_1, channels=both, reading=PASSED)
+    files.version("1.3.0", commit=COMMIT_3, channels=both, reading=PASSED, prerelease=True)
+    before = load_registry(files.root).providers[DOMAIN].versions["1.3.0"]
+    github.repository(
+        REPOSITORY,
+        [
+            release("v1.2.0", COMMIT_1, "2026-11-05T00:00:00Z"),
+            release("v1.3.0", COMMIT_3, "2026-11-04T00:00:00Z"),
+        ],
+    )
+    github.release_bodies[REPOSITORY, "v1.3.0"] = "For everyone"
+
+    report = _light(files, github)
+
+    after = load_registry(files.root).providers[DOMAIN].versions["1.3.0"]
+    assert after == replace(before, prerelease=False, notes="For everyone")
+    assert [(entry.domain, entry.version) for entry in report.promoted] == [(DOMAIN, "1.3.0")]
+    assert (report.taken, report.refused, records(report)) == ([], [], True)
+    assert _planned(files) == {"beta": [], "nightly": []}
+    assert _downloads(github) == []
+    assert main(["--root", str(files.root), "apply-results", str(files.root / "results")]) == 0
+    index = json.loads((files.root / "site/v1/nightly.json").read_text())
+    assert index["providers"][DOMAIN]["latest"] == "1.3.0"
+    assert "prerelease" not in index["providers"][DOMAIN]
+    # the next light run has nothing to record
+    assert not records(_light(files, github))
+
+
+def test_a_pre_release_whose_tag_moved_is_not_promoted(files: Files, github: FakeGitHub) -> None:
+    """Its release is refused once, and the pre-release stays as it was read and checked."""
+    files.provider()
+    files.version("1.3.0", commit=COMMIT_3, reading=PASSED, prerelease=True)
+    before = load_registry(files.root).providers[DOMAIN].versions["1.3.0"]
+    github.repository(REPOSITORY, [release("v1.3.0", COMMIT_4)])
+
+    report = _light(files, github)
+    again = _light(files, github)
+
+    provider = load_registry(files.root).providers[DOMAIN]
+    assert provider.versions["1.3.0"] == before
+    refused = provider.refused["1.3.0"]
+    assert (refused.commit, refused.prerelease) == (COMMIT_4, False)
+    assert refused.reason == (
+        f"its commit is not the one that was read and checked as a pre-release, {COMMIT_3}: "
+        "publish a new version"
+    )
+    assert [entry.version for entry in report.refused] == ["1.3.0"]
+    assert (report.promoted, again.refused) == ([], [])
+
+
+def test_a_pre_release_whose_tag_has_no_commit_waits(
+    files: Files, github: FakeGitHub, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Without the commit nothing can be compared, so nothing is recorded and the run goes on."""
+    files.provider()
+    files.version("1.3.0", commit=COMMIT_3, prerelease=True)
+    github.repository(REPOSITORY, [{**release("v1.3.0"), "tagCommit": None}])
+
+    _fetch(files, github)
+
+    provider = load_registry(files.root).providers[DOMAIN]
+    assert (provider.versions["1.3.0"].prerelease, provider.refused) == (True, {})
+    assert "sample_music v1.3.0: GitHub gives no commit for its tag" in capsys.readouterr().err
+
+
+def test_a_version_never_becomes_a_pre_release(files: Files, github: FakeGitHub) -> None:
+    """A release everyone is offered stays that, also when it is marked as a pre-release later."""
+    files.provider()
+    files.version("1.3.0", commit=COMMIT_3)
+    github.repository(REPOSITORY, [release("v1.3.0", COMMIT_3, prerelease=True)])
+
+    report = _light(files, github)
+
+    assert not load_registry(files.root).providers[DOMAIN].versions["1.3.0"].prerelease
+    assert not records(report)
+
+
+def test_a_refused_pre_release_is_recorded_as_one(files: Files, github: FakeGitHub) -> None:
+    """The refusal says that it was a pre-release."""
+    files.provider()
+    github.repository(REPOSITORY, [release("v1.3.0", COMMIT_3, prerelease=True)])
+    github.archives[REPOSITORY, COMMIT_3] = provider_archive(type="core")
+
+    _fetch(files, github)
+
+    assert load_registry(files.root).providers[DOMAIN].refused["1.3.0"].prerelease
 
 
 def test_a_known_newest_release_is_left_alone(files: Files, github: FakeGitHub) -> None:
@@ -679,6 +804,32 @@ def test_a_newer_release_than_was_read_is_read_as_any(files: Files, github: Fake
     provider = load_registry(files.root).providers[DOMAIN]
     assert provider.versions["1.1.0"].reading is None
     assert "1.1.0" in _to_read(files)
+
+
+def test_a_pre_release_waits_for_the_release_read_at_admission(
+    files: Files, github: FakeGitHub
+) -> None:
+    """The release of the admission is taken first, and keeps its reading when it comes late."""
+    archive = provider_archive()
+    _admitted(files, github, "pass", archive)
+    github.repository(
+        REPOSITORY,
+        [
+            release("v1.1.0", COMMIT_2, "2026-11-03T00:00:00Z", prerelease=True),
+            release("v1.0.0", COMMIT_1, "2026-11-01T00:00:00Z"),
+        ],
+    )
+    github.archives[REPOSITORY, COMMIT_2] = provider_archive()
+
+    # the archive of the release cannot be downloaded yet
+    _fetch(files, github)
+    assert load_registry(files.root).providers[DOMAIN].versions == {}
+    github.archives[REPOSITORY, COMMIT_1] = archive
+    _fetch(files, github)
+
+    versions = load_registry(files.root).providers[DOMAIN].versions
+    assert versions["1.0.0"].reading == VersionReading(Verdict.PASS, READ)
+    assert (versions["1.1.0"].prerelease, versions["1.1.0"].reading) == (True, None)
 
 
 def test_a_reading_named_after_the_first_version_counts_for_nothing(

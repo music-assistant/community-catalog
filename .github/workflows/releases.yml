@@ -5,7 +5,7 @@ name: Releases
 # each channel without any token, apply records the results, reads the new versions against the
 # catalog rules with Claude and pushes, report keeps one issue per provider with failures on this
 # repository. Only a run on main records or reports anything. The hourly run is light: it checks
-# only the releases it takes, and ends after fetch when it took or refused none.
+# only the releases it takes, and ends after fetch when it took, promoted or refused none.
 
 on:
   schedule:
@@ -39,7 +39,7 @@ jobs:
       contents: read
     outputs:
       channels: ${{ steps.channels.outputs.channels }}
-      # false for a light run that took or refused no release, which then ends here
+      # false for a light run that took, promoted or refused no release, which then ends here
       record: ${{ steps.fetch.outputs.record }}
       # the commit the run works on, which apply and report check out as well
       commit: ${{ steps.commit.outputs.commit }}

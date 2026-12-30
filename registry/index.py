@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from registry.models import VersionFile
     from registry.registry import Provider, Registry
 
-# how many versions of a provider the index of a channel lists
+# how many versions of a provider the index of a channel lists, and how many pre-releases
 LISTED_VERSIONS = 5
 # a server gives up on an index it cannot download within 10 seconds, and keeps its old copy
 MAX_INDEX_SIZE = 4 * 1024 * 1024
@@ -113,16 +113,24 @@ def _index_provider(provider: Provider, channel: str) -> IndexProvider:
     newest_first = sorted(
         provider.versions.values(), key=lambda version: version_key(version.version), reverse=True
     )
-    allowed = [version for version in newest_first if version.version in accepted]
     passed = [
         version
-        for version in allowed
-        if (result := version.checks.get(channel)) is not None and result.passed
+        for version in newest_first
+        if version.version in accepted
+        and (result := version.checks.get(channel)) is not None
+        and result.passed
     ]
-    latest = passed[0] if passed else None
+    ordinary = [version for version in passed if not version.prerelease]
+    prereleases = [version for version in passed if version.prerelease]
+    latest = ordinary[0] if ordinary else None
+    # above latest, the highest version that passed is a pre-release
+    prerelease = passed[0] if passed and passed[0].prerelease else None
     # without a version for this channel the app still shows the provider, by its newest accepted
-    # version; a provider without one stays in the index all the same
-    shown = latest or (allowed or newest_first)[0]
+    # version; a provider without one stays in the index all the same. A pre-release shows only a
+    # provider that has nothing else
+    candidates = [version for version in newest_first if not version.prerelease] or newest_first
+    allowed = [version for version in candidates if version.version in accepted]
+    shown = latest or (allowed or candidates)[0]
     return IndexProvider(
         status=file.status,
         repository=file.repository,
@@ -134,8 +142,13 @@ def _index_provider(provider: Provider, channel: str) -> IndexProvider:
         icon_svg=shown.icon_svg,
         latest=latest.version if latest else None,
         notes=latest.notes if latest else None,
-        versions={version.version: _index_version(version) for version in passed[:LISTED_VERSIONS]},
+        versions={
+            version.version: _index_version(version)
+            for version in ordinary[:LISTED_VERSIONS] + prereleases[:LISTED_VERSIONS]
+        },
         blocked_versions=file.blocked_versions,
+        prerelease=prerelease.version if prerelease else None,
+        prerelease_notes=prerelease.notes if prerelease else None,
     )
 
 
@@ -148,6 +161,7 @@ def _index_version(version: VersionFile) -> IndexVersion:
         content_hash=version.content_hash,
         requirements=version.requirements,
         released=version.released,
+        prerelease=version.prerelease,
     )
 
 
