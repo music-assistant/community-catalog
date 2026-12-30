@@ -290,15 +290,17 @@ def read_release(
     """
     required = _package_files(packages, release, base)
     changes = compare_folders(release.folder, base.folder if base else None, required)
-    reason, unreadable = UNREADABLE, [change.path for change in changes if change.unreadable]
-    if required.unreadable:
-        reason, unreadable = UNREADABLE_PACKAGE, required.unreadable
-    if unreadable:
-        return Reading(
-            Verdict.HOLD,
-            reason=reason,
-            findings=[ReadingFinding(Rule.UNCLEAR, name, None, reason) for name in unreadable],
-        )
+    unreadable = {
+        UNREADABLE: [change.path for change in changes if change.unreadable],
+        UNREADABLE_PACKAGE: required.unreadable,
+    }
+    if findings := [
+        ReadingFinding(Rule.UNCLEAR, name, None, reason)
+        for reason, names in unreadable.items()
+        for name in names
+    ]:
+        reason = " and ".join(reason for reason, names in unreadable.items() if names)
+        return Reading(Verdict.HOLD, reason=reason, findings=findings)
     if any(change.too_large for change in changes):
         return Reading(Verdict.HOLD, reason=TOO_LARGE)
     request: MessageCreateParamsBase = {

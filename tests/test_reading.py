@@ -1420,6 +1420,24 @@ def test_a_package_the_reading_cannot_read_is_held_without_a_request(
     )
 
 
+def test_a_hold_names_both_the_files_and_the_packages_it_cannot_read(
+    tmp_path: Path, pypi: FakePyPI
+) -> None:
+    """A release with unreadable code and an unreadable package is held for both."""
+    release = {**_requiring(RELEASE, "own-package>=1.0"), "native.so": b"\x7fELF"}
+
+    reading = _read(tmp_path, FakeClient(), release, pypi=pypi)
+
+    assert reading == Reading(
+        Verdict.HOLD,
+        reason=f"{UNREADABLE} and {UNREADABLE_PACKAGE}",
+        findings=[
+            ReadingFinding(Rule.UNCLEAR, "native.so", None, UNREADABLE),
+            ReadingFinding(Rule.UNCLEAR, "own-package>=1.0", None, UNREADABLE_PACKAGE),
+        ],
+    )
+
+
 def test_binary_code_in_a_package_is_held_without_a_request(tmp_path: Path) -> None:
     """The files of a package count as those of the provider."""
     pypi = FakePyPI()
