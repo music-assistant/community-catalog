@@ -315,7 +315,7 @@ class Rule(StrEnum):
     COPY_PROTECTION = "copy_protection"
     # downloads or exports music to keep it
     KEEPS_MUSIC = "keeps_music"
-    # asks another provider directly for its audio, fetches music to analyse it, or hands it out
+    # asks another provider directly for its audio, or hands out a track as a file or address
     BYPASSES_PLAYBACK = "bypasses_playback"
     # sends data elsewhere, loads code while it runs, or does what its description does not say
     HARMS_USER = "harms_user"
