@@ -9,6 +9,9 @@
   "domain": "dj_dizzychesse",
   "folder": "dj_dizzychesse",
   "owner_id": 54700373,
+  "reason": "Hands the original audio files of music services to the browser, where they can be saved. The usage policy of Music Assistant does not allow that.",
+  "reason_url": "https://github.com/music-assistant/.github/blob/main/USAGE_POLICY.md",
   "repository": "luzcifer/music-assistant-dj-dizzychesse",
-  "repository_id": 1508314028
+  "repository_id": 1508314028,
+  "status": "withdrawn"
 }
