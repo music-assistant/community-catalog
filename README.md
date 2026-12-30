@@ -104,10 +104,13 @@ Marketplace.
 Each new release is also read by Claude, an AI model, against the
 [rules of the community catalog](https://github.com/music-assistant/.github/blob/main/COMMUNITY_CATALOG_RULES.md):
 your first release in full when you submit it, and each later one as its change since the last
-accepted release. It reads your provider folder, not the packages in its requirements. When it
-finds something, the release is held: the issue tells you what and where, and the release waits
-until a person of the Music Assistant team has read it. Until then, servers keep the release they
-have. If a finding is wrong, say so in the issue.
+accepted release. When it finds something, the release is held: the issue tells you what and where,
+and the release waits until a person of the Music Assistant team has read it. Until then, servers
+keep the release they have. If a finding is wrong, say so in the issue.
+
+It reads your provider folder. Of the packages in its requirements it reads only those few others
+use, such as one of your own, and only for the safety of users. Give such a package an exact version
+(`my-package==1.2.3`) and publish it as a single pure Python wheel; otherwise the release is held.
 
 The reading may also advise you on code that holds the event loop of the server, which makes
 playback stutter on every player. Advice never holds a release; you get it once, in the pull

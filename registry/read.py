@@ -37,6 +37,7 @@ if TYPE_CHECKING:
 
     from registry.github import GitHub
     from registry.models import AdmissionReport, ChannelResults, Reading
+    from registry.packages import Packages
     from registry.pipeline import PlannedReading
     from registry.registry import Provider, Registry
 
@@ -58,22 +59,25 @@ class ReadCounts:
     usage: TokenUsage = field(default_factory=TokenUsage)
 
 
-def read_versions(registry: Registry, client: anthropic.Anthropic, work: Path) -> ReadCounts:
+def read_versions(
+    registry: Registry, client: anthropic.Anthropic, packages: Packages, work: Path
+) -> ReadCounts:
     """
     Read the versions versions_to_read gives, and record the verdict of each in its version file.
 
     A version is read from its archive in the work folder, against the archive of the base
     reading_base gives when its turn comes, so one that passed earlier in the run can be it; a
-    version that such a pass made accepted again is not read. A
-    version whose archives are missing or do not hold its content, or that the API could not
-    read for now, gets no verdict and is read on another night. So does one whose request the
-    API refused as not valid, and the later versions of its provider in this run; once that
-    happened to MAX_REJECTED providers, the reading stops. After each version, what this run
-    read, and what it could not read and why, is written into the work folder for the report;
-    at the end, the index files.
+    version that such a pass made accepted again is not read. A version whose archives are missing
+    or do not hold its content, whose packages could not be fetched, or that the API could not read
+    for now, gets no verdict and is read on another night. So does one whose request the API refused
+    as not valid, and the later versions of its provider in this run; once that happened to
+    MAX_REJECTED providers, the reading stops. After each version, what this run read, and what it
+    could not read and why, is written into the work folder for the report; at the end, the index
+    files.
 
     :param registry: The registry.
     :param client: The client of the Claude API.
+    :param packages: Gives the packages of a version that few others use.
     :param work: The work folder, with the archives of the fetch step.
     :raises ReadingConfigurationError: The credentials or the configuration of the reading are
         wrong; the verdicts before are recorded.
@@ -92,7 +96,9 @@ def read_versions(registry: Registry, client: anthropic.Anthropic, work: Path) -
                 if planned.domain in rejected:
                     msg = "the API refused an earlier version of it"
                     raise ReadingUnavailableError(msg)
-                reading = _read(provider, planned.version, base, client, work, counts.usage)
+                reading = _read(
+                    provider, planned.version, base, client, packages, work, counts.usage
+                )
             except ReadingRejectedError as err:
                 rejected.add(planned.domain)
                 _leave(planned, err, unread)
@@ -133,6 +139,7 @@ def read_admission(
     repository: str,
     github: GitHub,
     client: anthropic.Anthropic,
+    packages: Packages,
     work: Path,
 ) -> Reading | None:
     """
@@ -149,8 +156,10 @@ def read_admission(
     :param repository: The repository of the registry, as owner/name.
     :param github: A client that may read the pull requests of the registry.
     :param client: The client of the Claude API.
+    :param packages: Gives the packages of the release that few others use.
     :param work: The work folder, with the archive of the release.
-    :raises ReadingUnavailableError: The API could not read it for now.
+    :raises ReadingUnavailableError: The API could not read it for now, or its packages could not
+        be fetched.
     :raises ReadingRejectedError: The API refused the request as not valid.
     :raises ReadingConfigurationError: The credentials or the configuration of the reading are
         wrong.
@@ -168,7 +177,9 @@ def read_admission(
     assert report.domain is not None
     assert report.version is not None
     provider = get_provider(registry, report.domain)
-    reading = _read(provider, report.version, None, client, work, TokenUsage(), admission=True)
+    reading = _read(
+        provider, report.version, None, client, packages, work, TokenUsage(), admission=True
+    )
     print(f"{report.domain} {report.version}: {reading.verdict}")
     (work / ADMISSION_READING).write_bytes(dumps(reading.to_dict()))
     return reading
@@ -179,6 +190,7 @@ def _read(
     version: str,
     base: str | None,
     client: anthropic.Anthropic,
+    packages: Packages,
     work: Path,
     usage: TokenUsage,
     *,
@@ -193,10 +205,12 @@ def _read(
     :param version: The version.
     :param base: The version it is read against; None to read it in full.
     :param client: The client of the Claude API.
+    :param packages: Gives the packages of the version that few others use.
     :param work: The work folder, with the archives.
     :param usage: Where the tokens of the requests of the run are added up.
     :param admission: Read it as at its admission, with a profile.
-    :raises ReadingUnavailableError: The API could not read it for now.
+    :raises ReadingUnavailableError: The API could not read it for now, or its packages could not
+        be fetched.
     :raises ReadingRejectedError: The API refused the request as not valid.
     :raises ReadingConfigurationError: The credentials or the configuration of the reading are
         wrong.
@@ -210,7 +224,7 @@ def _read(
             base_side = None
             if base is not None:
                 base_side = _side(provider, base, work, Path(folder, "base"))
-            return read_release(client, release, base_side, used, admission=admission)
+            return read_release(client, packages, release, base_side, used, admission=admission)
     finally:
         if used.input_tokens or used.output_tokens:
             print(
