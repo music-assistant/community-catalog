@@ -16,6 +16,7 @@ PROVIDER_FOLDER_NAME = "provider"
 
 _DOMAIN = re.compile(r"[a-z][a-z0-9_]*")
 _VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
+_MINOR_VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 _CHANNEL = re.compile(r"nightly|beta|[0-9]+\.[0-9]+")
 _DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
 _COMMIT = re.compile(r"[0-9a-f]{40}")
@@ -56,11 +57,20 @@ def is_version(value: str) -> bool:
     return bool(_VERSION.fullmatch(value))
 
 
+def is_minor_version(value: str) -> bool:
+    """
+    Return whether a value is a minor version: MAJOR.MINOR, numbers without leading zeros.
+
+    :param value: The value to check.
+    """
+    return bool(_MINOR_VERSION.fullmatch(value))
+
+
 def version_key(version: str) -> tuple[int, ...]:
     """
     Return the key that orders versions as versions, not as text.
 
-    :param version: A valid version.
+    :param version: A valid version or minor version.
     """
     return tuple(int(part) for part in version.split("."))
 
