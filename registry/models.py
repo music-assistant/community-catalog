@@ -315,12 +315,16 @@ class Rule(StrEnum):
     COPY_PROTECTION = "copy_protection"
     # downloads or exports music to keep it
     KEEPS_MUSIC = "keeps_music"
+    # hands out tracks of a music service, as a file or by the address they come from
+    HANDS_OUT_MUSIC = "hands_out_music"
     # sends data elsewhere, loads code while it runs, or does what its description does not say
     HARMS_USER = "harms_user"
     # offers AI assistants tools whose texts do more than describe the tool and report what it did
     STEERS_ASSISTANT = "steers_assistant"
     # puts more load on online services than the server itself does, such as a library sweep
     SHARED_LOAD = "shared_load"
+    # fetches music without playing it, such as to analyse it, which the server does itself
+    FETCHES_UNPLAYED = "fetches_unplayed"
     # replaces or wraps code of the server, or of a provider it ships, while it runs
     PATCHES_SERVER = "patches_server"
     # uses private names of the server, or of a provider it ships

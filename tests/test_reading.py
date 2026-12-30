@@ -705,6 +705,30 @@ def test_load_on_shared_services_is_a_rule_of_its_own(tmp_path: Path) -> None:
     assert [found.rule for found in reading.findings] == [Rule.SHARED_LOAD]
 
 
+def test_handing_out_music_is_a_rule_of_its_own(tmp_path: Path) -> None:
+    """The answer format and its check take a finding on tracks that leave the server."""
+    finding = {**FINDING, "rule": "hands_out_music"}
+
+    reading = _read(tmp_path, FakeClient(_message({**HOLD, "findings": [finding]})))
+
+    rules = ANSWER_SCHEMA["properties"]["findings"]["items"]["properties"]["rule"]["enum"]
+    assert "hands_out_music" in rules
+    assert reading.reason is None
+    assert [found.rule for found in reading.findings] == [Rule.HANDS_OUT_MUSIC]
+
+
+def test_fetching_music_without_playing_it_is_a_rule_of_its_own(tmp_path: Path) -> None:
+    """The answer format and its check take a finding on music that is fetched but not played."""
+    finding = {**FINDING, "rule": "fetches_unplayed"}
+
+    reading = _read(tmp_path, FakeClient(_message({**HOLD, "findings": [finding]})))
+
+    rules = ANSWER_SCHEMA["properties"]["findings"]["items"]["properties"]["rule"]["enum"]
+    assert "fetches_unplayed" in rules
+    assert reading.reason is None
+    assert [found.rule for found in reading.findings] == [Rule.FETCHES_UNPLAYED]
+
+
 def test_patching_the_server_is_a_rule_of_its_own(tmp_path: Path) -> None:
     """The answer format and its check take a finding on code that replaces server code."""
     finding = {**FINDING, "rule": "patches_server"}

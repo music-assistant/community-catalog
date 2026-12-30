@@ -69,6 +69,14 @@ says what code does is not proof that it does; read the code.
   are no finding.
 - `keeps_music`: downloading or exporting music to keep it: audio written to a place the user
   keeps, rather than a temporary cache that is only used for playback.
+- `hands_out_music`: giving something outside the server, such as a web page, a track of a music
+  service in a form that can be kept, or the address it comes from. It shows as a route that
+  answers with what `get_audio_stream` of a music provider yields, with what the address in its
+  stream details (`path`) returns, or with a whole track that was decoded first, or as that
+  address in an answer, an event or a page. Fine are the stream of a player at playback speed,
+  such as the one of `mass.streams.resolve_stream_url` or `mass.streams.get_stream`, a short
+  clip, a preview the service publishes, the public stream of a radio station, and the user's
+  own files.
 - `steers_assistant`: a tool the provider offers AI assistants whose text does more than describe
   the tool and report what it did. The tools are in `mcp_tools` in the manifest; their texts are
   each tool's `description`, the descriptions of its arguments, and what `handle_mcp_tool`
@@ -92,15 +100,16 @@ says what code does is not proof that it does; read the code.
   proxy, and the keys it brings for streaming and metadata services (`app_var`). A lookup for one
   item the user opens or plays is fine, and so is reading the user's own library from their music
   service page by page.
-  `shared_load` too: fetching a track of a streaming service without playing it, ahead of time for
-  its beats, say, or a second time for lights that follow what plays. It shows as
-  `mass.streams.audio.get_media_stream`, `get_audio_stream` of another provider, or a request to
-  the address in its stream details, whose audio only goes into an analysis. Music Assistant gets
-  the next track of a queue ready and analyses it from the audio it fetches to play it. Reading
-  along with that audio is fine: as an audio analysis provider (`process_pcm_chunk`), or with
-  `read_chunk_for_analysis` on the buffer of the playing item. So is fetching the user's own files
-  only, and fetching what the provider plays itself, such as the tracks of an album it offers as
-  one audiobook, or the next clip of a quiz.
+- `fetches_unplayed`: fetching a track to analyse it rather than to play it, from a music service
+  or from the user's own files: ahead of time for its beats, say, or a second time for lights that
+  follow what plays. It shows as `mass.streams.audio.get_media_stream`, `get_audio_stream` of
+  another provider, or a request to the address in its stream details, whose audio only goes into
+  an analysis. Music Assistant gets the next track of a queue ready and analyses it from the audio
+  it fetches to play it, and goes through the user's own files at night. Reading along with that
+  audio is fine: as an audio analysis provider (`process_pcm_chunk`), or with
+  `read_chunk_for_analysis` on the buffer of the playing item. So is fetching what the provider
+  plays itself, such as the tracks of an album it offers as one audiobook, or the next clip of a
+  quiz.
 - `patches_server`: assigning to an attribute of the server, a controller, a model class or a
   provider that ships with the server, to replace or wrap its code while the provider runs:
   `mass.command_handlers[...] = ...`, `mass.players.cmd_play = ...`,

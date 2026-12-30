@@ -71,6 +71,10 @@ RULES = {
         "account"
     ),
     Rule.KEEPS_MUSIC: "download or export music to keep it",
+    Rule.HANDS_OUT_MUSIC: (
+        "hand out tracks of a music service, as a file or by the address they come from, "
+        "instead of a stream at playback speed"
+    ),
     Rule.HARMS_USER: (
         "harm the user, by sending their data elsewhere, by loading code while it runs, or by "
         "doing what its description does not mention"
@@ -81,7 +85,11 @@ RULES = {
     ),
     Rule.SHARED_LOAD: (
         "put more load on online services than Music Assistant itself does, such as a "
-        "background job whose requests grow with the library, or music fetched without playing it"
+        "background job whose requests grow with the library"
+    ),
+    Rule.FETCHES_UNPLAYED: (
+        "fetch music without playing it, such as to analyse it in advance, which Music Assistant "
+        "does itself"
     ),
     Rule.PATCHES_SERVER: (
         "replace or wrap code of the Music Assistant server, or of a provider that ships with it, "
