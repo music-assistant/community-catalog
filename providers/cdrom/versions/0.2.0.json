@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-30T18:50:16Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-30T18:50:26Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-30T18:50:21Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-30T18:50:15Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "e12b5cbd29267d6b035e1dde147d8ebfbe7ef1f8",
+  "content_hash": "73768dd8a39fa8ce60221efc7c5c58f6cb3d4ebfd08380b25c50f20b848c675f",
+  "folder": "cdrom",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"s\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#eef1f5\"/><stop offset=\"1\" stop-color=\"#a9b2bd\"/></linearGradient><linearGradient id=\"r\" x1=\"0.1\" y1=\"0.9\" x2=\"0.9\" y2=\"0.1\"><stop offset=\"0.2\" stop-color=\"#ff5ea8\" stop-opacity=\"0\"/><stop offset=\"0.35\" stop-color=\"#ff5ea8\" stop-opacity=\".75\"/><stop offset=\"0.45\" stop-color=\"#ffd84a\" stop-opacity=\".75\"/><stop offset=\"0.55\" stop-color=\"#4ef0a0\" stop-opacity=\".75\"/><stop offset=\"0.65\" stop-color=\"#4aa8ff\" stop-opacity=\".75\"/><stop offset=\"0.8\" stop-color=\"#9a6bff\" stop-opacity=\"0\"/></linearGradient></defs><g><circle cx=\"32\" cy=\"32\" r=\"29\" fill=\"url(#s)\" stroke=\"#2b3138\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"32\" r=\"27.5\" fill=\"url(#r)\"/><path d=\"M32 32 L14 9 A29 29 0 0 1 24 4.2 Z\" fill=\"#fff\" opacity=\".55\"/><path d=\"M32 32 L50 55 A29 29 0 0 1 40 59.8 Z\" fill=\"#fff\" opacity=\".35\"/><circle cx=\"32\" cy=\"32\" r=\"9\" fill=\"#dfe4ea\" stroke=\"#2b3138\" stroke-width=\"2.5\"/><circle cx=\"32\" cy=\"32\" r=\"3.5\" fill=\"#2b3138\"/></g></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@KoolADE85"
+    ],
+    "description": "Play your compact discs in a cdrom drive attached to the Music Assistant server.",
+    "documentation": "https://github.com/KoolADE85/music-assistant-cdrom#readme",
+    "domain": "cdrom",
+    "multi_instance": true,
+    "name": "CD-ROM",
+    "provides": [
+      "album",
+      "track"
+    ],
+    "requirements": [],
+    "stage": "experimental",
+    "type": "music"
+  },
+  "notes": "## What's new\n\n- Read speed setting: limit the spin speed of your drive\n- Faster auto-start for known discs\n- Better icon\n- Better logging of errors\n- Unknown discs are looked up each time rather than cached",
+  "reading": {
+    "base": "0.1.0",
+    "read": "2026-12-30T18:50:51Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-30T18:06:23Z",
+  "requirements": [],
+  "tag": "0.2.0",
+  "version": "0.2.0"
+}
