@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-30T11:27:01Z",
+  "generated": "2026-12-30T12:08:06Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -4479,6 +4479,49 @@
       "repository": "trudenboy/ma-provider-yandex-smarthome",
       "status": "listed",
       "versions": {}
+    },
+    "ytcast": {
+      "added": "2026-12-29T22:11:15Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" fill=\"none\"><rect width=\"96\" height=\"96\" rx=\"22\" fill=\"#D93A3A\"/><g stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 36v-6a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H56\"/><path d=\"M22 60a12 12 0 0 1 12 12M22 48a24 24 0 0 1 24 24\"/></g><circle cx=\"23\" cy=\"71\" r=\"4\" fill=\"#fff\"/><path d=\"M48 36v18l15-9z\" fill=\"#fff\"/></svg>\n",
+      "latest": "0.1.1",
+      "maintainers": [
+        "VariableVic"
+      ],
+      "manifest": {
+        "builtin": false,
+        "codeowners": [
+          "@VariableVic"
+        ],
+        "description": "Puts your players in the cast list of the YouTube Music app. The phone is the remote; Music Assistant plays the songs from its own YouTube Music source.",
+        "documentation": "https://github.com/VariableVic/ma-provider-ytcast",
+        "domain": "ytcast",
+        "icon": "cast-audio",
+        "multi_instance": false,
+        "name": "YouTube Music Cast",
+        "requirements": [
+          "ytcast==0.1.1"
+        ],
+        "stage": "beta",
+        "type": "plugin"
+      },
+      "notes": "First public version of YouTube Music Cast: cast from the YouTube Music app to your Music Assistant players.\n\n- Your players show up behind the cast button of the YouTube Music app. Choose them with a checkbox in the settings of each player.\n- The phone is the remote: play, pause, seek, next, previous, the upcoming songs and the volume, up to a maximum you set.\n- Music Assistant plays the songs itself, from its own YouTube Music source, which you need to have set up.\n- The music stops when you disconnect in the app, not when the phone drops off the network.\n- English and Dutch.\n\nIt uses the unofficial protocol between the YouTube apps and TVs, and sends YouTube the names of the players you chose and what they play, as a TV does. For Linux on x86_64 and ARM64, on the same network as the phone (host networking). This is an early version: please report what goes wrong in the issues.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "VariableVic/ma-provider-ytcast",
+      "status": "listed",
+      "versions": {
+        "0.1.1": {
+          "commit": "14862e813dae1d857fac1a391f369649abfd4186",
+          "content_hash": "addc3435c5f9d66edd0dc98c4eac79e511f10873d5752fdbbaa78765fb30cb15",
+          "folder": "ytcast",
+          "released": "2026-12-29T21:54:49Z",
+          "requirements": [
+            "ytcast==0.1.1"
+          ],
+          "tag": "v0.1.1"
+        }
+      }
     },
     "zvuk_music": {
       "added": "2026-12-18T05:00:43Z",
