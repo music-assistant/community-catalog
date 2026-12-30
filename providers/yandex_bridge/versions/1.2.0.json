@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-30T08:50:21Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-30T08:50:26Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-30T08:50:20Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-30T08:50:29Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "0033dd1acd46dfe99f276b5ff45d663f4a9592fc",
+  "content_hash": "26deded49699a79076cd2d344f48e3c9e5947cd75cc86d62c89082f73a066099",
+  "folder": "yandex_bridge",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@knovash"
+    ],
+    "description": "Creates MA player devices in Yandex Smart Home (УДЯ).",
+    "documentation": "https://github.com/knovash/ma-yandex-bridge",
+    "domain": "yandex_bridge",
+    "icon": "account-voice",
+    "name": "MA Yandex bridge",
+    "provides": [],
+    "requirements": [
+      "websockets>=14",
+      "asyncssh>=2"
+    ],
+    "stage": "beta",
+    "support_url": "https://t.me/yandex_bridge",
+    "type": "plugin"
+  },
+  "notes": "# Release body v1.2.0\n\nv1.2.0 — unified pause/play semantics (turn on/off music only), group\ntransfer fixes, BT remote key beep.\n\n## Fixed\n- **⏯ on a group member paused the whole multiroom** (case 30.12 07:18).\n  While Улица + Гостиная played as a universal group, pressing the BT\n  remote play/pause sent a plain player pause — MA pauses the ENTIRE\n  group, both rooms went silent. Now the member exits properly: group\n  queue is transferred to the remaining players with autoplay, the group\n  is removed, the exited player stops — the rest keep playing.\n- **MA refused queue transfer while the source was still playing**\n  (provider single-stream limit; case 28.12 22:37 container logs:\n  \"Digitally Imported Streaming Network is already playing on group…\").\n  music_off now stops the group BEFORE transfer_queue — the transfer\n  succeeds and the remaining player resumes instead of losing audio.\n\n## Changed\n- **Unified pause/play semantics (owner's rule, 30.12): direct player\n  pause/play/stop actions are no longer used.** Every button goes through\n  the turn on / turn off music logic:\n  - playing → music_off (group-aware exit, queue transfer, stop);\n  - idle → «Время-Громкость» preset + music_on v3 (join a playing group /\n    own queue / first favorite).\n  Covered paths: `toggle_music` / `play_pause` (BT remote, Tasker, HTTP),\n  `action=pause`, `action=stop`, `ma_play_pause` (station ma-commands),\n  and `do_command instance=pause` (Yandex Alisa toggle buttons).\n\n## Added\n- **BT remote key beep from the owner's beep.mp3**: packaged as\n  `sounds/beep.wav` and provisioned to `/data/opt/sounds/beep.wav` via\n  SERVICE_FILES. Fresh stations had no beep file at all, so key presses\n  were silent (Стрит case 29.12); existing stations get it on the next\n  BT-feature install.",
+  "reading": {
+    "base": "1.0.3",
+    "read": "2026-12-30T08:50:50Z",
+    "verdict": "hold"
+  },
+  "released": "2026-12-30T08:43:01Z",
+  "requirements": [
+    "websockets>=14",
+    "asyncssh>=2"
+  ],
+  "tag": "v1.2.0",
+  "version": "1.2.0"
+}

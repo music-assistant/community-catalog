@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-30T03:51:04Z",
+  "generated": "2026-12-30T08:50:56Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2468,7 +2468,7 @@
       "added": "2026-12-29T06:59:46Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"1\" y=\"3\" width=\"22\" height=\"15\" rx=\"2\" fill=\"#2b2320\"/><circle cx=\"12\" cy=\"10.500\" r=\"5.500\" fill=\"#ff9d2e\"/><circle cx=\"12\" cy=\"10.500\" r=\"1.600\" fill=\"#2b2320\"/><rect x=\"7\" y=\"20\" width=\"10\" height=\"1.500\" rx=\".75\" fill=\"#2b2320\"/></svg>\n",
-      "latest": "0.1.2",
+      "latest": "0.1.3",
       "maintainers": [
         "discocandyproductions"
       ],
@@ -2493,7 +2493,7 @@
         "stage": "alpha",
         "type": "plugin"
       },
-      "notes": "- New: a vinyl record slides out from behind the cover when an album has no CD image\n- New: a drawn black sleeve when there is no cover (the odd square behind the record is gone)\n- New: optional secret code in the address of the screen, for when Music Assistant can be reached from the internet. Off by default\n- The name is now Music Screen everywhere\n\nApp for Android tablets and TV: music-screen-0.1.2.apk below. You only need this update if you use the secret code. Just install it over the old version.\n\nHow to install: https://github.com/discocandyproductions/music-screen#installing\n<img width=\"1040\" height=\"720\" alt=\"zwarte-hoes-5\" src=\"https://github.com/user-attachments/assets/8936c760-b3b5-4b3e-a50e-c40c9b65e6c5\" />",
+      "notes": "## What's new\n\n- **Livelier lyrics:** the words now appear in many different layouts, fonts and movements.\n- **Rolling CD:** once in a while the CD rolls over the cover. Choose how often in the settings, 0 turns it off.\n- **Updates by itself:** from this version on, an open screen loads a new version of the plugin by itself.\n- **Fixed:** the drawn record now also shows when the album cannot be looked up.\n\n## Updating\n\n1. Update Music Screen in the Marketplace of Music Assistant.\n2. Close and reopen your open screens one more time. After this version that is no longer needed.\n\nThe Android app has not changed. If you already have version 0.1.2 of the app, you can keep it.",
       "reason": null,
       "reason_url": null,
       "repository": "discocandyproductions/music-screen",
@@ -2518,6 +2518,16 @@
             "PyChromecast>=14.0.0"
           ],
           "tag": "v0.1.2"
+        },
+        "0.1.3": {
+          "commit": "ca833b662e4c5746515361da5eba8419ed499464",
+          "content_hash": "107d9ca0a1f3ddc07b64b4d3b3bf01fd872581ddd091cac61b7819452892bf7a",
+          "folder": "music_screen",
+          "released": "2026-12-30T08:07:19Z",
+          "requirements": [
+            "PyChromecast>=14.0.0"
+          ],
+          "tag": "v0.1.3"
         }
       }
     },
