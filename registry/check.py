@@ -19,8 +19,9 @@ from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
+from music_assistant.constants import MASS_VERSION
 from music_assistant.controllers.community_catalog import dependencies
 from music_assistant.controllers.community_catalog.dependencies import (
     CommunityDependencies,
@@ -34,7 +35,7 @@ from registry.content import content_hash, read_folder, unpack
 from registry.formats import MAX_REASON
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Sequence
+    from collections.abc import Callable, Mapping, Sequence
 
     from registry.models import ReservedDomains, VersionFile
 
@@ -50,6 +51,8 @@ _CACHE = "cache"
 _UV_UNRESOLVABLE = 1
 # the glibc versions uv knows a manylinux target for, as 2.<minor>
 _MANYLINUX_MINORS = (17, 28, *range(31, 41))
+# the version of a server that runs from source
+_SOURCE_VERSION = "0.0.0"
 
 
 class CheckUnavailableError(Exception):
@@ -65,6 +68,8 @@ class Outcome:
     output: str | None = None
     # the check could not run in this server image, for a reason that is not the provider's
     unavailable: bool = False
+    # the provider is for a newer server than this one
+    too_new: bool = False
 
 
 async def install_version(
@@ -86,6 +91,8 @@ async def install_version(
         location = Path(folder, "providers")
         if (failed := _unpack_version(archive, file, location / domain)) is not None:
             return failed
+    if (too_new := _too_new(file.manifest)) is not None:
+        return too_new
     return await _install(domain, file.requirements, scratch / _CACHE)
 
 
@@ -136,6 +143,8 @@ async def check_folder(folder: Path, reserved: ReservedDomains) -> Outcome:
         ]
     if problems:
         return _failed("manifest", "\n".join(problems))
+    if (too_new := _too_new(content.manifest)) is not None:
+        return too_new
     with tempfile.TemporaryDirectory() as scratch:
         location = Path(scratch, "providers")
         shutil.copytree(folder, location / domain)
@@ -177,6 +186,23 @@ def _unpack_version(archive: Path, file: VersionFile, target: Path) -> Outcome |
     if found != file.content_hash:
         return _failed("content", f"the archive has the content hash {found}, not the listed one")
     return None
+
+
+def _too_new(manifest: Mapping[str, Any]) -> Outcome | None:
+    """
+    Return the outcome of a provider that is for a newer server than this one, else None.
+
+    :param manifest: Its manifest, which check_manifest finds nothing wrong in.
+    """
+    needed = manifest.get("min_server_version")
+    if needed is None or MASS_VERSION == _SOURCE_VERSION:
+        return None
+    # without the patch, a beta or a nightly is the version it leads up to
+    server = ".".join(MASS_VERSION.split(".")[:2])
+    if formats.version_key(server) >= formats.version_key(needed):
+        return None
+    reason = f"needs Music Assistant {needed} or newer"
+    return Outcome(passed=False, reason=reason, output=reason, too_new=True)
 
 
 async def _install(domain: str, requirements: Sequence[str], cache: Path) -> Outcome | None:

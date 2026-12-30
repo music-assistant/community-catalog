@@ -228,6 +228,7 @@ def _check(args: argparse.Namespace) -> None:
         output=outcome.output,
         passed_before=previous is not None and previous.passed,
         unavailable=outcome.unavailable,
+        too_new=outcome.too_new,
     )
     results = ChannelResults(channel=args.channel, checked=format_date(now()), results=[result])
     args.output.write_bytes(dumps(results.to_dict()))

@@ -58,6 +58,9 @@ if "DROP_SERVER_NAME" in os.environ:
     import types, registry.check
     kept = {k: v for k, v in vars(dependencies).items() if k != os.environ["DROP_SERVER_NAME"]}
     registry.check.dependencies = types.SimpleNamespace(**kept)
+if "SERVER_VERSION" in os.environ:
+    import registry.check
+    registry.check.MASS_VERSION = os.environ["SERVER_VERSION"]
 from registry.cli import main
 sys.exit(main(sys.argv[2:]))
 """
@@ -109,6 +112,7 @@ def _run(
     *args: str,
     timeout: int | None = None,
     drop: str | None = None,
+    server_version: str | None = None,
     python_path: Path | None = None,
 ) -> subprocess.CompletedProcess[str]:
     """Run a command of the registry with the interpreter of the server checkout."""
@@ -119,6 +123,8 @@ def _run(
     if drop is not None:
         # a server without this name in its community catalog
         environment["DROP_SERVER_NAME"] = drop
+    if server_version is not None:
+        environment["SERVER_VERSION"] = server_version
     if python_path is not None:
         environment["PYTHONPATH"] = str(python_path)
     return subprocess.run(
@@ -138,14 +144,15 @@ def _release(
     version: str,
     code: str | None,
     requirements: list[str] | None = None,
+    **changes: Any,
 ) -> None:
-    """Write the archive of a release into the work folder and add its version file."""
+    """Write the archive of a release, with keys of its manifest set, and add its version file."""
     files.provider(domain)
     archive = archive_path(files.root / "work", domain, version)
     archive.parent.mkdir(parents=True, exist_ok=True)
     content = {
         f"providers/{domain}/manifest.json": json.dumps(
-            manifest(domain, requirements or [])
+            {**manifest(domain, requirements or []), **changes}
         ).encode(),
     }
     if code is not None:
@@ -179,6 +186,7 @@ def test_check_a_channel(files: Files, wheels: Path, tmp_path: Path) -> None:
     _release(files, "stopping_music", "1.0.0", "import does_not_exist\n")
     # failed before and is below the latest: not checked again
     _release(files, "stopping_music", "0.9.0", "")
+    files.provider("stopping_music", cleared_versions={"1.0.0": "https://example.com/1"})
     registry = load_registry(files.root)
     record_check(registry, "stopping_music", "1.0.0", "nightly", reason=None)
     record_check(registry, "stopping_music", "0.9.0", "nightly", reason="load: it did not load")
@@ -376,6 +384,32 @@ def test_requirements_need_wheels_for_linux_arm64(files: Files, wheels: Path) ->
     assert "host-only-lib" in (result.output or "")
 
 
+def test_a_version_for_newer_servers_is_not_installed(files: Files, wheels: Path) -> None:
+    """An older server gives a result that says so, before it looks at the requirements."""
+    _release(files, "new_music", "1.0.0", "", ["not-on-the-index==1.0"], min_server_version="2.12")
+
+    run = _check(files, wheels, "new_music", "install", server_version="2.11.3")
+
+    assert run.returncode == 0, run.stderr
+    [result] = load_model(
+        files.root / "scratch" / "new_music" / "install.json", ChannelResults
+    ).results
+    assert (result.passed, result.too_new) == (False, True)
+    assert result.reason == "needs Music Assistant 2.12 or newer"
+
+
+@pytest.mark.parametrize(
+    "server_version", ["2.12.0b3", "2.12.0.dev2026123003", "2.12.4", "3.0.0", "0.0.0"]
+)
+def test_a_server_that_is_new_enough(files: Files, wheels: Path, server_version: str) -> None:
+    """A beta and a nightly are the version they lead up to, a server from source is any."""
+    _release(files, "new_music", "1.0.0", "", min_server_version="2.12")
+
+    run = _check(files, wheels, "new_music", "install", server_version=server_version)
+
+    assert (run.returncode, run.stdout.strip()) == (0, "new_music 1.0.0: ready to load")
+
+
 @pytest.mark.parametrize("name", ["_server_constraints", "_UV_INDEX_ARGS"])
 def test_a_server_without_the_names_of_the_resolve_gives_no_result(
     files: Files, wheels: Path, name: str
@@ -477,6 +511,23 @@ def test_check_folder(files: Files, wheels: Path, tmp_path: Path) -> None:
     assert "clash_music: dependencies: Requirements of clash_music clash with server" in (
         clashing.stderr
     )
+
+
+def test_check_folder_on_a_server_that_is_too_old(
+    files: Files, wheels: Path, tmp_path: Path
+) -> None:
+    """A provider's own CI fails on a channel the provider is not for, and says why."""
+    folder = tmp_path / "new_music"
+    content = json.dumps({**manifest("new_music"), "min_server_version": "2.12"}).encode()
+    write_tree(folder, {"manifest.json": content, "__init__.py": b""})
+    command = ["--root", str(files.root), "check-folder", str(folder)]
+
+    older = _run(wheels, *command, server_version="2.11.3")
+    newer = _run(wheels, *command, server_version="2.12.0b3")
+
+    assert older.returncode == 1
+    assert "new_music: needs Music Assistant 2.12 or newer" in older.stderr
+    assert (newer.returncode, newer.stdout.strip()) == (0, "new_music: passed")
 
 
 def _build_wheel(

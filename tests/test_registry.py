@@ -327,6 +327,13 @@ def test_provider_folder_without_provider_file(files: Files) -> None:
             },
             "requirements: 'x @ https://x' is not a package name with version specifiers",
         ),
+        *(
+            (
+                {"manifest": {**manifest(), "min_server_version": value}},
+                f"manifest.min_server_version: {value!r} is not MAJOR.MINOR as text",
+            )
+            for value in ("2.12.1", "2", "2.012", ">=2.12", 2.12, None)
+        ),
         ({"requirements": []}, "requirements: differ from the requirements in the manifest"),
         ({"released": "2026-11-01T12:00:00+01:00"}, "released: '2026-11-01T12:00:00+01:00'"),
         ({"notes": "x" * 5001}, "notes: is longer than 5000 characters"),
@@ -346,6 +353,14 @@ def test_provider_folder_without_provider_file(files: Files) -> None:
                 }
             },
             "checks.nightly: a version that passed has no reason",
+        ),
+        (
+            {
+                "checks": {
+                    "nightly": {"passed": True, "checked": "2026-11-02T03:00:00Z", "too_new": True}
+                }
+            },
+            "checks.nightly: a version that passed is not too new",
         ),
         (
             {"checks": {"nightly": {"passed": True, "checked": "today"}}},
@@ -451,6 +466,19 @@ def test_only_a_pre_release_has_the_key() -> None:
         assert "prerelease" not in model.from_dict(content).to_dict()
         prerelease = model.from_dict({**content, "prerelease": True})
         assert prerelease.to_dict()["prerelease"] is True
+
+
+def test_only_a_result_that_is_too_new_has_the_key(files: Files) -> None:
+    """A version for newer servers is valid, and any other result is written without the key."""
+    needed = {**manifest(requirements=["some-package==1.0"]), "min_server_version": "2.12"}
+    failed = {"passed": False, "checked": READ, "reason": "x"}
+    checks = {"beta": {**failed, "too_new": True}, "nightly": failed}
+    files.provider()
+    files.version(manifest=needed, checks=checks)
+
+    version = load_registry(files.root).providers[DOMAIN].versions["1.0.0"]
+
+    assert version.to_dict()["checks"] == checks
 
 
 def test_a_pre_release_may_have_a_refused_release(files: Files) -> None:

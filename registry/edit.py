@@ -126,6 +126,7 @@ def record_check(
     *,
     reason: str | None,
     checked: str | None = None,
+    too_new: bool = False,
 ) -> None:
     """
     Record the result of the checks of a version on a channel.
@@ -136,6 +137,7 @@ def record_check(
     :param channel: The channel.
     :param reason: Why the version did not pass; None when it passed.
     :param checked: When it was checked; now when omitted.
+    :param too_new: Whether it did not pass because it is for a newer server.
     :raises CommandError: There is no such provider or version.
     :raises InvalidRegistryError: The version file would not be valid.
     """
@@ -144,7 +146,10 @@ def record_check(
         msg = f"{domain} has no version {version}"
         raise CommandError(msg)
     file.checks[channel] = CheckResult(
-        passed=reason is None, checked=checked or format_date(now()), reason=reason
+        passed=reason is None,
+        checked=checked or format_date(now()),
+        reason=reason,
+        too_new=too_new,
     )
     write_version(registry, domain, file)
 

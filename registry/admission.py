@@ -52,7 +52,7 @@ if TYPE_CHECKING:
     from datetime import datetime
 
     from registry.github import GitHub, IssueInfo, PullRequest, Release, RepositoryInfo
-    from registry.models import ChannelResults, Reading, ReleaseProfile
+    from registry.models import ChannelResults, Reading, ReleaseProfile, VersionResult
     from registry.registry import Registry
 
 
@@ -140,7 +140,7 @@ _READING_MARKER = re.compile(
 )
 # the third line of a pull request that is merged by itself: the digest of the text of the issue
 # that was checked, the commit the bot made its branch point to, and the channels the release
-# passed on
+# was checked on
 _AUTOMATIC_MARKER = re.compile(
     r"<!-- automatic-admission: ([0-9a-f]{64}) ([0-9a-f]{40}) ([a-z0-9. ]+) -->"
 )
@@ -149,8 +149,8 @@ _MERGED_MARKER = "<!-- admission-merged -->"
 _MERGED = (
     "Admitted automatically: the reading found nothing against the "
     f"[rules of the community catalog]({RULES_URL}) in the release, which passed the checks on "
-    "every channel, and no registry maintainer stopped this pull request in the six hours after it "
-    "opened."
+    "every channel it is for, and no registry maintainer stopped this pull request in the six "
+    "hours after it opened."
 )
 # the next step of a submitter whose release the reading held, on the issue and in the pull request
 _AFTER_HOLD = (
@@ -256,13 +256,15 @@ def check_admission(
             if config.frozen:
                 continue
             name = formats.channel_name(channel)
-            if channel not in by_channel:
+            if (result := by_channel.get(channel)) is None:
                 rows.append(f"- ⚪ Not checked on {name}\n")
                 continue
-            passed, reason = by_channel[channel]
-            text = f"Passed on {name}" if passed else f"Failed on {name}"
-            rows.append(_row(Finding(passed=passed, text=text, detail=reason)))
-            passed_on_a_channel = passed_on_a_channel or passed
+            if result.too_new:
+                rows.append(f"- ⚪ Not for {name}: {code_span(result.reason or '')}\n")
+                continue
+            text = f"Passed on {name}" if result.passed else f"Failed on {name}"
+            rows.append(_row(Finding(passed=result.passed, text=text, detail=result.reason)))
+            passed_on_a_channel = passed_on_a_channel or result.passed
     passed = passed_on_a_channel and all(finding.passed for finding in report.findings)
     if passed:
         verdict = _proposal_verdict(proposal, proposal_failed=proposal_failed, run_url=run_url)
@@ -517,13 +519,13 @@ def merge_admissions(
 
     The bot marks such a pull request in its text, with the commit it made its branch point to.
     It is merged once it waited QUIET_TIME, when everything holds again right before: the
-    reading passed its release, which passed the checks on every channel main tests; the
-    provider.json of that commit holds that reading and main can take it; the check main
-    requires passed on that commit; no other pull request, open or closed and of any issue,
-    proposes its domain; its issue is open, labelled and holds the text that was checked; and,
-    read last, it has no review or comment of anyone else, targets main, is no draft, has no
-    label and its branch still points to that commit. It is merged only at that commit, and
-    then gets a comment that says why.
+    reading passed its release, which was checked on every channel main tests and passed on
+    each it is for; the provider.json of that commit holds that reading and main can take it;
+    the check main requires passed on that commit; no other pull request, open or closed and of
+    any issue, proposes its domain; its issue is open, labelled and holds the text that was
+    checked; and, read last, it has no review or comment of anyone else, targets main, is no
+    draft, has no label and its branch still points to that commit. It is merged only at that
+    commit, and then gets a comment that says why.
 
     Returns what became of every pull request of a submission. A request to GitHub that fails
     for one is in its result, and the others are merged all the same.
@@ -1143,10 +1145,11 @@ def _who_decides(proposal: Proposal, adds: str) -> str:
     """
     if proposal.automatic:
         return (
-            f"{_CHECKS_MET} and passed on every channel, and the reading found nothing against "
-            f"the [rules of the community catalog]({RULES_URL}), so {adds} is merged by itself "
-            "six hours after it opened, unless a registry maintainer stops it with a comment, a "
-            "review, a label or by making it a draft; there is nothing more for you to do."
+            f"{_CHECKS_MET} and passed on every channel it is for, and the reading found nothing "
+            f"against the [rules of the community catalog]({RULES_URL}), so {adds} is merged by "
+            "itself six hours after it opened, unless a registry maintainer stops it with a "
+            "comment, a review, a label or by making it a draft; there is nothing more for you to "
+            "do."
         )
     return (
         f"{_CHECKS_MET}. A registry maintainer reviews the provider against the "
@@ -1339,14 +1342,14 @@ def _automatic_marker(
     """
     Return the third line of a pull request that is merged by itself, None for one that is not.
 
-    It is merged by itself when the reading passed its release, which passed the checks on every
-    channel that is tested, and it moves no provider; and when no other pull request, open or
-    closed and of any issue, proposes its domain.
+    It is merged by itself when the reading passed its release, which was checked on every channel
+    that is tested and passed on each it is for, and it moves no provider; and when no other pull
+    request, open or closed and of any issue, proposes its domain.
 
     :param registry: The registry of main, for its channels.
     :param github: A client that may read the pull requests of the registry.
     :param repository: The repository of the registry, as owner/name.
-    :param report: The report of the run, with the release it checked.
+    :param report: The report of the run, with the release it checked, which passed on a channel.
     :param results: The results of the check step, as read_results returns them.
     :param verdict: The verdict of the reading the pull request shows; None when it shows none.
     :param commit: The commit the bot made the branch of the pull request point to.
@@ -1355,11 +1358,13 @@ def _automatic_marker(
     """
     by_channel = _by_channel(report, results)
     tested = sorted(channel for channel, config in registry.channels.items() if not config.frozen)
+    checked = [by_channel[channel] for channel in tested if channel in by_channel]
     if (
         verdict is not Verdict.PASS
         or report.moving
         or report.domain is None
-        or not all(by_channel.get(channel, (False, None))[0] for channel in tested)
+        or len(checked) < len(tested)
+        or not all(result.passed or result.too_new for result in checked)
         or _other_proposals(github, repository, report.domain, number)
     ):
         return None
@@ -1404,12 +1409,10 @@ def _automatic_line(body: str) -> re.Match[str] | None:
     return _AUTOMATIC_MARKER.fullmatch(third[0]) if third else None
 
 
-def _by_channel(
-    report: AdmissionReport, results: list[ChannelResults]
-) -> dict[str, tuple[bool, str | None]]:
-    """Return whether the release of a report passed, and why not, by channel it was checked on."""
+def _by_channel(report: AdmissionReport, results: list[ChannelResults]) -> dict[str, VersionResult]:
+    """Return the result of the release of a report, by channel it was checked on."""
     return {
-        file.channel: (result.passed, result.reason)
+        file.channel: result
         for file in results
         for result in file.results
         # a check that could not run in the server image is no verdict on the release

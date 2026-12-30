@@ -232,6 +232,7 @@ def apply_results(registry: Registry, results: list[ChannelResults]) -> None:
                         file.channel,
                         reason=None if result.passed else (result.reason or ""),
                         checked=file.checked,
+                        too_new=result.too_new,
                     )
             except (CommandError, InvalidRegistryError) as err:
                 _warn(f"{result.domain} {result.version} on {file.channel}: skipped: {err}")
@@ -357,10 +358,15 @@ def _read_result(path: Path, channel: str, entry: ProviderVersion) -> ChannelRes
         _warn(f"{path}: ignored, it does not hold the one result of {entry.domain} {entry.version}")
         return None
     [result] = file.results
-    if result.passed != (result.reason is None) or not (
-        result.reason is None or is_reason(result.reason)
+    if (
+        result.passed != (result.reason is None)
+        or not (result.reason is None or is_reason(result.reason))
+        or (result.passed and result.too_new)
     ):
-        _warn(f"{path}: ignored, a failed check has one line of reason and a pass none")
+        _warn(
+            f"{path}: ignored, a failed check has one line of reason and a pass none, "
+            "and a pass is not too new"
+        )
         return None
     return file
 

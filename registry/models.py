@@ -127,6 +127,14 @@ class CheckResult(StrictModel):
     checked: str
     # why the version did not pass
     reason: str | None = None
+    # the version is for a newer server than the one of the channel
+    too_new: bool = False
+
+    def __post_serialize__(self, d: dict[Any, Any]) -> dict[Any, Any]:
+        """Leave out the mark of a version that is too new on any other result."""
+        if not d.get("too_new"):
+            d.pop("too_new", None)
+        return d
 
 
 @dataclass
@@ -241,6 +249,8 @@ class VersionResult(StrictModel):
     # the check could not run in the server image of the channel, for a reason that is not the
     # provider's; the reason and output say why
     unavailable: bool = False
+    # the version is for a newer server than the one of the channel, which is no failure
+    too_new: bool = False
 
 
 @dataclass
@@ -497,11 +507,17 @@ class NewestVersion(StrictModel):
 
     # None when there is no such version
     version: str | None
-    # the channels tested in this run, and those the version passed on
+    # the channels it counts on, also those whose checks could not run
+    channels: list[str]
+    # those of them tested in this run, none when a light run did not check it, and those it
+    # passed on
     tested: list[str]
     passed: list[str]
     # whether the version passed the reading
     reading_passed: bool
+    # the lower versions that count on channels it is too new for, lowest first; each settles the
+    # failed checks on its channels and the holds and refusals up to its version
+    older: list[NewestVersion] = field(default_factory=list)
 
 
 @dataclass

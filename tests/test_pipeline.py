@@ -69,6 +69,11 @@ REPOSITORY = "someone/ma-sample"
 REGISTRY = "music-assistant/community-catalog"
 # the reason of a check that could not run in the server image
 UNAVAILABLE = "load: the load script cannot start in this server image: cannot import name 'x'"
+# the reason of a version that is for newer servers, and its result in a version file
+NEEDS = "needs Music Assistant 2.12 or newer"
+TOO_NEW = {"passed": False, "checked": CHECKED, "reason": NEEDS, "too_new": True}
+FAILS = {"passed": False, "checked": CHECKED, "reason": "it does not load"}
+PASSES = {"passed": True, "checked": CHECKED}
 # what a reading of the model found, and what it says the change does
 FINDING: dict[str, Any] = {
     "rule": "harms_user",
@@ -112,6 +117,11 @@ def _unavailable(version: str) -> dict[str, Any]:
     """Return the result of a version of the sample provider whose check could not run."""
     output = "Traceback\nImportError: cannot import name 'x'"
     return _result(version, UNAVAILABLE, output=output, unavailable=True)
+
+
+def _too_new(version: str) -> dict[str, Any]:
+    """Return the result of a version of the sample provider that is for newer servers."""
+    return _result(version, NEEDS, too_new=True)
 
 
 def _run(files: Files, *args: str) -> int:
@@ -255,6 +265,28 @@ def test_apply_results(files: Files) -> None:
     assert _run(files, "validate") == 0
 
 
+def test_a_version_for_newer_servers_waits_for_them(files: Files) -> None:
+    """It is offered where the server is new enough, and elsewhere once the server is."""
+    files.provider()
+    files.version("1.0.0", channels={"nightly": True, "beta": True}, reading=PASSED)
+    files.version("2.0.0", channels={}, reading=PASSED)
+    _plan(files, {"nightly": ["2.0.0"], "beta": ["2.0.0"]})
+    _write_result(files, "nightly", _result("2.0.0"))
+    _write_result(files, "beta", _too_new("2.0.0"))
+
+    assert _apply(files) == 0
+
+    check = load_registry(files.root).providers[DOMAIN].versions["2.0.0"].checks["beta"]
+    assert (check.passed, check.too_new, check.reason) == (False, True, NEEDS)
+    assert _index(files, "nightly")["providers"][DOMAIN]["latest"] == "2.0.0"
+    assert _index(files, "beta")["providers"][DOMAIN]["latest"] == "1.0.0"
+    assert (DOMAIN, "2.0.0") in versions_to_check(load_registry(files.root), "beta")
+    assert _run(files, "validate") == 0
+    _write_result(files, "beta", _result("2.0.0"))
+    assert _apply(files) == 0
+    assert _index(files, "beta")["providers"][DOMAIN]["latest"] == "2.0.0"
+
+
 def test_a_version_that_stops_passing_falls_back(files: Files) -> None:
     """When the latest version stops passing, the newest version that still passes is latest."""
     files.provider()
@@ -317,6 +349,10 @@ def test_a_light_run_keeps_what_it_did_not_check(files: Files) -> None:
         (
             _results("nightly", {**_result("1.0.0"), "reason": "load: x"}),
             "a failed check has one line of reason and a pass none",
+        ),
+        (
+            _results("nightly", {**_result("1.0.0"), "too_new": True}),
+            "and a pass is not too new",
         ),
         (
             {**_results("nightly", _result("1.0.0")), "checked": "today"},
@@ -515,6 +551,23 @@ def _refuse(files: Files, version: str, reason: str, *, prerelease: bool = False
     refuse_release(load_registry(files.root), DOMAIN, release)
 
 
+def _failure_on_older_servers(files: Files, kind: str) -> str:
+    """
+    Release a version for older servers after one for newer servers, and return its failure.
+
+    :param kind: What happened to it: `check`, `hold` or `refused`.
+    """
+    files.provider()
+    checks = {"nightly": PASSES, "beta": TOO_NEW}
+    files.version("2.0.0", checks=checks, released="2026-10-01T12:00:00Z", reading=PASSED)
+    if kind == "refused":
+        _refuse(files, "1.0.1", "refused")
+    else:
+        held = {"verdict": "hold", "read": READ} if kind == "hold" else None
+        files.version("1.0.1", channels={"beta": kind == "hold"}, reading=held)
+    return "check 1.0.1 beta" if kind == "check" else f"{kind} 1.0.1"
+
+
 def _outside_code(markdown: str) -> str:
     """Return a text without its code and comments, which GitHub shows as they are."""
     # a fence may be indented by up to three spaces, as inside a list item
@@ -670,6 +723,197 @@ def test_when_a_failure_with_pre_releases_is_settled(
             )
 
     assert is_settled(_report(files), key) is settled
+
+
+def test_a_version_for_newer_servers_settles_what_failed_on_older_ones(files: Files) -> None:
+    """It is no failure on an older server, where nothing is expected of a version before it."""
+    files.provider()
+    files.version("1.0.0", channels={})
+    github = FakeGitHub()
+    failed = ("beta", _result("1.0.0", "load: broken"))
+    _night(files, github, failed)
+    files.version("1.0.0", channels={"beta": False})
+    files.version("2.0.0", channels={})
+
+    done = _night(files, github, failed, ("beta", _too_new("2.0.0")), ("nightly", _result("2.0.0")))
+
+    assert done == "#1: closed"
+    [comment] = github.comments[REGISTRY, 1]
+    assert comment["body"] == "Version 2.0.0 passed the checks, so this issue is closed."
+
+
+def test_a_version_no_server_is_new_enough_for_is_no_failure(files: Files) -> None:
+    """Nobody is told while it waits on every channel."""
+    files.provider()
+    files.version("1.0.0", channels={"nightly": True, "beta": True})
+    files.version("2.0.0", channels={})
+
+    report = _report(files, ("nightly", _too_new("2.0.0")), ("beta", _too_new("2.0.0")))
+
+    assert report.failures == []
+
+
+def test_a_later_version_for_older_servers_is_told_and_settled(files: Files) -> None:
+    """What is released for older servers after a version for newer ones counts there."""
+    files.provider()
+    files.version("2.0.0", checks={"nightly": PASSES, "beta": TOO_NEW})
+    files.version("1.0.1", channels={}, released="2026-11-10T12:00:00Z")
+    github = FakeGitHub()
+
+    _night(files, github, ("beta", _result("1.0.1", "load: broken")))
+
+    [(_, created)] = github.created
+    assert created["body"].startswith("<!-- release-check: sample_music; check 1.0.1 beta -->\n")
+    files.version("1.0.2", channels={"beta": True}, released="2026-11-11T12:00:00Z")
+    assert _night(files, github) == "#1: closed"
+    [comment] = github.comments[REGISTRY, 1]
+    assert comment["body"] == "Version 1.0.2 passed the checks, so this issue is closed."
+
+
+@pytest.mark.parametrize("kind", ["hold", "refused"])
+def test_only_the_next_version_for_older_servers_settles_one_for_them(
+    files: Files, kind: str
+) -> None:
+    """That waits for the team, or until the next version for the older servers is accepted."""
+    key = _failure_on_older_servers(files, kind)
+
+    assert not is_settled(_report(files), key)
+    # one that is not read yet settles no hold, and one that fails nothing
+    files.version("1.0.2", channels={"beta": kind == "hold"})
+    assert not is_settled(_report(files), key)
+    files.version("1.0.2", channels={"beta": True}, reading=PASSED)
+    assert is_settled(_report(files), key)
+
+
+@pytest.mark.parametrize("kind", ["hold", "refused", "check"])
+def test_the_next_version_for_newer_servers_settles_nothing_of_one_for_older_servers(
+    files: Files, kind: str
+) -> None:
+    """A version for older servers counts there until the next one for them."""
+    key = _failure_on_older_servers(files, kind)
+    checks = {"nightly": PASSES, "beta": TOO_NEW}
+    files.version("2.0.1", checks=checks, released="2026-12-01T12:00:00Z", reading=PASSED)
+
+    assert not is_settled(_report(files), key)
+
+
+@pytest.mark.parametrize("kind", ["hold", "refused", "check"])
+def test_a_channel_that_could_not_be_checked_settles_nothing_of_a_version_for_it(
+    files: Files, kind: str
+) -> None:
+    """The newest version, for newer servers, does not count there either then."""
+    key = _failure_on_older_servers(files, kind)
+
+    report = _report(files, ("beta", _unavailable("1.0.1")))
+
+    assert (report.newest.tested, report.newest.passed) == (["nightly"], ["nightly"])
+    assert not is_settled(report, key)
+
+
+def test_a_check_that_could_not_run_hides_no_version_for_newer_servers(files: Files) -> None:
+    """The other results of its channel still say which version counts there."""
+    files.provider()
+    files.version("2.0.0", channels={}, released="2026-10-01T12:00:00Z", reading=PASSED)
+    files.version("1.0.1", channels={"beta": True}, reading={"verdict": "hold", "read": READ})
+
+    report = _report(
+        files,
+        ("nightly", _result("2.0.0")),
+        ("beta", _too_new("2.0.0")),
+        ("beta", _unavailable("1.0.1")),
+    )
+
+    assert report.newest.passed == ["nightly"]
+    assert not is_settled(report, "hold 1.0.1")
+
+
+def test_a_version_that_waits_for_its_servers_keeps_no_hold_for_older_ones_open(
+    files: Files,
+) -> None:
+    """It is not read before a server is new enough for it."""
+    files.provider()
+    checks = {"nightly": TOO_NEW, "beta": TOO_NEW}
+    files.version("2.0.0", checks=checks, released="2026-10-01T12:00:00Z")
+    files.version("1.0.1", channels={"beta": True}, reading={"verdict": "hold", "read": READ})
+    files.version("1.0.2", channels={"nightly": True, "beta": True}, reading=PASSED)
+
+    assert is_settled(_report(files), "hold 1.0.1")
+
+
+def test_a_version_for_older_servers_settles_no_refusal_of_a_newer_one(files: Files) -> None:
+    """The release of a pre-release can be refused while the version keeps its checks."""
+    files.provider()
+    checks = {"nightly": PASSES, "beta": TOO_NEW}
+    files.version("2.0.0", checks=checks, prerelease=True)
+    _refuse(files, "2.0.0", "its commit is not the one that was read")
+    files.version("1.0.1", channels={"beta": True}, released="2026-11-10T12:00:00Z")
+
+    assert not is_settled(_report(files), "refused 2.0.0")
+
+
+def test_a_pre_release_for_newer_servers_settles_no_ordinary_failure(files: Files) -> None:
+    """Only the failures of pre-releases are settled where the newest pre-release is too new."""
+    files.provider()
+    files.version("1.0.0", channels={"nightly": True, "beta": False})
+    files.version("1.1.0", channels={"nightly": True, "beta": False}, prerelease=True)
+    files.version("2.0.0", checks={"nightly": PASSES, "beta": TOO_NEW}, prerelease=True)
+
+    report = _report(files)
+
+    assert is_settled(report, "check 1.1.0 beta")
+    assert not is_settled(report, "check 1.0.0 beta")
+
+
+def test_a_version_for_older_servers_settles_no_failure_on_newer_ones(files: Files) -> None:
+    """There the newest version counts, for every version before it."""
+    files.provider()
+    files.version("1.0.0", channels={"nightly": False, "beta": False})
+    files.version("2.0.0", checks={"nightly": FAILS, "beta": TOO_NEW})
+    files.version("1.0.1", channels={"beta": True}, released="2026-11-10T12:00:00Z")
+
+    report = _report(files)
+
+    assert not is_settled(report, "check 1.0.0 nightly")
+    assert is_settled(report, "check 1.0.0 beta")
+
+
+@pytest.mark.parametrize("nightly", [None, _unavailable("1.0.1")])
+def test_a_light_run_of_a_version_for_older_servers_settles_only_theirs(
+    files: Files, nightly: dict[str, Any] | None
+) -> None:
+    """It did not check the newest version, so a failure of that one stays."""
+    files.provider()
+    files.version("1.0.0", channels={"beta": False})
+    files.version("2.0.0", checks={"nightly": FAILS, "beta": TOO_NEW})
+    files.version("1.0.1", channels={}, released="2026-11-10T12:00:00Z")
+    taken = [ProviderVersion(domain=DOMAIN, version="1.0.1")]
+    results = [("beta", _result("1.0.1"))]
+    if nightly is not None:
+        results.append(("nightly", nightly))
+
+    report = _report(files, *results, fetched=replace(_fetched(), light=True, taken=taken))
+
+    assert (report.newest.tested, report.newest.passed) == ([], [])
+    assert not is_settled(report, "check 2.0.0 nightly")
+    assert is_settled(report, "check 1.0.0 beta")
+
+
+def test_a_light_run_of_the_newest_version_settles_nothing_for_older_servers(files: Files) -> None:
+    """It did not check the version that counts there, so a failure of that one stays."""
+    files.provider()
+    files.version("2.0.0", channels={})
+    files.version("1.0.1", channels={"beta": False}, released="2026-11-10T12:00:00Z")
+    taken = [ProviderVersion(domain=DOMAIN, version="2.0.0")]
+
+    report = _report(
+        files,
+        ("beta", _too_new("2.0.0")),
+        ("nightly", _result("2.0.0")),
+        fetched=replace(_fetched(), light=True, taken=taken),
+    )
+
+    assert report.newest.passed == ["nightly"]
+    assert not is_settled(report, "check 1.0.1 beta")
 
 
 def test_a_refused_pre_release_keeps_no_ordinary_failure_open(files: Files) -> None:
