@@ -271,6 +271,11 @@ def test_a_version_blocked_while_its_provider_is_listed_again_is_told_with_it(
         ),
         pytest.param(
             {},
+            {"status": "withdrawn", "reason": "Withdrawn by its maintainer. Use another one."},
+            id="on request with an explanation",
+        ),
+        pytest.param(
+            {},
             {
                 "status": "withdrawn",
                 "reason": "Withdrawn by its maintainer",

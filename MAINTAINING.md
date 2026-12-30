@@ -814,7 +814,8 @@ a registry maintainer reads it and makes the change in an ordinary pull request:
   and run `validate`;
 - **its maintainer wants it removed**: after the same check,
   `set-status <domain> withdrawn --reason "Withdrawn by its maintainer" --reason-url <issue>`.
-  With exactly this reason, the maintainer gets no issue about it;
+  A reason that starts with these words opens no issue for the maintainer; an explanation for
+  users can follow them;
 - **its maintainer asks for it to be listed again**: after the same check, and once the reason of
   the withdrawal is gone and its newest release passes the checks on a channel,
   `set-status <domain> listed`. The releases of a blocked provider are not fetched, so its new
@@ -911,8 +912,8 @@ as well, and mention the maintainers as a new release issue does:
   is closed at once. Not told when the provider itself was withdrawn or blocked in the same push.
 
 Nobody is told of a new provider, of a deleted one (close its issue by hand), or of a withdrawal
-with the reason "Withdrawn by its maintainer". The maintainer answers in the issue or with the
-form; list the provider again as described above.
+whose reason starts with "Withdrawn by its maintainer". The maintainer answers in the issue or with
+the form; list the provider again as described above.
 
 The first line of these issues, `<!-- release-check status: <domain> -->` or
 `<!-- release-check blocked: <domain> -->`, is not the one of a release issue, so the release

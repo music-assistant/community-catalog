@@ -27,7 +27,7 @@ if TYPE_CHECKING:
     from registry.github import GitHub
     from registry.registry import Provider, Registry
 
-# the reason of a provider withdrawn because its maintainer asked for that, who needs no notice
+# how the reason starts when a maintainer asked for the withdrawal, and so needs no notice
 WITHDRAWN_BY_MAINTAINER = "Withdrawn by its maintainer"
 # what the title of an issue says after the name of the provider, for the statuses that open one
 _TITLES = {
@@ -78,7 +78,9 @@ def build_notices(registry: Registry, before: str) -> list[Notice]:
         file = provider.file
         status = file.status if file.status != old.status else None
         blocked = sorted(file.blocked_versions.keys() - old.blocked_versions, key=version_key)
-        asked = status == ProviderStatus.WITHDRAWN and file.reason == WITHDRAWN_BY_MAINTAINER
+        asked = status == ProviderStatus.WITHDRAWN and (file.reason or "").startswith(
+            WITHDRAWN_BY_MAINTAINER
+        )
         if (status is not None or blocked) and not asked:
             notices.append(Notice(provider, status, blocked))
     return notices
