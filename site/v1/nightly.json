@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-30T21:50:49Z",
+  "generated": "2026-12-30T22:17:41Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -849,10 +849,10 @@
         "type": "plugin"
       },
       "notes": "Use canonical Apache-2.0 LICENSE text so GitHub automatically detects the SPDX license.",
-      "reason": null,
-      "reason_url": null,
+      "reason": "Hands the original audio files of music services to the browser, where they can be saved. The usage policy of Music Assistant does not allow that.",
+      "reason_url": "https://github.com/music-assistant/.github/blob/main/USAGE_POLICY.md",
       "repository": "luzcifer/music-assistant-dj-dizzychesse",
-      "status": "listed",
+      "status": "withdrawn",
       "versions": {
         "0.1.1": {
           "commit": "7bf3e6a8fd53ba80da757760eb23b0b3654cc841",
