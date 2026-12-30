@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-30T08:50:56Z",
+  "generated": "2026-12-30T10:50:54Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2468,7 +2468,7 @@
       "added": "2026-12-29T06:59:46Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"1\" y=\"3\" width=\"22\" height=\"15\" rx=\"2\" fill=\"#2b2320\"/><circle cx=\"12\" cy=\"10.500\" r=\"5.500\" fill=\"#ff9d2e\"/><circle cx=\"12\" cy=\"10.500\" r=\"1.600\" fill=\"#2b2320\"/><rect x=\"7\" y=\"20\" width=\"10\" height=\"1.500\" rx=\".75\" fill=\"#2b2320\"/></svg>\n",
-      "latest": "0.1.3",
+      "latest": "0.1.4",
       "maintainers": [
         "discocandyproductions"
       ],
@@ -2493,7 +2493,7 @@
         "stage": "alpha",
         "type": "plugin"
       },
-      "notes": "## What's new\n\n- **Livelier lyrics:** the words now appear in many different layouts, fonts and movements.\n- **Rolling CD:** once in a while the CD rolls over the cover. Choose how often in the settings, 0 turns it off.\n- **Updates by itself:** from this version on, an open screen loads a new version of the plugin by itself.\n- **Fixed:** the drawn record now also shows when the album cannot be looked up.\n\n## Updating\n\n1. Update Music Screen in the Marketplace of Music Assistant.\n2. Close and reopen your open screens one more time. After this version that is no longer needed.\n\nThe Android app has not changed. If you already have version 0.1.2 of the app, you can keep it.",
+      "notes": "## What's new\n\n- **Album sleeve with title:** no cover found? The screen now draws a sleeve with the album title and the artist.\n- **Colours from the cover:** the small texts take the colour of the album cover.\n- **Clearer instructions:** pick your screen and follow the steps.\n\n## Updating\n\nOpen the menu of the Marketplace in Music Assistant, choose **Check for changes**, and update Music Screen. Open screens load the new version by themselves, if they already run 0.1.3.\n\nThe Android app has not changed. If you already have version 0.1.2 of the app, you can keep it.",
       "reason": null,
       "reason_url": null,
       "repository": "discocandyproductions/music-screen",
@@ -2528,6 +2528,16 @@
             "PyChromecast>=14.0.0"
           ],
           "tag": "v0.1.3"
+        },
+        "0.1.4": {
+          "commit": "ddb80d7a03126a3e909ec7732f92fbd141d7bf52",
+          "content_hash": "090bedebe3eb83ee8e5f4fa747b83993c59001c1e51aa5099ba6ce1141899dcb",
+          "folder": "music_screen",
+          "released": "2026-12-30T10:17:59Z",
+          "requirements": [
+            "PyChromecast>=14.0.0"
+          ],
+          "tag": "v0.1.4"
         }
       }
     },
