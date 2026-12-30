@@ -705,6 +705,18 @@ def test_load_on_shared_services_is_a_rule_of_its_own(tmp_path: Path) -> None:
     assert [found.rule for found in reading.findings] == [Rule.SHARED_LOAD]
 
 
+def test_going_around_playback_is_a_rule_of_its_own(tmp_path: Path) -> None:
+    """The answer format and its check take a finding on audio got around the playback."""
+    finding = {**FINDING, "rule": "bypasses_playback"}
+
+    reading = _read(tmp_path, FakeClient(_message({**HOLD, "findings": [finding]})))
+
+    rules = ANSWER_SCHEMA["properties"]["findings"]["items"]["properties"]["rule"]["enum"]
+    assert "bypasses_playback" in rules
+    assert reading.reason is None
+    assert [found.rule for found in reading.findings] == [Rule.BYPASSES_PLAYBACK]
+
+
 def test_patching_the_server_is_a_rule_of_its_own(tmp_path: Path) -> None:
     """The answer format and its check take a finding on code that replaces server code."""
     finding = {**FINDING, "rule": "patches_server"}

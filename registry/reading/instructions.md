@@ -68,7 +68,22 @@ says what code does is not proof that it does; read the code.
   the service's own app does, is allowed: DRM keys or a content decryption module used for that
   are no finding.
 - `keeps_music`: downloading or exporting music to keep it: audio written to a place the user
-  keeps, rather than a temporary cache that is only used for playback.
+  keeps, rather than a temporary cache that is only used for playback. A copy of the user's own
+  files on a local file provider is no finding.
+- `bypasses_playback`: the audio of an item, got or handed out around the server's own playback. One
+  sign is code that asks another provider for it directly: a call of its `get_stream_details` or
+  `get_audio_stream`, or a request to the address in its stream details (`path`). A call on itself
+  or on `super()` asks no other provider, and a local file provider, which holds the user's own
+  files, may be asked. What a provider plays goes through the queue
+  (`mass.player_queues.play_media`), and in the rare case that it needs the audio of an item itself,
+  it gets it from that queue or from the stream controller (`mass.streams`), at playback speed after
+  a short head start. Reading along with what plays is fine too, as an audio analysis provider
+  (`process_pcm_chunk`) or with `read_chunk_for_analysis` on the buffer of the playing item. The
+  other sign is a track of a music service that leaves the server as a file, decoded as a whole, or
+  by the address it comes from, such as through a route or page that answers with it. Fine are a
+  stream at playback speed, such as the one of `mass.streams.resolve_stream_url`, a clip of up to
+  30 seconds, a preview the service publishes, and the public stream of a radio station. What the
+  base already did is no finding.
 - `steers_assistant`: a tool the provider offers AI assistants whose text does more than describe
   the tool and report what it did. The tools are in `mcp_tools` in the manifest; their texts are
   each tool's `description`, the descriptions of its arguments, and what `handle_mcp_tool`
