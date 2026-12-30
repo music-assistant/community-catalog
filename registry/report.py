@@ -81,7 +81,7 @@ RULES = {
     ),
     Rule.SHARED_LOAD: (
         "put more load on online services than Music Assistant itself does, such as a "
-        "background job whose requests grow with the library"
+        "background job whose requests grow with the library, or music fetched without playing it"
     ),
     Rule.PATCHES_SERVER: (
         "replace or wrap code of the Music Assistant server, or of a provider that ships with it, "

@@ -92,6 +92,15 @@ says what code does is not proof that it does; read the code.
   proxy, and the keys it brings for streaming and metadata services (`app_var`). A lookup for one
   item the user opens or plays is fine, and so is reading the user's own library from their music
   service page by page.
+  `shared_load` too: fetching a track of a streaming service without playing it, ahead of time for
+  its beats, say, or a second time for lights that follow what plays. It shows as
+  `mass.streams.audio.get_media_stream`, `get_audio_stream` of another provider, or a request to
+  the address in its stream details, whose audio only goes into an analysis. Music Assistant gets
+  the next track of a queue ready and analyses it from the audio it fetches to play it. Reading
+  along with that audio is fine: as an audio analysis provider (`process_pcm_chunk`), or with
+  `read_chunk_for_analysis` on the buffer of the playing item. So is fetching the user's own files
+  only, and fetching what the provider plays itself, such as the tracks of an album it offers as
+  one audiobook, or the next clip of a quiz.
 - `patches_server`: assigning to an attribute of the server, a controller, a model class or a
   provider that ships with the server, to replace or wrap its code while the provider runs:
   `mass.command_handlers[...] = ...`, `mass.players.cmd_play = ...`,
