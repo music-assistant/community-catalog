@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2026-12-30T18:50:51Z",
+  "generated": "2026-12-30T21:50:49Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -2514,7 +2514,7 @@
       "added": "2026-12-29T06:59:46Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"1\" y=\"3\" width=\"22\" height=\"15\" rx=\"2\" fill=\"#2b2320\"/><circle cx=\"12\" cy=\"10.500\" r=\"5.500\" fill=\"#ff9d2e\"/><circle cx=\"12\" cy=\"10.500\" r=\"1.600\" fill=\"#2b2320\"/><rect x=\"7\" y=\"20\" width=\"10\" height=\"1.500\" rx=\".75\" fill=\"#2b2320\"/></svg>\n",
-      "latest": "0.1.5",
+      "latest": "0.1.6",
       "maintainers": [
         "discocandyproductions"
       ],
@@ -2539,22 +2539,12 @@
         "stage": "alpha",
         "type": "plugin"
       },
-      "notes": "- iPad: add the page to your home screen, with its own icon and without the bars of Safari. Not tested on a real iPad yet, please tell us how it goes.\n- New installation steps for the iPad in the README.\n\nThe Android app has not changed. It is the same file as in 0.1.4.",
+      "notes": "- No disc art? You now get a CD with the title and artist, in a second colour from the album cover. It replaces the black record that looked the same for every album. Handy for streaming services such as Spotify.\n- Your own disc art still comes first.\n\nThe Android app has not changed. It is the same file as in 0.1.5.",
       "reason": null,
       "reason_url": null,
       "repository": "discocandyproductions/music-screen",
       "status": "listed",
       "versions": {
-        "0.1.1": {
-          "commit": "5c08a25b8aaa4685064e30c05e621f74b9adfe22",
-          "content_hash": "3da79ecc2582706998bfd282ac3ae00bbb0c901c767be7b11b136b53bf6807cb",
-          "folder": "music_screen",
-          "released": "2026-12-29T06:56:52Z",
-          "requirements": [
-            "PyChromecast>=14.0.0"
-          ],
-          "tag": "v0.1.1"
-        },
         "0.1.2": {
           "commit": "bdd6500daa1ec45f59f852296feb04e7b2e5fdbd",
           "content_hash": "047542c0c25b5fb991a119a520e9c6dbef852c6b475d16b612046de3689458c3",
@@ -2594,6 +2584,16 @@
             "PyChromecast>=14.0.0"
           ],
           "tag": "v0.1.5"
+        },
+        "0.1.6": {
+          "commit": "3db30e068065b1f0881de4ae49d2e47668ceaa18",
+          "content_hash": "21324e30e34a69ecd9a9a47e468161e2c181a3c8fec482d3ba4605e75b272612",
+          "folder": "music_screen",
+          "released": "2026-12-30T20:51:11Z",
+          "requirements": [
+            "PyChromecast>=14.0.0"
+          ],
+          "tag": "v0.1.6"
         }
       }
     },

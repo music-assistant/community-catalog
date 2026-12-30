@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-30T21:50:17Z",
+      "passed": false,
+      "reason": "load: ModuleNotFoundError: No module named 'music_assistant.controllers.webserver.helpers.api_output'"
+    },
+    "2.12": {
+      "checked": "2026-12-30T21:50:15Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-30T21:50:17Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-30T21:50:19Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "3db30e068065b1f0881de4ae49d2e47668ceaa18",
+  "content_hash": "21324e30e34a69ecd9a9a47e468161e2c181a3c8fec482d3ba4605e75b272612",
+  "folder": "music_screen",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"1\" y=\"3\" width=\"22\" height=\"15\" rx=\"2\" fill=\"#2b2320\"/><circle cx=\"12\" cy=\"10.500\" r=\"5.500\" fill=\"#ff9d2e\"/><circle cx=\"12\" cy=\"10.500\" r=\"1.600\" fill=\"#2b2320\"/><rect x=\"7\" y=\"20\" width=\"10\" height=\"1.500\" rx=\".75\" fill=\"#2b2320\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@discocandyproductions"
+    ],
+    "description": "Shows what is playing full screen on a TV, tablet or other browser: artist photos and logo, the cover with a spinning CD, and lyrics that follow the music. Devices on your home network open the page without signing in, so anyone on that network can see what is playing. TVs with Google Cast appear in the Show dashboard menu; the page is shown there through DashCast, a public Cast app of a third party that is told the local address of the page.",
+    "documentation": "https://github.com/discocandyproductions/music-screen#readme",
+    "domain": "music_screen",
+    "mdns_discovery": [
+      "_googlecast._tcp.local."
+    ],
+    "multi_instance": false,
+    "name": "Music Screen",
+    "provides": [
+      "visualizer"
+    ],
+    "requirements": [
+      "PyChromecast>=14.0.0"
+    ],
+    "stage": "alpha",
+    "type": "plugin"
+  },
+  "notes": "- No disc art? You now get a CD with the title and artist, in a second colour from the album cover. It replaces the black record that looked the same for every album. Handy for streaming services such as Spotify.\n- Your own disc art still comes first.\n\nThe Android app has not changed. It is the same file as in 0.1.5.",
+  "reading": {
+    "base": "0.1.5",
+    "read": "2026-12-30T21:50:49Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-30T20:51:11Z",
+  "requirements": [
+    "PyChromecast>=14.0.0"
+  ],
+  "tag": "v0.1.6",
+  "version": "0.1.6"
+}
