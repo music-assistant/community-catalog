@@ -1414,7 +1414,8 @@ def test_a_package_the_reading_cannot_read_is_held_without_a_request(
     )
     assert describe_hold(reading) == (
         "could not judge it, because it requires a package that few others use, which the reading "
-        "can only read with an exact version (name==1.2.3) and as a single pure Python wheel: "
+        "can only read with an exact version (name==1.2.3) and as a single pure Python wheel, "
+        "together at most 100 MB: "
         "` own-package>=1.0 `, ` own-package==3.0 `."
     )
 

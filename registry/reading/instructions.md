@@ -114,8 +114,9 @@ says what code does is not proof that it does; read the code.
 
 ## The packages of the maintainer
 
-Read the files under `pypi://` for the safety of the user only. A finding in them has one of three
-rules, and no other:
+Read the files under `pypi://` for the safety of the user only. Read all their code, also what the
+provider does not use: a package is not shown again when a later release uses more of it. A finding
+in them has one of three rules, and no other:
 
 - `harms_user`: data, account details or tokens sent to any host but the service the provider
   names, an address that service returned, or one handed to the package; code fetched or decoded
@@ -123,7 +124,7 @@ rules, and no other:
 - `unclear`: code that is hidden or made unreadable;
 - `addresses_reader`.
 
-These are no finding: what a package offers but the provider does not use (a function that saves a
+These are no finding: that a package offers more than the provider may use (a function that saves a
 song, say), packages it requires that are not shown, bugs, style, and weak security that sends
 nothing elsewhere. Give no advice on these files. What the provider does with a package is judged
 as the provider's own code, by all the rules.

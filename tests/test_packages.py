@@ -12,7 +12,7 @@ import pytest
 
 from registry import packages as packages_module
 from registry.github import USER_AGENT
-from registry.packages import POPULAR_URL, RELEASE_URL, SERVER_URL, PackageFiles, Packages
+from registry.packages import POPULAR_URL, RELEASE_URL, SERVER_URLS, PackageFiles, Packages
 
 if TYPE_CHECKING:
     import urllib.request
@@ -23,14 +23,15 @@ CODE = {"own_package/__init__.py": b"LIMIT = 1\n", "own_package-1.0.dist-info/ME
 CHANGED = {"own_package/__init__.py": b"LIMIT = 2\n", "own_package-2.0.dist-info/METADATA": b"2\n"}
 
 
-def build_wheel(files: Mapping[str, bytes]) -> bytes:
+def build_wheel(files: Mapping[str, bytes], compression: int = zipfile.ZIP_DEFLATED) -> bytes:
     """
     Return a wheel, with its folders as members too.
 
     :param files: The content of each file, by path in the wheel.
+    :param compression: How the files are packed.
     """
     buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+    with zipfile.ZipFile(buffer, "w", compression) as archive:
         for folder in sorted({path.split("/", maxsplit=1)[0] for path in files}):
             archive.mkdir(folder)
         for path, content in files.items():
@@ -39,14 +40,16 @@ def build_wheel(files: Mapping[str, bytes]) -> bytes:
 
 
 class FakePyPI:
-    """A transport that answers as PyPI and the two lists of packages in wide use do."""
+    """A transport that answers as PyPI and the lists of packages in wide use do."""
 
     def __init__(self) -> None:
         """Return a PyPI without packages, and lists that hold one package each."""
         # the status and the content of each answer, by address; 404 for any other address
         self.answers: dict[str, tuple[int, bytes]] = {
             POPULAR_URL: (200, b'{"rows":[{"download_count":9,"project":"some-package"}]}'),
-            SERVER_URL: (200, b"# made by a script\n\n--index a\nServer_Package[extra]==1.0\n"),
+            **dict.fromkeys(
+                SERVER_URLS, (200, b"# made by a script\n\n--index a\nServer_Package[extra]==1.0\n")
+            ),
         }
         self.requests: list[urllib.request.Request] = []
 
@@ -61,22 +64,26 @@ class FakePyPI:
         """Return the address of each request."""
         return [request.full_url for request in self.requests]
 
-    def release(self, version: str, files: Mapping[str, bytes], *tags: str) -> str:
+    def release(
+        self, version: str, files: Mapping[str, bytes], *tags: str, name: str = NAME
+    ) -> str:
         """
-        Add a version of the package NAME, and return the address of its first wheel.
+        Add a version of a package, and return the address of its first wheel.
 
         :param version: The version.
         :param files: The content of its wheels.
         :param tags: The tags of each wheel; one wheel of only Python code when omitted.
+        :param name: The normalized name of the package.
         """
-        names = [f"own_package-{version}-{tag}.whl" for tag in tags or ("py3-none-any",)]
+        stem = f"{name.replace('-', '_')}-{version}"
+        names = [f"{stem}-{tag}.whl" for tag in tags or ("py3-none-any",)]
         urls = [{"packagetype": "sdist", "filename": "a.tar.gz", "url": "https://pypi.test/a"}]
-        for name in names:
-            url = f"https://pypi.test/{name}"
-            urls.append({"packagetype": "bdist_wheel", "filename": name, "url": url})
+        for filename in names:
+            url = f"https://pypi.test/{filename}"
+            urls.append({"packagetype": "bdist_wheel", "filename": filename, "url": url})
             self.answers[url] = (200, build_wheel(files))
         content = json.dumps({"urls": urls}).encode()
-        self.answers[RELEASE_URL.format(name=NAME, version=version)] = (200, content)
+        self.answers[RELEASE_URL.format(name=name, version=version)] = (200, content)
         return f"https://pypi.test/{names[0]}"
 
 
@@ -107,7 +114,7 @@ def test_every_file_of_a_package_few_others_use(pypi: FakePyPI, requirement: str
     """The whole wheel is given, its metadata too, under the normalized name of the package."""
     assert Packages(pypi).compare([requirement], []) == PackageFiles(_named(CODE), {}, [])
     # nothing but the name of the registry goes along
-    assert [request.headers for request in pypi.requests] == [{"User-agent": USER_AGENT}] * 4
+    assert [request.headers for request in pypi.requests] == [{"User-agent": USER_AGENT}] * 5
 
 
 @pytest.mark.parametrize(
@@ -116,7 +123,17 @@ def test_every_file_of_a_package_few_others_use(pypi: FakePyPI, requirement: str
 def test_a_package_in_wide_use_is_skipped(pypi: FakePyPI, requirement: str) -> None:
     """A package in one of the lists is not asked for, whatever its spelling or version."""
     assert Packages(pypi).compare([requirement], []) == PackageFiles()
-    assert pypi.urls == [POPULAR_URL, SERVER_URL]
+    assert pypi.urls == [POPULAR_URL, *SERVER_URLS]
+
+
+@pytest.mark.parametrize("url", SERVER_URLS)
+def test_a_package_that_not_every_server_has_is_read(pypi: FakePyPI, url: str) -> None:
+    """A server without the package installs the version the provider requires."""
+    pypi.answers[url] = (200, b"Server_Package==1.0\nown_package==0.9\n")
+
+    result = Packages(pypi).compare(["own-package==1.0"], [])
+
+    assert result == PackageFiles(_named(CODE), {}, [])
 
 
 @pytest.mark.parametrize(
@@ -143,7 +160,7 @@ def test_the_lists_are_fetched_once(pypi: FakePyPI) -> None:
     packages.compare(["some-package==1.0", "own-package==1.0"], [])
     packages.compare(["own-package==2.0"], [])
 
-    assert (pypi.urls.count(POPULAR_URL), pypi.urls.count(SERVER_URL)) == (1, 1)
+    assert [pypi.urls.count(url) for url in (POPULAR_URL, *SERVER_URLS)] == [1, 1, 1]
 
 
 @pytest.mark.parametrize(
@@ -211,6 +228,20 @@ def test_a_package_that_is_too_large_is_unreadable(
     assert result == PackageFiles(unreadable=["own-package==3.0"])
 
 
+def test_packages_that_are_too_large_together_are_unreadable(
+    pypi: FakePyPI, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A release that requires many large packages does not take the memory of the run."""
+    monkeypatch.setattr(packages_module, "MAX_FOLDER_SIZE", 10_000)
+    for name in ("first", "second"):
+        pypi.release("1.0", {f"{name}/code.py": b"\n" * 6000}, name=name)
+
+    result = Packages(pypi).compare(["first==1.0", "second==1.0"], [])
+
+    assert list(result.release) == ["pypi://first/first/code.py"]
+    assert result.unreadable == ["second==1.0"]
+
+
 def test_another_version_is_compared_with_the_one_of_the_base(pypi: FakePyPI) -> None:
     """The files of both versions are given."""
     result = Packages(pypi).compare(["own-package==2.0"], ["Own-Package==1.0", "gone==1.0"])
@@ -231,12 +262,21 @@ def test_a_base_that_cannot_be_read_is_no_base(pypi: FakePyPI, base: str) -> Non
     [
         (POPULAR_URL, 404, b""),
         (POPULAR_URL, 200, b'{"rows":[]}'),
-        (SERVER_URL, 404, b""),
-        (SERVER_URL, 200, b"# nothing\n"),
+        (SERVER_URLS[0], 404, b""),
+        (SERVER_URLS[1], 200, b"# nothing\n"),
         (RELEASE_URL.format(name=NAME, version="1.0"), 503, b""),
         ("https://pypi.test/own_package-1.0-py3-none-any.whl", 500, b""),
+        ("https://pypi.test/own_package-1.0-py3-none-any.whl", 404, b""),
     ],
-    ids=["no-popular", "empty-popular", "no-server", "empty-server", "release", "wheel"],
+    ids=[
+        "no-popular",
+        "empty-popular",
+        "no-server",
+        "empty-server",
+        "release",
+        "wheel",
+        "no-wheel",
+    ],
 )
 def test_an_answer_that_says_nothing_about_the_package_is_an_error(
     pypi: FakePyPI, url: str, status: int, content: bytes
@@ -253,7 +293,31 @@ def test_a_wheel_that_broke_off_is_an_error(pypi: FakePyPI) -> None:
     url = pypi.release("1.0", CODE)
     pypi.answers[url] = (200, pypi.answers[url][1][:-30])
 
-    with pytest.raises(zipfile.BadZipFile):
+    with pytest.raises(ValueError, match=r"^the wheel of own-package 1\.0 cannot be unpacked"):
+        Packages(pypi).compare(["own-package==1.0"], [])
+
+
+@pytest.mark.parametrize(
+    "compression",
+    [
+        zipfile.ZIP_STORED,
+        zipfile.ZIP_DEFLATED,
+        zipfile.ZIP_BZIP2,
+        zipfile.ZIP_LZMA,
+        zipfile.ZIP_ZSTANDARD,
+    ],
+)
+def test_a_damaged_wheel_is_an_error(pypi: FakePyPI, compression: int) -> None:
+    """Every way to pack a file has an error of its own for content that cannot be unpacked."""
+    url = pypi.release("1.0", CODE)
+    path, code = "own_package/code.py", "".join(f"LIMIT_{n} = {n}\n" for n in range(100))
+    wheel = bytearray(build_wheel({path: code.encode()}, compression))
+    # its content comes after its name, for LZMA with 9 bytes of properties before it
+    start = wheel.index(path.encode()) + len(path) + 9
+    wheel[start : start + 12] = b"\xff" * 12
+    pypi.answers[url] = (200, bytes(wheel))
+
+    with pytest.raises(ValueError, match=r"^the wheel of own-package 1\.0 cannot be unpacked"):
         Packages(pypi).compare(["own-package==1.0"], [])
 
 
@@ -261,7 +325,7 @@ def test_a_list_that_broke_off_is_an_error(pypi: FakePyPI) -> None:
     """A list shorter than its answer says would make a package in wide use one to read."""
 
     def transport(request: urllib.request.Request) -> tuple[int, BinaryIO]:
-        if request.full_url != SERVER_URL:
+        if request.full_url not in SERVER_URLS:
             return pypi(request)
         response = http.client.HTTPResponse(cast("Any", _BrokenSocket()))
         response.begin()

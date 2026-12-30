@@ -22,8 +22,12 @@ if TYPE_CHECKING:
 
 # the 15,000 most downloaded packages of PyPI
 POPULAR_URL = "https://hugovk.dev/top-pypi-packages/top-pypi-packages.min.json"
-# the packages the server installs itself, whose version wins over the one a provider requires
-SERVER_URL = "https://raw.githubusercontent.com/music-assistant/server/dev/requirements_all.txt"
+# the packages the newest and the stable server install themselves, whose version wins over the
+# one a provider requires
+SERVER_URLS = tuple(
+    f"https://raw.githubusercontent.com/music-assistant/server/{branch}/requirements_all.txt"
+    for branch in ("dev", "stable")
+)
 # the files of a version of a package
 RELEASE_URL = "https://pypi.org/pypi/{name}/{version}/json"
 
@@ -41,7 +45,7 @@ class PackageFiles:
     # the content of each file, by pypi://<package>/<path in the wheel>
     release: dict[str, bytes] = field(default_factory=dict)
     base: dict[str, bytes] = field(default_factory=dict)
-    # the requirements without an exact version, or not a single pure Python wheel
+    # the requirements without an exact version, not a single pure Python wheel, or too large
     unreadable: list[str] = field(default_factory=list)
 
 
@@ -60,7 +64,7 @@ class Packages:
         """
         Return the files of the packages a release requires that few others use.
 
-        Left out are packages in wide use, those the server installs itself, and those the base
+        Left out are packages in wide use, those every server installs itself, and those the base
         requires in the same exact version. Of a package the base requires in another exact
         version, the files of that version are given to compare with.
 
@@ -68,10 +72,10 @@ class Packages:
         :param base: The requirements of the version it is read against; empty without one.
         :raises OSError: A list of packages or a package could not be fetched.
         :raises http.client.HTTPException: A download broke off.
-        :raises ValueError, KeyError, TypeError: An answer is not in the format of PyPI.
-        :raises zipfile.BadZipFile, zlib.error, RuntimeError: A wheel cannot be unpacked.
+        :raises ValueError, KeyError, TypeError: An answer is not in the format of PyPI, or a
+            wheel cannot be unpacked.
         """
-        result = PackageFiles()
+        result, size = PackageFiles(), 0
         before = dict(exact for requirement in base if (exact := _exact(requirement)))
         for requirement in release:
             exact = _exact(requirement)
@@ -80,7 +84,8 @@ class Packages:
             if _name(requirement) in self._in_wide_use:
                 continue
             files = self._wheel(*exact) if exact else None
-            if exact is None or files is None:
+            size += sum(map(len, files.values())) if files else 0
+            if exact is None or files is None or size > MAX_FOLDER_SIZE:
                 result.unreadable.append(requirement)
                 continue
             result.release.update(files)
@@ -91,17 +96,18 @@ class Packages:
     @functools.cached_property
     def _in_wide_use(self) -> frozenset[str]:
         """Return the normalized names of the packages that are not read."""
-        popular = json.loads(self._fetch(POPULAR_URL) or b'{"rows": []}')["rows"]
-        server = (self._fetch(SERVER_URL) or b"").decode().splitlines()
-        lists = {
-            POPULAR_URL: {_name(row["project"]) for row in popular},
-            SERVER_URL: {_name(line) for line in server if _NAME.match(line)},
-        }
+        popular = json.loads(self._fetch(POPULAR_URL))["rows"]
+        lists = {POPULAR_URL: {_name(row["project"]) for row in popular}}
+        for url in SERVER_URLS:
+            lines = self._fetch(url).decode().splitlines()
+            lists[url] = {_name(line) for line in lines if _NAME.match(line)}
         for url, names in lists.items():
             if not names:
-                msg = f"{url} answered 404, or 200 without a package"
+                msg = f"{url} answered 200 without a package"
                 raise OSError(msg)
-        return frozenset().union(*lists.values())
+        # a server without a package installs the version a provider requires
+        on_every_server = set.intersection(*(lists[url] for url in SERVER_URLS))
+        return frozenset(lists[POPULAR_URL] | on_every_server)
 
     def _wheel(self, name: str, version: str) -> dict[str, bytes] | None:
         """
@@ -111,47 +117,64 @@ class Packages:
         :param version: The version.
         """
         url = RELEASE_URL.format(name=name, version=urllib.parse.quote(version, safe=""))
-        if (answer := self._fetch(url)) is None:
+        try:
+            files = json.loads(self._fetch(url))["urls"]
+        except FileNotFoundError:
             return None
-        files = json.loads(answer)["urls"]
         wheels = [file for file in files if file["packagetype"] == "bdist_wheel"]
         if len(wheels) != 1 or not wheels[0]["filename"].endswith("-none-any.whl"):
             return None
         wheel = self._fetch(wheels[0]["url"])
-        if wheel is None or len(wheel) > MAX_FOLDER_SIZE:
+        if len(wheel) > MAX_FOLDER_SIZE:
             return None
-        with zipfile.ZipFile(io.BytesIO(wheel)) as archive:
-            members = [member for member in archive.infolist() if not member.is_dir()]
-            if sum(member.file_size for member in members) > MAX_FOLDER_SIZE:
-                return None
-            content = {}
-            for member in members:
-                with archive.open(member) as file:
-                    # a limit, as a member may unpack to more than the size it declares
-                    data = file.read(member.file_size + 1)
-                content[f"pypi://{name}/{member.filename}"] = data
-            return content
+        try:
+            content = _unpack(wheel)
+        except Exception as err:
+            # every compression has an error of its own for content that is damaged
+            msg = f"the wheel of {name} {version} cannot be unpacked: {err!r}"
+            raise ValueError(msg) from err
+        if content is None:
+            return None
+        return {f"pypi://{name}/{path}": data for path, data in content.items()}
 
-    def _fetch(self, url: str) -> bytes | None:
+    def _fetch(self, url: str) -> bytes:
         """
-        Return what an address answers, cut off beyond MAX_FOLDER_SIZE; None when it has nothing.
+        Return what an address answers, cut off beyond MAX_FOLDER_SIZE.
 
         :param url: The address.
-        :raises OSError: It could not be reached, or answered another status than 200 or 404.
+        :raises FileNotFoundError: It answered 404.
+        :raises OSError: It could not be reached, or answered another status than 200.
         :raises http.client.HTTPException: The download broke off.
         """
         headers = {"User-Agent": USER_AGENT}
         request = urllib.request.Request(url, headers=headers)  # noqa: S310 - https only
         status, body = self._transport(request)
         with body:
-            if status == _NOT_FOUND:
-                return None
             if status != _OK:
                 msg = f"{url} answered {status}"
-                raise OSError(msg)
+                raise FileNotFoundError(msg) if status == _NOT_FOUND else OSError(msg)
             content = body.read(MAX_FOLDER_SIZE + 1)
             # only a read without a limit raises when the download broke off
             return content if len(content) > MAX_FOLDER_SIZE else content + body.read()
+
+
+def _unpack(wheel: bytes) -> dict[str, bytes] | None:
+    """
+    Return the content of each file of a wheel, None when it unpacks to more than MAX_FOLDER_SIZE.
+
+    :param wheel: The wheel.
+    :raises: What zipfile and the module of the compression raise when it is damaged.
+    """
+    with zipfile.ZipFile(io.BytesIO(wheel)) as archive:
+        members = [member for member in archive.infolist() if not member.is_dir()]
+        if sum(member.file_size for member in members) > MAX_FOLDER_SIZE:
+            return None
+        content = {}
+        for member in members:
+            with archive.open(member) as file:
+                # a limit, as a member may unpack to more than the size it declares
+                content[member.filename] = file.read(member.file_size + 1)
+        return content
 
 
 def _exact(requirement: str) -> tuple[str, str] | None:

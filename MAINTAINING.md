@@ -498,15 +498,16 @@ of a submission (see [Admission](#admission)); `read-archive` runs it by hand.
 - Of the packages in the requirements, the reading reads those few others use, often one of the
   maintainer (`registry/packages.py`). Left out are the 15,000 most downloaded packages of PyPI
   ([top-pypi-packages](https://hugovk.dev/top-pypi-packages/)), those in `requirements_all.txt` of
-  the server on `dev`, whose version always wins, and what a package requires in turn. A package is
-  shown as the files of its wheel on PyPI, named `pypi://<package>/<path>`: all of them the first
-  time, the change when its version differs from the one in the base, nothing when it is the same.
-  The model judges them for the safety of users only: data sent elsewhere, code fetched and run,
-  files that are not its own, and hidden code. The code holds a release that requires such a package
-  without an exact version (`name==1.2.3`), or one that is not a single pure Python wheel of at
-  most 100 MB. A list or a package that cannot be fetched or unpacked leaves the release for
-  another night. PyPI takes another wheel for a version until 14 days after its release, which the
-  reading does not see.
+  the server on both `dev` and `stable`, whose version always wins, and what a package requires in
+  turn. A package is shown as the files of its wheel on PyPI, named `pypi://<package>/<path>`: all
+  of them the first time, the change when its version differs from the one in the base, nothing when
+  it is the same. The model judges them for the safety of users only: data sent elsewhere, code
+  fetched and run, files that are not its own, and hidden code, also in what the provider does not
+  use. The code holds a release that requires such a package without an exact version
+  (`name==1.2.3`) or that is not a single pure Python wheel, or whose packages hold more than 100 MB
+  together. A list or a package that cannot be fetched or unpacked leaves the release for another
+  night. PyPI takes another wheel for a version until 14 days after its release, which the reading
+  does not see.
 - The model has no tools and gets no credentials. Its answer is a fixed JSON shape: a verdict,
   findings, advice and a summary. The code takes it as it is meant: findings make a hold whatever
   the verdict says, a hold without a finding is held for that reason, advice changes no verdict,
