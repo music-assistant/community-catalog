@@ -551,6 +551,23 @@ def _refuse(files: Files, version: str, reason: str, *, prerelease: bool = False
     refuse_release(load_registry(files.root), DOMAIN, release)
 
 
+def _failure_on_older_servers(files: Files, kind: str) -> str:
+    """
+    Release a version for older servers after one for newer servers, and return its failure.
+
+    :param kind: What happened to it: `check`, `hold` or `refused`.
+    """
+    files.provider()
+    checks = {"nightly": PASSES, "beta": TOO_NEW}
+    files.version("2.0.0", checks=checks, released="2026-10-01T12:00:00Z", reading=PASSED)
+    if kind == "refused":
+        _refuse(files, "1.0.1", "refused")
+    else:
+        held = {"verdict": "hold", "read": READ} if kind == "hold" else None
+        files.version("1.0.1", channels={"beta": kind == "hold"}, reading=held)
+    return "check 1.0.1 beta" if kind == "check" else f"{kind} 1.0.1"
+
+
 def _outside_code(markdown: str) -> str:
     """Return a text without its code and comments, which GitHub shows as they are."""
     # a fence may be indented by up to three spaces, as inside a list item
@@ -758,21 +775,26 @@ def test_only_the_next_version_for_older_servers_settles_one_for_them(
     files: Files, kind: str
 ) -> None:
     """That waits for the team, or until the next version for the older servers is accepted."""
-    files.provider()
-    before = "2026-10-01T12:00:00Z"
-    checks = {"nightly": PASSES, "beta": TOO_NEW}
-    files.version("2.0.0", checks=checks, released=before, reading=PASSED)
-    if kind == "hold":
-        files.version("1.0.1", channels={"beta": True}, reading={"verdict": "hold", "read": READ})
-    else:
-        _refuse(files, "1.0.1", "refused")
+    key = _failure_on_older_servers(files, kind)
 
-    assert not is_settled(_report(files), f"{kind} 1.0.1")
+    assert not is_settled(_report(files), key)
     # one that is not read yet settles no hold, and one that fails nothing
     files.version("1.0.2", channels={"beta": kind == "hold"})
-    assert not is_settled(_report(files), f"{kind} 1.0.1")
+    assert not is_settled(_report(files), key)
     files.version("1.0.2", channels={"beta": True}, reading=PASSED)
-    assert is_settled(_report(files), f"{kind} 1.0.1")
+    assert is_settled(_report(files), key)
+
+
+@pytest.mark.parametrize("kind", ["hold", "refused", "check"])
+def test_the_next_version_for_newer_servers_settles_nothing_of_one_for_older_servers(
+    files: Files, kind: str
+) -> None:
+    """A version for older servers counts there until the next one for them."""
+    key = _failure_on_older_servers(files, kind)
+    checks = {"nightly": PASSES, "beta": TOO_NEW}
+    files.version("2.0.1", checks=checks, released="2026-12-01T12:00:00Z", reading=PASSED)
+
+    assert not is_settled(_report(files), key)
 
 
 @pytest.mark.parametrize("kind", ["hold", "refused", "check"])
@@ -780,16 +802,7 @@ def test_a_channel_that_could_not_be_checked_settles_nothing_of_a_version_for_it
     files: Files, kind: str
 ) -> None:
     """The newest version, for newer servers, does not count there either then."""
-    files.provider()
-    before = "2026-10-01T12:00:00Z"
-    checks = {"nightly": PASSES, "beta": TOO_NEW}
-    files.version("2.0.0", checks=checks, released=before, reading=PASSED)
-    if kind == "refused":
-        _refuse(files, "1.0.1", "refused")
-    else:
-        held = {"verdict": "hold", "read": READ} if kind == "hold" else None
-        files.version("1.0.1", channels={"beta": kind == "hold"}, reading=held)
-    key = "check 1.0.1 beta" if kind == "check" else f"{kind} 1.0.1"
+    key = _failure_on_older_servers(files, kind)
 
     report = _report(files, ("beta", _unavailable("1.0.1")))
 

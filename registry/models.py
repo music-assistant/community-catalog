@@ -515,8 +515,8 @@ class NewestVersion(StrictModel):
     passed: list[str]
     # whether the version passed the reading
     reading_passed: bool
-    # the lower versions released after it that count on channels it is too new for, lowest first;
-    # each settles the failed checks on its channels and the holds and refusals up to its version
+    # the lower versions that count on channels it is too new for, lowest first; each settles the
+    # failed checks on its channels and the holds and refusals up to its version
     older: list[NewestVersion] = field(default_factory=list)
 
 

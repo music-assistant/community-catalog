@@ -264,8 +264,9 @@ def is_settled(report: ProviderReport, key: str) -> bool:
     held, the newest version must also have passed the reading; for a repository that was not the
     admitted one, GitHub must give the admitted one again. A pre-release counts as the newest
     version only for the failures of pre-releases. A channel the newest version is too new for is
-    as one that is not tested, unless a lower version for it was released later: that one then
-    settles the failed checks on the channel, and the holds and refusals of the versions up to it.
+    as one that is not tested, unless the highest version for it was released after a higher one: it
+    then settles the failed checks on the channel, and the holds and refusals of the versions up to
+    it.
 
     :param report: The report of the provider.
     :param key: The key of the failure.
@@ -757,7 +758,7 @@ def _counted_versions(
     Return the newest version and those that count in its place, with the channels each counts on.
 
     On a channel the newest version is too new for, that is the highest version for the channel,
-    when it was released later.
+    when it was released after a higher one.
 
     :param domain: The domain of the provider.
     :param versions: Its versions, with a version file or refused; at least one.
@@ -773,10 +774,11 @@ def _counted_versions(
             if (check := checks.get((domain, version, channel))) is None or not check.too_new
         ]
         highest = max(suited, key=version_key, default=None)
-        # one released before the newest is no longer looked after; dates compare as text
-        if highest is not None and (
-            highest == newest or versions[highest].released > versions[newest].released
-        ):
+        if highest is None:
+            continue
+        higher = [version for version in versions if version_key(version) > version_key(highest)]
+        # one released before all of those is no longer looked after; dates compare as text
+        if not higher or versions[highest].released > min(versions[x].released for x in higher):
             counted.setdefault(highest, []).append(channel)
     return counted
 

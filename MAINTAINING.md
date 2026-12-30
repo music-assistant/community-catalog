@@ -831,8 +831,8 @@ or a refusal that is no pre-release) passed on a channel that is tested, and:
 - for a repository that was not the admitted one, GitHub gives the admitted one again.
 
 The newest version can be for newer servers than the one of a channel. On that channel, the highest
-version that is for it counts in its place, when it was released after the newest version: its
-maintainer still looks after the older servers, so a failure of it is told. That version then
+version that is for it counts in its place, when it was released after a higher version: its
+maintainer looks after the older servers as well, so a failure of it is told. That version then
 settles the failed checks on that channel, and the holds and refusals of the versions up to it, in
 the same way, with its own checks and reading, and the newest version does not, also when the
 checks of the channel could not run. Without such a version nothing is expected there, as on a
