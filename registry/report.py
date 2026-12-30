@@ -273,8 +273,8 @@ def is_settled(report: ProviderReport, key: str) -> bool:
     held, the newest version must also have passed the reading; for a repository that was not the
     admitted one, GitHub must give the admitted one again. On a channel the newest version is too
     new for, the highest version for that channel counts when it was released after the newest one,
-    and else the channel is as one that is not tested. A pre-release counts as the newest version
-    only for the failures of pre-releases.
+    which then settles no hold or refusal of it, and else the channel is as one that is not tested.
+    A pre-release counts as the newest version only for the failures of pre-releases.
 
     :param report: The report of the provider.
     :param key: The key of the failure.
@@ -286,10 +286,10 @@ def is_settled(report: ProviderReport, key: str) -> bool:
             return True
         case "check", [_, channel]:
             settled = channel in newest.passed or channel not in newest.tested
-        case "refused", [_]:
-            settled = True
-        case "hold", [_]:
-            settled = newest.reading_passed
+        case "refused", [version]:
+            settled = version not in newest.instead.values()
+        case "hold", [version]:
+            settled = newest.reading_passed and version not in newest.instead.values()
         case "repository", [_, _]:
             settled = report.admitted
         case _:

@@ -186,6 +186,7 @@ def test_check_a_channel(files: Files, wheels: Path, tmp_path: Path) -> None:
     _release(files, "stopping_music", "1.0.0", "import does_not_exist\n")
     # failed before and is below the latest: not checked again
     _release(files, "stopping_music", "0.9.0", "")
+    files.provider("stopping_music", cleared_versions={"1.0.0": "https://example.com/1"})
     registry = load_registry(files.root)
     record_check(registry, "stopping_music", "1.0.0", "nightly", reason=None)
     record_check(registry, "stopping_music", "0.9.0", "nightly", reason="load: it did not load")

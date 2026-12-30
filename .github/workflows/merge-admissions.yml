@@ -3,8 +3,8 @@ name: Merge admissions
 # Merges the pull request of a submission that the admission marked to be merged by itself: the
 # reading found nothing against the catalog rules, the release passed the checks on every channel
 # it is for, and in the six hours since it opened no registry maintainer stopped it with a comment,
-# a review, a label or by making it a draft. Every condition is checked again right before the merge, which
-# pins the commit that was checked. The merge starts the release pipeline.
+# a review, a label or by making it a draft. Every condition is checked again right before the
+# merge, which pins the commit that was checked. The merge starts the release pipeline.
 
 on:
   schedule:

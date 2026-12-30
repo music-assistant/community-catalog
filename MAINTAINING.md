@@ -832,9 +832,9 @@ or a refusal that is no pre-release) passed on a channel that is tested, and:
 
 The newest version can be for newer servers than the one of a channel. On that channel, the highest
 version that is for it counts in its place, when it was released after the newest version: its
-maintainer still looks after the older servers, so a failure of it is told. Without such a version
-nothing is expected there, as on a channel that is not tested, so a failure of an older version is
-settled.
+maintainer still looks after the older servers, so a failure of it is told, and the newest version
+settles no hold or refusal of it. Without such a version nothing is expected there, as on a channel
+that is not tested, so a failure of an older version is settled.
 
 A pre-release that passes settles no failure of an ordinary version, and one that fails keeps
 none from being settled. A failure of a pre-release is settled in the same way by the newest

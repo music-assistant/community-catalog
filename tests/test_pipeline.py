@@ -753,6 +753,25 @@ def test_a_later_version_for_older_servers_is_told_and_settled(files: Files) -> 
     assert comment["body"] == "Version 1.0.2 passed the checks, so this issue is closed."
 
 
+@pytest.mark.parametrize("kind", ["hold", "refused"])
+def test_a_newer_version_settles_no_hold_or_refusal_of_a_later_one_for_older_servers(
+    files: Files, kind: str
+) -> None:
+    """That waits for the team, or for the next version for the older servers."""
+    files.provider()
+    before = "2026-10-01T12:00:00Z"
+    checks = {"nightly": PASSES, "beta": TOO_NEW}
+    files.version("2.0.0", checks=checks, released=before, reading=PASSED)
+    if kind == "hold":
+        files.version("1.0.1", channels={"beta": True}, reading={"verdict": "hold", "read": READ})
+    else:
+        _refuse(files, "1.0.1", "refused")
+
+    assert not is_settled(_report(files), f"{kind} 1.0.1")
+    files.version("1.0.2", channels={"beta": True}, reading=PASSED)
+    assert is_settled(_report(files), f"{kind} 1.0.1")
+
+
 def test_a_pre_release_for_newer_servers_settles_no_ordinary_failure(files: Files) -> None:
     """Only the failures of pre-releases are settled where the newest pre-release is too new."""
     files.provider()
