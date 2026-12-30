@@ -1,0 +1,63 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-30T00:55:01Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-30T00:54:57Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-30T00:55:02Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-30T00:54:59Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "4feeff5609d0c54ca166dd03792e41d5042ea7eb",
+  "content_hash": "28f64993ff2b7391f067dc16d5b770551f927cf3d9b0484bdd490d36b118ad7d",
+  "folder": "animated_lyrics",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#0a0b10\"/><path fill=\"#8d93b3\" d=\"M14 14h22v6H14zM30 46h20v6H30z\"/><path fill=\"#ff6b1a\" d=\"M9 25.500l45-3.500 1 17-45 3.500z\"/><path fill=\"#1a0c04\" d=\"M16 31l14-1.100.3 5-14 1.100zM34 29.600l14-1.100.3 5-14 1.100z\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@klim-hh"
+    ],
+    "credits": [
+      "Fonts [Outfit](https://github.com/Outfitio/Outfit-Fonts), [Archivo](https://github.com/Omnibus-Type/Archivo) [Bodoni Moda](https://github.com/indestructible-type/Bodoni) and [Space Grotesk](https://github.com/floriankarsten/space-grotesk) (SIL Open Font License)",
+      "[Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache 2.0)"
+    ],
+    "description": "Shows the lyrics of the playing song full screen, animated word by word in 59 styles. Needs a lyrics source with timestamps, such as LRCLIB.",
+    "documentation": "https://github.com/klim-hh/ma-animated-lyrics#readme",
+    "domain": "animated_lyrics",
+    "multi_instance": false,
+    "name": "Animated Lyrics",
+    "page": {
+      "icon": "mdi-text-box-outline",
+      "label": "Animated Lyrics",
+      "scope": "queues.read"
+    },
+    "provides": [
+      "visualizer"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "plugin"
+  },
+  "notes": "Music Assistant 2.12 in-app view support and new effects.\n\n    - Serves all CSS, fonts (base64 WOFF2), and JavaScript inline in a single HTML page so the plugin works inside the Music Assistant 2.12 app view as well as in its own window\n    - Reads events via streaming `fetch` instead of `EventSource` (with automatic reconnect, abort on player switch, and expiry handling)\n    - Updates the app header title via `window.musicAssistant.setTitle` and hides the fullscreen button inside sandboxed iframes\n    - 59 effects in four groups, 16 of them in 3D (16-bit pixel art), plus the old computer desktop\n    - Wave Director with energy-wave scene choreography and 9 color profiles (cover, vivid, neon, orange, paper, wave, sunset, ocean, cyber)\n    - Multi-source lyrics with word-level timing and offset alignment for Spicetify\n\n    Needs Music Assistant 2.11 or newer (tested with 2.11.2 and 2.12 beta) and a source of lyrics with timestamps, such as LRCLIB.",
+  "reading": {
+    "base": "1.0.0",
+    "read": "2026-12-30T00:55:29Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-30T00:07:58Z",
+  "requirements": [],
+  "tag": "v1.1.0",
+  "version": "1.1.0"
+}
