@@ -92,14 +92,17 @@ class Provider:
         Return the GitHub handles of the maintainers, without @ and each once.
 
         They are the owner of the repository and the code owners in the manifest of the highest
-        version that is offered: accepted, and passed on a channel. Without such a version the
-        owner is the only one. The organisation of the project is never one.
+        version that everyone is offered: accepted, passed on a channel and no pre-release.
+        Without such a version the owner is the only one. The organisation of the project is never
+        one.
         """
         accepted = self.accepted()
         offered = [
             file
             for file in self.versions.values()
-            if file.version in accepted and any(check.passed for check in file.checks.values())
+            if file.version in accepted
+            and not file.prerelease
+            and any(check.passed for check in file.checks.values())
         ]
         newest = max(offered, key=lambda file: version_key(file.version), default=None)
         codeowners = newest.manifest.get("codeowners", []) if newest else []
@@ -222,7 +225,8 @@ def _load_provider(
         file = path.relative_to(root).as_posix()
         if release.version != path.stem:
             problems.append(f"{file}: version: {release.version} is not {path.stem}")
-        if path.stem in versions:
+        # a pre-release keeps its version file when its ordinary release is refused
+        if path.stem in versions and not versions[path.stem].prerelease:
             problems.append(f"{file}: version: {path.stem} has a version file as well")
         problems += [f"{file}: {p}" for p in check_refused(release, provider)]
         refused[path.stem] = release

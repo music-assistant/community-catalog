@@ -18,6 +18,7 @@ from registry.markdown import code_block, code_span
 from registry.models import (
     ChannelReport,
     Failure,
+    NewestVersion,
     ProviderReport,
     ProviderStatus,
     Rule,
@@ -39,6 +40,8 @@ if TYPE_CHECKING:
         Reading,
         ReadingResult,
         ReadingResults,
+        RefusedRelease,
+        VersionFile,
         VersionResult,
     )
     from registry.registry import Provider, Registry
@@ -131,8 +134,7 @@ def build_reports(
     The failures are the releases refused in this run, the versions that failed a check, the
     versions the reading held in this run and a repository that is not the admitted one. A failure
     is settled when is_settled says so. A channel whose checks could not run in this run counts as
-    not tested, and a light run tests no channel for a provider whose newest version it did not
-    check.
+    not tested, and a light run tests no channel for a newest version it did not check.
     The report also holds the advice of the readings in this run.
 
     :param registry: The registry, with the refused releases of the fetch step.
@@ -187,28 +189,41 @@ def build_reports(
             failures.setdefault(read.domain, []).append(_hold(provider, read))
         if read.reading.advice:
             advice.setdefault(read.domain, []).append(_advice(provider, read))
+
+    def newest_version(provider: Provider, versions: Iterable[str]) -> NewestVersion:
+        version = max(versions, key=version_key, default="")
+        key = (provider.file.domain, version)
+        own_tested = tested if checked is None or key in checked else []
+        # a refused release passed no channel, also when the pre-release it was did
+        own_passed = [] if version in provider.refused else own_tested
+        return NewestVersion(
+            version=version or None,
+            tested=own_tested,
+            passed=[channel for channel in own_passed if passed.get((*key, channel))],
+            reading_passed=verdicts.get(key) is Verdict.PASS,
+        )
+
     reports: list[ProviderReport] = []
     for domain, provider in sorted(registry.providers.items()):
-        newest = max([*provider.versions, *provider.refused], key=version_key, default=None)
+        # the ordinary release of a pre-release can be refused, and then stands for the version
+        versions: dict[str, VersionFile | RefusedRelease] = {
+            **provider.versions,
+            **provider.refused,
+        }
+        prereleases = {version for version, file in versions.items() if file.prerelease}
         state = fetched.repositories.get(provider.file.repository)
         ids = (provider.file.repository_id, provider.file.owner_id)
-        provider_tested = tested if checked is None or (domain, newest) in checked else []
         report = ProviderReport(
             domain=domain,
             subject=_subject(provider),
             maintainers=provider.maintainers()[:MAX_MENTIONS],
             failures=[],
-            newest=newest,
-            tested=provider_tested,
-            passed=[
-                channel
-                for channel in provider_tested
-                if passed.get((domain, newest or "", channel))
-            ],
+            newest=newest_version(provider, versions.keys() - prereleases),
+            newest_of_all=newest_version(provider, versions),
             admitted=state is not None and (state.repository_id, state.owner_id) == ids,
-            reading_passed=verdicts.get((domain, newest or "")) is Verdict.PASS,
             cleared=sorted(provider.file.cleared_versions, key=version_key),
             blocked=sorted(provider.file.blocked_versions, key=version_key),
+            prereleases=sorted(prereleases, key=version_key),
             advice=advice.get(domain, []),
         )
         found = failures.get(domain, [])
@@ -227,26 +242,28 @@ def is_settled(report: ProviderReport, key: str) -> bool:
     failure is settled when the newest version passed on a tested channel, and also on the channel
     of a failed check, unless that channel is not tested in this run; for a version the reading
     held, the newest version must also have passed the reading; for a repository that was not the
-    admitted one, GitHub must give the admitted one again.
+    admitted one, GitHub must give the admitted one again. A pre-release counts as the newest
+    version only for the failures of pre-releases.
 
     :param report: The report of the provider.
     :param key: The key of the failure.
     """
+    newest = _newest_for(report, key)
     kind, *rest = key.split(" ")
     match kind, rest:
         case "hold", [version] if version in report.cleared or version in report.blocked:
             return True
         case "check", [_, channel]:
-            settled = channel in report.passed or channel not in report.tested
+            settled = channel in newest.passed or channel not in newest.tested
         case "refused", [_]:
             settled = True
         case "hold", [_]:
-            settled = report.reading_passed
+            settled = newest.reading_passed
         case "repository", [_, _]:
             settled = report.admitted
         case _:
             settled = False
-    return bool(report.passed) and settled
+    return bool(newest.passed) and settled
 
 
 def build_channel_reports(registry: Registry, results: list[ChannelResults]) -> list[ChannelReport]:
@@ -333,6 +350,8 @@ def post_report(
             fix = "Publish a new release that fixes this. A refused release is not tried again. "
         else:
             fix = ""
+        ordinary = any(_newest_for(report, failure.key) is report.newest for failure in new)
+        counted = " that is no pre-release" if report.prereleases and ordinary else ""
         accepted = "when the team accepts or blocks the release, or " if held else ""
         passes = _passes([failure.key for failure in new])
         body = _fit(
@@ -342,8 +361,8 @@ def post_report(
                 f"This needs the attention of its maintainers:\n\n{_failures(new, room)}"
                 f"{_advice_sections(advice)}"
                 f"### What to do\n\n{fix}[Releasing updates]({README_URL}) tells how releases are "
-                f"checked. This issue closes {accepted}by itself once the newest release passes "
-                f"{passes}.\n\n{mentions}\n"
+                f"checked. This issue closes {accepted}by itself once the newest release"
+                f"{counted} passes {passes}.\n\n{mentions}\n"
             )
         )
         outcome = "a release needs a closer look" if held else "release checks failed"
@@ -619,10 +638,15 @@ def _check_failure(provider: Provider, channel: str, result: VersionResult) -> F
 def _refusal(provider: Provider, version: str) -> Failure:
     """Return the failure of a release that was refused in this run."""
     release = provider.refused[version]
+    offered = (
+        "Servers that get pre-releases are offered the pre-release as it was read and checked. "
+        "This release is not offered to any other server"
+        if version in provider.versions
+        else "This release is not offered to any server"
+    )
     text = (
         f"Release {code_span(release.tag)} (commit `{release.commit}`) could not become a "
-        f"version:\n\n{code_block(release.reason)}\n"
-        "This release is not offered to any server and is not tried again."
+        f"version:\n\n{code_block(release.reason)}\n{offered} and is not tried again."
     )
     return Failure(key=f"refused {version}", heading=f"Release {version} was refused", text=text)
 
@@ -704,6 +728,12 @@ def _subject(provider: Provider) -> str:
     return domain
 
 
+def _newest_for(report: ProviderReport, key: str) -> NewestVersion:
+    """Return the newest version that settles the failure with a key."""
+    names_prerelease = not set(report.prereleases).isdisjoint(key.split(" "))
+    return report.newest_of_all if names_prerelease else report.newest
+
+
 def _fit(render: Callable[[int], str]) -> str:
     """
     Return the text of a post with as much output as GitHub takes in it.
@@ -781,7 +811,8 @@ def _closing(report: ProviderReport, told: Iterable[str]) -> str:
     blocked = sorted(held & set(report.blocked), key=version_key)
     cleared = sorted(held & set(report.cleared) - set(blocked), key=version_key)
     rest = [key for key in told if key.removeprefix("hold ") not in {*blocked, *cleared}]
-    done = [f"version {report.newest} passed {_passes(rest)}"] if rest else []
+    newest = {version for key in rest if (version := _newest_for(report, key).version)}
+    done = [f"{_versions(sorted(newest, key=version_key))} passed {_passes(rest)}"] if rest else []
     done += [f"the team accepted {_versions(cleared)}"] if cleared else []
     done += [f"the team blocked {_versions(blocked)}"] if blocked else []
     text = ", and ".join(done)

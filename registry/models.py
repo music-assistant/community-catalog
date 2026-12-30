@@ -160,11 +160,15 @@ class VersionFile(StrictModel):
     checks: dict[str, CheckResult] = field(default_factory=dict)
     # None until the version is read
     reading: VersionReading | None = None
+    # offered only to servers that get pre-releases
+    prerelease: bool = False
 
     def __post_serialize__(self, d: dict[Any, Any]) -> dict[Any, Any]:
-        """Leave out a reading that is not there, so a version file has the key once it is read."""
+        """Leave out a reading that is not there, and the mark of a pre-release on another one."""
         if d.get("reading") is None:
             d.pop("reading", None)
+        if not d.get("prerelease"):
+            d.pop("prerelease", None)
         return d
 
 
@@ -172,12 +176,19 @@ class VersionFile(StrictModel):
 class RefusedRelease(StrictModel):
     """`providers/<domain>/refused/<version>.json`: a release that did not become a version."""
 
+    class Config(StrictModel.Config):
+        """Write only the keys that differ from their default."""
+
+        omit_default = True
+
     version: str
     tag: str
     commit: str
     released: str
     refused: str
     reason: str
+    # it was a pre-release when it was refused
+    prerelease: bool = False
 
 
 @dataclass
@@ -273,6 +284,8 @@ class FetchReport(StrictModel):
     refused: list[ProviderVersion]
     # the releases that became versions in this run
     taken: list[ProviderVersion] = field(default_factory=list)
+    # the pre-releases that became ordinary versions in this run
+    promoted: list[ProviderVersion] = field(default_factory=list)
     # a light run checks only the versions it took
     light: bool = False
 
@@ -479,6 +492,19 @@ class VersionAdvice(StrictModel):
 
 
 @dataclass
+class NewestVersion(StrictModel):
+    """The highest version of a provider, with a version file or refused, which settles failures."""
+
+    # None when there is no such version
+    version: str | None
+    # the channels tested in this run, and those the version passed on
+    tested: list[str]
+    passed: list[str]
+    # whether the version passed the reading
+    reading_passed: bool
+
+
+@dataclass
 class ProviderReport(StrictModel):
     """`issues/<domain>.json`: what the issue of a provider on the registry says and settles."""
 
@@ -489,18 +515,17 @@ class ProviderReport(StrictModel):
     maintainers: list[str]
     # the failures of this run that are not settled
     failures: list[Failure]
-    # the highest version of the provider, with a version file or refused
-    newest: str | None
-    # the channels tested in this run, and those the newest version passed on
-    tested: list[str]
-    passed: list[str]
+    # what settles a failure: the newest version that is no pre-release, and for a failure of a
+    # pre-release the newest version of any kind
+    newest: NewestVersion
+    newest_of_all: NewestVersion
     # whether GitHub gives the repository the ids of provider.json
     admitted: bool
-    # whether the newest version passed the reading
-    reading_passed: bool
     # the versions a registry maintainer cleared, and the blocked versions
     cleared: list[str] = field(default_factory=list)
     blocked: list[str] = field(default_factory=list)
+    # the versions that are pre-releases, with a version file or refused
+    prereleases: list[str] = field(default_factory=list)
     # the advice of the readings of this run, which settles nothing and keeps no issue open
     advice: list[VersionAdvice] = field(default_factory=list)
 
@@ -549,6 +574,16 @@ class IndexProvider(DataClassDictMixin):
     notes: str | None
     versions: dict[str, IndexVersion]
     blocked_versions: dict[str, str]
+    # the pre-release above latest and its notes, for the servers that get pre-releases
+    prerelease: str | None = None
+    prerelease_notes: str | None = None
+
+    def __post_serialize__(self, d: dict[Any, Any]) -> dict[Any, Any]:
+        """Leave out the keys of a pre-release when there is none."""
+        if d.get("prerelease") is None:
+            d.pop("prerelease", None)
+            d.pop("prerelease_notes", None)
+        return d
 
 
 @dataclass

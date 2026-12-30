@@ -199,6 +199,79 @@ def test_the_five_highest_versions(files: Files) -> None:
     assert set(versions) == {"1.11.0", "1.10.0", "1.9.0", "1.8.0", "1.7.0"}
 
 
+def test_a_pre_release_changes_nothing_for_everyone(files: Files) -> None:
+    """It is given next to latest, with its notes; all else stays as without it."""
+    files.provider()
+    files.version("1.0.0", notes="For everyone", reading=PASSED)
+    before = _index(files)["providers"][DOMAIN]
+    other = {**manifest(), "name": "Other", "description": "Other", "codeowners": ["@tester"]}
+    changes: dict[str, Any] = {"manifest": other, "requirements": [], "icon_svg": None}
+    files.version("1.1.0", notes="To test", reading=PASSED, prerelease=True, **changes)
+
+    provider = _index(files)["providers"][DOMAIN]
+
+    assert (provider.pop("prerelease"), provider.pop("prerelease_notes")) == ("1.1.0", "To test")
+    assert set(provider["versions"].pop("1.1.0")) == SERVER_VERSION_FIELDS
+    assert provider == before
+
+
+def test_a_pre_release_counts_only_above_latest(files: Files) -> None:
+    """A newer ordinary version wins; the pre-release stays listed where it is installed."""
+    files.provider()
+    files.version(
+        "1.1.0", channels={"nightly": True, "beta": True}, reading=PASSED, prerelease=True
+    )
+    files.version("1.2.0", channels={"nightly": True, "beta": False}, reading=PASSED)
+
+    nightly = _index(files)["providers"][DOMAIN]
+    beta = _index(files, "beta")["providers"][DOMAIN]
+
+    assert (nightly["latest"], "prerelease" in nightly) == ("1.2.0", False)
+    assert set(nightly["versions"]) == {"1.1.0", "1.2.0"}
+    assert (beta["latest"], beta["prerelease"], beta["prerelease_notes"]) == (None, "1.1.0", None)
+
+
+def test_only_an_accepted_pre_release_is_offered(files: Files) -> None:
+    """A pre-release that is held, not read, failed or blocked is not offered to anyone."""
+    files.provider(blocked_versions={"1.4.0": "x"})
+    files.version("1.0.0", reading=PASSED)
+    files.version("1.1.0", reading={"verdict": "hold", "read": CHECKED}, prerelease=True)
+    files.version("1.2.0", prerelease=True)
+    files.version("1.3.0", channels={"nightly": False}, reading=PASSED, prerelease=True)
+    files.version("1.4.0", reading=PASSED, prerelease=True)
+
+    provider = _index(files)["providers"][DOMAIN]
+
+    assert "prerelease" not in provider
+    assert set(provider["versions"]) == {"1.0.0"}
+
+
+def test_a_channel_with_only_a_pre_release_is_not_shown_by_it(files: Files) -> None:
+    """The newest ordinary version shows the provider, unless there is none at all."""
+    files.provider()
+    files.version("1.0.0", channels={"nightly": False})
+    new = {**manifest(), "name": "New"}
+    files.version("1.1.0", manifest=new, requirements=[], reading=PASSED, prerelease=True)
+
+    provider = _index(files)["providers"][DOMAIN]
+
+    assert (provider["latest"], provider["prerelease"]) == (None, "1.1.0")
+    assert provider["manifest"] == manifest(DOMAIN, ["some-package==1.0"])
+    (files.root / "providers" / DOMAIN / "versions" / "1.0.0.json").unlink()
+    assert _index(files)["providers"][DOMAIN]["manifest"] == new
+
+
+def test_the_five_highest_versions_of_each_kind(files: Files) -> None:
+    """Pre-releases take no place of an ordinary version in the list."""
+    files.provider()
+    for minor in range(12):
+        files.version(f"1.{minor}.0", reading=PASSED, prerelease=minor >= 6)
+
+    versions = _index(files)["providers"][DOMAIN]["versions"]
+
+    assert set(versions) == {f"1.{minor}.0" for minor in (1, 2, 3, 4, 5, 7, 8, 9, 10, 11)}
+
+
 def test_a_blocked_version_is_never_latest(files: Files) -> None:
     """A blocked version is listed as blocked, not as a version to install."""
     files.provider(blocked_versions={"2.0.0": "Sends the library elsewhere"})

@@ -208,6 +208,34 @@ def test_only_the_newest_versions_above_the_latest_are_checked_again(files: File
     ]
 
 
+def test_pre_releases_take_no_turn_of_an_ordinary_version(files: Files) -> None:
+    """Of each kind, the version on offer and the newest ones above it are checked again."""
+    files.provider()
+    failed = {"nightly": False}
+    files.version("1.0.0", reading=PASSED)
+    files.version("1.1.0", channels=failed)
+    files.version("1.2.0", reading=PASSED, prerelease=True)
+    for version in ("1.3.0", "1.4.0", "1.5.0", "1.6.0"):
+        files.version(version, channels=failed, prerelease=True)
+
+    assert versions_to_check(load_registry(files.root), "nightly") == [
+        (DOMAIN, version) for version in ("1.0.0", "1.1.0", "1.2.0", "1.4.0", "1.5.0", "1.6.0")
+    ]
+
+
+def test_a_pre_release_below_the_one_on_offer_is_not_checked_again(files: Files) -> None:
+    """One that failed can no longer be offered once a higher pre-release passed."""
+    files.provider()
+    files.version("1.0.0", reading=PASSED)
+    files.version("1.1.0", channels={"nightly": False}, prerelease=True)
+    files.version("1.2.0", reading=PASSED, prerelease=True)
+
+    assert versions_to_check(load_registry(files.root), "nightly") == [
+        (DOMAIN, "1.0.0"),
+        (DOMAIN, "1.2.0"),
+    ]
+
+
 def test_apply_results(files: Files) -> None:
     """The results of every channel are recorded and the index files written."""
     files.provider()
@@ -473,7 +501,7 @@ def _night(
     return post_report(report, issue, client, REGISTRY)
 
 
-def _refuse(files: Files, version: str, reason: str) -> None:
+def _refuse(files: Files, version: str, reason: str, *, prerelease: bool = False) -> None:
     """Record a refused release of the sample provider."""
     release = RefusedRelease(
         version=version,
@@ -482,6 +510,7 @@ def _refuse(files: Files, version: str, reason: str) -> None:
         released=RELEASED,
         refused=CHECKED,
         reason=reason,
+        prerelease=prerelease,
     )
     refuse_release(load_registry(files.root), DOMAIN, release)
 
@@ -531,12 +560,12 @@ def test_reports_for_failures_and_refusals(files: Files) -> None:
     assert "not tried again" in refused.text
     assert failed.output == "Traceback\n````\nload: broken"
     assert "It passed before" in stopped.text
-    assert (report.newest, report.tested, report.passed, report.admitted) == (
+    assert (report.newest.version, report.newest.tested, report.newest.passed) == (
         "2.0.0",
         ["beta", "nightly"],
         [],
-        True,
     )
+    assert report.admitted
     assert report.maintainers == ["someone"]
 
 
@@ -604,6 +633,128 @@ def test_when_a_failure_is_settled(
     assert is_settled(_report(files), key) is settled
 
 
+@pytest.mark.parametrize(
+    ("ordinary", "prereleases", "key", "settled"),
+    [
+        # a pre-release that passes settles no failure of an ordinary version
+        ({"1.0.0": False}, {"1.1.0": True}, "check 1.0.0 nightly", False),
+        ({"1.0.0": False}, {"1.1.0": True}, "hold 1.0.0", False),
+        # one that fails keeps none open
+        ({"1.0.0": False, "1.1.0": True}, {"1.2.0": False}, "check 1.0.0 nightly", True),
+        # a failure of a pre-release is settled by the newest version of any kind
+        ({}, {"1.1.0": True}, "check 1.1.0 nightly", True),
+        ({}, {"1.1.0": False, "1.2.0": True}, "check 1.1.0 nightly", True),
+        ({}, {"1.1.0": False, "1.2.0": True}, "hold 1.1.0", True),
+        ({"1.2.0": True}, {"1.1.0": False}, "check 1.1.0 nightly", True),
+        # and by no lower one
+        ({"1.0.0": True}, {"1.1.0": False}, "check 1.1.0 nightly", False),
+        ({"1.0.0": True}, {"1.1.0": False}, "hold 1.1.0", False),
+        # a channel that is no longer tested
+        ({}, {"1.1.0": True}, "check 1.1.0 2.11", True),
+        ({"1.0.0": True}, {"1.1.0": False}, "check 1.1.0 2.11", False),
+    ],
+)
+def test_when_a_failure_with_pre_releases_is_settled(
+    files: Files,
+    ordinary: dict[str, bool],
+    prereleases: dict[str, bool],
+    key: str,
+    settled: bool,
+) -> None:
+    """Ordinary versions settle every failure, pre-releases only those of pre-releases."""
+    files.provider()
+    for versions, prerelease in ((ordinary, False), (prereleases, True)):
+        for version, passed in versions.items():
+            files.version(
+                version, channels={"nightly": passed}, reading=PASSED, prerelease=prerelease
+            )
+
+    assert is_settled(_report(files), key) is settled
+
+
+def test_a_refused_pre_release_keeps_no_ordinary_failure_open(files: Files) -> None:
+    """It is told itself, until a higher version passes."""
+    files.provider()
+    files.version("1.0.0", channels={"nightly": True})
+    _refuse(files, "2.0.0", "unknown key 'x'", prerelease=True)
+
+    report = _report(files, fetched=_fetched(refused=True))
+
+    assert (report.newest.version, report.newest_of_all.version) == ("1.0.0", "2.0.0")
+    assert is_settled(report, "check 0.9.0 nightly")
+    assert [failure.key for failure in report.failures] == ["refused 2.0.0"]
+    files.version("2.1.0", prerelease=True)
+    assert is_settled(_report(files), "refused 2.0.0")
+
+
+def test_the_refused_release_of_a_pre_release_is_told(files: Files) -> None:
+    """The checks of the pre-release and a higher pre-release settle nothing of its release."""
+    files.provider()
+    files.version("1.0.0", reading=PASSED)
+    files.version("2.0.0", reading=PASSED, prerelease=True)
+    files.version("2.1.0", reading=PASSED, prerelease=True)
+    _refuse(files, "2.0.0", "its commit is another one")
+
+    report = _report(files, fetched=_fetched(refused=True))
+
+    [failure] = report.failures
+    assert failure.key == "refused 2.0.0"
+    assert "are offered the pre-release as it was read and checked" in failure.text
+    files.version("2.2.0", reading=PASSED)
+    assert is_settled(_report(files), "refused 2.0.0")
+
+
+def test_a_light_run_settles_a_pre_release_with_what_it_checked(files: Files) -> None:
+    """A failure of a pre-release is settled by one the run took, not by one it did not check."""
+    files.provider()
+    files.version("1.0.0")
+    files.version("1.1.0", channels={"nightly": False}, prerelease=True)
+    files.version("1.2.0", channels={"nightly": True}, prerelease=True)
+
+    def light(*versions: str) -> ProviderReport:
+        taken = [ProviderVersion(domain=DOMAIN, version=version) for version in versions]
+        return _report(files, fetched=replace(_fetched(), light=True, taken=taken))
+
+    assert not is_settled(light(), "check 1.1.0 nightly")
+    assert is_settled(light("1.2.0"), "check 1.1.0 nightly")
+    # nothing is tested of the newest ordinary version
+    assert light("1.2.0").newest.tested == []
+
+
+def test_the_issue_tells_what_closes_it_with_pre_releases(files: Files) -> None:
+    """A pre-release that passes leaves the issue of an ordinary version open, and it says so."""
+    files.provider()
+    files.version("1.0.0", channels={})
+    files.version("1.1.0", channels={}, prerelease=True)
+    github = FakeGitHub()
+
+    _night(files, github, ("nightly", _result("1.0.0", "load: broken")))
+    assert _night(files, github, ("nightly", _result("1.1.0"))) is None
+
+    [(_, created)] = github.created
+    assert "once the newest release that is no pre-release passes the checks." in created["body"]
+
+
+def test_an_issue_about_both_kinds_waits_for_both(files: Files) -> None:
+    """Each failure is settled by the newest version of its kind, and the comment names both."""
+    files.provider()
+    files.version("1.0.0", channels={})
+    files.version("1.1.0", channels={}, prerelease=True)
+    github = FakeGitHub()
+    failed = [("nightly", _result(version, "load: broken")) for version in ("1.0.0", "1.1.0")]
+    _night(files, github, *failed)
+    files.version("1.0.1")
+    assert _night(files, github) is None
+    files.version("1.1.1", prerelease=True)
+
+    assert _night(files, github) == "#1: closed"
+
+    [comment] = github.comments[REGISTRY, 1]
+    assert comment["body"] == (
+        "Versions 1.0.1 and 1.1.1 passed the checks, so this issue is closed."
+    )
+
+
 def test_a_light_run_settles_nothing_of_a_provider_it_did_not_check(files: Files) -> None:
     """
     A light run tests no channel for a provider without a version taken in it.
@@ -641,11 +792,9 @@ def test_a_light_run_settles_nothing_of_a_provider_it_did_not_check(files: Files
 
     reports, done = run(replace(_fetched(), light=True, taken=taken))
 
-    assert (reports[DOMAIN].tested, reports[DOMAIN].passed, done) == ([], [], None)
-    assert (reports["other_music"].tested, reports["other_music"].passed) == (
-        ["nightly"],
-        ["nightly"],
-    )
+    newest, newest_other = reports[DOMAIN].newest, reports["other_music"].newest
+    assert (newest.tested, newest.passed, done) == ([], [], None)
+    assert (newest_other.tested, newest_other.passed) == (["nightly"], ["nightly"])
     assert _issues(github)[0]["state"] == "open"
     assert run(replace(_fetched(), taken=taken))[1] == "#1: closed"
 
@@ -664,7 +813,8 @@ def test_a_light_run_that_took_a_backport_tests_no_channel(files: Files) -> None
         fetched=replace(_fetched(), light=True, taken=taken),
     )
 
-    assert (report.newest, report.tested, report.passed) == ("2.0.0", [], [])
+    newest = report.newest
+    assert (newest.version, newest.tested, newest.passed) == ("2.0.0", [], [])
     assert not is_settled(report, "check 2.0.0 beta")
 
 
@@ -679,7 +829,7 @@ def test_a_light_run_tells_what_it_refused_or_read(files: Files) -> None:
     )
 
     assert [failure.key for failure in report.failures] == ["refused 2.0.0", "hold 1.0.0"]
-    assert (report.tested, report.passed) == ([], [])
+    assert (report.newest.tested, report.newest.passed) == ([], [])
 
 
 def test_the_report_leaves_out_what_is_settled(files: Files) -> None:
@@ -1252,9 +1402,9 @@ def test_a_hold_is_settled_by_a_pass_of_the_newest_version(files: Files) -> None
     report = _report(files, readings=[_reading("1.1.0", "pass"), _reading("1.0.0")])
     held = _report(files, readings=[_reading("1.1.0"), _reading("1.0.0")])
 
-    assert (report.failures, report.reading_passed) == ([], True)
+    assert (report.failures, report.newest.reading_passed) == ([], True)
     assert [failure.key for failure in held.failures] == ["hold 1.1.0", "hold 1.0.0"]
-    assert not held.reading_passed
+    assert not held.newest.reading_passed
     # a pass of the reading alone settles nothing while the newest version passes no check
     files.version("1.1.0", channels={}, reading={"verdict": "pass", "read": READ})
     assert not is_settled(_report(files), "hold 1.0.0")
@@ -1532,7 +1682,8 @@ def test_a_check_that_could_not_run_fails_no_provider(files: Files) -> None:
     report = _report(files, *results)
     done = _night(files, github, *results)
 
-    assert (report.failures, report.tested, report.passed) == ([], ["nightly"], ["nightly"])
+    assert report.failures == []
+    assert (report.newest.tested, report.newest.passed) == (["nightly"], ["nightly"])
     assert done == "#1: closed"
     assert github.created == []
     [comment] = github.comments[REGISTRY, 1]

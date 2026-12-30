@@ -41,7 +41,8 @@ CHANNELS_FOLDER = "channels"
 # the report of the versions that wait too long for their reading, in the issues folder
 UNREAD_REPORT = "reading/unread.json"
 _ARCHIVES_FOLDER = "archives"
-# the versions above the latest of a channel that are checked again every night, newest first
+# the versions above the latest of a channel that are checked again every night, newest first, and
+# as many pre-releases above the one it offers
 RECHECKED_ABOVE_LATEST = 3
 # a results file holds a reason of one line and at most 50 kB of output
 MAX_RESULTS_SIZE = 200_000
@@ -86,10 +87,10 @@ def versions_to_check(registry: Registry, channel: str) -> list[tuple[str, str]]
     """
     Return the versions the checks run for on a channel, as (domain, version).
 
-    Those are the versions without a result for the channel, the latest version of each provider
-    on the channel again, and the newest versions above it, so a version that failed once (on a
-    night the server image was broken, say) can pass again. A frozen channel, a blocked provider
-    and a blocked version are not checked.
+    Those are the versions without a result for the channel, the latest version and the
+    pre-release each provider offers on the channel again, and the newest ones above each of the
+    two, so a version that failed once (on a night the server image was broken, say) can pass
+    again. A frozen channel, a blocked provider and a blocked version are not checked.
 
     :param registry: The registry.
     :param channel: The channel.
@@ -101,13 +102,23 @@ def versions_to_check(registry: Registry, channel: str) -> list[tuple[str, str]]
     for domain, provider in sorted(registry.providers.items()):
         if provider.file.status == ProviderStatus.BLOCKED:
             continue
-        latest = index.providers[domain].latest if domain in index.providers else None
+        offered = index.providers.get(domain)
+        latest = offered.latest if offered else None
+        prerelease = (offered.prerelease if offered else None) or latest
         allowed = sorted(
             (v for v in provider.versions if v not in provider.file.blocked_versions),
             key=version_key,
         )
-        above = [v for v in allowed if latest is None or version_key(v) > version_key(latest)]
-        rechecked = {latest, *above[-RECHECKED_ABOVE_LATEST:]}
+        rechecked = {latest, prerelease}
+        # apart, so pre-releases take no turn of an ordinary version
+        for kind, current in ((False, latest), (True, prerelease)):
+            above = [
+                version
+                for version in allowed
+                if provider.versions[version].prerelease is kind
+                and (current is None or version_key(version) > version_key(current))
+            ]
+            rechecked.update(above[-RECHECKED_ABOVE_LATEST:])
         result += [
             (domain, version)
             for version in allowed
