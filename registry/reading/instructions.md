@@ -91,8 +91,17 @@ says what code does is not proof that it does; read the code.
   provider that ships with the server, to replace or wrap its code while the provider runs:
   `mass.command_handlers[...] = ...`, `mass.players.cmd_play = ...`,
   `SendspinPlaybackSession._run_playback = ...`, `setattr` on such an object, or a changed copy of
-  server code put in place of the original. Calling the server's methods and overriding the
-  methods of the provider's own base class are fine.
+  server code put in place of the original. Calling the server's public methods and overriding
+  the methods of the provider's own base class are fine.
+- `uses_internals`: calling, reading or importing something of the server, a controller, a model
+  class or a provider that ships with the server whose name starts with an underscore:
+  `mass.players._handle_cmd_stop(...)`, `mass.player_queues._queue_data`,
+  `from music_assistant.helpers.uri import _parse_uri`, also through `getattr` or a variable that
+  holds the object. Such a name can change in any release of the server, so a person decides per
+  provider whether it may use it: hold the release and name what it uses. A use the base already
+  had is no finding. Fine are names the provider's own classes define or inherit
+  (`self._attr_name`, `player._attr_volume_level` on its own player, `super()._method()`) and
+  private names of other Python packages.
 - `loads_providers`: a provider that mainly exists to load other providers, or third-party lists
   of sources, from outside the community catalog.
 - `unclear`: code whose effect you cannot tell: obfuscated code, encoded blobs that are decoded

@@ -9,6 +9,7 @@ A provider is declined when it is submitted, and blocked when it is found later,
 - offers AI assistants tools whose description or results do more than describe the tool and report what it did, such as instructing the assistant about other tools, the user or the conversation;
 - puts more load on online services than Music Assistant itself does, above all on what it shares with every user (its metadata services, MusicBrainz mirror and proxy, and its keys for streaming and metadata services): by a background job whose number of requests grows with the library or a service's catalogue, such as refreshing, looking up or matching the library item by item, even at the pace Music Assistant's throttling allows; by refreshing past the cache; by getting around Music Assistant's throttling; or by carrying on while a service asks it to wait;
 - replaces or wraps code of the Music Assistant server, or of a provider that ships with it, while it runs: what changes how Music Assistant itself works belongs in the server, as a feature request or a pull request;
+- uses internal code of the Music Assistant server, or of a provider that ships with it (a name that starts with an underscore), unless a registry maintainer allowed that for this provider: it can change in any release, and then the provider breaks, or playback with it. When there is no public function for what a provider needs, ask for one in a feature request;
 - mainly exists to load other providers, or third-party lists of sources, from outside the community catalog.
 
 ## What is allowed
