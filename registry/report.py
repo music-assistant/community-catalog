@@ -196,7 +196,9 @@ def build_reports(
         provider: Provider, versions: Mapping[str, VersionFile | RefusedRelease]
     ) -> NewestVersion:
         if not versions:
-            return NewestVersion(version=None, tested=[], passed=[], reading_passed=False)
+            return NewestVersion(
+                version=None, channels=[], tested=[], passed=[], reading_passed=False
+            )
         domain, outcomes = provider.file.domain, []
         counted = _counted_versions(domain, versions, tested, checks)
         for version, channels in sorted(counted.items(), key=lambda item: version_key(item[0])):
@@ -206,6 +208,7 @@ def build_reports(
             outcomes.append(
                 NewestVersion(
                     version=version,
+                    channels=channels,
                     tested=own_tested,
                     passed=[
                         channel
@@ -263,7 +266,7 @@ def is_settled(report: ProviderReport, key: str) -> bool:
     admitted one, GitHub must give the admitted one again. A pre-release counts as the newest
     version only for the failures of pre-releases. A channel the newest version is too new for is
     as one that is not tested, unless a lower version for it was released later: that one then
-    settles the failures of the versions up to it, in the same way.
+    settles the failed checks on the channel, and the holds and refusals of the versions up to it.
 
     :param report: The report of the provider.
     :param key: The key of the failure.
@@ -783,7 +786,9 @@ def _newest_for(report: ProviderReport, key: str) -> NewestVersion:
     """Return the version that settles the failure with a key once it is accepted."""
     newest = report.newest_of_all if _names_prerelease(report, key) else report.newest
     match key.split(" "):
-        case ["check" | "refused" | "hold", failed, *_]:
+        case ["check", _, channel]:
+            return next((older for older in newest.older if channel in older.channels), newest)
+        case ["refused" | "hold", failed]:
             for older in newest.older:
                 if older.version is not None and version_key(failed) <= version_key(older.version):
                     return older

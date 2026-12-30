@@ -812,6 +812,19 @@ def test_a_pre_release_for_newer_servers_settles_no_ordinary_failure(files: File
     assert not is_settled(report, "check 1.0.0 beta")
 
 
+def test_a_version_for_older_servers_settles_no_failure_on_newer_ones(files: Files) -> None:
+    """There the newest version counts, for every version before it."""
+    files.provider()
+    files.version("1.0.0", channels={"nightly": False, "beta": False})
+    files.version("2.0.0", checks={"nightly": FAILS, "beta": TOO_NEW})
+    files.version("1.0.1", channels={"beta": True}, released="2026-11-10T12:00:00Z")
+
+    report = _report(files)
+
+    assert not is_settled(report, "check 1.0.0 nightly")
+    assert is_settled(report, "check 1.0.0 beta")
+
+
 @pytest.mark.parametrize("nightly", [None, _unavailable("1.0.1")])
 def test_a_light_run_of_a_version_for_older_servers_settles_only_theirs(
     files: Files, nightly: dict[str, Any] | None

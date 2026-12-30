@@ -507,13 +507,15 @@ class NewestVersion(StrictModel):
 
     # None when there is no such version
     version: str | None
-    # the channels tested in this run that it counts on, and those of them it passed on
+    # the channels tested in this run that it counts on
+    channels: list[str]
+    # the same channels, or none when a light run did not check it, and those of them it passed on
     tested: list[str]
     passed: list[str]
     # whether the version passed the reading
     reading_passed: bool
     # the lower versions released after it that count on channels it is too new for, lowest first;
-    # each settles the failures of the versions up to it
+    # each settles the failed checks on its channels and the holds and refusals up to its version
     older: list[NewestVersion] = field(default_factory=list)
 
 
