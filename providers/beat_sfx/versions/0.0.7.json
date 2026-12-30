@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-30T22:23:51Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-30T22:24:22Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-30T22:24:19Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-30T22:24:29Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "4d7fec76b6fc924bb9b4bf86c800aed3e2c80942",
+  "content_hash": "c142ec6aed8d3fabe41ea60583571a371b670a24afd80710d36e83af341d0624",
+  "folder": "beat_sfx",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n  <g transform=\"rotate(35 32 32)\">\n    <g fill=\"none\" stroke=\"#DC2626\" stroke-linecap=\"round\">\n      <path d=\"M 14.5 18.5 A 13 13 0 0 0 14.5 34.5\" stroke-width=\"2.4\"/>\n      <path d=\"M 10 21 A 18 18 0 0 0 10 32\" stroke-width=\"2.2\" stroke-opacity=\"0.65\"/>\n      <path d=\"M 49.5 18.5 A 13 13 0 0 1 49.5 34.5\" stroke-width=\"2.4\"/>\n      <path d=\"M 54 21 A 18 18 0 0 1 54 32\" stroke-width=\"2.2\" stroke-opacity=\"0.65\"/>\n    </g>\n    <rect x=\"28.5\" y=\"14\" width=\"7\" height=\"43\" rx=\"3.5\" fill=\"#9A5B2C\" stroke=\"#5C3214\" stroke-width=\"1.6\"/>\n    <rect x=\"25.5\" y=\"15\" width=\"13\" height=\"22\" rx=\"4\" fill=\"#C81E1E\" stroke=\"#7F1D1D\" stroke-width=\"1.5\"/>\n    <rect x=\"27\" y=\"38\" width=\"10\" height=\"4\" rx=\"2\" fill=\"#C81E1E\" stroke=\"#7F1D1D\" stroke-width=\"1.4\"/>\n    <g>\n      <circle cx=\"32\" cy=\"12.5\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"28\" y1=\"12.5\" x2=\"36\" y2=\"12.5\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"32\" cy=\"12.5\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n    <g>\n      <circle cx=\"23\" cy=\"21\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"19\" y1=\"21\" x2=\"27\" y2=\"21\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"23\" cy=\"21\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n    <g>\n      <circle cx=\"41\" cy=\"21\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"37\" y1=\"21\" x2=\"45\" y2=\"21\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"41\" cy=\"21\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n    <g>\n      <circle cx=\"23\" cy=\"32.5\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"19\" y1=\"32.5\" x2=\"27\" y2=\"32.5\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"23\" cy=\"32.5\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n    <g>\n      <circle cx=\"41\" cy=\"32.5\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"37\" y1=\"32.5\" x2=\"45\" y2=\"32.5\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"41\" cy=\"32.5\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n  </g>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@StaleLoafOfBread"
+    ],
+    "description": "Add BPM-synced sleigh bells, thunderstorm, and custom SFX overlays. Requires player Flow Mode and an Audio Analysis provider (or Default BPM).",
+    "documentation": "https://github.com/StaleLoafOfBread/ma-beat-sfx#readme",
+    "domain": "beat_sfx",
+    "multi_instance": false,
+    "name": "Beat SFX",
+    "provides": [
+      "sound_effect"
+    ],
+    "requirements": [],
+    "stage": "alpha",
+    "support_url": "https://github.com/StaleLoafOfBread/ma-beat-sfx/issues",
+    "type": "music"
+  },
+  "notes": "- **Remove queue audio analysis prefetch**: Dropped the `analysis_prefetch` setting and background pre-analysis streaming so Beat SFX relies on Music Assistant's own queue buffering and audio analysis without pulling extra streams from online services.\n- **Beat grid BPM folding**: Updated `fold_bpm` and `BeatGrid.from_timing` to fold analyzed beats by powers of two anchored to downbeats (preserving bar structure) and updated `sleigh_bells` BPM bounds to `65`–`130`.\n- **Reusable audio analysis and synthesis helpers**: Extracted pure-NumPy RMS/onset/peak analysis into `beat_sfx/audio_analysis.py` and generalized tempo scaling, multi-stage ramp-decay envelopes, mono/stereo tail fades, PhISEM presets, and round-robin buffer pooling across `sleigh_bells`, `rain_pulse`, `thunder`, `drum_808`, `fm_bell`, and `formant_reed`.",
+  "reading": {
+    "base": "0.0.6",
+    "read": "2026-12-30T22:37:10Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-30T22:05:28Z",
+  "requirements": [],
+  "tag": "v0.0.7",
+  "version": "0.0.7"
+}
