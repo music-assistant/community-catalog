@@ -1,7 +1,7 @@
 {
   "checks": {
     "2.11": {
-      "checked": "2026-12-30T08:50:13Z",
+      "checked": "2026-12-30T11:20:04Z",
       "passed": false,
       "reason": "load: ModuleNotFoundError: No module named 'music_assistant.controllers.webserver.helpers.api_output'"
     },

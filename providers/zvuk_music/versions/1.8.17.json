@@ -1,22 +1,22 @@
 {
   "checks": {
     "2.11": {
-      "checked": "2026-12-30T05:32:01Z",
+      "checked": "2026-12-30T11:25:51Z",
       "passed": false,
       "reason": "dependencies: Requirements of zvuk_music clash with server: error: No solution found when resolving dependencies cause: Because you require zvuk-music[async]==0.6.6 and zvuk-music==0.6.3, we can conclude that your requirements are unsatisfiable."
     },
     "2.12": {
-      "checked": "2026-12-30T05:31:44Z",
+      "checked": "2026-12-30T11:26:37Z",
       "passed": true,
       "reason": null
     },
     "beta": {
-      "checked": "2026-12-30T05:32:09Z",
+      "checked": "2026-12-30T11:25:02Z",
       "passed": true,
       "reason": null
     },
     "nightly": {
-      "checked": "2026-12-30T05:33:47Z",
+      "checked": "2026-12-30T11:23:41Z",
       "passed": true,
       "reason": null
     }

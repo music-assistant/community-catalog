@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-30T11:13:44Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-30T11:14:01Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-30T11:13:52Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-30T11:13:41Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "cbea171bfe0a6cedada955e45b7fe7693ec2e297",
+  "content_hash": "7e053b9070df2a55bbf36e64a836f432e7a3a7789ce50c643b9c689ea8af9504",
+  "folder": "audioflow_unofficial",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2f80ed\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12h5M7.5 12C11 12 10 4 14.500 4M7.500 12c3 0 3.500-2.700 7-2.700M7.500 12c3 0 3.500 2.700 7 2.700M7.500 12c3.500 0 2.500 8 7 8\"/><circle cx=\"18\" cy=\"4\" r=\"1.900\"/><circle cx=\"18\" cy=\"9.300\" r=\"1.900\"/><circle cx=\"18\" cy=\"14.700\" r=\"1.900\"/><circle cx=\"18\" cy=\"20\" r=\"1.900\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@jtscott"
+    ],
+    "description": "Unofficial: play to the rooms of an Audioflow speaker switch as players of their own, through the one amplifier that feeds it.",
+    "documentation": "https://github.com/jtscott/ma-audioflow#readme",
+    "domain": "audioflow_unofficial",
+    "icon": "speaker-multiple",
+    "multi_instance": true,
+    "name": "Audioflow (unofficial)",
+    "requirements": [],
+    "stage": "beta",
+    "type": "player"
+  },
+  "notes": "First release.\n\n- A player for every zone of an Audioflow speaker switch, and one for all zones, through the one amplifier that feeds it\n- Starting music in a second room takes over, plays in both, or is refused\n- A volume for each room, or one for all\n- Music that Music Assistant did not start is left alone, unless you choose otherwise\n- Rooms can be grouped\n\nThis is an independent project, not made or supported by Audioflow or Music Assistant. It is in beta: tested on Music Assistant 2.11.3 and the 2.12 beta with a simulated switch and amplifier. An earlier build was tried in one home on an Audioflow 3S-4Z with a WiiM Amp.",
+  "reading": {
+    "base": null,
+    "read": "2026-12-29T23:24:42Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-29T23:00:08Z",
+  "requirements": [],
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}
