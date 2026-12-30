@@ -75,9 +75,10 @@ your version and keep their settings.
 The result of the checks appears as a comment on your issue. When a check fails, fix it, then
 edit the issue, or close and reopen it after a new release. When every check passes, Claude, an
 AI model, reads your release against the rules and describes what it does. When the reading finds
-nothing against the rules, the release passed the checks on every channel, and its pull request is
-the first for the domain and no move from the server, the provider is admitted by itself six hours
-later, unless a registry maintainer stops it to have a look; the pull request says so. Otherwise a
+nothing against the rules, the release passed the checks on every channel it is for, and its pull
+request is the first for the domain and no move from the server, the provider is admitted by itself
+six hours later, unless a registry maintainer stops it to have a look; the pull request says so.
+Otherwise a
 registry maintainer reviews the provider with that reading and decides once about what it does. Once merged, the catalog offers that release within minutes, and servers pick it up when
 they next read the catalog, once a day. Closing the issue withdraws the submission.
 
@@ -132,6 +133,28 @@ itself once that version or a higher one passes. A pre-release that passes does 
 issue of a release. The catalog follows the most recently published pre-release, and only while
 its version is higher than your newest release. A submission needs a release that is no
 pre-release.
+
+### A version for newer servers only
+
+When a version needs a newer Music Assistant, name the first one it works with in its
+`manifest.json`, as major and minor version:
+
+```json
+"min_server_version": "2.12"
+```
+
+Servers older than that are not offered the version. They keep the newest version that is for them,
+and you get no issue about the channels the version is not for. A beta or a nightly counts as the
+version it leads up to, so `2.12.0b3` is 2.12. A patch version such as `2.12.1` is refused.
+
+The version waits by itself: once the server of a channel is new enough, it is checked there and
+offered. The checks in your own CI fail on a channel the version is not for, so leave that channel
+out. A submission needs a release that passes on at least one channel.
+
+To help users on older servers later on, publish a version for them with a lower number than the
+newer version, such as `1.4.3` next to `2.0.0`, and without the field or with a lower one. The
+registry takes only the most recently published release each time it looks. So publish one, wait
+until it appears in `providers/<domain>/versions/` of this repository, and then publish the other.
 
 ## Changing or leaving
 

@@ -26,6 +26,9 @@ The exact rules a provider and its releases meet; the checks name the one that f
   and not a folder in `providers/`.
 - The `manifest.json` is plain JSON the server reads (no `NaN` or `Infinity`, no key twice), at
   most 16 KiB, with at most 10 `codeowners` and 50 `requirements`.
+- A `min_server_version` in the manifest is optional: the first server version the provider is for,
+  as the text `MAJOR.MINOR`, such as `"2.12"`. A patch version is refused, because the servers of
+  one minor version read the same index.
 - Each requirement is a package name with version specifiers (no URLs, markers or options) of at
   most 100 characters, available as wheels for linux amd64 and arm64.
 - An `icon.svg` is optional: at most 5 KB, and it only draws ([The icon](#the-icon)); an icon
@@ -115,12 +118,12 @@ never one: a provider it keeps for want of a maintainer names the people who mad
 | `commit` | The full SHA of the tagged commit, in lower case. |
 | `folder` | The provider folder in the repository at this commit. |
 | `content_hash` | The content hash of that folder in the GitHub archive of the commit (see below). |
-| `manifest` | The provider's `manifest.json` as it is in the release. Its `domain` is the provider's, its `type` is `music`, `player`, `metadata`, `plugin` or `audio_analysis`. At most 16 KiB as compact JSON, with at most 10 `codeowners`. |
+| `manifest` | The provider's `manifest.json` as it is in the release. Its `domain` is the provider's, its `type` is `music`, `player`, `metadata`, `plugin` or `audio_analysis`. At most 16 KiB as compact JSON, with at most 10 `codeowners`. Its `min_server_version`, when it has one, is `MAJOR.MINOR`. |
 | `requirements` | The requirements of the manifest: at most 50 package names with version specifiers only, no URLs, markers or options, each one line of at most 100 printable characters. |
 | `icon_svg` | The provider's `icon.svg`, when it has one that passes the icon rules below. |
 | `released` | When the version was released. |
 | `notes` | The text of the GitHub release when the release pipeline took it, which the Marketplace shows with the update: at most 5000 characters, a longer text is cut. `null` when the release has no text. A later edit of the release on GitHub is not followed, but the text is read again when a pre-release becomes an ordinary version. |
-| `checks` | The result per channel in `channels.json`: passed or not, when, and why not, in one line of at most 300 printable characters. |
+| `checks` | The result per channel in `channels.json`: passed or not, when, and why not, in one line of at most 300 printable characters. `too_new` is `true` for a version that did not pass because its `min_server_version` is above the server of the channel, and absent otherwise. |
 | `reading` | Absent until the version is read against the rules, by the release pipeline or, for the release a provider was admitted with, at its admission. `verdict` is `pass` or `hold` (waits for a person), `read` when. `base` is the lower version whose change was read, or `null` when the version was read in full; it has a version file. A pass accepts the version only while its base is accepted (see [The index](#the-index)). |
 | `prerelease` | `true` for a pre-release, which only servers that get pre-releases are offered. Absent for any other version. It goes away when the release on GitHub is no pre-release any more, and never comes back. |
 
@@ -369,12 +372,17 @@ none takes the place of another that waits. Its jobs share only files:
    on the channel, the pre-release it offers there, and the three newest of each kind above those
    two that are not blocked, so a version that failed once (on a night the server image was broken,
    say) can pass again. A version that waits
-   for its reading or for a person is above `latest` too, and keeps a recent result that way.
+   for its reading or for a person is above `latest` too, and keeps a recent result that way. So is
+   one that is for a newer server, which passes once the server of the channel is new enough.
 2. **Check** runs once per channel the plan checks a version on, inside the official server image
    of that channel. For each version of the plan, `scripts/check-channel.sh` runs two containers:
    * **install**, with network, runs no provider code: the provider folder is unpacked from the
-     archive and its content hash compared with the version file, then the requirements are
-     resolved against the packages of that server by the server's own code
+     archive and its content hash compared with the version file. A version whose
+     `min_server_version` is above the version of that server ends here, with a result that did
+     not pass and says so (`too_new`); the server counts by its major and minor version, so a beta
+     or a nightly is the version it leads up to, and a server from source (`0.0.0`) is new enough
+     for any. The version in the image decides, not the name of the channel. Then the requirements
+     are resolved against the packages of that server by the server's own code
      (`CommunityDependencies` of the community catalog controller, wheels only) and installed
      into a scratch folder, so the verdict is what a server on that channel decides. The
      requirements are also resolved, without installing, for linux arm64 with the C library of
@@ -410,9 +418,10 @@ none takes the place of another that waits. Its jobs share only files:
    passed one, so the version is not offered there until it passes. The push starts the Publish
    workflow.
 4. **Report** tells the maintainers of a provider about every version that failed a check on a
-   channel (first checks and versions that stopped passing), every release refused in this run,
-   every version the reading held in this run and a repository that is not the admitted one, in
-   one issue per provider on this repository, with the advice of the reading in this run (see
+   channel (first checks and versions that stopped passing, not one that is for a newer server),
+   every release refused in this run, every version the reading held in this run and a repository
+   that is not the admitted one, in one issue per provider on this repository, with the advice of
+   the reading in this run (see
    [Release issues](#release-issues)), and the registry maintainers about the versions that wait
    too long for their reading. It runs once the results are on `main`, also when the reading
    failed. It writes the issues with the workflow's own token, which may write issues and nothing
@@ -433,8 +442,9 @@ committed or reported. Otherwise apply and report run as in a full run:
   the new versions, and also those an earlier run left for later;
 - the report tests no channel for a provider whose newest version the run did not check (a
   backport it took is not the newest, and a pre-release is so only for the failures of
-  pre-releases). Of such a provider it tells what the run refused or read, and a repository that is
-  not the admitted one, as a full run does, but settles only a hold the team cleared or blocked (see
+  pre-releases), nor when it did not check a version that counts in its place on a channel. Of such
+  a provider it tells what the run refused or read, and a repository that is not the admitted one,
+  as a full run does, but settles only a hold the team cleared or blocked (see
   [Release issues](#release-issues)). The issues about channels and about versions that wait for
   their reading are kept up to date as in a full run.
 
@@ -626,7 +636,9 @@ It checks:
 - that the `provider.json` it leads to is valid; its ids come from GitHub;
 - that the author of the issue owns the repository or is a code owner in the manifest of the
   latest release;
-- that the latest release becomes a version and passes the checks on at least one channel.
+- that the latest release becomes a version and passes the checks on at least one channel. A
+  channel whose server is older than its `min_server_version` shows as one it is not for, which is
+  no failure.
 
 Its jobs:
 
@@ -686,9 +698,9 @@ Its jobs:
    * Above the reading, a section lists the other releases of the domain the reading held, in
      pull requests of the bot, open or closed and of any issue, so a release submitted again
      after a hold is not merged without a look at what held the one before.
-   * When the reading passed the release, which passed the checks on every channel that is not
-     frozen, and it is no move, and no other pull request, open or closed and of any issue,
-     proposes the domain, the third line
+   * When the reading passed the release, which was checked on every channel that is not frozen
+     and passed on each it is for, and it is no move, and no other pull request, open or closed
+     and of any issue, proposes the domain, the third line
      `<!-- automatic-admission: <digest of the issue> <commit> <channels> -->` marks the pull
      request to be merged by itself, with the commit the bot made its branch point to, and the
      pull request and the result say so (see [Admission by itself](#admission-by-itself)). Such a
@@ -818,6 +830,12 @@ or a refusal that is no pre-release) passed on a channel that is tested, and:
 - for a version the reading held, the reading also passed the newest version;
 - for a repository that was not the admitted one, GitHub gives the admitted one again.
 
+The newest version can be for newer servers than the one of a channel. On that channel, the highest
+version that is for it counts in its place, when it was released after the newest version: its
+maintainer still looks after the older servers, so a failure of it is told. Without such a version
+nothing is expected there, as on a channel that is not tested, so a failure of an older version is
+settled.
+
 A pre-release that passes settles no failure of an ordinary version, and one that fails keeps
 none from being settled. A failure of a pre-release is settled in the same way by the newest
 version of any kind. An issue that tells failures of both kinds waits for both.
@@ -826,8 +844,9 @@ A light run tests no channel for a provider whose newest version it did not chec
 provider it settles only a hold the team cleared or blocked. A failure that is settled when it
 happens is not told. A hold is told only in the run that read the version, so a later run does not
 open a closed issue for it again. Once every failure an issue tells is settled, the pipeline
-comments what settled them (the newest version that passed, the versions the team accepted or
-blocked) and closes the issue as completed; a failure after that opens a new issue.
+comments what settled them (the newest version that passed, or the one that counts in its place on
+the channel of the failure, and the versions the team accepted or blocked) and closes the issue as
+completed; a failure after that opens a new issue.
 
 Advice of the reading is told the same way, once, with the key `advice <version>`, but is no
 failure: it settles nothing and keeps no issue open. A new issue tells it with the failures, and
