@@ -83,6 +83,10 @@ RULES = {
         "replace or wrap code of the Music Assistant server, or of a provider that ships with it, "
         "while it runs"
     ),
+    Rule.USES_INTERNALS: (
+        "use internal code of the Music Assistant server, or of a provider that ships with it, "
+        "which can change in any release"
+    ),
     Rule.LOADS_PROVIDERS: (
         "mainly exist to load other providers, or lists of sources, from outside the community "
         "catalog"

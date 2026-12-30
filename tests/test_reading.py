@@ -690,6 +690,18 @@ def test_patching_the_server_is_a_rule_of_its_own(tmp_path: Path) -> None:
     assert [found.rule for found in reading.findings] == [Rule.PATCHES_SERVER]
 
 
+def test_using_internal_code_is_a_rule_of_its_own(tmp_path: Path) -> None:
+    """The answer format and its check take a finding on the use of internal server code."""
+    finding = {**FINDING, "rule": "uses_internals"}
+
+    reading = _read(tmp_path, FakeClient(_message({**HOLD, "findings": [finding]})))
+
+    rules = ANSWER_SCHEMA["properties"]["findings"]["items"]["properties"]["rule"]["enum"]
+    assert "uses_internals" in rules
+    assert reading.reason is None
+    assert [found.rule for found in reading.findings] == [Rule.USES_INTERNALS]
+
+
 def test_a_hold(tmp_path: Path) -> None:
     """A hold of the model, with its findings, is the verdict."""
     reading = _read(tmp_path, FakeClient(_message(HOLD)))

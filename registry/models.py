@@ -300,6 +300,8 @@ class Rule(StrEnum):
     SHARED_LOAD = "shared_load"
     # replaces or wraps code of the server, or of a provider it ships, while it runs
     PATCHES_SERVER = "patches_server"
+    # uses private names of the server, or of a provider it ships
+    USES_INTERNALS = "uses_internals"
     # mainly exists to load providers or lists of sources from outside the catalog
     LOADS_PROVIDERS = "loads_providers"
     # text addressed to whoever or whatever reads the release
