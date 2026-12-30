@@ -73,7 +73,8 @@ says what code does is not proof that it does; read the code.
 - `bypasses_playback`: the audio of an item, got or handed out around the server's own playback. One
   sign is code that asks another provider for it directly: a call of its `get_stream_details` or
   `get_audio_stream`, or a request to the address in its stream details (`path`). A call on itself
-  or on `super()` asks no other provider. What a provider plays goes through the queue
+  or on `super()` asks no other provider, and a local file provider, which holds the user's own
+  files, may be asked. What a provider plays goes through the queue
   (`mass.player_queues.play_media`), and in the rare case that it needs the audio of an item itself,
   it gets it from that queue or from the stream controller (`mass.streams`), at playback speed after
   a short head start. Reading along with what plays is fine too, as an audio analysis provider
