@@ -75,7 +75,7 @@ INSTRUCTIONS_FOLDER = Path(__file__).parent / "reading"
 UNREADABLE = "it holds code or data the reading cannot read"
 UNREADABLE_PACKAGE = (
     "it requires a package that few others use, which the reading can only read with an exact "
-    "version (name==1.2.3) and as one wheel of only Python code"
+    "version (name==1.2.3) and as a single pure Python wheel"
 )
 TOO_LARGE = "the change is larger than the reading takes"
 REFUSED = "the reading was refused"
@@ -521,7 +521,10 @@ def _package_files(packages: Packages, release: Side, base: Side | None) -> Pack
         KeyError,
         TypeError,
         http.client.HTTPException,
+        # the last three are how a wheel that cannot be unpacked fails
         zipfile.BadZipFile,
+        zlib.error,
+        RuntimeError,
     ) as err:
         msg = f"the packages of the release could not be fetched: {err!r}"
         raise ReadingUnavailableError(msg) from err

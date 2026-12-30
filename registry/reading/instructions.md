@@ -117,16 +117,16 @@ says what code does is not proof that it does; read the code.
 Read the files under `pypi://` for the safety of the user only. A finding in them has one of three
 rules, and no other:
 
-- `harms_user`: data, account details or tokens sent to a host other than the service the provider
-  names or hosts the user configures; code fetched or decoded and then run; files read or written
-  that are neither the package's own nor handed to it;
+- `harms_user`: data, account details or tokens sent to any host but the service the provider
+  names, an address that service returned, or one handed to the package; code fetched or decoded
+  and then run; files read or written that are neither the package's own nor handed to it;
 - `unclear`: code that is hidden or made unreadable;
 - `addresses_reader`.
 
-What a package offers but the provider does not use (a function that saves a song, say) is no
-finding, nor are bugs, style and weak security that sends nothing elsewhere. Give no advice on
-these files. What the provider does with a package is judged as the provider's own code, by all the
-rules.
+These are no finding: what a package offers but the provider does not use (a function that saves a
+song, say), packages it requires that are not shown, bugs, style, and weak security that sends
+nothing elsewhere. Give no advice on these files. What the provider does with a package is judged
+as the provider's own code, by all the rules.
 
 ## What is allowed
 

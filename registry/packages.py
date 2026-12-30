@@ -41,7 +41,7 @@ class PackageFiles:
     # the content of each file, by pypi://<package>/<path in the wheel>
     release: dict[str, bytes] = field(default_factory=dict)
     base: dict[str, bytes] = field(default_factory=dict)
-    # the requirements without an exact version, or not one wheel of only Python code
+    # the requirements without an exact version, or not a single pure Python wheel
     unreadable: list[str] = field(default_factory=list)
 
 
@@ -68,8 +68,8 @@ class Packages:
         :param base: The requirements of the version it is read against; empty without one.
         :raises OSError: A list of packages or a package could not be fetched.
         :raises http.client.HTTPException: A download broke off.
-        :raises ValueError, KeyError, TypeError, zipfile.BadZipFile: What was fetched cannot be
-            read.
+        :raises ValueError, KeyError, TypeError: An answer is not in the format of PyPI.
+        :raises zipfile.BadZipFile, zlib.error, RuntimeError: A wheel cannot be unpacked.
         """
         result = PackageFiles()
         before = dict(exact for requirement in base if (exact := _exact(requirement)))

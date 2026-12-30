@@ -107,10 +107,9 @@ accepted release. When it finds something, the release is held: the issue tells 
 and the release waits until a person of the Music Assistant team has read it. Until then, servers
 keep the release they have. If a finding is wrong, say so in the issue.
 
-The reading takes your provider folder, and of the packages in its requirements only those few
-others use, such as one of your own: just for the safety of users, and only what changed. Give such
-a package an exact version (`my-package==1.2.3`) and publish it as one wheel of only Python code;
-otherwise the release is held until a person has read it.
+It reads your provider folder. Of the packages in its requirements it reads only those few others
+use, such as one of your own, and only for the safety of users. Give such a package an exact version
+(`my-package==1.2.3`) and publish it as a single pure Python wheel; otherwise the release is held.
 
 The reading may also advise you on code that holds the event loop of the server, which makes
 playback stutter on every player. Advice never holds a release; you get it once, in the pull

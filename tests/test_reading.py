@@ -1414,7 +1414,7 @@ def test_a_package_the_reading_cannot_read_is_held_without_a_request(
     )
     assert describe_hold(reading) == (
         "could not judge it, because it requires a package that few others use, which the reading "
-        "can only read with an exact version (name==1.2.3) and as one wheel of only Python code: "
+        "can only read with an exact version (name==1.2.3) and as a single pure Python wheel: "
         "` own-package>=1.0 `, ` own-package==3.0 `."
     )
 
@@ -1445,9 +1445,24 @@ def test_a_package_that_cannot_be_fetched_leaves_the_release_pending(
         _read(tmp_path, FakeClient(), _requiring(RELEASE, "own-package==1.0"), pypi=pypi)
 
 
-def test_a_wheel_that_broke_off_leaves_the_release_pending(tmp_path: Path, pypi: FakePyPI) -> None:
-    """A download that is not whole says nothing about the release."""
-    pypi.answers[pypi.release("1.0", CODE)] = (200, b"PK")
+@pytest.mark.parametrize(
+    ("whole", "broken"),
+    [
+        (b"PK\x05\x06", b"PK"),
+        (zlib.compress(b"LIMIT = 1\n", wbits=-15), b"\xff" * 12),
+        # the versions, the flags and the compression in the entry of a file
+        (b"\x14\x03\x14\x00\x00\x00\x08\x00", b"\x14\x03\x14\x00\x01\x00\x08\x00"),
+    ],
+    ids=["no end", "corrupt", "encrypted"],
+)
+def test_a_wheel_that_cannot_be_unpacked_leaves_the_release_pending(
+    tmp_path: Path, pypi: FakePyPI, whole: bytes, broken: bytes
+) -> None:
+    """Such a wheel is no reason to stop the readings of the other providers."""
+    url = pypi.release("1.0", CODE)
+    wheel = pypi.answers[url][1]
+    assert whole in wheel
+    pypi.answers[url] = (200, wheel.replace(whole, broken))
 
     with pytest.raises(ReadingUnavailableError, match=r"^the packages of the release could not be"):
         _read(tmp_path, FakeClient(), _requiring(RELEASE, "own-package==1.0"), pypi=pypi)

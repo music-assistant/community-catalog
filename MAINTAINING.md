@@ -503,10 +503,10 @@ of a submission (see [Admission](#admission)); `read-archive` runs it by hand.
   time, the change when its version differs from the one in the base, nothing when it is the same.
   The model judges them for the safety of users only: data sent elsewhere, code fetched and run,
   files that are not its own, and hidden code. The code holds a release that requires such a package
-  without an exact version (`name==1.2.3`), or one that is not a single wheel of only Python code
-  of at most 100 MB. A list or a package that cannot be fetched leaves the release for another
-  night. PyPI takes another wheel for a version until 14 days after its release, which the reading
-  does not see.
+  without an exact version (`name==1.2.3`), or one that is not a single pure Python wheel of at
+  most 100 MB. A list or a package that cannot be fetched or unpacked leaves the release for
+  another night. PyPI takes another wheel for a version until 14 days after its release, which the
+  reading does not see.
 - The model has no tools and gets no credentials. Its answer is a fixed JSON shape: a verdict,
   findings, advice and a summary. The code takes it as it is meant: findings make a hold whatever
   the verdict says, a hold without a finding is held for that reason, advice changes no verdict,
