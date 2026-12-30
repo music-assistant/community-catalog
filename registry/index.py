@@ -161,6 +161,7 @@ def _index_version(version: VersionFile) -> IndexVersion:
         content_hash=version.content_hash,
         requirements=version.requirements,
         released=version.released,
+        prerelease=version.prerelease,
     )
 
 

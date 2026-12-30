@@ -211,12 +211,14 @@ def test_a_pre_release_changes_nothing_for_everyone(files: Files) -> None:
     provider = _index(files)["providers"][DOMAIN]
 
     assert (provider.pop("prerelease"), provider.pop("prerelease_notes")) == ("1.1.0", "To test")
-    assert set(provider["versions"].pop("1.1.0")) == SERVER_VERSION_FIELDS
+    version = provider["versions"].pop("1.1.0")
+    assert version.pop("prerelease") is True
+    assert set(version) == SERVER_VERSION_FIELDS
     assert provider == before
 
 
 def test_a_pre_release_counts_only_above_latest(files: Files) -> None:
-    """A newer ordinary version wins; the pre-release stays listed where it is installed."""
+    """A newer ordinary version wins; the pre-release stays listed as one where it is installed."""
     files.provider()
     files.version(
         "1.1.0", channels={"nightly": True, "beta": True}, reading=PASSED, prerelease=True
@@ -227,7 +229,10 @@ def test_a_pre_release_counts_only_above_latest(files: Files) -> None:
     beta = _index(files, "beta")["providers"][DOMAIN]
 
     assert (nightly["latest"], "prerelease" in nightly) == ("1.2.0", False)
-    assert set(nightly["versions"]) == {"1.1.0", "1.2.0"}
+    assert {version: v.get("prerelease") for version, v in nightly["versions"].items()} == {
+        "1.1.0": True,
+        "1.2.0": None,
+    }
     assert (beta["latest"], beta["prerelease"], beta["prerelease_notes"]) == (None, "1.1.0", None)
 
 

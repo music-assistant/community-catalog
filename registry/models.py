@@ -555,6 +555,13 @@ class IndexVersion(DataClassDictMixin):
     content_hash: str
     requirements: list[str]
     released: str
+    prerelease: bool = False
+
+    def __post_serialize__(self, d: dict[Any, Any]) -> dict[Any, Any]:
+        """Leave out the mark of a pre-release for any other version."""
+        if not d.get("prerelease"):
+            d.pop("prerelease", None)
+        return d
 
 
 @dataclass

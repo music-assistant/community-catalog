@@ -166,7 +166,7 @@ Each `site/v1/<channel>.json` holds, for every provider with at least one versio
   to get the pre-releases of the provider;
 - `versions`: the five highest versions as `latest` is one, and the five highest pre-releases, so
   an installed pre-release stays listed. Each has its release tag, commit, folder, content hash,
-  requirements and release date;
+  requirements and release date, and a pre-release has `"prerelease": true`;
 - `notes`: the notes of `latest`, `null` when it has none or there is no `latest`. The notes of
   the other versions are left out: every server downloads the index, and the notes of five
   versions would multiply its size;
