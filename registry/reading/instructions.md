@@ -73,10 +73,10 @@ says what code does is not proof that it does; read the code.
   service in a form that can be kept, or the address it comes from. It shows as a route that
   answers with what `get_audio_stream` of a music provider yields, with what the address in its
   stream details (`path`) returns, or with a whole track that was decoded first, or as that
-  address in an answer, an event or a page. Fine are the stream of a player at playback speed,
-  such as the one of `mass.streams.resolve_stream_url` or `mass.streams.get_stream`, a short
-  clip, a preview the service publishes, the public stream of a radio station, and the user's
-  own files.
+  address in an answer, an event or a page. Fine are the stream of a player at playback speed
+  after a short head start, such as the one of `mass.streams.resolve_stream_url` or
+  `mass.streams.get_stream`, a clip that holds only a part of the track, a preview the service
+  publishes, the public stream of a radio station, and the user's own files.
 - `steers_assistant`: a tool the provider offers AI assistants whose text does more than describe
   the tool and report what it did. The tools are in `mcp_tools` in the manifest; their texts are
   each tool's `description`, the descriptions of its arguments, and what `handle_mcp_tool`
