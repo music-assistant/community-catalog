@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-30T13:49:59Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-30T13:50:13Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-30T13:50:06Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-30T13:50:12Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "04e17b925cadf3a9e2eedd1cb49bc1409e804adb",
+  "content_hash": "1b9ab79e6b5b3e163e8ba61c724e53c79100de7f84ef85dd9a42ba5d504d3a75",
+  "folder": "multichannel_audio",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@iVolt1"
+    ],
+    "description": "Play 5.1/7.1 surround audio through a multichannel PulseAudio sink (e.g. Creative X-Fi, HD Audio surround cards), or with each channel pair on its own AirPlay receiver, sent with Music Assistant's own AirPlay sender.",
+    "documentation": "https://github.com/iVolt1/ma-multichannel-audio#readme",
+    "domain": "multichannel_audio",
+    "multi_instance": true,
+    "name": "Multichannel Audio Out",
+    "requirements": [
+      "numpy>=2.3"
+    ],
+    "stage": "experimental",
+    "type": "player"
+  },
+  "notes": "### New\n- **PulseAudio buffer (ms)**: a new advanced setting for the PulseAudio output. It defaults to 300 ms (the old fixed value) and goes up to 5000 ms. Raise it if playback drops out while the host is busy or over a network sink such as a PulseAudio tunnel (#14). Existing setups keep 300 ms.\n\n### Changed\n- The progress bar starts once the PulseAudio buffer is full, which is when PulseAudio starts playing, so it stays in line with the audio at any buffer size.\n- A pause reports the position where the audio actually stops. With a larger buffer, a pause or volume change is heard that much later, and a resume refills the buffer first.\n- A stop or skip at the end of a track ends playback at once, instead of waiting for PulseAudio to play out its buffer.\n- A track shorter than the buffer still plays.\n- Chunk sizes grow with the buffer, from 10 ms up to 50 ms, so a busy host has less to keep up with.\n\nThanks to @tomaszi1 for the request and for testing it.\n\n**Full changelog**: https://github.com/iVolt1/ma-multichannel-audio/compare/v0.2.0...v0.2.1",
+  "reading": {
+    "base": "0.2.0",
+    "read": "2026-12-30T13:50:40Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-30T13:36:16Z",
+  "requirements": [
+    "numpy>=2.3"
+  ],
+  "tag": "v0.2.1",
+  "version": "0.2.1"
+}
