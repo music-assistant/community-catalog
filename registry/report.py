@@ -72,8 +72,8 @@ RULES = {
     ),
     Rule.KEEPS_MUSIC: "download or export music to keep it",
     Rule.BYPASSES_PLAYBACK: (
-        "go around the playback of Music Assistant for audio, such as asking another provider "
-        "for it directly, or handing out a track as a file"
+        "go around the playback of Music Assistant for audio, by asking another provider for it "
+        "directly, or by handing out a track as a file or by its address"
     ),
     Rule.HARMS_USER: (
         "harm the user, by sending their data elsewhere, by loading code while it runs, or by "
