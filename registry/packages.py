@@ -1,4 +1,4 @@
-"""The Python packages a provider requires that few others use, often one of its maintainer."""
+"""The Python packages a provider requires that few others use, often its maintainer's own."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from registry.content import MAX_FOLDER_SIZE
 from registry.github import USER_AGENT, urlopen
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Mapping, Sequence
 
     from registry.github import Transport
 
@@ -30,6 +30,8 @@ SERVER_URLS = tuple(
 )
 # the files of a version of a package
 RELEASE_URL = "https://pypi.org/pypi/{name}/{version}/json"
+# the most files the packages of a release may hold together
+MAX_FILES = 10_000
 
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 # a requirement with one exact version, with or without extras
@@ -75,7 +77,7 @@ class Packages:
         :raises ValueError, KeyError, TypeError: An answer is not in the format of PyPI, or a
             wheel cannot be unpacked.
         """
-        result, size = PackageFiles(), 0
+        result = PackageFiles()
         before = dict(exact for requirement in base if (exact := _exact(requirement)))
         for requirement in release:
             exact = _exact(requirement)
@@ -84,8 +86,7 @@ class Packages:
             if _name(requirement) in self._in_wide_use:
                 continue
             files = self._wheel(*exact) if exact else None
-            size += sum(map(len, files.values())) if files else 0
-            if exact is None or files is None or size > MAX_FOLDER_SIZE:
+            if exact is None or files is None or not _fits(result.release | files):
                 result.unreadable.append(requirement)
                 continue
             result.release.update(files)
@@ -156,6 +157,11 @@ class Packages:
             content = body.read(MAX_FOLDER_SIZE + 1)
             # only a read without a limit raises when the download broke off
             return content if len(content) > MAX_FOLDER_SIZE else content + body.read()
+
+
+def _fits(files: Mapping[str, bytes]) -> bool:
+    """Return whether the files of all packages of a release are within the limits."""
+    return len(files) <= MAX_FILES and sum(map(len, files.values())) <= MAX_FOLDER_SIZE
 
 
 def _unpack(wheel: bytes) -> dict[str, bytes] | None:

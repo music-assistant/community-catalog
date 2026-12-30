@@ -228,17 +228,29 @@ def test_a_package_that_is_too_large_is_unreadable(
     assert result == PackageFiles(unreadable=["own-package==3.0"])
 
 
+@pytest.mark.parametrize(
+    ("limit", "most", "files"),
+    [
+        ("MAX_FOLDER_SIZE", 10_000, {"code.py": b"\n" * 6000}),
+        ("MAX_FILES", 10, {f"{number}.py": b"" for number in range(6)}),
+    ],
+)
 def test_packages_that_are_too_large_together_are_unreadable(
-    pypi: FakePyPI, monkeypatch: pytest.MonkeyPatch
+    pypi: FakePyPI,
+    monkeypatch: pytest.MonkeyPatch,
+    limit: str,
+    most: int,
+    files: dict[str, bytes],
 ) -> None:
     """A release that requires many large packages does not take the memory of the run."""
-    monkeypatch.setattr(packages_module, "MAX_FOLDER_SIZE", 10_000)
+    monkeypatch.setattr(packages_module, limit, most)
     for name in ("first", "second"):
-        pypi.release("1.0", {f"{name}/code.py": b"\n" * 6000}, name=name)
+        pypi.release("1.0", files, name=name)
+    pypi.release("1.0", {"code.py": b"\n"}, name="third")
 
-    result = Packages(pypi).compare(["first==1.0", "second==1.0"], [])
+    result = Packages(pypi).compare(["first==1.0", "second==1.0", "third==1.0"], [])
 
-    assert list(result.release) == ["pypi://first/first/code.py"]
+    assert {path.split("/")[2] for path in result.release} == {"first", "third"}
     assert result.unreadable == ["second==1.0"]
 
 

@@ -28,8 +28,8 @@ The message holds one release, in sections that each open with a line of the for
   of a changed or removed one.
 
 A file whose path starts with `pypi://<package>/` is not in the provider folder: it is of a Python
-package in the requirements that few others use, often one of the maintainer, from its wheel on
-PyPI, its metadata included. A package in the requirements without files in the message is in wide
+package in the requirements that few others use, often one of the maintainer's own, from its wheel
+on PyPI, its metadata included. A package in the requirements without files in the message is in wide
 use, is used by the server itself, or is the same as in the base.
 
 Not shown are media and fonts whose content is of their format. Such a file is no finding by

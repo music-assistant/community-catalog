@@ -496,7 +496,7 @@ of a submission (see [Admission](#admission)); `read-archive` runs it by hand.
   that is cheap, its structure). Code that decodes, decompresses, unpickles, evaluates, executes
   or imports a file listed as not shown is a finding of the rule `unclear`.
 - Of the packages in the requirements, the reading reads those few others use, often one of the
-  maintainer (`registry/packages.py`). Left out are the 15,000 most downloaded packages of PyPI
+  maintainer's own (`registry/packages.py`). Left out are the 15,000 most downloaded of PyPI
   ([top-pypi-packages](https://hugovk.dev/top-pypi-packages/)), those in `requirements_all.txt` of
   the server on both `dev` and `stable`, whose version always wins, and what a package requires in
   turn. A package is shown as the files of its wheel on PyPI, named `pypi://<package>/<path>`: all
@@ -505,9 +505,9 @@ of a submission (see [Admission](#admission)); `read-archive` runs it by hand.
   fetched and run, files that are not its own, and hidden code, also in what the provider does not
   use. The code holds a release that requires such a package without an exact version
   (`name==1.2.3`) or that is not a single pure Python wheel, or whose packages hold more than 100 MB
-  together. A list or a package that cannot be fetched or unpacked leaves the release for another
-  night. PyPI takes another wheel for a version until 14 days after its release, which the reading
-  does not see.
+  or 10,000 files together. A list or a package that cannot be fetched or unpacked leaves the release
+  for another night. PyPI takes another wheel for a version until 14 days after its release, which
+  the reading does not see.
 - The model has no tools and gets no credentials. Its answer is a fixed JSON shape: a verdict,
   findings, advice and a summary. The code takes it as it is meant: findings make a hold whatever
   the verdict says, a hold without a finding is held for that reason, advice changes no verdict,
