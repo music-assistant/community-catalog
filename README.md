@@ -166,6 +166,11 @@ listed again, use the form
 [Report or change a provider](https://github.com/music-assistant/community-catalog/issues/new?template=report-provider.yml).
 A registry maintainer makes the change.
 
+**When the team withdraws or blocks it.** An issue on this repository mentions you, with the reason
+and what it means for your users, also when only one version is blocked. To have your provider
+listed again, publish a release that solves the problem, and say so in that issue or in the form
+[Report or change a provider](https://github.com/music-assistant/community-catalog/issues/new?template=report-provider.yml).
+
 **Handing it over.** To add a maintainer, add their GitHub handle to `codeowners` in the manifest
 and publish a release. To give the provider away, transfer the repository on GitHub and fill in
 the form [Report or change a provider](https://github.com/music-assistant/community-catalog/issues/new?template=report-provider.yml)
