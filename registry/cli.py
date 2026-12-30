@@ -53,6 +53,7 @@ from registry.models import (
     Verdict,
     VersionResult,
 )
+from registry.packages import Packages
 from registry.pipeline import (
     ADMISSION_READING,
     ADMISSION_REPORT,
@@ -254,7 +255,9 @@ def _read_archive(args: argparse.Namespace) -> int:
             unpack(args.archive, args.folder, release.folder)
             if base is not None:
                 unpack(args.base, args.folder, base.folder)
-            reading = read_release(anthropic.Anthropic(), release, base, admission=args.admission)
+            reading = read_release(
+                anthropic.Anthropic(), Packages(), release, base, admission=args.admission
+            )
         except (ReadingUnavailableError, ReadingRejectedError) as err:
             print(f"pending: {err}", file=sys.stderr)
             return 1
@@ -272,7 +275,7 @@ def _read(args: argparse.Namespace) -> None:
 
     client = _reading_client()
     try:
-        counts = read_versions(load_registry(args.root), client, args.work)
+        counts = read_versions(load_registry(args.root), client, Packages(), args.work)
     except ReadingConfigurationError as err:
         msg = f"the reading cannot run: {err}"
         raise CommandError(msg) from err
@@ -301,6 +304,7 @@ def _read_admission(args: argparse.Namespace) -> None:
             repository=args.repository,
             github=GitHub(_token()),
             client=_reading_client(),
+            packages=Packages(),
             work=args.work,
         )
     except (

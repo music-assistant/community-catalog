@@ -27,6 +27,7 @@ from registry.models import (
     Rule,
     Verdict,
 )
+from registry.packages import RELEASE_URL, Packages
 from registry.reading import (
     ADMISSION_SCHEMA,
     ANSWER_SCHEMA,
@@ -47,6 +48,7 @@ from registry.reading import (
     REFUSED,
     TOO_LARGE,
     UNREADABLE,
+    UNREADABLE_PACKAGE,
     ReadingConfigurationError,
     ReadingRejectedError,
     ReadingUnavailableError,
@@ -59,7 +61,9 @@ from registry.reading import (
     read_release,
     system_prompt,
 )
+from registry.report import describe_hold
 from tests.conftest import DOMAIN, build_archive, manifest
+from tests.test_packages import CHANGED, CODE, FakePyPI
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -380,10 +384,13 @@ def _read(
     usage: TokenUsage | None = None,
     *,
     admission: bool = False,
+    pypi: FakePyPI | None = None,
 ) -> Reading:
     """Read a release against a base with a client, the fake one or one with a fake API."""
     return read_release(
         cast("anthropic.Anthropic", client),
+        # the package the samples require is in wide use there
+        Packages(pypi or FakePyPI()),
         Side(_folder(tmp_path, "release", release), "1.1.0", "https://github.com/a/b/commit/2"),
         Side(_folder(tmp_path, "base", base), "1.0.0", "https://github.com/a/b/commit/1")
         if base is not None
@@ -391,6 +398,26 @@ def _read(
         usage,
         admission=admission,
     )
+
+
+def _requiring(files: dict[str, bytes], *requirements: str) -> dict[str, bytes]:
+    """Return the files of a provider with these requirements in its manifest."""
+    return {**files, "manifest.json": json.dumps(manifest(requirements=requirements)).encode()}
+
+
+@pytest.fixture
+def pypi() -> FakePyPI:
+    """Return a PyPI with two versions of a package that few others use."""
+    fake = FakePyPI()
+    fake.release("1.0", CODE)
+    fake.release("2.0", CHANGED)
+    return fake
+
+
+@pytest.fixture(autouse=True)
+def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Give the commands a PyPI on which the package the samples require is in wide use."""
+    monkeypatch.setattr("registry.cli.Packages", lambda: Packages(FakePyPI()))
 
 
 def _admit(tmp_path: Path, answer: dict[str, Any]) -> Reading:
@@ -1322,6 +1349,108 @@ def test_a_removed_file_that_declares_another_encoding_is_no_hold(tmp_path: Path
     )
 
     assert not any(change.unreadable for change in changes)
+
+
+def test_a_package_few_others_use_is_shown_and_cited(tmp_path: Path, pypi: FakePyPI) -> None:
+    """The files of such a package are listed and shown with their paths, and may be cited."""
+    path = "pypi://own-package/own_package/__init__.py"
+    finding = {**FINDING, "file": path, "line": 1}
+    client = FakeClient(_message({**HOLD, "findings": [finding]}))
+
+    reading = _read(tmp_path, client, _requiring(RELEASE, "own-package==1.0"), None, pypi=pypi)
+
+    assert reading.findings == [ReadingFinding(Rule.HARMS_USER, path, 1, FINDING["explanation"])]
+    message = client.requests[0]["messages"][0]["content"]
+    assert f'file "{path}": numbered lines>>>\n     1\tLIMIT = 1\n' in message
+    metadata = "pypi://own-package/own_package-1.0.dist-info/METADATA"
+    assert f'{{"file": "{metadata}", "status": "added"' in message
+
+
+@pytest.mark.parametrize(
+    ("before", "changes"),
+    [
+        (
+            "own-package==1.0",
+            {
+                "own_package/__init__.py": Status.CHANGED,
+                "own_package-1.0.dist-info/METADATA": Status.REMOVED,
+                "own_package-2.0.dist-info/METADATA": Status.ADDED,
+            },
+        ),
+        ("own-package==2.0", {}),
+    ],
+    ids=["another version", "the same version"],
+)
+def test_the_change_of_a_package_is_shown(
+    tmp_path: Path, pypi: FakePyPI, before: str, changes: dict[str, Status]
+) -> None:
+    """Against a base with the package, its change is shown, and nothing when it is the same."""
+    client = FakeClient(_message(PASS))
+    release = _requiring(RELEASE, "own-package==2.0")
+
+    _read(tmp_path, client, release, _requiring(BASE, before), pypi=pypi)
+
+    message = client.requests[0]["messages"][0]["content"]
+    row = r'^\{"file": "pypi://own-package/(.+?)", "status": "(.+?)"'
+    assert dict(re.findall(row, message, re.MULTILINE)) == changes
+    assert ("\n-LIMIT = 1\n+LIMIT = 2\n" in message) == bool(changes)
+
+
+def test_a_package_the_reading_cannot_read_is_held_without_a_request(
+    tmp_path: Path, pypi: FakePyPI
+) -> None:
+    """The hold names each requirement, and says what a maintainer can do about it."""
+    release = _requiring(RELEASE, "some-package==2.0", "own-package>=1.0", "own-package==3.0")
+
+    reading = _read(tmp_path, FakeClient(), release, pypi=pypi)
+
+    assert reading == Reading(
+        Verdict.HOLD,
+        reason=UNREADABLE_PACKAGE,
+        findings=[
+            ReadingFinding(Rule.UNCLEAR, requirement, None, UNREADABLE_PACKAGE)
+            for requirement in ("own-package>=1.0", "own-package==3.0")
+        ],
+    )
+    assert describe_hold(reading) == (
+        "could not judge it, because it requires a package that few others use, which the reading "
+        "can only read with an exact version (name==1.2.3) and as one wheel of only Python code: "
+        "` own-package>=1.0 `, ` own-package==3.0 `."
+    )
+
+
+def test_binary_code_in_a_package_is_held_without_a_request(tmp_path: Path) -> None:
+    """The files of a package count as those of the provider."""
+    pypi = FakePyPI()
+    pypi.release("1.0", {**CODE, "own_package/native.so": b"\x7fELF"})
+
+    reading = _read(tmp_path, FakeClient(), _requiring(RELEASE, "own-package==1.0"), pypi=pypi)
+
+    assert reading.reason == UNREADABLE
+    assert [f.file for f in reading.findings] == ["pypi://own-package/own_package/native.so"]
+
+
+@pytest.mark.parametrize(
+    ("status", "content"),
+    [(503, b""), (200, b"no JSON"), (200, b"{}"), (200, b"[]")],
+    ids=["status", "no-json", "no-files", "another-shape"],
+)
+def test_a_package_that_cannot_be_fetched_leaves_the_release_pending(
+    tmp_path: Path, pypi: FakePyPI, status: int, content: bytes
+) -> None:
+    """A failure of PyPI says nothing about the release."""
+    pypi.answers[RELEASE_URL.format(name="own-package", version="1.0")] = (status, content)
+
+    with pytest.raises(ReadingUnavailableError, match=r"^the packages of the release could not be"):
+        _read(tmp_path, FakeClient(), _requiring(RELEASE, "own-package==1.0"), pypi=pypi)
+
+
+def test_a_wheel_that_broke_off_leaves_the_release_pending(tmp_path: Path, pypi: FakePyPI) -> None:
+    """A download that is not whole says nothing about the release."""
+    pypi.answers[pypi.release("1.0", CODE)] = (200, b"PK")
+
+    with pytest.raises(ReadingUnavailableError, match=r"^the packages of the release could not be"):
+        _read(tmp_path, FakeClient(), _requiring(RELEASE, "own-package==1.0"), pypi=pypi)
 
 
 def test_the_request_of_the_night_does_not_change(tmp_path: Path) -> None:

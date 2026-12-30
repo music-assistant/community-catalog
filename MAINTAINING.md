@@ -494,9 +494,19 @@ of a submission (see [Admission](#admission)); `read-archive` runs it by hand.
   lines as Python counts them. Media and fonts are listed but not shown; a media or font file
   counts as one only when its content is of the format its name says (its first bytes and, where
   that is cheap, its structure). Code that decodes, decompresses, unpickles, evaluates, executes
-  or imports a file listed as not shown is a finding of the rule `unclear`. The reading reads the
-  provider folder, not the packages in its requirements, whose names and versions are in the
-  header.
+  or imports a file listed as not shown is a finding of the rule `unclear`.
+- Of the packages in the requirements, the reading reads those few others use, often one of the
+  maintainer (`registry/packages.py`). Left out are the 15,000 most downloaded packages of PyPI
+  ([top-pypi-packages](https://hugovk.dev/top-pypi-packages/)), those in `requirements_all.txt` of
+  the server on `dev`, whose version always wins, and what a package requires in turn. A package is
+  shown as the files of its wheel on PyPI, named `pypi://<package>/<path>`: all of them the first
+  time, the change when its version differs from the one in the base, nothing when it is the same.
+  The model judges them for the safety of users only: data sent elsewhere, code fetched and run,
+  files that are not its own, and hidden code. The code holds a release that requires such a package
+  without an exact version (`name==1.2.3`), or one that is not a single wheel of only Python code
+  of at most 100 MB. A list or a package that cannot be fetched leaves the release for another
+  night. PyPI takes another wheel for a version until 14 days after its release, which the reading
+  does not see.
 - The model has no tools and gets no credentials. Its answer is a fixed JSON shape: a verdict,
   findings, advice and a summary. The code takes it as it is meant: findings make a hold whatever
   the verdict says, a hold without a finding is held for that reason, advice changes no verdict,
@@ -549,8 +559,8 @@ and the read step reads them only when they hold the content of their version fi
 The verdict goes into the version file, and what the reading found, its advice too, into
 `readings.json`, which the report gets as an artifact; the log shows counts, the input and output
 tokens of each reading and of the run, and a warning with the reason for each version left for
-another night, which `readings.json` lists too. A version the
-API could not read for now, or whose answer was not in the answer format (the warning names the
+another night, which `readings.json` lists too. A version the API could not read for now, whose
+packages could not be fetched, or whose answer was not in the answer format (the warning names the
 check that failed, without the answer), is read on another night. So is a version whose request
 the API refused with 400, and the later versions of its provider in that run; a 400 for three
 providers in one run says the request of the reading is wrong, and stops it as a fault of the

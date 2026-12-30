@@ -12,6 +12,7 @@ import contextlib
 import difflib
 import functools
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -19,6 +20,7 @@ import re
 import secrets
 import stat
 import tokenize
+import zipfile
 import zlib
 from dataclasses import dataclass
 from enum import StrEnum
@@ -48,6 +50,7 @@ if TYPE_CHECKING:
     from anthropic.types.message_create_params import MessageCreateParamsBase
 
     from registry.github import GitHub
+    from registry.packages import PackageFiles, Packages
 
 MODEL: Final = "claude-opus-5-6"
 EFFORT: Final = "high"
@@ -70,6 +73,10 @@ INSTRUCTIONS_FOLDER = Path(__file__).parent / "reading"
 
 # the reasons of a hold the code decides, which hold no detail of the release
 UNREADABLE = "it holds code or data the reading cannot read"
+UNREADABLE_PACKAGE = (
+    "it requires a package that few others use, which the reading can only read with an exact "
+    "version (name==1.2.3) and as one wheel of only Python code"
+)
 TOO_LARGE = "the change is larger than the reading takes"
 REFUSED = "the reading was refused"
 CUT_OFF = "the answer of the reading was cut off"
@@ -249,6 +256,7 @@ ADMISSION_SCHEMA: dict[str, Any] = {
 
 def read_release(
     client: anthropic.Anthropic,
+    packages: Packages,
     release: Side,
     base: Side | None,
     usage: TokenUsage | None = None,
@@ -258,19 +266,21 @@ def read_release(
     """
     Read a release against the rules of the community catalog.
 
-    The release is read in full without a base, otherwise as its change since the base. A
-    release with code or data the reading cannot read, or a request larger than MAX_REQUEST
-    bytes or MAX_INPUT_TOKENS tokens, is held without asking the model. An answer that was cut
-    off is asked for once more before the release is held.
+    The release is read in full without a base, otherwise as its change since the base, and so
+    are the packages it requires that few others use. A release with code, data or such a package
+    the reading cannot read, or a request larger than MAX_REQUEST bytes or MAX_INPUT_TOKENS
+    tokens, is held without asking the model. An answer that was cut off is asked for once more
+    before the release is held.
 
     :param client: The client of the Claude API.
+    :param packages: Gives the packages it requires that few others use.
     :param release: The release.
     :param base: The accepted version it is read against; None for a full read.
     :param usage: Where the tokens of the requests are added up; None to not count them.
     :param admission: Also describe the release in the profile of the reading, for the person
         who decides its admission; a release the code holds has none.
-    :raises ReadingUnavailableError: The API could not be used for now, or its answer is not in
-        the answer format; the release is read again later.
+    :raises ReadingUnavailableError: The API could not be used for now, its answer is not in the
+        answer format, or the packages could not be fetched; the release is read again later.
     :raises ReadingRejectedError: The API refused the request as not valid; the release is read
         again later.
     :raises ReadingConfigurationError: The credentials could not be exchanged, or the API refused
@@ -278,14 +288,16 @@ def read_release(
     :raises ValueError: A provider folder holds no valid manifest.
     :raises OSError: A provider folder cannot be read.
     """
-    changes = compare_folders(release.folder, base.folder if base else None)
-    if unreadable := [change for change in changes if change.unreadable]:
+    required = _package_files(packages, release, base)
+    changes = compare_folders(release.folder, base.folder if base else None, required)
+    reason, unreadable = UNREADABLE, [change.path for change in changes if change.unreadable]
+    if required.unreadable:
+        reason, unreadable = UNREADABLE_PACKAGE, required.unreadable
+    if unreadable:
         return Reading(
             Verdict.HOLD,
-            reason=UNREADABLE,
-            findings=[
-                ReadingFinding(Rule.UNCLEAR, change.path, None, UNREADABLE) for change in unreadable
-            ],
+            reason=reason,
+            findings=[ReadingFinding(Rule.UNCLEAR, name, None, reason) for name in unreadable],
         )
     if any(change.too_large for change in changes):
         return Reading(Verdict.HOLD, reason=TOO_LARGE)
@@ -317,19 +329,26 @@ def read_release(
     return _verdict(response, changes, admission=admission)
 
 
-def compare_folders(release: Path, base: Path | None) -> list[FileChange]:
+def compare_folders(
+    release: Path, base: Path | None, packages: PackageFiles | None = None
+) -> list[FileChange]:
     """
-    Return the files that differ between two provider folders, sorted by path.
+    Return the files that differ between two provider folders and their packages, sorted by path.
 
     Text is shown until it reaches MAX_REQUEST; the text after that is marked too large and
     not built.
 
     :param release: The provider folder of the release.
     :param base: The provider folder it is compared with; None to take every file as added.
+    :param packages: The files of the packages of both, None without any.
     :raises OSError: A folder cannot be read.
     """
     after = _files(release)
     before = _files(base) if base else {}
+    if packages is not None:
+        # no file of a provider can take such a path: a path in its folder never holds "//"
+        after |= packages.release
+        before |= packages.base
     changes = []
     budget = MAX_REQUEST
     for path in sorted(after.keys() | before.keys(), key=str.encode):
@@ -477,6 +496,35 @@ def federated_client(
         http_client=http_client,
     )
     return anthropic.Anthropic(credentials=credentials, http_client=http_client)
+
+
+def _package_files(packages: Packages, release: Side, base: Side | None) -> PackageFiles:
+    """
+    Return the files of the packages the reading compares, from the requirements in the manifests.
+
+    :param packages: Gives the packages.
+    :param release: The release.
+    :param base: The version it is read against; None for a full read.
+    :raises ReadingUnavailableError: The packages could not be fetched.
+    :raises ValueError: A provider folder holds no valid manifest.
+    :raises OSError: A provider folder cannot be read.
+    """
+    required, before = (
+        (read_folder(side.folder).manifest.get("requirements") or []) if side else []
+        for side in (release, base)
+    )
+    try:
+        return packages.compare(required, before)
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        http.client.HTTPException,
+        zipfile.BadZipFile,
+    ) as err:
+        msg = f"the packages of the release could not be fetched: {err!r}"
+        raise ReadingUnavailableError(msg) from err
 
 
 def _count_tokens(client: anthropic.Anthropic, request: MessageCreateParamsBase) -> int:

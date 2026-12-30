@@ -29,6 +29,7 @@ from registry.models import (
     Verdict,
     VersionReading,
 )
+from registry.packages import RELEASE_URL, Packages
 from registry.pipeline import (
     ADMISSION_READING,
     MAX_READINGS_PER_RUN,
@@ -41,6 +42,7 @@ from registry.read import MAX_REJECTED
 from registry.reading import ADMISSION_SCHEMA
 from registry.registry import load_registry
 from tests.conftest import COMMIT, DOMAIN, FakeGitHub, provider_archive, provider_file
+from tests.test_packages import CODE, NAME, FakePyPI
 from tests.test_reading import (
     ADVICE,
     PASS,
@@ -53,7 +55,7 @@ from tests.test_reading import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Mapping, Sequence
 
     from anthropic.types import Message
 
@@ -121,19 +123,21 @@ def _version(
     version: str,
     released: str = "2026-11-01T12:00:00Z",
     domain: str = DOMAIN,
+    requirements: Sequence[str] = (),
     **changes: Any,
 ) -> None:
     """Write a version of a provider, the sample one by default, and its archive into the work."""
     archive = archive_path(files.root / "work", domain, version)
     archive.parent.mkdir(parents=True, exist_ok=True)
-    archive.write_bytes(provider_archive(domain, code=f"VERSION = {version!r}\n".encode()))
+    code = f"VERSION = {version!r}\n".encode()
+    archive.write_bytes(provider_archive(domain, code, requirements=list(requirements)))
     content = read_archive(archive, f"providers/{domain}")
     files.version(
         version,
         domain=domain,
         content_hash=content.content_hash,
         manifest=content.manifest,
-        requirements=[],
+        requirements=list(requirements),
         released=released,
         **changes,
     )
@@ -487,6 +491,32 @@ def test_a_version_without_its_archives_waits(
         ("1.2.0", "the archive of 1.0.0 is not in the work folder"),
         ("1.3.0", "the archive of 1.3.0 does not hold the content of its version file"),
     ]
+
+
+def test_a_version_whose_package_cannot_be_fetched_waits(
+    files: Files, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Its reading is left for another night, and the others are read all the same."""
+    files.provider()
+    _version(files, "1.0.0", "2026-11-01T12:00:00Z", requirements=[f"{NAME}==1.0"])
+    _version(files, "1.1.0", "2026-11-02T12:00:00Z", requirements=[f"{NAME}==2.0"])
+    _version(files, "1.2.0", "2026-11-03T12:00:00Z")
+    pypi = FakePyPI()
+    pypi.release("1.0", CODE)
+    url = RELEASE_URL.format(name=NAME, version="2.0")
+    pypi.answers[url] = (503, b"")
+    monkeypatch.setattr("registry.cli.Packages", lambda: Packages(pypi))
+    client = VersionClient({"1.0.0": _message(PASS), "1.2.0": _message(PASS)})
+
+    assert _read(files, monkeypatch, client) == 0
+
+    assert _readings(files) == {"1.0.0": "pass", "1.1.0": None, "1.2.0": "pass"}
+    [unread] = load_model(files.root / "work" / READINGS_FILE, ReadingResults).unread
+    assert unread.version == "1.1.0"
+    assert unread.reason == (
+        f"the packages of the release could not be fetched: OSError('{url} answered 503')"
+    )
+    assert "2 passed, 0 held, 1 left for another night; " in capsys.readouterr().out
 
 
 def test_read_needs_the_identity_token_and_the_ids(
