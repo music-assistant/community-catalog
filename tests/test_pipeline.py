@@ -775,6 +775,28 @@ def test_only_the_next_version_for_older_servers_settles_one_for_them(
     assert is_settled(_report(files), f"{kind} 1.0.1")
 
 
+@pytest.mark.parametrize("kind", ["hold", "refused", "check"])
+def test_a_channel_that_could_not_be_checked_settles_nothing_of_a_version_for_it(
+    files: Files, kind: str
+) -> None:
+    """The newest version, for newer servers, does not count there either then."""
+    files.provider()
+    before = "2026-10-01T12:00:00Z"
+    checks = {"nightly": PASSES, "beta": TOO_NEW}
+    files.version("2.0.0", checks=checks, released=before, reading=PASSED)
+    if kind == "refused":
+        _refuse(files, "1.0.1", "refused")
+    else:
+        held = {"verdict": "hold", "read": READ} if kind == "hold" else None
+        files.version("1.0.1", channels={"beta": kind == "hold"}, reading=held)
+    key = "check 1.0.1 beta" if kind == "check" else f"{kind} 1.0.1"
+
+    report = _report(files, ("beta", _unavailable("1.0.1")))
+
+    assert (report.newest.tested, report.newest.passed) == (["nightly"], ["nightly"])
+    assert not is_settled(report, key)
+
+
 def test_a_version_that_waits_for_its_servers_keeps_no_hold_for_older_ones_open(
     files: Files,
 ) -> None:

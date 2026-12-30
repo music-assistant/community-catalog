@@ -834,9 +834,9 @@ The newest version can be for newer servers than the one of a channel. On that c
 version that is for it counts in its place, when it was released after the newest version: its
 maintainer still looks after the older servers, so a failure of it is told. That version then
 settles the failed checks on that channel, and the holds and refusals of the versions up to it, in
-the same way, with its own checks and reading, and the newest version does not. Without such a
-version nothing is expected there, as on a channel that is not tested, so a failure of an older
-version is settled.
+the same way, with its own checks and reading, and the newest version does not, also when the
+checks of the channel could not run. Without such a version nothing is expected there, as on a
+channel that is not tested, so a failure of an older version is settled.
 
 A pre-release that passes settles no failure of an ordinary version, and one that fails keeps
 none from being settled. A failure of a pre-release is settled in the same way by the newest

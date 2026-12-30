@@ -507,9 +507,10 @@ class NewestVersion(StrictModel):
 
     # None when there is no such version
     version: str | None
-    # the channels tested in this run that it counts on
+    # the channels it counts on, also those whose checks could not run
     channels: list[str]
-    # the same channels, or none when a light run did not check it, and those of them it passed on
+    # those of them tested in this run, none when a light run did not check it, and those it
+    # passed on
     tested: list[str]
     passed: list[str]
     # whether the version passed the reading

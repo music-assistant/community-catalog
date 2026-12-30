@@ -149,11 +149,8 @@ def build_reports(
         for channel in build_channel_reports(registry, results)
         if channel.reason is not None
     }
-    tested = sorted(
-        channel
-        for channel, config in registry.channels.items()
-        if not config.frozen and channel not in unavailable
-    )
+    channels = sorted(name for name, config in registry.channels.items() if not config.frozen)
+    tested = [channel for channel in channels if channel not in unavailable]
     checked = {(entry.domain, entry.version) for entry in fetched.taken} if fetched.light else None
     checks: dict[tuple[str, str, str], CheckResult | VersionResult] = {
         (domain, version, channel): check
@@ -200,15 +197,16 @@ def build_reports(
                 version=None, channels=[], tested=[], passed=[], reading_passed=False
             )
         domain, outcomes = provider.file.domain, []
-        counted = _counted_versions(domain, versions, tested, checks)
-        for version, channels in sorted(counted.items(), key=lambda item: version_key(item[0])):
-            own_tested = channels if checked is None or (domain, version) in checked else []
+        counted = _counted_versions(domain, versions, channels, checks)
+        for version in sorted(counted, key=version_key):
+            was_checked = checked is None or (domain, version) in checked
+            own_tested = [name for name in counted[version] if was_checked and name in tested]
             # a refused release passed no channel, also when the pre-release it was did
             own_passed = [] if version in provider.refused else own_tested
             outcomes.append(
                 NewestVersion(
                     version=version,
-                    channels=channels,
+                    channels=counted[version],
                     tested=own_tested,
                     passed=[
                         channel
@@ -751,7 +749,7 @@ def _subject(provider: Provider) -> str:
 def _counted_versions(
     domain: str,
     versions: Mapping[str, VersionFile | RefusedRelease],
-    tested: Iterable[str],
+    channels: Iterable[str],
     checks: Mapping[tuple[str, str, str], CheckResult | VersionResult],
 ) -> dict[str, list[str]]:
     """
@@ -762,12 +760,12 @@ def _counted_versions(
 
     :param domain: The domain of the provider.
     :param versions: Its versions, with a version file or refused; at least one.
-    :param tested: The channels tested in this run.
+    :param channels: The channels that are not frozen, also those not tested in this run.
     :param checks: The result of each version, by domain, version and channel.
     """
     newest = max(versions, key=version_key)
     counted: dict[str, list[str]] = {newest: []}
-    for channel in tested:
+    for channel in channels:
         suited = [
             version
             for version in versions
