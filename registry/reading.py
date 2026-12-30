@@ -74,7 +74,8 @@ INSTRUCTIONS_FOLDER = Path(__file__).parent / "reading"
 UNREADABLE = "it holds code or data the reading cannot read"
 UNREADABLE_PACKAGE = (
     "it requires a package that few others use, which the reading can only read with an exact "
-    "version (name==1.2.3) and as a single pure Python wheel, together at most 100 MB"
+    "version (name==1.2.3) and as a single pure Python wheel, together at most 100 MB and 10,000 "
+    "files"
 )
 TOO_LARGE = "the change is larger than the reading takes"
 REFUSED = "the reading was refused"
