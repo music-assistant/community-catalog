@@ -431,6 +431,22 @@ def test_an_issue_mentions_at_most_ten(files: Files, github: FakeGitHub) -> None
     assert _mentions(issue["body"]) == ["someone", *(f"owner-{number}" for number in range(9))]
 
 
+def test_a_block_of_the_only_version_mentions_its_code_owners(
+    files: Files, github: FakeGitHub
+) -> None:
+    """Nothing is on offer any more, and the owner of a repository can be an organisation."""
+    files.provider()
+    owners = {**manifest(), "codeowners": ["@maker"]}
+    files.version(reading=PASSED, manifest=owners, requirements=[])
+    _commit(files)
+    files.provider(blocked_versions={"1.0.0": REASON})
+
+    assert _push(files) == 0
+
+    [issue] = _issues(github)
+    assert _mentions(issue["body"]) == ["someone", "maker"]
+
+
 def test_the_same_push_twice_opens_one_issue(files: Files, github: FakeGitHub) -> None:
     """A run that is started again for a push finds the issue the first one opened."""
     files.provider()

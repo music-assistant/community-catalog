@@ -8,7 +8,7 @@ is blocked, in an issue on the registry that mentions them.
 from __future__ import annotations
 
 import subprocess
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 from urllib.parse import quote
 
@@ -43,6 +43,8 @@ class Notice:
     """What the maintainers of a provider are to hear."""
 
     provider: Provider
+    # the GitHub handles of the maintainers
+    maintainers: list[str]
     # its new status, None when that did not change
     status: ProviderStatus | None
     # the versions that became blocked, the lowest first
@@ -82,7 +84,10 @@ def build_notices(registry: Registry, before: str) -> list[Notice]:
             WITHDRAWN_BY_MAINTAINER
         )
         if (status is not None or blocked) and not asked:
-            notices.append(Notice(provider, status, blocked))
+            # the code owners are those of the newest version on offer, which this push may block
+            offered = replace(file, blocked_versions=old.blocked_versions)
+            maintainers = replace(provider, file=offered).maintainers()
+            notices.append(Notice(provider, maintainers, status, blocked))
     return notices
 
 
@@ -100,7 +105,7 @@ def post_notice(notice: Notice, github: GitHub, repository: str) -> str | None:
     :param repository: The repository of the registry, as owner/name.
     :raises OSError: GitHub refused a request.
     """
-    provider, file = notice.provider, notice.provider.file
+    file = notice.provider.file
     issue = _open_issue(file.domain, github, repository)
     if notice.status in _TITLES:
         text = _status_text(file)
@@ -108,7 +113,7 @@ def post_notice(notice: Notice, github: GitHub, repository: str) -> str | None:
             github.add_comment(repository, issue, text)
             return f"#{issue}: {notice.status}"
         body = f"{_marker(file.domain)}\n{text}"
-        _, url = _create_issue(provider, _TITLES[notice.status], body, github, repository)
+        _, url = _create_issue(notice, _TITLES[notice.status], body, github, repository)
         return url
     blocked = _blocked_text(file, notice.blocked) if notice.blocked else ""
     if notice.status == ProviderStatus.LISTED and issue is not None:
@@ -137,7 +142,7 @@ def post_notice(notice: Notice, github: GitHub, repository: str) -> str | None:
         "it is closed at once."
     )
     title = "a version is blocked in the community catalog"
-    number, url = _create_issue(provider, title, body, github, repository)
+    number, url = _create_issue(notice, title, body, github, repository)
     github.close_issue(repository, number)
     return f"{url}: closed"
 
@@ -173,12 +178,12 @@ def _open_issue(domain: str, github: GitHub, repository: str) -> int | None:
 
 
 def _create_issue(
-    provider: Provider, title: str, body: str, github: GitHub, repository: str
+    notice: Notice, title: str, body: str, github: GitHub, repository: str
 ) -> tuple[int, str]:
     """Open an issue that mentions the maintainers of a provider; return its number and address."""
-    mentions = " ".join(f"@{handle}" for handle in provider.maintainers()[:MAX_MENTIONS])
+    mentions = " ".join(f"@{handle}" for handle in notice.maintainers[:MAX_MENTIONS])
     return github.create_issue(
-        repository, f"{subject(provider)}: {title}", f"{body}\n\n{mentions}\n", [LABEL]
+        repository, f"{subject(notice.provider)}: {title}", f"{body}\n\n{mentions}\n", [LABEL]
     )
 
 
