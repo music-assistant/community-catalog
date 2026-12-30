@@ -112,6 +112,27 @@ The reading may also advise you on code that holds the event loop of the server,
 playback stutter on every player. Advice never holds a release; you get it once, in the pull
 request of your admission or later in an issue on this repository.
 
+### Testing a version with a few users first
+
+Publish the release with "Set as a pre-release" ticked and an ordinary version number, such as
+`v1.3.0`, higher than your newest release. It is checked and read as any release, and then offered
+only to servers where an administrator switched on "Get pre-releases" for your provider in the
+Marketplace, from Music Assistant 2.12 on. Everyone else sees nothing of it.
+
+- **It is good:** untick "Set as a pre-release" on that same release, and in the same edit write
+  its text for everyone. Within the hour everyone is offered exactly that version, without a
+  second check or reading.
+- **It is not:** publish the next number, as a pre-release or as a release.
+
+Do not move the tag of a pre-release: a version is the commit that was checked and read. When the
+release has another commit than the pre-release had, it is refused, and you publish a new version.
+
+A pre-release that is refused, fails or is held gets an issue as a release does, which closes by
+itself once that version or a higher one passes. A pre-release that passes does not close the
+issue of a release. The catalog follows the most recently published pre-release, and only while
+its version is higher than your newest release. A submission needs a release that is no
+pre-release.
+
 ## Changing or leaving
 
 To move your provider to another repository, folder or tag prefix, to withdraw it, or to have it

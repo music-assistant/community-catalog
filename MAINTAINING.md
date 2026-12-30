@@ -32,8 +32,10 @@ The exact rules a provider and its releases meet; the checks name the one that f
   that does not pass is left out.
 - Once installed, a provider never writes into its own folder: the server replaces a folder that
   differs from the release.
-- A release is a published GitHub release, not a draft or pre-release, whose tag is the version,
+- A release is a published GitHub release, not a draft, whose tag is the version,
   `MAJOR.MINOR.PATCH` with or without `v`, after the tag prefix of the provider when it has one.
+  A pre-release is one as well, with the same version numbers, but only servers that get
+  pre-releases are offered it; a submission needs a release that is no pre-release.
 
 ## Layout
 
@@ -66,9 +68,9 @@ The bot writes it from the submission (see [Admission](#admission)): the ids fro
 domain from the manifest of the latest release. A key that has its default value is left out.
 Who decided on the admission, and when, is in the history of its pull request. The maintainers
 of a provider are the owner of its repository and the code owners in the manifest of its highest
-version that is offered (accepted, see [The index](#the-index), and passed on a channel); without
-such a version, the owner alone. The `music-assistant` organisation is never one: a provider it
-keeps for want of a maintainer names the people who made it.
+version that everyone is offered (accepted, see [The index](#the-index), passed on a channel and
+no pre-release); without such a version, the owner alone. The `music-assistant` organisation is
+never one: a provider it keeps for want of a maintainer names the people who made it.
 
 | Key | Rule |
 |---|---|
@@ -117,9 +119,10 @@ keeps for want of a maintainer names the people who made it.
 | `requirements` | The requirements of the manifest: at most 50 package names with version specifiers only, no URLs, markers or options, each one line of at most 100 printable characters. |
 | `icon_svg` | The provider's `icon.svg`, when it has one that passes the icon rules below. |
 | `released` | When the version was released. |
-| `notes` | The text of the GitHub release when the release pipeline took it, which the Marketplace shows with the update: at most 5000 characters, a longer text is cut. `null` when the release has no text. A later edit of the release on GitHub is not followed. |
+| `notes` | The text of the GitHub release when the release pipeline took it, which the Marketplace shows with the update: at most 5000 characters, a longer text is cut. `null` when the release has no text. A later edit of the release on GitHub is not followed, but the text is read again when a pre-release becomes an ordinary version. |
 | `checks` | The result per channel in `channels.json`: passed or not, when, and why not, in one line of at most 300 printable characters. |
 | `reading` | Absent until the version is read against the rules, by the release pipeline or, for the release a provider was admitted with, at its admission. `verdict` is `pass` or `hold` (waits for a person), `read` when. `base` is the lower version whose change was read, or `null` when the version was read in full; it has a version file. A pass accepts the version only while its base is accepted (see [The index](#the-index)). |
+| `prerelease` | `true` for a pre-release, which only servers that get pre-releases are offered. Absent for any other version. It goes away when the release on GitHub is no pre-release any more, and never comes back. |
 
 ### refused/\<version\>.json
 
@@ -134,8 +137,10 @@ keeps for want of a maintainer names the people who made it.
 }
 ```
 
-The reason holds at most 2000 characters. A version has a version file or a refused file, never
-both. Deleting a refused file makes the pipeline try the release again.
+The reason holds at most 2000 characters. `prerelease` is `true` when the release was a
+pre-release, and absent otherwise. A version has a version file or a refused file, never both, with
+one exception: a pre-release keeps its version file when the release it became is refused, because
+its commit is another one. Deleting a refused file makes the pipeline try the release again.
 
 All dates are UTC, as `2026-11-14T12:00:00Z`. A file with an unknown key, a missing required key
 or a value of another type is refused, as is a JSON object with a key that appears twice.
@@ -152,15 +157,22 @@ Each `site/v1/<channel>.json` holds, for every provider with at least one versio
 - its status, reason and reason link, repository, maintainers (see
   [provider.json](#providerjson), as handles without `@`), the date it entered the catalog, and
   its blocked versions;
-- `latest`: the highest accepted version that passed the checks for this channel. Versions are
-  compared as versions (`1.10.0` is above `1.9.0`), not as text and not by date;
-- `versions`: the five highest of those, each with its release tag, commit, folder, content
-  hash, requirements and release date;
+- `latest`: the highest accepted version that passed the checks for this channel and is no
+  pre-release. Versions are compared as versions (`1.10.0` is above `1.9.0`), not as text and not
+  by date;
+- `prerelease` and `prerelease_notes`: the highest accepted pre-release that passed the checks for
+  this channel, and its notes, `null` when it has none. Both are left out unless that version is
+  above `latest`, or there is no `latest`. A server offers it only where its administrator chose
+  to get the pre-releases of the provider;
+- `versions`: the five highest versions as `latest` is one, and the five highest pre-releases, so
+  an installed pre-release stays listed. Each has its release tag, commit, folder, content hash,
+  requirements and release date;
 - `notes`: the notes of `latest`, `null` when it has none or there is no `latest`. The notes of
   the other versions are left out: every server downloads the index, and the notes of five
   versions would multiply its size;
-- the manifest and icon of `latest`; when no version passed for this channel, those of the
-  highest accepted version, or of the highest version when none is accepted.
+- the manifest and icon of `latest`; without it, those of the highest accepted version, or of the
+  highest version when none is accepted. Those of a pre-release show only a provider that has no
+  other version.
 
 A version is accepted when it is not blocked, and a registry maintainer cleared it or the
 [reading](#the-reading-of-a-release) passed it: in full, or against a base that is accepted
@@ -237,7 +249,7 @@ The commands of the release pipeline, which the workflows run:
 
 | Command | What it does |
 |---|---|
-| `fetch` | Reads the releases of every provider that is not blocked and writes the version file of the newest new one, or its refused file. Downloads the archives the check step and the read step need into the work folder and writes `plan.json` (what to check on each channel) and `fetch.json` there. Needs `GITHUB_TOKEN`. |
+| `fetch` | Reads the releases of every provider that is not blocked and writes the version files of the newest release and the newest pre-release when they are new, or their refused files, and makes a pre-release that became a release an ordinary version. Downloads the archives the check step and the read step need into the work folder and writes `plan.json` (what to check on each channel) and `fetch.json` there. Needs `GITHUB_TOKEN`. |
 | `check --channel <channel> --domain <domain> --version <version> --stage install\|load --scratch <folder> --output <file>` | Runs inside the server image of the channel. One stage of the checks of one version (see below); writes the results file when the stage has a verdict, and changes nothing else. |
 | `check-folder <folder>` | Runs inside a server image. Checks one provider folder, for a provider's own CI. |
 | `apply-results <folder>` | Records the results the plan names in the version files and writes the index files. A check that could not run in the server image removes a failed result of its version on that channel. |
@@ -339,9 +351,12 @@ none takes the place of another that waits. Its jobs share only files:
    GraphQL request, with the ids of each repository and its owner. A provider whose repository
    has other ids than its `provider.json` is skipped and reported, and so is one whose
    repository GitHub could not answer for; the others are fetched all the same. It takes the
-   most recently published release whose tag names a version of the provider (drafts and
-   pre-releases are ignored), when that version has neither a version file nor a refused file.
-   So of several releases since the last run only the newest is taken. It reads the text of the
+   most recently published release whose tag names a version of the provider (drafts are
+   ignored, and pre-releases are taken apart), when that version has neither a version file nor a
+   refused file. So of several releases since the last run only the newest is taken. In the same
+   way it takes the most recently published pre-release whose version is higher than that
+   release. It makes a pre-release an ordinary version when its release is no pre-release any
+   more (see [Pre-releases](#pre-releases)). It reads the text of the
    release as its notes, streams the archive of the tagged commit to disk, at most 100 MiB, and
    runs `add-version` on it: what that refuses (also a larger archive, or a provider folder of
    more than 100 MiB) becomes a refused file with the reason, and the release is not tried again.
@@ -351,8 +366,9 @@ none takes the place of another that waits. Its jobs share only files:
    every version the check step needs,
    and writes the plan: per channel that is tested, the versions to check whose archive it has.
    Those are the versions without a result for the channel, the current `latest` of each provider
-   on the channel, and the three newest versions above it that are not blocked, so a version that
-   failed once (on a night the server image was broken, say) can pass again. A version that waits
+   on the channel, the pre-release it offers there, and the three newest of each kind above those
+   two that are not blocked, so a version that failed once (on a night the server image was broken,
+   say) can pass again. A version that waits
    for its reading or for a person is above `latest` too, and keeps a recent result that way.
 2. **Check** runs once per channel the plan checks a version on, inside the official server image
    of that channel. For each version of the plan, `scripts/check-channel.sh` runs two containers:
@@ -406,8 +422,8 @@ none takes the place of another that waits. Its jobs share only files:
 
 A run of the hourly schedule (at minute 47) is light. Its fetch step reads the releases of every
 provider as a full run does, but plans only the versions it took, on every channel that is tested,
-and downloads only their archives and those the read step needs. When it took or refused no
-release, it downloads and plans nothing, and the run ends there: nothing is checked, read,
+and downloads only their archives and those the read step needs. When it took, promoted or refused
+no release, it downloads and plans nothing, and the run ends there: nothing is checked, read,
 committed or reported. Otherwise apply and report run as in a full run:
 
 - apply records the results of the new versions; the results of the other versions stay as they
@@ -416,11 +432,28 @@ committed or reported. Otherwise apply and report run as in a full run:
 - the read step reads as in a full run, at most 25 of the versions that wait for their reading:
   the new versions, and also those an earlier run left for later;
 - the report tests no channel for a provider whose newest version the run did not check (a
-  backport it took is not the newest). Of such a provider it tells what the run refused or read,
-  and a repository that is not the admitted one, as a full run does, but settles only a hold the
-  team cleared or blocked (see
+  backport it took is not the newest, and a pre-release is so only for the failures of
+  pre-releases). Of such a provider it tells what the run refused or read, and a repository that is
+  not the admitted one, as a full run does, but settles only a hold the team cleared or blocked (see
   [Release issues](#release-issues)). The issues about channels and about versions that wait for
   their reading are kept up to date as in a full run.
+
+### Pre-releases
+
+A pre-release on GitHub is checked, read, cleared and blocked as any version; its version file has
+`"prerelease": true`, and the index offers it apart from `latest`. It counts only while it is the
+highest version that passed on the channel: a higher ordinary version always wins.
+
+When the release of such a version is no pre-release on GitHub any more, whenever it was published:
+
+- of the same commit, the version is promoted: fetch takes the mark off and reads the text of the
+  release again, because a maintainer rewrites it for everyone. The checks and the reading stay, so
+  nothing is checked or read again. A light run in which only this happened checks nothing, but
+  records and publishes it;
+- of another commit, it is refused, once, and its maintainers are told to publish a new version.
+  The pre-release stays as it was checked and read.
+
+A version everyone is offered never becomes a pre-release, whatever its release says later.
 
 ### Provider code runs without secrets
 
@@ -778,12 +811,16 @@ pipeline finds its issues by label, author and the first line, never by title.
 
 A version the reading held is settled once a registry maintainer cleared or blocked it. Any
 failure is also settled when the newest version of the provider (the highest with a version file
-or a refusal) passed on a channel that is tested, and:
+or a refusal that is no pre-release) passed on a channel that is tested, and:
 
 - for a failed check, also on the channel of the check, unless that channel is not tested in this
   run (no longer tested, or its checks could not run);
 - for a version the reading held, the reading also passed the newest version;
 - for a repository that was not the admitted one, GitHub gives the admitted one again.
+
+A pre-release that passes settles no failure of an ordinary version, and one that fails keeps
+none from being settled. A failure of a pre-release is settled in the same way by the newest
+version of any kind. An issue that tells failures of both kinds waits for both.
 
 A light run tests no channel for a provider whose newest version it did not check, so of such a
 provider it settles only a hold the team cleared or blocked. A failure that is settled when it
