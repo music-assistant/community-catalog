@@ -797,6 +797,23 @@ def test_a_channel_that_could_not_be_checked_settles_nothing_of_a_version_for_it
     assert not is_settled(report, key)
 
 
+def test_a_check_that_could_not_run_hides_no_version_for_newer_servers(files: Files) -> None:
+    """The other results of its channel still say which version counts there."""
+    files.provider()
+    files.version("2.0.0", channels={}, released="2026-10-01T12:00:00Z", reading=PASSED)
+    files.version("1.0.1", channels={"beta": True}, reading={"verdict": "hold", "read": READ})
+
+    report = _report(
+        files,
+        ("nightly", _result("2.0.0")),
+        ("beta", _too_new("2.0.0")),
+        ("beta", _unavailable("1.0.1")),
+    )
+
+    assert report.newest.passed == ["nightly"]
+    assert not is_settled(report, "hold 1.0.1")
+
+
 def test_a_version_that_waits_for_its_servers_keeps_no_hold_for_older_ones_open(
     files: Files,
 ) -> None:

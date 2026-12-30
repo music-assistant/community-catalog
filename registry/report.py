@@ -170,11 +170,12 @@ def build_reports(
             provider = registry.providers[refused.domain]
             failures.setdefault(refused.domain, []).append(_refusal(provider, refused.version))
     for file in results:
-        if file.channel not in tested:
-            continue
         for result in file.results:
+            if result.unavailable:
+                continue
             checks[result.domain, result.version, file.channel] = result
-            if not (result.passed or result.too_new) and result.domain in registry.providers:
+            failed = file.channel in tested and not (result.passed or result.too_new)
+            if failed and result.domain in registry.providers:
                 provider = registry.providers[result.domain]
                 failure = _check_failure(provider, file.channel, result)
                 failures.setdefault(result.domain, []).append(failure)
