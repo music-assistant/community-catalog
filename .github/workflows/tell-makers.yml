@@ -1,0 +1,46 @@
+name: Tell makers
+
+# Tells the maintainers of a provider, in an issue on this repository, that a merged change
+# withdrew, blocked or listed it again, or blocked a version of it. It compares the provider files
+# with those at the commit before the push, and runs nothing of a provider.
+
+on:
+  # the release pipeline never writes a provider.json, so only the merge of a pull request starts it
+  push:
+    branches: [main]
+    paths: ["providers/*/provider.json"]
+
+permissions: {}
+
+# one run at a time, in the order of the pushes: a run that waits is never replaced by a newer one,
+# so every push is told
+concurrency:
+  group: tell-makers
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  tell:
+    name: Tell the maintainers of the changed providers
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # to open, comment on and close their issues
+      issues: write
+    steps:
+      # the pushed commit, with the history that holds the commit before the push
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: uv sync --locked --no-dev
+      - name: Open, add to or close the issues
+        env:
+          BEFORE: ${{ github.event.before }}
+          GITHUB_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: uv run --no-dev python -m registry tell-makers --before "$BEFORE" --repository "$REPOSITORY"

@@ -64,6 +64,7 @@ CLOSE_ISSUES: dict[str, Any] = _load(ROOT / ".github" / "workflows" / "close-iss
 ADMISSION: dict[str, Any] = _load(ROOT / ".github" / "workflows" / "admission.yml")
 RELEASES: dict[str, Any] = _load(ROOT / ".github" / "workflows" / "releases.yml")
 MERGE_ADMISSIONS: dict[str, Any] = _load(ROOT / ".github" / "workflows" / "merge-admissions.yml")
+TELL_MAKERS: dict[str, Any] = _load(ROOT / ".github" / "workflows" / "tell-makers.yml")
 JOBS = [
     pytest.param(_load(path), job, id=f"{path.name}:{job}")
     for path in WORKFLOWS
@@ -775,6 +776,45 @@ def test_merging_admissions_holds_only_what_the_merge_needs() -> None:
     assert '--author "${APP_SLUG}[bot]"' in command["run"]
     checkout = _step(steps, uses="actions/checkout@")
     assert checkout["with"] == {"persist-credentials": False}
+
+
+def test_makers_are_told_of_every_push_that_changes_a_provider() -> None:
+    """A changed provider.json on main starts it, and a waiting run is never replaced."""
+    assert _on(TELL_MAKERS) == {
+        "push": {"branches": ["main"], "paths": ["providers/*/provider.json"]}
+    }
+    assert TELL_MAKERS["concurrency"] == {
+        "group": "tell-makers",
+        "cancel-in-progress": False,
+        "queue": "max",
+    }
+
+
+def test_telling_makers_can_only_write_issues() -> None:
+    """It writes issues with the workflow's own token, and holds no other."""
+    [job] = TELL_MAKERS["jobs"]
+
+    assert TELL_MAKERS["permissions"] == {}
+    assert _effective(TELL_MAKERS, job) == {"contents": "read", "issues": "write"}
+    assert "secrets." not in json.dumps(TELL_MAKERS)
+    assert not _app_tokens(TELL_MAKERS["jobs"][job])
+
+
+def test_makers_are_told_what_changed_since_the_commit_before_the_push() -> None:
+    """The checkout of the push holds that commit too, and the command gets it by environment."""
+    steps = _steps(TELL_MAKERS["jobs"]["tell"])
+    tell = _step(steps, run="registry tell-makers")
+
+    assert _step(steps, uses="actions/checkout@")["with"] == {
+        "fetch-depth": 0,
+        "persist-credentials": False,
+    }
+    assert tell["env"] == {
+        "BEFORE": "${{ github.event.before }}",
+        "GITHUB_TOKEN": "${{ github.token }}",
+        "REPOSITORY": "${{ github.repository }}",
+    }
+    assert tell["run"].endswith(' --before "$BEFORE" --repository "$REPOSITORY"')
 
 
 def test_admission_reports_also_after_a_failure() -> None:

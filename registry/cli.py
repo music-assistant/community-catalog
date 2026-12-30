@@ -53,6 +53,7 @@ from registry.models import (
     Verdict,
     VersionResult,
 )
+from registry.notice import build_notices, post_notice
 from registry.packages import Packages
 from registry.pipeline import (
     ADMISSION_READING,
@@ -428,6 +429,24 @@ def _post_issues(args: argparse.Namespace) -> int:
     return 1 if failed else 0
 
 
+def _tell_makers(args: argparse.Namespace) -> int:
+    """Tell the maintainers of the providers that a push withdrew, blocked or listed again."""
+    notices = build_notices(load_registry(args.root), args.before)
+    github = GitHub(_token())
+    failed = 0
+    for notice in notices:
+        domain = notice.provider.file.domain
+        try:
+            done = post_notice(notice, github, args.repository)
+        except OSError as err:
+            failed += 1
+            print(f"warning: {domain}: {err}", file=sys.stderr)
+            continue
+        if done is not None:
+            print(f"{domain}: {done}")
+    return 1 if failed else 0
+
+
 def _check_changes(args: argparse.Namespace) -> int:
     """Refuse a pull request that writes what only the release pipeline writes."""
     paths = args.changed.read_bytes().decode(errors="replace").split("\0")
@@ -789,6 +808,13 @@ def _parser() -> argparse.ArgumentParser:  # noqa: PLR0915 - a statement per arg
         "--repository", required=True, help="the repository of the registry, as owner/name"
     )
     command.set_defaults(run=_post_issues)
+
+    command = commands.add_parser("tell-makers", help=_tell_makers.__doc__)
+    command.add_argument("--before", required=True, help="the commit before the push")
+    command.add_argument(
+        "--repository", required=True, help="the repository of the registry, as owner/name"
+    )
+    command.set_defaults(run=_tell_makers)
 
     command = commands.add_parser("check-changes", help=_check_changes.__doc__)
     command.add_argument(
