@@ -1,0 +1,17 @@
+{
+  "added": "2026-12-31T12:59:27Z",
+  "admission_reading": {
+    "content_hash": "3f113139fd378a31157bca673193295b330cf394e3530ad57c0424e595036fc7",
+    "read": "2026-12-31T13:01:09Z",
+    "verdict": "hold",
+    "version": "0.1.0"
+  },
+  "cleared_versions": {
+    "0.1.0": "https://github.com/music-assistant/community-catalog/issues/354"
+  },
+  "domain": "discofest",
+  "folder": "discofest",
+  "owner_id": 1748507,
+  "repository": "icemanxbe/discofest",
+  "repository_id": 1519472140
+}
