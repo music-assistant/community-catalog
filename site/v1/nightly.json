@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2026-12-31T14:50:51Z",
+  "generated": "2026-12-31T16:50:51Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -697,7 +697,7 @@
       "added": "2026-12-21T11:48:29Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\"><rect x=\"24\" y=\"144\" width=\"464\" height=\"208\" rx=\"24\" fill=\"#2b2f36\"/><rect x=\"64\" y=\"196\" width=\"176\" height=\"44\" rx=\"6\" fill=\"#4fc3f7\"/><rect x=\"64\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"120\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"176\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"58\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"44\" fill=\"#3a3f48\"/><rect x=\"384\" y=\"204\" width=\"8\" height=\"26\" rx=\"4\" fill=\"#e6e9ee\"/><rect x=\"56\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/><rect x=\"400\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/></svg>\n",
-      "latest": "0.2.5",
+      "latest": "0.2.6",
       "maintainers": [
         "johnnyh1975"
       ],
@@ -727,28 +727,12 @@
         "support_url": "https://github.com/johnnyh1975/ma-denon-avr/issues",
         "type": "player"
       },
-      "notes": "Less load on receivers, after more tests with an AVR-1912:\n\n- **A failed start in Zone 2 or Zone 3 is cleaned up.** When the receiver does not play the stream it was given, the provider now tells its media renderer to stop, instead of leaving the stream open there.\n- **Fewer requests to receivers from before the AVR-X series.** The regular update reads each status page only once for all zones, and no longer reads what the display shows. With two zones on the network input that is four requests every 10 seconds instead of seven.\n- **The main zone stays on when Zone 2 or Zone 3 needs it.** Since 0.2.4 the provider puts the main zone back when an older receiver switches it on along with the music of another zone. If the music ends because of that, the provider now notices and leaves the main zone on, until Music Assistant is restarted.\n\nFor all receivers:\n\n- **Titles with special characters no longer make the provider look for the media renderer again** every 10 seconds while Zone 2 or Zone 3 plays. Some receivers return such titles in an encoding of their own.\n\nTested in the test suite against Music Assistant server e57ec8e and its dev branch, with the answers of an AVR-1912. Not yet tested on a receiver, so please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
+      "notes": "For the AVR-1912, after more tests by its owner:\n\n- **Music starts about 20 seconds after the receiver is switched on.** AirPlay that starts while the receiver is still starting up is the likely cause of a hang: the receiver then refused every AirPlay sender, an iPhone too, until it was cut from the mains. When it has been on for longer, music starts at once as before.\n\nFor receivers of 2011 (AVR-1912, AVR-2112CI, AVR-2312CI, AVR-3312CI, and AVR-3311CI, AVR-4311CI), with **Music plays in** set to another zone than the main zone:\n\n- **Power off also switches off the main zone that came on for the music.** These receivers play AirPlay in Zone 2 only together with the main zone, which stayed on afterwards. It stays on if it was on before the music, or if it was changed to another input meanwhile.\n- **The main zone stays on when playing music moves from there to Zone 2,** as the music needs it.\n\nFor all receivers:\n\n- **An unknown mute is no longer shown as off.** When the receiver has not reported whether it is muted, the receiver's player in Music Assistant now shows it as unknown.\n\nTested in the test suite against Music Assistant server e57ec8e and its dev branch. The changes for the older receivers are based on the logs of an AVR-1912 but have not yet run on one, and the 20 seconds are an estimate. Please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
       "reason": null,
       "reason_url": null,
       "repository": "johnnyh1975/ma-denon-avr",
       "status": "listed",
       "versions": {
-        "0.2.1": {
-          "commit": "8434e070d8ddb498cb0e8d19a4f664d8a86d9cd9",
-          "content_hash": "92b3bd46777ab6634b275906525ec2f0a90ba1ec0a2f8a14f3038bfd2e6859c6",
-          "folder": "denon_avr",
-          "released": "2026-12-25T08:26:46Z",
-          "requirements": [
-            "asyncstdlib>=3.10.2",
-            "async-upnp-client>=0.49.1",
-            "attrs>=21.2.0",
-            "defusedxml>=0.7.1",
-            "ftfy>=6.1.1",
-            "httpx>=0.23.1",
-            "ifaddr>=0.2.0"
-          ],
-          "tag": "v0.2.1"
-        },
         "0.2.2": {
           "commit": "a817aabd1a2ff084172862d14dba0b1cfcf13877",
           "content_hash": "af68448afb9297ff11ae3fbb59a9c98fc259c1e10aa9be5604fc20a0273b1474",
@@ -812,6 +796,22 @@
             "ifaddr>=0.2.0"
           ],
           "tag": "v0.2.5"
+        },
+        "0.2.6": {
+          "commit": "801c1e8a5cb9e7e9581837e233ac022e586373ee",
+          "content_hash": "6cb768ab01dbab18f9bc8c291bb85fb957b62c54dc31c2e706b75c569eadc4d0",
+          "folder": "denon_avr",
+          "released": "2026-12-31T16:10:54Z",
+          "requirements": [
+            "asyncstdlib>=3.10.2",
+            "async-upnp-client>=0.49.1",
+            "attrs>=21.2.0",
+            "defusedxml>=0.7.1",
+            "ftfy>=6.1.1",
+            "httpx>=0.23.1",
+            "ifaddr>=0.2.0"
+          ],
+          "tag": "v0.2.6"
         }
       }
     },
