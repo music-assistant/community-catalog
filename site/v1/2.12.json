@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-31T11:52:11Z",
+  "generated": "2026-12-31T12:51:07Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -4198,6 +4198,8 @@
         "type": "audio_analysis"
       },
       "notes": "**Far fewer requests to Discogs.** After you connected Discogs, Vinyl Recognizer read the tracklist of every record in your collection, one by one: hundreds of requests for a large collection, mostly for records you may not play for months. Now it reads only the list of your records, and a record's tracklist at the moment it is needed. This also follows the Music Assistant community catalog's rule that a provider must not go through your whole library.\n\n- A tracklist is read when a recognized song is on none of the tracklists read so far (your records by that artist, newest first, then your compilations; at most 5 per song), when you open the record on the page or link a track to it, when *Played* shows a play of it, and after *Add to Discogs…*. A record you also entered yourself is still read with the list, to merge the two.\n- Nothing to do: tracklists that were read before are kept, and your records are recognized as before. The first time you play an artist, the record's name can appear a few seconds later.\n- One difference: a record filed under another artist than the song that plays (the service says Bruno Mars, your record says Silk Sonic; a guest act on someone else's album; a cover) is not found until its tracklist was read. Until then its next tracks are not shown ahead. Opening the record once under *My records* solves it. This concerns new installations and newly added records only.\n- *My records* shows \"tracklist read when it plays or when you open it\" for a record not read yet, and the message after *Refresh from Discogs* no longer counts tracklists.\n- What is sent: fewer requests, but their timing now shows Discogs which artists you play (not which songs). Nothing else changes in what is sent or stored.\n- After *Connect Discogs* inside the Music Assistant app, the page no longer asks you to close a tab that is not there: it says to open Vinyl Recognizer again from the menu.",
+      "prerelease": "0.3.0",
+      "prerelease_notes": "**Test version (pre-release).** You get this only if you switched on *Get pre-releases* for Vinyl Recognizer in the Marketplace (Music Assistant 2.12 or newer). Found something odd? Please open an issue or a discussion on GitHub. Everyone else gets 0.3 once it has been tested.\n\n**Steadier names, smarter about your records, three new views on the page, and lighter on small hardware.**\n\n- **A doubtful name gets a second look.** With Shazam (the free default), a song on none of your records is asked about once more before it is learned, so one stray answer no longer teaches a wrong name. When your record is known, an answer that does not fit the side playing waits for a second one; a needle drop or another record still comes through, one answer later.\n- **Quiet endings and intros stay with their song.** A long fade-out or ambient tail no longer makes a second entry on *Played*, and during a long quiet intro Music Assistant shows the next track of your record.\n- **Live and gapless records: Shazam keeps trying** every 30 seconds while a song is unknown, so later samples name songs the first ones missed. Songs without any known length no longer keep their name through the next songs.\n- **Two records by one artist, a song twice on one record:** placed by the order you play, so the right record and the right next track are shown. A record that Discogs files under another artist (a guest act, an orchestra on its leader's best-of) is found too.\n- **Your play history helps without Discogs:** the order you played tracks in before predicts the next one. Nothing is sent for that.\n- **Needle moves are seen sooner** (a silence of 2 to 3 seconds starts a new song), and a **player switch mid-song stays one play**.\n- **New on the page:** *Played* for today or the last 7 or 30 days; *Link* on *Played* moves just that one play; *Learned tracks* grouped by record; *Probable records* (records guessed for what you played: save one as yours, add it to Discogs, or *Not mine*); opened records laid out like the record, a card per disc with its sides; smaller covers that load faster; the page works inside the Music Assistant app, also for large libraries.\n- **Lighter on small hardware:** looking up a song that is on none of your records takes about a millisecond instead of seconds on an HA Green, and the full memory clean-up that pauses all of Music Assistant now practically never runs during a listening session. Thanks to @rywill1322 for tracking these pauses down (#5).\n- **Two inputs at once** playing the same record no longer stop one of them with an error.\n\n**What is sent and stored:** with Shazam, an unknown song is sampled every 30 seconds while it plays (about 5 % more Shazam requests overall in our tests), and a newly named song that no record backs, or an answer that contradicts your record, costs one more request; AudD stays spared. With a Discogs token, a few more tracklists of your own records are read just in time (your other records by an artist you play, a guessed record that turns out to be yours), and opening *Probable records* reads those records (at most 10 at a time). A play on a guessed record stores that record's page link and artist, and each play stores whether it was cut short. No audio is ever sent to Discogs or MusicBrainz.\n\nFull list of changes: [CHANGELOG](https://github.com/ChrisMisker/music-assistant-vinyl-recognizer/blob/v0.3.0/CHANGELOG.md)",
       "reason": null,
       "reason_url": null,
       "repository": "ChrisMisker/music-assistant-vinyl-recognizer",
@@ -4257,6 +4259,18 @@
             "shazamio-core==2.0.0"
           ],
           "tag": "v0.2.6"
+        },
+        "0.3.0": {
+          "commit": "eccbd9f15c8cd288b3dc73369319be3ee1f16cd3",
+          "content_hash": "aba6c4b15775d215d23249464be137dd51c89027863d3fdd461d5bef74e15177",
+          "folder": "vinyl_recognizer",
+          "prerelease": true,
+          "released": "2026-12-31T12:31:27Z",
+          "requirements": [
+            "scipy==1.18.1",
+            "shazamio-core==2.0.0"
+          ],
+          "tag": "v0.3.0"
         }
       }
     },
