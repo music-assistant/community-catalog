@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2026-12-31T12:51:07Z",
+  "generated": "2026-12-31T14:50:51Z",
   "providers": {
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
@@ -409,7 +409,7 @@
       "added": "2026-12-29T00:30:20Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n  <g transform=\"rotate(35 32 32)\">\n    <g fill=\"none\" stroke=\"#DC2626\" stroke-linecap=\"round\">\n      <path d=\"M 14.5 18.5 A 13 13 0 0 0 14.5 34.5\" stroke-width=\"2.4\"/>\n      <path d=\"M 10 21 A 18 18 0 0 0 10 32\" stroke-width=\"2.2\" stroke-opacity=\"0.65\"/>\n      <path d=\"M 49.5 18.5 A 13 13 0 0 1 49.5 34.5\" stroke-width=\"2.4\"/>\n      <path d=\"M 54 21 A 18 18 0 0 1 54 32\" stroke-width=\"2.2\" stroke-opacity=\"0.65\"/>\n    </g>\n    <rect x=\"28.5\" y=\"14\" width=\"7\" height=\"43\" rx=\"3.5\" fill=\"#9A5B2C\" stroke=\"#5C3214\" stroke-width=\"1.6\"/>\n    <rect x=\"25.5\" y=\"15\" width=\"13\" height=\"22\" rx=\"4\" fill=\"#C81E1E\" stroke=\"#7F1D1D\" stroke-width=\"1.5\"/>\n    <rect x=\"27\" y=\"38\" width=\"10\" height=\"4\" rx=\"2\" fill=\"#C81E1E\" stroke=\"#7F1D1D\" stroke-width=\"1.4\"/>\n    <g>\n      <circle cx=\"32\" cy=\"12.5\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"28\" y1=\"12.5\" x2=\"36\" y2=\"12.5\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"32\" cy=\"12.5\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n    <g>\n      <circle cx=\"23\" cy=\"21\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"19\" y1=\"21\" x2=\"27\" y2=\"21\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"23\" cy=\"21\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n    <g>\n      <circle cx=\"41\" cy=\"21\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"37\" y1=\"21\" x2=\"45\" y2=\"21\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"41\" cy=\"21\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n    <g>\n      <circle cx=\"23\" cy=\"32.5\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"19\" y1=\"32.5\" x2=\"27\" y2=\"32.5\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"23\" cy=\"32.5\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n    <g>\n      <circle cx=\"41\" cy=\"32.5\" r=\"5\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/>\n      <line x1=\"37\" y1=\"32.5\" x2=\"45\" y2=\"32.5\" stroke=\"#78350F\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"41\" cy=\"32.5\" r=\"1.2\" fill=\"#78350F\"/>\n    </g>\n  </g>\n</svg>\n",
-      "latest": "0.0.10",
+      "latest": "0.0.11",
       "maintainers": [
         "StaleLoafOfBread"
       ],
@@ -430,7 +430,7 @@
         "support_url": "https://github.com/StaleLoafOfBread/ma-beat-sfx/issues",
         "type": "music"
       },
-      "notes": "## What's Changed\n* fix(stream): use mass.create_task and silent keepalive for initial voice bank by @StaleLoafOfBread in https://github.com/StaleLoafOfBread/ma-beat-sfx/pull/1\n* ci(release): auto-cut patch release on merges to main by @StaleLoafOfBread in https://github.com/StaleLoafOfBread/ma-beat-sfx/pull/2\n\n## New Contributors\n* @StaleLoafOfBread made their first contribution in https://github.com/StaleLoafOfBread/ma-beat-sfx/pull/1\n\n**Full Changelog**: https://github.com/StaleLoafOfBread/ma-beat-sfx/compare/v0.0.9...v0.0.10",
+      "notes": "## What's Changed\n* feat(pages): add Pyodide browser demo for sound packs by @StaleLoafOfBread in https://github.com/StaleLoafOfBread/ma-beat-sfx/pull/3\n\n\n**Full Changelog**: https://github.com/StaleLoafOfBread/ma-beat-sfx/compare/v0.0.10...v0.0.11",
       "reason": null,
       "reason_url": null,
       "repository": "StaleLoafOfBread/ma-beat-sfx",
@@ -444,13 +444,13 @@
           "requirements": [],
           "tag": "v0.0.10"
         },
-        "0.0.6": {
-          "commit": "01b405abfe21699682ae8681dbb419f17561821f",
-          "content_hash": "bba266abf2defd098ae2653902e7203a8b2d6ec49eaca516748e5494bca92d42",
+        "0.0.11": {
+          "commit": "707901aa6b9626f5eebd74832ea462451b008d7c",
+          "content_hash": "7fd30ae4897e2dcbfa2eccfa43539a386da134f535b5e8168538dc7e2e78804a",
           "folder": "beat_sfx",
-          "released": "2026-12-30T02:50:11Z",
+          "released": "2026-12-31T13:51:52Z",
           "requirements": [],
-          "tag": "v0.0.6"
+          "tag": "v0.0.11"
         },
         "0.0.7": {
           "commit": "4d7fec76b6fc924bb9b4bf86c800aed3e2c80942",
