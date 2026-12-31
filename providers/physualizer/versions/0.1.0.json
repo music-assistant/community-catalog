@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2026-12-31T11:49:14Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2026-12-31T11:46:58Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2026-12-31T11:47:19Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2026-12-31T11:48:12Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "10d723c5c2a35e86fd26cb1b0ab5282ca0dd1b4c",
+  "content_hash": "90edcc334c09964760874c04ee36d204840b8927244777659b3726cbf9f266dd",
+  "folder": "providers/physualizer",
+  "icon_svg": null,
+  "manifest": {
+    "codeowners": [
+      "@DSPIRL"
+    ],
+    "description": "A music visualizer with a preset engine: shaders, feedback, shapes and simple physics that react to what a player is playing. The audio is read from the PCM Music Assistant already decodes for playback, so it works whatever protocol the player renders over.",
+    "documentation": "https://github.com/DSPIRL/physualizer#readme",
+    "domain": "physualizer",
+    "multi_instance": false,
+    "name": "Physualizer",
+    "page": {
+      "icon": "mdi-music-circle-outline",
+      "label": "Physualizer",
+      "scope": "players.read"
+    },
+    "provides": [
+      "visualizer"
+    ],
+    "requirements": [],
+    "stage": "alpha",
+    "type": "plugin"
+  },
+  "notes": "**Full Changelog**: https://github.com/DSPIRL/physualizer/commits/v0.1.0",
+  "reading": {
+    "base": null,
+    "read": "2026-12-31T04:55:35Z",
+    "verdict": "pass"
+  },
+  "released": "2026-12-31T04:28:47Z",
+  "requirements": [],
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}
