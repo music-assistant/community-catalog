@@ -1,7 +1,48 @@
 {
   "channel": "beta",
-  "generated": "2026-12-31T16:50:51Z",
+  "generated": "2026-12-31T18:44:08Z",
   "providers": {
+    "abc_listen": {
+      "added": "2026-12-31T13:52:59Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#0f4c5c\"/>\n  <path d=\"M112 300v-32a144 144 0 0 1 288 0v32\" fill=\"none\" stroke=\"#fff\" stroke-width=\"32\" stroke-linecap=\"round\"/>\n  <rect x=\"88\" y=\"284\" width=\"64\" height=\"116\" rx=\"30\" fill=\"#ffb703\"/>\n  <rect x=\"360\" y=\"284\" width=\"64\" height=\"116\" rx=\"30\" fill=\"#ffb703\"/>\n  <path d=\"M220 262v104a14 14 0 0 0 21 12l88-52a14 14 0 0 0 0-24l-88-52a14 14 0 0 0-21 12z\" fill=\"#fff\"/>\n</svg>\n",
+      "latest": "1.0.0",
+      "maintainers": [
+        "andrewnicols"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@andrewnicols"
+        ],
+        "description": "Play the podcasts, programmes and live stations saved in your ABC Listen (Australia) account. Not affiliated with the ABC.",
+        "documentation": "https://github.com/andrewnicols/ma-abc-listen",
+        "domain": "abc_listen",
+        "multi_instance": true,
+        "name": "ABC Listen (unofficial)",
+        "provides": [
+          "podcast",
+          "radio"
+        ],
+        "requirements": [],
+        "stage": "beta",
+        "type": "music"
+      },
+      "notes": "Initial release. Play the podcasts, programmes and live stations saved in your ABC Listen (Australia) account.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "andrewnicols/ma-abc-listen",
+      "status": "listed",
+      "versions": {
+        "1.0.0": {
+          "commit": "bcbe4900cfec7f97a82fba84bacb2871a8d17bb1",
+          "content_hash": "599eb09887a8b0e35a90e476c8c6a837ed66e04960e9d4efc82d44cbb1260a7b",
+          "folder": "abc_listen",
+          "released": "2026-12-31T05:27:03Z",
+          "requirements": [],
+          "tag": "v1.0.0"
+        }
+      }
+    },
     "aimetalradio": {
       "added": "2026-12-06T19:04:27Z",
       "blocked_versions": {},
