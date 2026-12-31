@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-31T13:52:59Z",
+  "admission_reading": {
+    "content_hash": "599eb09887a8b0e35a90e476c8c6a837ed66e04960e9d4efc82d44cbb1260a7b",
+    "read": "2026-12-31T13:54:44Z",
+    "verdict": "pass",
+    "version": "1.0.0"
+  },
+  "domain": "abc_listen",
+  "folder": "abc_listen",
+  "owner_id": 370047,
+  "repository": "andrewnicols/ma-abc-listen",
+  "repository_id": 1519028832
+}
