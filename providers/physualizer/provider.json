@@ -1,0 +1,14 @@
+{
+  "added": "2026-12-31T04:53:20Z",
+  "admission_reading": {
+    "content_hash": "90edcc334c09964760874c04ee36d204840b8927244777659b3726cbf9f266dd",
+    "read": "2026-12-31T04:55:35Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "physualizer",
+  "folder": "providers/physualizer",
+  "owner_id": 71217268,
+  "repository": "DSPIRL/physualizer",
+  "repository_id": 1518991668
+}
