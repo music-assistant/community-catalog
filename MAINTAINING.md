@@ -248,6 +248,9 @@ uv run python -m registry set-status sample_music blocked --reason "Sends the li
 git commit -am "Block sample_music"
 ```
 
+Once it is on `main`, the maintainers of the provider are told (see
+[Withdrawals and blocks](#withdrawals-and-blocks)).
+
 The commands of the release pipeline, which the workflows run:
 
 | Command | What it does |
@@ -259,6 +262,7 @@ The commands of the release pipeline, which the workflows run:
 | `read` | Reads the new versions against the rules, at most 25 a run, records each verdict in its version file and writes the index files (see [In the release pipeline](#in-the-release-pipeline)). Writes `readings.json` into the work folder, with what the reading found, its advice and the versions it could not read with why, for the report. Needs the identity token of the workflow job and the ids of the federation. |
 | `report <folder>` | Writes the report of every provider into the work folder: its failures in this run that are not settled (failed checks, refused releases, versions the reading held, a repository that is not the admitted one), what settles them, and the advice of the reading in this run. Also the report of every channel with results: whether its checks could run; and of the versions that wait too long for their reading. |
 | `post-issues --repository <owner/name>` | Opens, adds to or closes the issue of each provider, of each channel whose checks cannot run and of the versions that wait for their reading on the registry after those reports, and opens and closes an issue for the advice of a provider without an open one (see [Release issues](#release-issues)). Needs `GITHUB_TOKEN`. |
+| `tell-makers --before <commit> --repository <owner/name>` | Tells the maintainers of each provider what changed in its `provider.json` since a commit: it was withdrawn, blocked or listed again, or a version of it was blocked (see [Withdrawals and blocks](#withdrawals-and-blocks)). Tells nobody when the commit or a file at it cannot be read. Exits with 1 when GitHub refused a request for one provider, after the others had their turn. Needs the commit in the checkout, and `GITHUB_TOKEN`. |
 | `prepare-admission --repository <owner/name> --issue <number>` | The admission checks of a submission that need GitHub: reads the issue through the API, finds the provider in the latest release, writes the `provider.json` it leads to and the version file of that release into the checkout, and the report and the plan into the work folder. An issue that is no valid submission gets a report with the refusal. Needs `GITHUB_TOKEN`. |
 | `check-admission <folder> [--comment <file>] [--run-url <url>] [--proposal <result>] [--outcome <outcome>] [--pull-request <url>] [--others <urls>] [--reading <verdict>] [--automatic true]` | Prints the result of the admission checks with the check results of the latest release, and writes it as the comment for the issue. What happens next follows from the result of the propose job and its outcome. Exits with 1 when the checks did not pass. |
 | `propose-admission <folder> --repository <owner/name> --issue <number> --author <account> --run-url <url> [--output <file>]` | Opens the pull request of a submission whose checks passed, leaves standing the open one that holds the same, or closes it (see [Admission](#admission)). Adds its outcome (`opened`, `stands`, `not-passed`, `closed`, `changed` or `conflict`), the address of its pull request, those of other submissions of the domain, the verdict of the reading it shows and whether it is merged by itself to the outputs file of the job. Needs `GITHUB_TOKEN` of the app. |
@@ -809,10 +813,16 @@ a registry maintainer reads it and makes the change in an ordinary pull request:
   '{repository_id: .id, owner_id: .owner.id}'`), `folder` or `tag_prefix` in its `provider.json`,
   and run `validate`;
 - **its maintainer wants it removed**: after the same check,
-  `set-status <domain> withdrawn --reason "Withdrawn by its maintainer" --reason-url <issue>`;
+  `set-status <domain> withdrawn --reason "Withdrawn by its maintainer" --reason-url <issue>`.
+  A reason that starts with these words opens no issue for the maintainer; an explanation for
+  users can follow them;
 - **its maintainer asks for it to be listed again**: after the same check, and once the reason of
   the withdrawal is gone and its newest release passes the checks on a channel,
-  `set-status <domain> listed`.
+  `set-status <domain> listed`. The releases of a blocked provider are not fetched, so its new
+  release is checked and read only once it is listed. Do that in one pull request: first
+  `block-version` every version that has the problem, then `set-status <domain> listed`. The
+  catalog would otherwise offer the old version again until the new release has passed. Servers
+  that had a blocked version switch to the new one once it is offered.
 
 ### Release issues
 
@@ -885,6 +895,29 @@ for the registry maintainers, with the same label, titled "Versions wait for the
 without mentions, lists them (at most 50), each with why the read step did not read it in the
 last run; its first line is `<!-- release-check unread -->`. Its text is kept up to date, and the
 pipeline closes it once none waits.
+
+### Withdrawals and blocks
+
+The workflow `tell-makers.yml` runs on a push to `main` that changes a `provider.json`, and tells
+the maintainers of the provider what the team changed. Its issues have the label `release-check`
+as well, and mention the maintainers as a new release issue does:
+
+- **withdrawn or blocked**: an issue with the effect, the reason and what to do, titled
+  `<name> (<domain>): withdrawn from the community catalog` or
+  `<name> (<domain>): blocked in the community catalog`. It stays open, and a change from the one
+  to the other is a comment on it;
+- **listed again**: a comment on that issue, which is then closed. The comment also tells the
+  versions blocked in the same push;
+- **a version blocked**: a comment on the open release issue of the provider, or else an issue that
+  is closed at once. Not told when the provider itself was withdrawn or blocked in the same push.
+
+Nobody is told of a new provider, of a deleted one (close its issue by hand), or of a withdrawal
+whose reason starts with "Withdrawn by its maintainer". The maintainer answers in the issue or with
+the form; list the provider again as described above.
+
+The first line of these issues, `<!-- release-check status: <domain> -->` or
+`<!-- release-check blocked: <domain> -->`, is not the one of a release issue, so the release
+pipeline neither closes them nor comments on them.
 
 ## Still open
 

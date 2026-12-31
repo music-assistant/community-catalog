@@ -239,7 +239,7 @@ def build_reports(
         ids = (provider.file.repository_id, provider.file.owner_id)
         report = ProviderReport(
             domain=domain,
-            subject=_subject(provider),
+            subject=subject(provider),
             maintainers=provider.maintainers()[:MAX_MENTIONS],
             failures=[],
             newest=newest_version(provider, ordinary),
@@ -635,6 +635,20 @@ def describe_advice(reading: Reading) -> str:
     return "".join(items).rstrip("\n")
 
 
+def subject(provider: Provider) -> str:
+    """
+    Return what a title names: the name of the newest manifest when plain, and the domain.
+
+    :param provider: The provider.
+    """
+    domain = provider.file.domain
+    highest = max(provider.versions, key=version_key, default=None)
+    name = provider.versions[highest].manifest.get("name") if highest is not None else None
+    if isinstance(name, str) and name == name.strip() and _TITLE_NAME.fullmatch(name):
+        return f"{name} ({domain})"
+    return domain
+
+
 def _check_failure(provider: Provider, channel: str, result: VersionResult) -> Failure:
     """Return the failure of a version that failed the checks on a channel."""
     version = result.version
@@ -740,16 +754,6 @@ def _repository_failure(provider: Provider, repository_id: int, owner_id: int) -
         heading="The repository is not the one that was admitted",
         text=text,
     )
-
-
-def _subject(provider: Provider) -> str:
-    """Return what a title names: the name of the newest manifest when plain, and the domain."""
-    domain = provider.file.domain
-    highest = max(provider.versions, key=version_key, default=None)
-    name = provider.versions[highest].manifest.get("name") if highest is not None else None
-    if isinstance(name, str) and name == name.strip() and _TITLE_NAME.fullmatch(name):
-        return f"{name} ({domain})"
-    return domain
 
 
 def _counted_versions(
