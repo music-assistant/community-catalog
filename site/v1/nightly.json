@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2027-01-01T11:37:54Z",
+  "generated": "2027-01-01T12:01:13Z",
   "providers": {
     "abc_listen": {
       "added": "2026-12-31T13:52:59Z",
@@ -2990,7 +2990,7 @@
       "added": "2026-12-31T04:53:20Z",
       "blocked_versions": {},
       "icon_svg": null,
-      "latest": "0.1.0",
+      "latest": "0.2.0",
       "maintainers": [
         "DSPIRL"
       ],
@@ -3015,7 +3015,7 @@
         "stage": "alpha",
         "type": "plugin"
       },
-      "notes": "**Full Changelog**: https://github.com/DSPIRL/physualizer/commits/v0.1.0",
+      "notes": "## What's new\n\n- **Settings page:** choose the start preset, auto-switch (timer or on each track) and its interval, favourites only, Safe Mode (off, follow device, always on) and low power for every display from Music Assistant's settings. Advanced options turn Studio, custom shaders, MilkDrop presets and track info on or off.\n- **Safer Safe Mode:** a new flash limiter checks every part of the picture, including red flashes and many small flashing spots, and holds back rapid flashes while leaving ordinary beat pulses alone. When the server sets Safe Mode to always on, displays cannot turn it off.\n- **Player chooser:** pick which player a display follows, right from the viewer.\n- **Studio:** drafts save safely across tabs, with templates, live audio meters, a quick reference, a Params tab, preset import and untitled presets.\n- **Lighter:** lower CPU use per frame, and a low power mode for weak devices.\n- Many smaller fixes to the viewer's controls and wording.\n\nSafe Mode reduces flashes and motion but cannot guarantee protection against all flashing patterns.",
       "reason": null,
       "reason_url": null,
       "repository": "DSPIRL/physualizer",
@@ -3028,6 +3028,14 @@
           "released": "2026-12-31T04:28:47Z",
           "requirements": [],
           "tag": "v0.1.0"
+        },
+        "0.2.0": {
+          "commit": "ca209237bd7f2c6c0666691feb616183c4b25a1c",
+          "content_hash": "fd3b196bb0be636770f889505fba5e4fa4f5dd0bf8fc9dbc4f6510f0ff622b46",
+          "folder": "providers/physualizer",
+          "released": "2027-01-01T07:27:11Z",
+          "requirements": [],
+          "tag": "v0.2.0"
         }
       }
     },
