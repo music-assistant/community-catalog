@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2027-01-01T08:50:35Z",
+  "generated": "2027-01-01T11:37:54Z",
   "providers": {
     "abc_listen": {
       "added": "2026-12-31T13:52:59Z",
@@ -4424,6 +4424,48 @@
           "released": "2026-12-28T06:05:30Z",
           "requirements": [],
           "tag": "v1.1.0"
+        }
+      }
+    },
+    "wiim_dlna": {
+      "added": "2027-01-01T02:54:33Z",
+      "blocked_versions": {},
+      "icon_svg": null,
+      "latest": "0.1.0",
+      "maintainers": [
+        "mikeysingh70"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@mikeysingh70"
+        ],
+        "description": "Browse and play music hosted by a WiiM or another UPnP ContentDirectory server.",
+        "documentation": "https://github.com/mikeysingh70/wiim-dlna-library#readme",
+        "domain": "wiim_dlna",
+        "min_server_version": "2.11",
+        "multi_instance": true,
+        "name": "WiiM DLNA Library",
+        "provides": [
+          "track"
+        ],
+        "requirements": [],
+        "stage": "alpha",
+        "support_url": "https://github.com/mikeysingh70/wiim-dlna-library/issues",
+        "type": "music"
+      },
+      "notes": "First release. Adds a Music Assistant 2.11 provider for WiiM and UPnP ContentDirectory libraries. Tested with a WiiM Ultra USB library and Kitchen Chromecast: track playback and artwork confirmed.\n\nKnown limitation: syncs and browses tracks only; albums, artists, playlists, and server-side search are not yet exposed as typed library items.\n\nInitial implementation by Mikey Singh with assistance from OpenAI Codex.",
+      "reason": null,
+      "reason_url": null,
+      "repository": "mikeysingh70/wiim-dlna-library",
+      "status": "listed",
+      "versions": {
+        "0.1.0": {
+          "commit": "8897c7457f688a90acb8c7d2039df1717ffc62cb",
+          "content_hash": "93111501215deefff8c233968ba25c6f816a87d4f85adf8da50a6b2f01adf3ae",
+          "folder": "wiim_dlna",
+          "released": "2027-01-01T02:53:31Z",
+          "requirements": [],
+          "tag": "v0.1.0"
         }
       }
     },
