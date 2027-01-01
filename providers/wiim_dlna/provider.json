@@ -1,0 +1,14 @@
+{
+  "added": "2027-01-01T02:54:33Z",
+  "admission_reading": {
+    "content_hash": "93111501215deefff8c233968ba25c6f816a87d4f85adf8da50a6b2f01adf3ae",
+    "read": "2027-01-01T02:56:03Z",
+    "verdict": "pass",
+    "version": "0.1.0"
+  },
+  "domain": "wiim_dlna",
+  "folder": "wiim_dlna",
+  "owner_id": 321195399,
+  "repository": "mikeysingh70/wiim-dlna-library",
+  "repository_id": 1520119130
+}
