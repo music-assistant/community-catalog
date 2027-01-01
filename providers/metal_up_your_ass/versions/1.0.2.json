@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2027-01-01T19:50:02Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2027-01-01T19:49:59Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2027-01-01T19:49:50Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2027-01-01T19:49:57Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "4dfb411c412811530fda2d33cfb030de9e14bf79",
+  "content_hash": "50977c5680d62218fed2f74f8104fce41d0b00e6c287c1d523f9611e54186b28",
+  "folder": "metal_up_your_ass",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n<circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#141414\"/>\n<circle cx=\"32\" cy=\"32\" r=\"28.5\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"2.5\"/>\n<g fill=\"#f4f4f4\" stroke=\"#141414\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M24 58v-5c-4-2-6.5-6-6.5-11V12.5c0-2.5 1.9-4.5 4.3-4.5s4.3 2 4.3 4.5V29h13V16.5c0-2.4 1.9-4.3 4.2-4.3s4.2 1.9 4.2 4.3V42c0 5-2.3 8.8-6 11v5z\"/>\n<path d=\"M26.3 29.5c0-2 1.4-3.4 3.2-3.4s3.2 1.4 3.2 3.4v7h-6.4z\"/>\n<path d=\"M32.7 29.5c0-2 1.4-3.4 3.2-3.4s3.2 1.4 3.2 3.4v7h-6.4z\"/>\n<path d=\"M17.8 39.5c2-3 6-4.2 10.5-3.6l8.5 1.1c1.9.3 3 1.8 2.7 3.4-.3 1.7-1.8 2.7-3.6 2.4l-7-.9c-2.3-.3-4.2.6-5.5 2.3\"/>\n</g>\n</svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@massan71"
+    ],
+    "description": "Rock and metal radio from all over the world, from radio-browser.info: every stream is checked before it is shown or played. Highlights artist radios and groups broadcaster networks. Optionally it reads the song titles of the most played stations every 10 minutes to show your artists on air, saves the songs you hear to a playlist when your other music sources have them, and queues similar stations so the music never stops.",
+    "documentation": "https://github.com/massan71/metal-up-your-ass#readme",
+    "domain": "metal_up_your_ass",
+    "icon": "guitar-electric",
+    "multi_instance": false,
+    "name": "Metal Up Your Ass",
+    "provides": [
+      "radio"
+    ],
+    "requirements": [],
+    "stage": "beta",
+    "type": "music"
+  },
+  "notes": "Far fewer connections: the on-air check no longer insists on stations that do not answer.\n\n- A station that is down, or blocked by your firewall, was contacted again every 10 minutes. It is now left alone for 45 minutes, then for longer after each failure, up to a day\n- The check of what is on air is now off by default: turn on \"Check what is on air every 10 minutes\" in the settings to use \"Your artists on air now\". If you never changed this option, it may turn off with this update",
+  "reading": {
+    "base": "1.0.1",
+    "read": "2027-01-01T19:50:27Z",
+    "verdict": "pass"
+  },
+  "released": "2027-01-01T19:35:20Z",
+  "requirements": [],
+  "tag": "v1.0.2",
+  "version": "1.0.2"
+}
