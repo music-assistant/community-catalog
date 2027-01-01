@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2027-01-01T07:50:27Z",
+  "generated": "2027-01-01T08:50:35Z",
   "providers": {
     "abc_listen": {
       "added": "2026-12-31T13:52:59Z",
@@ -868,7 +868,7 @@
         "codeowners": [
           "@icemanxbe"
         ],
-        "description": "A party for your TV: full screen scenes that follow the kicks, drums, build-ups and drops of the music that is playing, with lyrics, facts about the song, song requests from phones, a music quiz and a New Year countdown. The screen signs in with a private link and an account of its own, which this plugin makes and which can only play music and control speakers. For the facts and the genre of the playing and the next song, the screen asks MusicBrainz, Wikidata, Wikipedia and iTunes. Works best with the plugins MilkDrop Visualizer, Party and Music Quiz, and shows which of them are missing.",
+        "description": "A party for your TV: full screen scenes that follow the kicks, drums, build-ups and drops of the music that is playing, with lyrics, facts about the song, song requests from phones, a music quiz and a New Year countdown. The screen signs in with a private link and an account of its own, which this plugin makes and which can only play music and control speakers. For the facts and the genre of the playing and the next song, the screen asks MusicBrainz, Wikidata, Wikipedia and iTunes. Works best with the plugins Party and Music Quiz, and shows which of them are missing.",
         "documentation": "https://github.com/icemanxbe/discofest#readme",
         "domain": "discofest",
         "min_server_version": "2.12",
