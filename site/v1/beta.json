@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2027-01-01T12:50:45Z",
+  "generated": "2027-01-01T14:50:33Z",
   "providers": {
     "abc_listen": {
       "added": "2026-12-31T13:52:59Z",
@@ -2634,7 +2634,7 @@
       "added": "2026-12-29T06:59:46Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"1\" y=\"3\" width=\"22\" height=\"15\" rx=\"2\" fill=\"#2b2320\"/><circle cx=\"12\" cy=\"10.500\" r=\"5.500\" fill=\"#ff9d2e\"/><circle cx=\"12\" cy=\"10.500\" r=\"1.600\" fill=\"#2b2320\"/><rect x=\"7\" y=\"20\" width=\"10\" height=\"1.500\" rx=\".75\" fill=\"#2b2320\"/></svg>\n",
-      "latest": "0.1.6",
+      "latest": "0.1.7",
       "maintainers": [
         "discocandyproductions"
       ],
@@ -2656,25 +2656,15 @@
         "requirements": [
           "PyChromecast>=14.0.0"
         ],
-        "stage": "alpha",
+        "stage": "beta",
         "type": "plugin"
       },
-      "notes": "- No disc art? You now get a CD with the title and artist, in a second colour from the album cover. It replaces the black record that looked the same for every album. Handy for streaming services such as Spotify.\n- Your own disc art still comes first.\n\nThe Android app has not changed. It is the same file as in 0.1.5.",
+      "notes": "- Sing along: choose View, then Sing along in the settings. You get four calm lines of lyrics, with the current line in the colour of the cover. Three dots count down before the singing starts.\n- It needs timed lyrics. A track without them shows the cover as usual.\n- The normal view stays the default, so nothing changes unless you choose it.\n- Music Screen is now in beta. Thank you for all the feedback!\n\nThe Android app has not changed. It is the same file as in 0.1.6.",
       "reason": null,
       "reason_url": null,
       "repository": "discocandyproductions/music-screen",
       "status": "listed",
       "versions": {
-        "0.1.2": {
-          "commit": "bdd6500daa1ec45f59f852296feb04e7b2e5fdbd",
-          "content_hash": "047542c0c25b5fb991a119a520e9c6dbef852c6b475d16b612046de3689458c3",
-          "folder": "music_screen",
-          "released": "2026-12-29T17:07:42Z",
-          "requirements": [
-            "PyChromecast>=14.0.0"
-          ],
-          "tag": "v0.1.2"
-        },
         "0.1.3": {
           "commit": "ca833b662e4c5746515361da5eba8419ed499464",
           "content_hash": "107d9ca0a1f3ddc07b64b4d3b3bf01fd872581ddd091cac61b7819452892bf7a",
@@ -2714,6 +2704,16 @@
             "PyChromecast>=14.0.0"
           ],
           "tag": "v0.1.6"
+        },
+        "0.1.7": {
+          "commit": "724fc585c01254697d54d15aed24f7e2004e6db5",
+          "content_hash": "516063c11ea3ac277ed666e79b9adde193de098fdb2bfae80c8f895fc089b0ff",
+          "folder": "music_screen",
+          "released": "2027-01-01T14:24:34Z",
+          "requirements": [
+            "PyChromecast>=14.0.0"
+          ],
+          "tag": "v0.1.7"
         }
       }
     },

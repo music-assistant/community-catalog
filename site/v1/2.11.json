@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2027-01-01T12:01:13Z",
+  "generated": "2027-01-01T14:50:33Z",
   "providers": {
     "abc_listen": {
       "added": "2026-12-31T13:52:59Z",
@@ -2631,7 +2631,7 @@
         "requirements": [
           "PyChromecast>=14.0.0"
         ],
-        "stage": "alpha",
+        "stage": "beta",
         "type": "plugin"
       },
       "notes": null,
