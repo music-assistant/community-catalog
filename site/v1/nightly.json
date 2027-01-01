@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2027-01-01T14:50:33Z",
+  "generated": "2027-01-01T15:50:56Z",
   "providers": {
     "abc_listen": {
       "added": "2026-12-31T13:52:59Z",
@@ -2475,6 +2475,8 @@
         "type": "player"
       },
       "notes": "### New\n- **PulseAudio buffer (ms)**: a new advanced setting for the PulseAudio output. It defaults to 300 ms (the old fixed value) and goes up to 5000 ms. Raise it if playback drops out while the host is busy or over a network sink such as a PulseAudio tunnel (#14). Existing setups keep 300 ms.\n\n### Changed\n- The progress bar starts once the PulseAudio buffer is full, which is when PulseAudio starts playing, so it stays in line with the audio at any buffer size.\n- A pause reports the position where the audio actually stops. With a larger buffer, a pause or volume change is heard that much later, and a resume refills the buffer first.\n- A stop or skip at the end of a track ends playback at once, instead of waiting for PulseAudio to play out its buffer.\n- A track shorter than the buffer still plays.\n- Chunk sizes grow with the buffer, from 10 ms up to 50 ms, so a busy host has less to keep up with.\n\nThanks to @tomaszi1 for the request and for testing it.\n\n**Full changelog**: https://github.com/iVolt1/ma-multichannel-audio/compare/v0.2.0...v0.2.1",
+      "prerelease": "0.3.0",
+      "prerelease_notes": "## v0.3.0 – Multichannel from the server's stream (pre-release)\n\n**Pre-release:** this version needs a Music Assistant 2.12 server with the multi-channel stream. It is only offered to servers where an administrator has switched on pre-releases for this provider.\n\nMultichannel Audio Out now plays the server's own 5.1 or 7.1 stream, for every source. It no longer reads multichannel files from disk itself.\n\n### New\n- **Every source in 5.1 or 7.1.** Set the player's **Output channel mode** to its layout, and the server streams local files, streaming services and radio in that layout.\n- **Stereo music across the speakers.** The server's **Stereo upmix** setting decides how stereo and mono sources play: front speakers only (the default), all-channel stereo, or surround upmix. With **Bass management** on, the subwoofer takes the deep bass.\n- **Music Assistant's processing applies to multichannel files too**: volume normalization, DSP and crossfade. The audio-details panel shows the server's own processing.\n\n### Changed\n- The 5.1 or 7.1 layout now comes from the pairs you set: front, center/LFE and rear give 5.1, and adding a side pair gives 7.1. The **Channel layout** setting is gone. An existing player's old value is simply ignored.\n- The player offers its layout and stereo at the one sample rate of its sinks, and everything is resampled to that rate.\n\n### Good to know\n- Multichannel plays while the player plays alone. In a group, or synced to other players, the server sends one stereo stream, so only the front pair plays.\n- The PulseAudio buffer setting from v0.2.1 and the AirPlay output work as before.\n- Tested with 5.1 channel tests, Spotify with each Stereo upmix option, and the PulseAudio buffer. Bass management hasn't been tested yet, so feedback on it is welcome.\n\n**Full changelog**: https://github.com/iVolt1/ma-multichannel-audio/compare/v0.2.1...v0.3.0",
       "reason": null,
       "reason_url": null,
       "repository": "iVolt1/ma-multichannel-audio",
@@ -2529,6 +2531,17 @@
             "numpy>=2.3"
           ],
           "tag": "v0.2.1"
+        },
+        "0.3.0": {
+          "commit": "f7da48aa8e8c744a4ede40848132164a70a92bff",
+          "content_hash": "d5abce2faafb4065e2dcfe14d39c189162bebb059df96c9790568d1bd2b22add",
+          "folder": "multichannel_audio",
+          "prerelease": true,
+          "released": "2027-01-01T15:41:47Z",
+          "requirements": [
+            "numpy>=2.3"
+          ],
+          "tag": "v0.3.0"
         }
       }
     },
@@ -2626,7 +2639,7 @@
       "added": "2026-12-29T06:59:46Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"1\" y=\"3\" width=\"22\" height=\"15\" rx=\"2\" fill=\"#2b2320\"/><circle cx=\"12\" cy=\"10.500\" r=\"5.500\" fill=\"#ff9d2e\"/><circle cx=\"12\" cy=\"10.500\" r=\"1.600\" fill=\"#2b2320\"/><rect x=\"7\" y=\"20\" width=\"10\" height=\"1.500\" rx=\".75\" fill=\"#2b2320\"/></svg>\n",
-      "latest": "0.1.7",
+      "latest": "0.1.8",
       "maintainers": [
         "discocandyproductions"
       ],
@@ -2651,22 +2664,12 @@
         "stage": "beta",
         "type": "plugin"
       },
-      "notes": "- Sing along: choose View, then Sing along in the settings. You get four calm lines of lyrics, with the current line in the colour of the cover. Three dots count down before the singing starts.\n- It needs timed lyrics. A track without them shows the cover as usual.\n- The normal view stays the default, so nothing changes unless you choose it.\n- Music Screen is now in beta. Thank you for all the feedback!\n\nThe Android app has not changed. It is the same file as in 0.1.6.",
+      "notes": "- Simpler settings: four instead of eight. How often the CD rolls and how long a photo stays are now under the advanced settings.\n- View has a third choice: Without lyrics.\n- New: Calm picture. The CD stays still and the lyrics appear without movement, for a slow tablet.\n- Your old choices are kept. One exception: if you had turned off only the spinning CD or only the moving lyrics, both are now still.\n- Shorter instructions, with separate pages for your own images and lyrics.\n- Removed code that was never used. The screen looks the same.\n\nThe Android app has not changed. It is the same file as in 0.1.7.",
       "reason": null,
       "reason_url": null,
       "repository": "discocandyproductions/music-screen",
       "status": "listed",
       "versions": {
-        "0.1.3": {
-          "commit": "ca833b662e4c5746515361da5eba8419ed499464",
-          "content_hash": "107d9ca0a1f3ddc07b64b4d3b3bf01fd872581ddd091cac61b7819452892bf7a",
-          "folder": "music_screen",
-          "released": "2026-12-30T08:07:19Z",
-          "requirements": [
-            "PyChromecast>=14.0.0"
-          ],
-          "tag": "v0.1.3"
-        },
         "0.1.4": {
           "commit": "ddb80d7a03126a3e909ec7732f92fbd141d7bf52",
           "content_hash": "090bedebe3eb83ee8e5f4fa747b83993c59001c1e51aa5099ba6ce1141899dcb",
@@ -2706,6 +2709,16 @@
             "PyChromecast>=14.0.0"
           ],
           "tag": "v0.1.7"
+        },
+        "0.1.8": {
+          "commit": "074470a3f4ff80380f075fd7e4fa5c8d29622879",
+          "content_hash": "03d414375370f235ae40bf6914e0d86a80d5299d7358c7edbe12678dc4efa734",
+          "folder": "music_screen",
+          "released": "2027-01-01T15:32:28Z",
+          "requirements": [
+            "PyChromecast>=14.0.0"
+          ],
+          "tag": "v0.1.8"
         }
       }
     },

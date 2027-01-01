@@ -1,6 +1,6 @@
 {
   "channel": "2.11",
-  "generated": "2027-01-01T14:50:33Z",
+  "generated": "2027-01-01T15:50:56Z",
   "providers": {
     "abc_listen": {
       "added": "2026-12-31T13:52:59Z",
@@ -2458,6 +2458,8 @@
         "type": "player"
       },
       "notes": "### New\n- **PulseAudio buffer (ms)**: a new advanced setting for the PulseAudio output. It defaults to 300 ms (the old fixed value) and goes up to 5000 ms. Raise it if playback drops out while the host is busy or over a network sink such as a PulseAudio tunnel (#14). Existing setups keep 300 ms.\n\n### Changed\n- The progress bar starts once the PulseAudio buffer is full, which is when PulseAudio starts playing, so it stays in line with the audio at any buffer size.\n- A pause reports the position where the audio actually stops. With a larger buffer, a pause or volume change is heard that much later, and a resume refills the buffer first.\n- A stop or skip at the end of a track ends playback at once, instead of waiting for PulseAudio to play out its buffer.\n- A track shorter than the buffer still plays.\n- Chunk sizes grow with the buffer, from 10 ms up to 50 ms, so a busy host has less to keep up with.\n\nThanks to @tomaszi1 for the request and for testing it.\n\n**Full changelog**: https://github.com/iVolt1/ma-multichannel-audio/compare/v0.2.0...v0.2.1",
+      "prerelease": "0.3.0",
+      "prerelease_notes": "## v0.3.0 – Multichannel from the server's stream (pre-release)\n\n**Pre-release:** this version needs a Music Assistant 2.12 server with the multi-channel stream. It is only offered to servers where an administrator has switched on pre-releases for this provider.\n\nMultichannel Audio Out now plays the server's own 5.1 or 7.1 stream, for every source. It no longer reads multichannel files from disk itself.\n\n### New\n- **Every source in 5.1 or 7.1.** Set the player's **Output channel mode** to its layout, and the server streams local files, streaming services and radio in that layout.\n- **Stereo music across the speakers.** The server's **Stereo upmix** setting decides how stereo and mono sources play: front speakers only (the default), all-channel stereo, or surround upmix. With **Bass management** on, the subwoofer takes the deep bass.\n- **Music Assistant's processing applies to multichannel files too**: volume normalization, DSP and crossfade. The audio-details panel shows the server's own processing.\n\n### Changed\n- The 5.1 or 7.1 layout now comes from the pairs you set: front, center/LFE and rear give 5.1, and adding a side pair gives 7.1. The **Channel layout** setting is gone. An existing player's old value is simply ignored.\n- The player offers its layout and stereo at the one sample rate of its sinks, and everything is resampled to that rate.\n\n### Good to know\n- Multichannel plays while the player plays alone. In a group, or synced to other players, the server sends one stereo stream, so only the front pair plays.\n- The PulseAudio buffer setting from v0.2.1 and the AirPlay output work as before.\n- Tested with 5.1 channel tests, Spotify with each Stereo upmix option, and the PulseAudio buffer. Bass management hasn't been tested yet, so feedback on it is welcome.\n\n**Full changelog**: https://github.com/iVolt1/ma-multichannel-audio/compare/v0.2.1...v0.3.0",
       "reason": null,
       "reason_url": null,
       "repository": "iVolt1/ma-multichannel-audio",
@@ -2512,6 +2514,17 @@
             "numpy>=2.3"
           ],
           "tag": "v0.2.1"
+        },
+        "0.3.0": {
+          "commit": "f7da48aa8e8c744a4ede40848132164a70a92bff",
+          "content_hash": "d5abce2faafb4065e2dcfe14d39c189162bebb059df96c9790568d1bd2b22add",
+          "folder": "multichannel_audio",
+          "prerelease": true,
+          "released": "2027-01-01T15:41:47Z",
+          "requirements": [
+            "numpy>=2.3"
+          ],
+          "tag": "v0.3.0"
         }
       }
     },
