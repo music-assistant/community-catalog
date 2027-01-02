@@ -1,6 +1,6 @@
 {
   "channel": "2.12",
-  "generated": "2027-01-02T05:50:26Z",
+  "generated": "2027-01-02T09:45:46Z",
   "providers": {
     "abc_listen": {
       "added": "2026-12-31T13:52:59Z",
@@ -3266,6 +3266,44 @@
           "released": "2026-12-29T07:06:52Z",
           "requirements": [],
           "tag": "v0.2.0"
+        }
+      }
+    },
+    "qsys_zones": {
+      "added": "2027-01-01T23:16:55Z",
+      "blocked_versions": {},
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"2\" y=\"2\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#3b82f6\"/><rect x=\"13\" y=\"2\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#60a5fa\"/><rect x=\"2\" y=\"13\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#60a5fa\"/><rect x=\"13\" y=\"13\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#1d4ed8\"/><g fill=\"#fff\"><circle cx=\"6.500\" cy=\"6.500\" r=\"2.200\"/><circle cx=\"17.500\" cy=\"6.500\" r=\"1.500\"/><circle cx=\"6.500\" cy=\"17.500\" r=\"1.500\"/><circle cx=\"17.500\" cy=\"17.500\" r=\"2.800\"/></g></svg>\n",
+      "latest": "0.1.1",
+      "maintainers": [
+        "CountParadox"
+      ],
+      "manifest": {
+        "codeowners": [
+          "@CountParadox"
+        ],
+        "description": "Controls the audio zones of a Q-SYS Core directly: each zone is a player with its own volume, mute and source, and zones can play music together.",
+        "documentation": "https://github.com/CountParadox/ma-qsys-zones",
+        "domain": "qsys_zones",
+        "icon": "speaker-multiple",
+        "multi_instance": true,
+        "name": "Q-SYS Zones",
+        "requirements": [],
+        "stage": "beta",
+        "type": "player"
+      },
+      "notes": null,
+      "reason": null,
+      "reason_url": null,
+      "repository": "CountParadox/ma-qsys-zones",
+      "status": "listed",
+      "versions": {
+        "0.1.1": {
+          "commit": "027b3b164ddd6e5e9350e52b2f5739ab66ce408e",
+          "content_hash": "975adc090ea3df8a61dd94b1cd6b85e11853abcb61cb257787e261af8afb1071",
+          "folder": "qsys_zones",
+          "released": "2027-01-01T23:15:27Z",
+          "requirements": [],
+          "tag": "v0.1.1"
         }
       }
     },

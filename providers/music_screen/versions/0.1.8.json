@@ -1,22 +1,22 @@
 {
   "checks": {
     "2.11": {
-      "checked": "2027-01-02T05:26:31Z",
+      "checked": "2027-01-02T09:38:34Z",
       "passed": false,
       "reason": "load: ModuleNotFoundError: No module named 'music_assistant.controllers.webserver.helpers.api_output'"
     },
     "2.12": {
-      "checked": "2027-01-02T05:28:29Z",
+      "checked": "2027-01-02T09:38:18Z",
       "passed": true,
       "reason": null
     },
     "beta": {
-      "checked": "2027-01-02T05:29:23Z",
+      "checked": "2027-01-02T09:36:33Z",
       "passed": true,
       "reason": null
     },
     "nightly": {
-      "checked": "2027-01-02T05:28:07Z",
+      "checked": "2027-01-02T09:36:51Z",
       "passed": true,
       "reason": null
     }
