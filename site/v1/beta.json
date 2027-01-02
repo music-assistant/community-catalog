@@ -1,6 +1,6 @@
 {
   "channel": "beta",
-  "generated": "2027-01-02T01:51:08Z",
+  "generated": "2027-01-02T05:50:26Z",
   "providers": {
     "abc_listen": {
       "added": "2026-12-31T13:52:59Z",
@@ -738,7 +738,7 @@
       "added": "2026-12-21T11:48:29Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\"><rect x=\"24\" y=\"144\" width=\"464\" height=\"208\" rx=\"24\" fill=\"#2b2f36\"/><rect x=\"64\" y=\"196\" width=\"176\" height=\"44\" rx=\"6\" fill=\"#4fc3f7\"/><rect x=\"64\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"120\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><rect x=\"176\" y=\"268\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"58\" fill=\"#9aa4b2\"/><circle cx=\"388\" cy=\"248\" r=\"44\" fill=\"#3a3f48\"/><rect x=\"384\" y=\"204\" width=\"8\" height=\"26\" rx=\"4\" fill=\"#e6e9ee\"/><rect x=\"56\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/><rect x=\"400\" y=\"352\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#2b2f36\"/></svg>\n",
-      "latest": "0.2.7",
+      "latest": "0.2.8",
       "maintainers": [
         "johnnyh1975"
       ],
@@ -768,28 +768,12 @@
         "support_url": "https://github.com/johnnyh1975/ma-denon-avr/issues",
         "type": "player"
       },
-      "notes": "For receivers of 2011 (AVR-1912, AVR-2112CI, AVR-2312CI, AVR-3312CI, and AVR-3311CI, AVR-4311CI), with **Music plays in** set to another zone than the main zone:\n\n- **Power off gives the main zone its input back.** These receivers play AirPlay in Zone 2 only together with the main zone, so a main zone on the TV changes to the network input when the music starts. **Power off** on the receiver's player now switches it back, unless it was switched to another input or off meanwhile. When the music just stops, the main zone stays on the network input.\n- **The main zone is looked at right before the music starts.** Without Telnet its state was up to 10 seconds old, so a main zone that had just come on could be taken for one that was off, and go off with the music.\n\nThe owner of an AVR-1912 has confirmed the changes of 0.2.6: six starts from standby of six worked, and **Power off** switched both zones off. The changes in this version are tested in the test suite against Music Assistant server e57ec8e and its dev branch, not yet on a receiver. Please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
+      "notes": "For TV in the main zone and music in Zone 2 or Zone 3:\n\n- **The main zone has its own power and volume again.** With **Music plays in** set to another zone, power and volume of the receiver's player are those of that zone. Its options now also have **Main zone on** and **Main zone volume**. With the music in the main zone nothing changes, and the two options are not shown.\n- **The README says how to set it up**: [TV in the main zone, synced music in Zone 2](https://github.com/johnnyh1975/ma-denon-avr#tv-in-the-main-zone-synced-music-in-zone-2), in step with AirPlay and Sendspin players.\n\nFor the AVR-1912, when the player of Zone 2 plays music of its own:\n\n- **The music no longer stops when the main zone is put back.** This receiver plays music in Zone 2 only together with the main zone, so the main zone now stays on with it. It is not shown in the group of Zone 2.\n- **Power off gives the main zone its input back**, for example the TV, or switches it off if it was off before the music.\n\nFor this receiver, the better way to play in Zone 2 is still the receiver's own player with **Music plays in** set to Zone 2.\n\nFor all receivers:\n\n- **The names of the player options are translated.** They were in English in every language, and the choice \"Zone 2\" read \"Zone2\".\n\nTested in the test suite against Music Assistant server e57ec8e and its dev branch, the options also by hand in Music Assistant with a simulated receiver. None of it has run on a real receiver yet. Please report anything that looks wrong at https://github.com/johnnyh1975/ma-denon-avr/issues.",
       "reason": null,
       "reason_url": null,
       "repository": "johnnyh1975/ma-denon-avr",
       "status": "listed",
       "versions": {
-        "0.2.3": {
-          "commit": "042617472b96e1939de6d565501fe5a50b4223fe",
-          "content_hash": "5755c97f9343d06b564588f15718d0077b191e63d31ed86b02b54efe82343d2f",
-          "folder": "denon_avr",
-          "released": "2026-12-28T07:17:21Z",
-          "requirements": [
-            "asyncstdlib>=3.10.2",
-            "async-upnp-client>=0.49.1",
-            "attrs>=21.2.0",
-            "defusedxml>=0.7.1",
-            "ftfy>=6.1.1",
-            "httpx>=0.23.1",
-            "ifaddr>=0.2.0"
-          ],
-          "tag": "v0.2.3"
-        },
         "0.2.4": {
           "commit": "eb082f2707616c676934d7dea9d5667d21da39e9",
           "content_hash": "da2916dc4a0e9b7a7fe02e81fa58ab6bf41cb1a361b3d27ed351644d9eb882d1",
@@ -853,6 +837,22 @@
             "ifaddr>=0.2.0"
           ],
           "tag": "v0.2.7"
+        },
+        "0.2.8": {
+          "commit": "8aab393a9e94f2ef282ab5d271ca3ae132144699",
+          "content_hash": "df992f1f4ff9e9964a53d5bec2a2d0b617e7f1cbd66c73eaa2a2b553cfee8197",
+          "folder": "denon_avr",
+          "released": "2027-01-02T05:39:09Z",
+          "requirements": [
+            "asyncstdlib>=3.10.2",
+            "async-upnp-client>=0.49.1",
+            "attrs>=21.2.0",
+            "defusedxml>=0.7.1",
+            "ftfy>=6.1.1",
+            "httpx>=0.23.1",
+            "ifaddr>=0.2.0"
+          ],
+          "tag": "v0.2.8"
         }
       }
     },
