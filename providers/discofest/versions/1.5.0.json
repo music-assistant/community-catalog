@@ -1,23 +1,23 @@
 {
   "checks": {
     "2.11": {
-      "checked": "2027-01-02T01:38:40Z",
+      "checked": "2027-01-02T05:23:03Z",
       "passed": false,
       "reason": "needs Music Assistant 2.12 or newer",
       "too_new": true
     },
     "2.12": {
-      "checked": "2027-01-02T01:38:41Z",
+      "checked": "2027-01-02T05:23:53Z",
       "passed": true,
       "reason": null
     },
     "beta": {
-      "checked": "2027-01-02T01:37:52Z",
+      "checked": "2027-01-02T05:23:57Z",
       "passed": true,
       "reason": null
     },
     "nightly": {
-      "checked": "2027-01-02T01:38:00Z",
+      "checked": "2027-01-02T05:23:43Z",
       "passed": true,
       "reason": null
     }
