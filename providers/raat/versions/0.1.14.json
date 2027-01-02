@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2027-01-02T16:31:59Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2027-01-02T16:30:14Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2027-01-02T16:28:30Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2027-01-02T16:32:06Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "64c65c619096c63c3c913dc3d2970974f815d90f",
+  "content_hash": "8b4c3d7268b0492ca4fecfe92c1753e314dd618b504bbb399a25ec34b7683fc9",
+  "folder": "raat",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#37474f\"/><path fill=\"#fff\" d=\"M5 9h3l4-3.5v13L8 15H5z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" d=\"M15 9.2a4 4 0 0 1 0 5.6M17.4 7a7 7 0 0 1 0 10\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@marcelveldt"
+    ],
+    "description": "Experimental: plays to devices that support RAAT, alone or in sync with other speakers. Based on reverse engineering of the protocol and not endorsed by Roon. A firmware update that adds extra security to a device can stop it from working.",
+    "documentation": "https://github.com/marcelveldt/ma-provider-raat#readme",
+    "domain": "raat",
+    "multi_instance": false,
+    "name": "RAAT",
+    "requirements": [],
+    "stage": "alpha",
+    "type": "player"
+  },
+  "notes": "- Our script no longer stops on devices that do not report every change, such as volume changes on the Auralic Aries Mini, so RAAT can be used on them",
+  "reading": {
+    "base": "0.1.13",
+    "read": "2027-01-02T16:37:37Z",
+    "verdict": "pass"
+  },
+  "released": "2027-01-02T16:20:51Z",
+  "requirements": [],
+  "tag": "v0.1.14",
+  "version": "0.1.14"
+}
