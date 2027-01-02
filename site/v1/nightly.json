@@ -1,6 +1,6 @@
 {
   "channel": "nightly",
-  "generated": "2027-01-01T19:50:28Z",
+  "generated": "2027-01-02T01:51:08Z",
   "providers": {
     "abc_listen": {
       "added": "2026-12-31T13:52:59Z",
@@ -3265,7 +3265,7 @@
       "added": "2026-12-10T00:26:59Z",
       "blocked_versions": {},
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#37474f\"/><path fill=\"#fff\" d=\"M5 9h3l4-3.5v13L8 15H5z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" d=\"M15 9.2a4 4 0 0 1 0 5.6M17.4 7a7 7 0 0 1 0 10\"/></svg>\n",
-      "latest": "0.1.12",
+      "latest": "0.1.13",
       "maintainers": [
         "marcelveldt"
       ],
@@ -3282,7 +3282,7 @@
         "stage": "alpha",
         "type": "player"
       },
-      "notes": "- A record player on a line-in, or a radio station, is heard sooner on a Sendspin group that a RAAT device plays in: the device asks only for the time it needs instead of always a full second",
+      "notes": "- The log now says why RAAT is not available on a device: its firmware only runs signed scripts, or our script fails on it, with what the device logged about the script\n- With the log level of the provider on debug or verbose, everything about the connection to a device shows in the log; at verbose also every command to the device and every event from it\n- The README lists the devices known to work and the ones that only run signed scripts",
       "reason": null,
       "reason_url": null,
       "repository": "marcelveldt/ma-provider-raat",
@@ -3312,13 +3312,13 @@
           "requirements": [],
           "tag": "v0.1.12"
         },
-        "0.1.8": {
-          "commit": "9889cf0b260fc9fbea95e93b7d71c9b583666822",
-          "content_hash": "5bb5e7885345214335ff2955caad26ad6edd12d669c0fc234bf49b34d3f17f02",
+        "0.1.13": {
+          "commit": "0fc8d86deab8a42c9dfe1e47ae383f90dd75a16b",
+          "content_hash": "ca065fab53c7fbbd699d94c863aaaefe3866e655a04ecaa5d34b9fd7b93d396d",
           "folder": "raat",
-          "released": "2026-12-12T14:24:01Z",
+          "released": "2027-01-02T01:34:45Z",
           "requirements": [],
-          "tag": "v0.1.8"
+          "tag": "v0.1.13"
         },
         "0.1.9": {
           "commit": "21c3fc692b6302de712a33c251018f3b795c115c",

@@ -1,7 +1,7 @@
 {
   "checks": {
     "2.11": {
-      "checked": "2027-01-01T12:08:39Z",
+      "checked": "2027-01-02T01:38:37Z",
       "passed": false,
       "reason": "needs Music Assistant 2.12 or newer",
       "too_new": true

@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "2.11": {
+      "checked": "2027-01-02T01:45:27Z",
+      "passed": true,
+      "reason": null
+    },
+    "2.12": {
+      "checked": "2027-01-02T01:45:47Z",
+      "passed": true,
+      "reason": null
+    },
+    "beta": {
+      "checked": "2027-01-02T01:42:33Z",
+      "passed": true,
+      "reason": null
+    },
+    "nightly": {
+      "checked": "2027-01-02T01:42:57Z",
+      "passed": true,
+      "reason": null
+    }
+  },
+  "commit": "0fc8d86deab8a42c9dfe1e47ae383f90dd75a16b",
+  "content_hash": "ca065fab53c7fbbd699d94c863aaaefe3866e655a04ecaa5d34b9fd7b93d396d",
+  "folder": "raat",
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#37474f\"/><path fill=\"#fff\" d=\"M5 9h3l4-3.5v13L8 15H5z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" d=\"M15 9.2a4 4 0 0 1 0 5.6M17.4 7a7 7 0 0 1 0 10\"/></svg>\n",
+  "manifest": {
+    "codeowners": [
+      "@marcelveldt"
+    ],
+    "description": "Experimental: plays to devices that support RAAT, alone or in sync with other speakers. Based on reverse engineering of the protocol and not endorsed by Roon. A firmware update that adds extra security to a device can stop it from working.",
+    "documentation": "https://github.com/marcelveldt/ma-provider-raat#readme",
+    "domain": "raat",
+    "multi_instance": false,
+    "name": "RAAT",
+    "requirements": [],
+    "stage": "alpha",
+    "type": "player"
+  },
+  "notes": "- The log now says why RAAT is not available on a device: its firmware only runs signed scripts, or our script fails on it, with what the device logged about the script\n- With the log level of the provider on debug or verbose, everything about the connection to a device shows in the log; at verbose also every command to the device and every event from it\n- The README lists the devices known to work and the ones that only run signed scripts",
+  "reading": {
+    "base": "0.1.12",
+    "read": "2027-01-02T01:51:08Z",
+    "verdict": "pass"
+  },
+  "released": "2027-01-02T01:34:45Z",
+  "requirements": [],
+  "tag": "v0.1.13",
+  "version": "0.1.13"
+}
