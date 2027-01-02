@@ -1,0 +1,14 @@
+{
+  "added": "2027-01-01T23:16:55Z",
+  "admission_reading": {
+    "content_hash": "975adc090ea3df8a61dd94b1cd6b85e11853abcb61cb257787e261af8afb1071",
+    "read": "2027-01-01T23:18:32Z",
+    "verdict": "pass",
+    "version": "0.1.1"
+  },
+  "domain": "qsys_zones",
+  "folder": "qsys_zones",
+  "owner_id": 6279380,
+  "repository": "CountParadox/ma-qsys-zones",
+  "repository_id": 1521064645
+}
